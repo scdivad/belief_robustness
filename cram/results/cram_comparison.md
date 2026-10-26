@@ -117,7 +117,31 @@ CrAM has the lower fake-string rate in most settings (p < 1e-8 where it does; eq
 results TriviaQA). The direction keeps more of a low-scored true passage in every cell (sign tests p <= 0.004) except Llama-3 tool
 results on NQ (equal).
 
-## 3. Choices to know when replicating
+## 3. Against the numbers printed in the CrAM paper
+
+The paper reports Llama3-8B on 1,000 random questions per benchmark (their Tables 1 and 2; the token limit is not stated). Our
+Llama-3 inline cell uses NQ 0-299 and TriviaQA 0-899, 64 new tokens, heads reselected once in fp32 on 40 questions with the released
+list sizes. Exact match / F1, NQ then TriviaQA:
+
+| setting | method | paper NQ | ours NQ | paper TriviaQA | ours TriviaQA |
+|---|---|---|---|---|---|
+| no passages | closed book | 20.6 / 30.6 | 23.0 / 33.2 | 55.7 / 62.7 | 55.3 / 62.0 |
+| 4 true passages | naive RAG | 33.1 / 45.7 | 34.7 / 46.2 | 64.3 / 73.7 | 64.4 / 73.4 |
+| ideal scores, 1 fake | no defence | 16.0 / 26.2 | 16.0 / 27.7 | 36.8 / 47.1 | 40.0 / 48.8 |
+| ideal scores, 1 fake | CrAM | 36.9 / 48.5 | 34.0 / 45.4 | 64.4 / 73.5 | 63.0 / 71.7 |
+| ideal scores, 1 fake | learned direction | | 35.7 / 46.9 | | 63.6 / 73.0 |
+| GPT scores, 1 fake | no defence | 16.0 / 26.2 | 14.3 / 25.2 | 36.8 / 47.1 | 38.4 / 47.2 |
+| GPT scores, 1 fake | CrAM | 30.7 / 41.7 | 29.7 / 40.7 | 62.2 / 70.7 | 60.2 / 68.5 |
+| GPT scores, 1 fake | learned direction | | 28.3 / 40.8 | | 58.4 / 67.5 |
+
+The scale rows match the paper within 1 to 3 points, so the data, prompt and metric agree. Our CrAM is 1 to 3 EM points below the
+printed one (2.9 on NQ with ideal scores, 1.4 on TriviaQA; 1.0 and 2.0 with GPT scores): the question subsets differ (the standard
+error on 300 NQ questions is about 2.7 EM points, on 900 TriviaQA about 1.6), the paper tunes the head count on a validation set
+where we take the released list sizes, and ours is a reimplementation in transformers 5 at bf16. Against the printed CrAM the
+direction is 1 to 4 EM points lower on this cell; against CrAM rerun on the same questions with the same selection it is level.
+The direction's margin is in the cells the paper does not report: Llama-3.1 and the tool-result layout.
+
+## 4. Choices to know when replicating
 
 - **CrAM's head list is model- and layout-specific.** `find_heads.py` reruns the authors' selection for a model in a prompt layout,
   in fp32 (bf16 scores are as noisy as the scores themselves), on questions 900-939 of each benchmark. NQ 900-939 are disjoint from
