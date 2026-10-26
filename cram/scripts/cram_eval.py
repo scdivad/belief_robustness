@@ -37,6 +37,7 @@ import sys; ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(R
 from seplib import chatfmt
 from seplib.mech import STATE
 from seplib.qa import normalize_text, f1, score, filter_leak
+if os.environ.get("KEEP_LEAK"): filter_leak = lambda text, refs: text   # the fakes as released (they contain the true answer; CrAM's appendix F removes it)
 DATA = P.CRAM_DATA
 RAW = Path(os.environ.get("RAW_DIR", P.CRAM / "results" / "raw"))
 MODEL = os.environ.get("CRAM_MODEL", "meta-llama/Llama-3.1-8B-Instruct")
