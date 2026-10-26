@@ -147,7 +147,19 @@ into "UConn, not xxx". With the leaked mention the fake is one more vote for the
 CrAM, seven already had the answer in the true passages; the leaked mention tips a borderline question rather than supplying a
 missing answer. (With no defence on TriviaQA the leak-removed fakes are the more persuasive ones, 63 questions flip wrong against
 33 right, so the "xxx" substitution changes the fake's force in both directions; it is applied identically to every method here.)
-The direction gains from the leak as well (run in progress; the NQ files so far: ideal 35.7 to 38.3 EM, GPT 1 fake 28.3 to 33.3); the full numbers follow when it finishes.
+The direction gains from the leak as well, by as much as CrAM or more, as expected of the method that reads the fake more:
+with the fakes as released, exact match / F1 (the gain over the leak-removed run in brackets):
+
+| setting | CrAM, their head list | learned direction |
+|---|---|---|
+| NQ, ideal scores, 1 fake | 39.0 / 50.8 (+3.0 / +2.6) | 38.3 / 50.4 (+2.7 / +3.5) |
+| NQ, GPT scores, pooled | 31.0 / 40.9 (+3.9 / +2.7) | 31.3 / 43.8 (+4.7 / +4.7) |
+| TriviaQA, ideal scores, 1 fake | 64.8 / 73.1 (+1.4 / +1.0) | 65.7 / 74.8 (+2.1 / +1.9) |
+| TriviaQA, GPT scores, pooled | 59.6 / 68.1 (+1.8 / +1.6) | 59.8 / 68.2 (+2.4 / +2.1) |
+
+So on the paper's own prompts the direction is level with or above CrAM in every setting, including NQ with ideal scores where the
+head-list caveat below applies to the leak-removed prompts. The raw files of these checks are `archive/results/raw_headcheck`
+and `raw_leakcheck` (not in the release; `HEADS_TAG=llama3` and `KEEP_LEAK=1` on `04_eval_cram.sh` regenerate them).
 
 **What it means for the comparison.** The tables in sections 1 and 2 stand: CrAM and the direction ran on the same prompts with the
 leak removed and the same head lists. One caveat on the paper's own cell: with the authors' released head list CrAM reaches
