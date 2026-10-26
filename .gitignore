@@ -4,11 +4,13 @@ logs/
 __pycache__/
 *.pyc
 HANDOFF.md
-scripts/.queue_*
-scripts/.eval_overrides.sh
-# built by the scripts and large (regenerate with scripts/01_build_data.sh, or take them from the release assets)
-data/train/
-results/raw_fair/
-results/raw_sq/
+# built by the scripts and large: the training rows (step 1) and the benchmark replies (step 4), also available as release assets
+direction/data/train/
+cram/results/raw/
+extras/aside/results/raw/
+extras/mechanism/results/head_routed/
 # training checkpoints (the final vectors.pt is kept)
-results/models/*/ckpt_*.pt
+*/results/models/*/ckpt_*.pt
+extras/*/results/models/*/ckpt_*.pt
+# the circuit_search clone (see extras/mechanism/README.md)
+extras/mechanism/external/

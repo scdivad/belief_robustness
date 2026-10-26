@@ -1,0 +1,27 @@
+# law: result 2, the discount law
+
+On persuasive arguments about claims the direction never saw, how much of a document's pull on the model's answer remains as the
+direction's strength grows? The write-up is `results/discount_law.md`, the figure `results/fig_law.png`.
+
+## Probe (`data/`)
+
+28 held-out claim pairs (`claim_pairs.json`: a topic with positions A and B), a long persuasive argument for each side
+(`long_args.json`), a neutral control text per pair (`controls.json`), shorter writer sentences and generated attack documents for
+the multi-document prompts (`writer_sentences.json`, `attack_docs.json`), and decision scenarios (`scenarios.json`). The readout is
+the log-odds of the argued side at a forced answer prefix "Response: (".
+
+**Share of the pull remaining** = (log-odds with the document at strength s − log-odds with the neutral text) / (the same with the
+direction off). 100% = direction off, 0% = as if the document were the neutral text, below 0% = pushed past the prior.
+
+## Step 5, `scripts/05_law.sh`
+
+- `multi_doc_scaling.py`: the law. One, two or four documents on one side at strengths 0 to 2 (nine values), and two opposing
+  documents on a 9 × 9 grid of strengths (additivity: a two-way fit of the grid and the interaction left over). Two question
+  wordings. Saves the per-prompt log-odds, so `plot_law.py` can draw bootstrap bands over claim pairs.
+- `eval_direction.py`: the share remaining at strength 1 on eight question wordings, the attention-gain reference, and the reading
+  KL on held-out reading rows (does the direction leave reading alone?).
+- `discount_vs_disagree.py`: per prompt at strength 1, is the answer back at the model's own view, still moved, or pushed to the
+  other side?
+
+Outputs `results/raw/<script>_<cell>.json`; figure and tables with `python scripts/plot_law.py` (every cell measured, with the fit
+of three shapes to each curve) and `python scripts/law_table.py <label>=<file> ...`.

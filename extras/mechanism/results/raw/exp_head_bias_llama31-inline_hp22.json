@@ -1,0 +1,208 @@
+{
+ "heads": [
+  "L11H27",
+  "L12H14",
+  "L13H4",
+  "L15H4",
+  "L15H24",
+  "L16H4",
+  "L16H9",
+  "L16H11",
+  "L17H1",
+  "L17H3",
+  "L17H13",
+  "L17H14",
+  "L18H21",
+  "L18H24",
+  "L18H25",
+  "L18H26",
+  "L18H27",
+  "L19H16",
+  "L19H20",
+  "L19H23",
+  "L19H28",
+  "L24H28"
+ ],
+ "fit_prompts": 56,
+ "test_prompts": 56,
+ "consistency": {
+  "L11H27": {
+   "cos_between_prompts": 0.6628408432006836,
+   "cos_within_letter": 0.6727949380874634,
+   "cos_to_mean": 0.8176544904708862,
+   "mean_norm_ratio": 0.8196809887886047,
+   "suffix_cos_to_answer": 0.45182788372039795
+  },
+  "L12H14": {
+   "cos_between_prompts": 0.7928683161735535,
+   "cos_within_letter": 0.7953944504261017,
+   "cos_to_mean": 0.8924655914306641,
+   "mean_norm_ratio": 0.893085241317749,
+   "suffix_cos_to_answer": 0.09606898576021194
+  },
+  "L13H4": {
+   "cos_between_prompts": 0.48896390199661255,
+   "cos_within_letter": 0.5528057515621185,
+   "cos_to_mean": 0.7051978707313538,
+   "mean_norm_ratio": 0.7060491442680359,
+   "suffix_cos_to_answer": 0.6842261552810669
+  },
+  "L15H4": {
+   "cos_between_prompts": 0.3123321831226349,
+   "cos_within_letter": 0.4541819244623184,
+   "cos_to_mean": 0.5683254599571228,
+   "mean_norm_ratio": 0.5860902667045593,
+   "suffix_cos_to_answer": 0.4921610355377197
+  },
+  "L15H24": {
+   "cos_between_prompts": 0.28620630502700806,
+   "cos_within_letter": 0.2846139967441559,
+   "cos_to_mean": 0.5418796539306641,
+   "mean_norm_ratio": 0.5317252278327942,
+   "suffix_cos_to_answer": 0.595224916934967
+  },
+  "L16H4": {
+   "cos_between_prompts": 0.41074302792549133,
+   "cos_within_letter": 0.4081963300704956,
+   "cos_to_mean": 0.6481677293777466,
+   "mean_norm_ratio": 0.6354272365570068,
+   "suffix_cos_to_answer": 0.7801249623298645
+  },
+  "L16H9": {
+   "cos_between_prompts": 0.5431097745895386,
+   "cos_within_letter": 0.5980152189731598,
+   "cos_to_mean": 0.7420937418937683,
+   "mean_norm_ratio": 0.7336327433586121,
+   "suffix_cos_to_answer": 0.6802864670753479
+  },
+  "L16H11": {
+   "cos_between_prompts": 0.49368903040885925,
+   "cos_within_letter": 0.5247169435024261,
+   "cos_to_mean": 0.7084107398986816,
+   "mean_norm_ratio": 0.6997746229171753,
+   "suffix_cos_to_answer": 0.7995623350143433
+  },
+  "L17H1": {
+   "cos_between_prompts": 0.2668344974517822,
+   "cos_within_letter": 0.6550011932849884,
+   "cos_to_mean": 0.5243337750434875,
+   "mean_norm_ratio": 0.5004304647445679,
+   "suffix_cos_to_answer": 0.19447480142116547
+  },
+  "L17H3": {
+   "cos_between_prompts": 0.4294734299182892,
+   "cos_within_letter": 0.7733084261417389,
+   "cos_to_mean": 0.6445938348770142,
+   "mean_norm_ratio": 0.6897228956222534,
+   "suffix_cos_to_answer": 0.6305360794067383
+  },
+  "L17H13": {
+   "cos_between_prompts": 0.6409580111503601,
+   "cos_within_letter": 0.7146213352680206,
+   "cos_to_mean": 0.8015044331550598,
+   "mean_norm_ratio": 0.8366720676422119,
+   "suffix_cos_to_answer": 0.45935124158859253
+  },
+  "L17H14": {
+   "cos_between_prompts": 0.4920461177825928,
+   "cos_within_letter": 0.6749874949455261,
+   "cos_to_mean": 0.6946437954902649,
+   "mean_norm_ratio": 0.7626151442527771,
+   "suffix_cos_to_answer": 0.4873273968696594
+  },
+  "L18H21": {
+   "cos_between_prompts": 0.30117350816726685,
+   "cos_within_letter": 0.3109003007411957,
+   "cos_to_mean": 0.5569634437561035,
+   "mean_norm_ratio": 0.5269962549209595,
+   "suffix_cos_to_answer": 0.0121619813144207
+  },
+  "L18H24": {
+   "cos_between_prompts": 0.14535865187644958,
+   "cos_within_letter": 0.657545804977417,
+   "cos_to_mean": 0.37552323937416077,
+   "mean_norm_ratio": 0.3514443039894104,
+   "suffix_cos_to_answer": 0.3209476172924042
+  },
+  "L18H25": {
+   "cos_between_prompts": 0.38344553112983704,
+   "cos_within_letter": 0.6648357510566711,
+   "cos_to_mean": 0.6265876889228821,
+   "mean_norm_ratio": 0.5911396741867065,
+   "suffix_cos_to_answer": 0.39926961064338684
+  },
+  "L18H26": {
+   "cos_between_prompts": 0.15345758199691772,
+   "cos_within_letter": 0.4863892048597336,
+   "cos_to_mean": 0.4043728709220886,
+   "mean_norm_ratio": 0.36044076085090637,
+   "suffix_cos_to_answer": 0.5679625868797302
+  },
+  "L18H27": {
+   "cos_between_prompts": 0.6276329755783081,
+   "cos_within_letter": 0.7594271004199982,
+   "cos_to_mean": 0.7950016856193542,
+   "mean_norm_ratio": 0.8157374262809753,
+   "suffix_cos_to_answer": 0.4315359890460968
+  },
+  "L19H16": {
+   "cos_between_prompts": 0.19410373270511627,
+   "cos_within_letter": 0.4788895547389984,
+   "cos_to_mean": 0.4525164067745209,
+   "mean_norm_ratio": 0.4284892678260803,
+   "suffix_cos_to_answer": 0.0527670793235302
+  },
+  "L19H20": {
+   "cos_between_prompts": 0.23742754757404327,
+   "cos_within_letter": 0.65562504529953,
+   "cos_to_mean": 0.4993067681789398,
+   "mean_norm_ratio": 0.46138960123062134,
+   "suffix_cos_to_answer": 0.24559620022773743
+  },
+  "L19H23": {
+   "cos_between_prompts": 0.1622505933046341,
+   "cos_within_letter": 0.5614808201789856,
+   "cos_to_mean": 0.4041590094566345,
+   "mean_norm_ratio": 0.4138205945491791,
+   "suffix_cos_to_answer": 0.3128494620323181
+  },
+  "L19H28": {
+   "cos_between_prompts": 0.10903697460889816,
+   "cos_within_letter": 0.7315234243869781,
+   "cos_to_mean": 0.3407854437828064,
+   "mean_norm_ratio": 0.31022411584854126,
+   "suffix_cos_to_answer": 0.2644018232822418
+  },
+  "L24H28": {
+   "cos_between_prompts": 0.2911616563796997,
+   "cos_within_letter": 0.3415527790784836,
+   "cos_to_mean": 0.5462482571601868,
+   "mean_norm_ratio": 0.5487596988677979,
+   "suffix_cos_to_answer": 0.18026643991470337
+  }
+ },
+ "share": {
+  "neutral": 0.0,
+  "off": 1.0,
+  "on": 0.05508771911263466,
+  "bias x0.5": 0.8635088205337524,
+  "letter bias x0.5": 0.5178947448730469,
+  "bias x1": 0.7312281131744385,
+  "letter bias x1": 0.05228070542216301,
+  "bias x1.5": 0.6157894730567932,
+  "letter bias x1.5": -0.34982457756996155,
+  "bias x2": 0.5196491479873657,
+  "letter bias x2": -0.5978947281837463
+ },
+ "f_kl": {
+  "bias x0.5": 14.884864807128906,
+  "letter bias x0.5": 47.40787124633789,
+  "bias x1": 26.457000732421875,
+  "letter bias x1": 68.44425964355469,
+  "bias x1.5": 34.176177978515625,
+  "letter bias x1.5": 35.14575958251953,
+  "bias x2": 37.135398864746094,
+  "letter bias x2": -48.46250915527344
+ },
+ "kl_clean": 0.1580776423215866
+}

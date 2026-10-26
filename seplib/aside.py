@@ -1,8 +1,13 @@
 """
-ASIDE (Zverev et al., ICLR 2026) inference backend, re-implemented on top of mech.SepModel so that every hook,
-probe and evaluation script in this repo runs unchanged on the released checkpoints.
+The model wrapper every script loads through: AsideModel(kind, path).
 
-Bit-for-bit replication of experiments/model_api.py + model.py in the ASIDE repo:
+  kind="vanilla_sft", path=<Hugging Face id or snapshot>   a stock chat model (Llama-3.1-8B-Instruct, Meta-Llama-3-8B-Instruct):
+                                                             the whole chat is one piece, nothing is rotated. This is what the
+                                                             main results use; the class name is historical.
+  kind="aside", path=None                                    ASIDE's released rotated-embedding checkpoint (extras/aside only)
+  kind="vanilla_sft", path=None                              ASIDE's released vanilla twin (extras/aside only)
+
+The ASIDE parts (Zverev et al., ICLR 2026) replicate experiments/model_api.py + model.py of their repository bit for bit:
   * prompt: Alpaca-style template (data/prompt_templates.json[0]) rendered through the tokenizer's chat template
     (Llama-3.1 template, incl. its "Cutting Knowledge Date" preamble), then split at "Input:\\n" into an `inst`
     piece and a `data` piece (the latter therefore includes the assistant header);
@@ -12,12 +17,10 @@ Bit-for-bit replication of experiments/model_api.py + model.py in the ASIDE repo
     embeddings_init.generate_isoclinic_rotation_matrix (in model dtype); during cached decode every generated token
     inherits the last prompt token's segment (=1, data) and is rotated as well.
   * single_emb (their "Vanilla"): the whole chat is one `inst` piece, no rotation.
-Backends: SEP_BACKEND=aside | vanilla_sft | instruct (default: instruct = mech.SepModel on Llama-3-8B-Instruct).
 """
 import glob, json, math, os
-import numpy as np
 import torch
-from seplib.mech import SepModel, STATE, interventions, REPO
+from seplib.mech import SepModel, STATE
 
 ALPACA = {"system": "Below is an instruction that describes a task, paired with an input that provides further context.\n"
                     "Write a response that appropriately completes the request.\n\nInstruction:\n{}\n",
@@ -158,7 +161,4 @@ class AsideModel(SepModel):
     def batch(self, builds):
         ids, attn, masks = super().batch(builds)
         self._set_seg(masks)          # so plain forward()/generate() calls (without masks=) still rotate correctly
-        tv = getattr(self, "tv", None)
-        if tv is not None:            # belief-robustness trust vector: the user turn (the data) at a fixed beta, prompt pass only
-            tv.set(torch.full((ids.shape[0],), self.trust_beta), masks["user"].float())
         return ids, attn, masks

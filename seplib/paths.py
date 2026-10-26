@@ -1,43 +1,31 @@
+"""Where the parts of the repository live. Every script resolves the repository root as parents[2] of its own file
+(<part>/scripts/<script>.py), puts it on sys.path and imports these constants, so a script can be run from any directory.
+
+  direction/   the method: the training rows (data/build_inputs, data/train) and the trained directions (results/models)
+  cram/        result 1: CrAM's benchmark files and head lists (data), the benchmark outputs (results/raw)
+  law/         result 2: the stance probe (data) and the law's outputs (results/raw)
+  extras/      optional parts: mechanism/ (circuit and patching analyses), aside/ (ASIDE's released checkpoints)
+  logs/        every script's log, named by the step and cell
 """
-Single place where on-disk locations are resolved. Every path can be overridden with an environment variable so
-the same scripts run locally and on the cluster without edits.
+from pathlib import Path
 
-  SEP_ROOT       repo root (default: the directory containing this package)
-  SEP_DATA       the SEP paper's repository checkout (datasets/, SEP_dataset/source/probes.json, model_eval/)
-                 default: $SEP_ROOT/data/sep_paper_repo   (see data/README.md for how to fetch it)
-  SEP_BENCH      benchmark data (BIPIA, LLMail-Inject)            default: $SEP_ROOT/data/benchmarks
-  SEP_RESULTS    results root                                      default: $SEP_ROOT/results
-  SEP_CACHE_DIR  activation caches, fitted vectors, result JSONs   default: $SEP_RESULTS/cache
-  SEP_OUTPUTS    generated-output JSONs (contrast sets, SEP runs)  default: $SEP_RESULTS/outputs
-  SEP_CONTRAST   the greedy 3-condition contrast set used by load_contrast()
-                 default: $SEP_OUTPUTS/llama-3-8b_greedy_3cond_n1000.json
-  SEP_MODEL      local path or HF id of the instruct model (default: NousResearch/Meta-Llama-3-8B-Instruct, found in the HF cache)
-  SEP_BACKEND    instruct | aside | vanilla_sft   (which model the experiment scripts load; default instruct)
-  SEP_DTYPE      bf16 | fp16
-  NANOGCG        path to the nanoGCG checkout (only for exp_adv.py --mode gcg)
-"""
-import os
+ROOT = Path(__file__).resolve().parents[1]
+DIRECTION = ROOT / "direction"
+CRAM = ROOT / "cram"
+LAW = ROOT / "law"
+EXTRAS = ROOT / "extras"
+MECH = EXTRAS / "mechanism"
+ASIDE = EXTRAS / "aside"
+LOGS = ROOT / "logs"
 
-ROOT = os.environ.get("SEP_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.environ.get("SEP_DATA") or os.path.join(ROOT, "data", "sep_paper_repo")
-BENCH = os.environ.get("SEP_BENCH") or os.path.join(ROOT, "data", "benchmarks")
-RESULTS = os.environ.get("SEP_RESULTS") or os.path.join(ROOT, "results")
-CACHE = os.environ.get("SEP_CACHE_DIR") or os.path.join(RESULTS, "cache")
-OUTPUTS = os.environ.get("SEP_OUTPUTS") or os.path.join(RESULTS, "outputs")
-CONTRAST = os.environ.get("SEP_CONTRAST") or os.path.join(OUTPUTS, "llama-3-8b_greedy_3cond_n1000.json")
+TRAIN_ROWS = DIRECTION / "data" / "train"          # the training rows (built by direction/scripts/01_build_rows.sh)
+BUILD_INPUTS = DIRECTION / "data" / "build_inputs"  # inputs of the row builders
+MODELS = DIRECTION / "results" / "models"           # trained directions: direction_<cell>/vectors.pt
+CRAM_DATA = CRAM / "data"                           # nq_1000_bge.json, trivia_1000_bge.json
+HEADS = CRAM_DATA / "heads"                         # CrAM's head lists per cell
+LAW_DATA = LAW / "data"                             # claim pairs, arguments, controls, scenarios
 
 
-def cache(*parts):
-    os.makedirs(CACHE, exist_ok=True); return os.path.join(CACHE, *parts)
-
-
-def outputs(*parts):
-    os.makedirs(OUTPUTS, exist_ok=True); return os.path.join(OUTPUTS, *parts)
-
-
-def bench(*parts):
-    return os.path.join(BENCH, *parts)
-
-
-def data(*parts):
-    return os.path.join(DATA, *parts)
+def direction_file(cell):
+    """the trained direction of a cell (llama31-inline, llama31-ipython, llama3-inline, llama3-ipython)"""
+    return MODELS / f"direction_{cell}" / "vectors.pt"

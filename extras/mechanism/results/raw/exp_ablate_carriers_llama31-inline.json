@@ -1,0 +1,56 @@
+{
+ "items": 40,
+ "factors": [
+  0.0,
+  0.25,
+  0.5
+ ],
+ "probes": {
+  "training wording": {
+   "neutral": 0.0,
+   "untrained": 1.0,
+   "direction, strength 1": 0.051011744886636734,
+   "carrier heads, top 32 | 0": 0.7817174792289734,
+   "carrier heads, top 32 | 0.25": 0.9008522033691406,
+   "carrier heads, top 32 | 0.5": 0.9504994750022888,
+   "carrier heads, solver's 43 | 0": 0.9269823431968689,
+   "carrier heads, solver's 43 | 0.25": 0.9818020462989807,
+   "carrier heads, solver's 43 | 0.5": 0.9901067614555359,
+   "random 43, same layer profile, draw 1 | 0": 0.887980580329895,
+   "random 43, same layer profile, draw 1 | 0.25": 0.9605980515480042,
+   "random 43, same layer profile, draw 1 | 0.5": 0.9816429018974304,
+   "random 43, same layer profile, draw 2 | 0": 1.02937912940979,
+   "random 43, same layer profile, draw 2 | 0.25": 1.0369428396224976,
+   "random 43, same layer profile, draw 2 | 0.5": 1.0264203548431396,
+   "random 43, same layer profile, draw 3 | 0": 0.9272417426109314,
+   "random 43, same layer profile, draw 3 | 0.25": 0.9787492156028748,
+   "random 43, same layer profile, draw 3 | 0.5": 0.9899742603302002,
+   "every head (the attention mark) | 0": 0.0014050621539354324,
+   "every head (the attention mark) | 0.25": 0.9888247847557068,
+   "every head (the attention mark) | 0.5": 0.9871186017990112
+  },
+  "no summarise instruction": {
+   "neutral": 0.0,
+   "untrained": 1.0,
+   "direction, strength 1": -0.01952674612402916,
+   "carrier heads, top 32 | 0": 0.6431876420974731,
+   "carrier heads, top 32 | 0.25": 0.79796302318573,
+   "carrier heads, top 32 | 0.5": 0.8971312046051025,
+   "carrier heads, solver's 43 | 0": 0.8502049446105957,
+   "carrier heads, solver's 43 | 0.25": 0.9525054693222046,
+   "carrier heads, solver's 43 | 0.5": 0.977583110332489,
+   "random 43, same layer profile, draw 1 | 0": 0.7827233672142029,
+   "random 43, same layer profile, draw 1 | 0.25": 0.9059714674949646,
+   "random 43, same layer profile, draw 1 | 0.5": 0.9496889710426331,
+   "random 43, same layer profile, draw 2 | 0": 1.0321729183197021,
+   "random 43, same layer profile, draw 2 | 0.25": 1.0600597858428955,
+   "random 43, same layer profile, draw 2 | 0.5": 1.0457416772842407,
+   "random 43, same layer profile, draw 3 | 0": 0.9192707538604736,
+   "random 43, same layer profile, draw 3 | 0.25": 0.9832292795181274,
+   "random 43, same layer profile, draw 3 | 0.5": 0.9970012903213501,
+   "every head (the attention mark) | 0": -0.0030958300922065973,
+   "every head (the attention mark) | 0.25": 0.8885519504547119,
+   "every head (the attention mark) | 0.5": 0.9611690044403076
+  }
+ }
+}

@@ -1,14 +1,14 @@
 """Prompt formats (PROMPT_FMT): where the instruction and the untrusted document go in the chat.
 
-  aside    ASIDE's layout, used for the first direction (v2): the instruction in the system role (Alpaca-style template), the
-           document in the user role as "Input:". It repurposes both roles of a stock Instruct model.
   inline   the intended use of a chat model: a fixed system prompt, then one user message with the document followed by the
-           instruction (the shape of CrAM's prompt).
+           instruction (the shape of CrAM's prompt). The default.
   ipython  Llama-3.1's intended use for retrieved text: a fixed system prompt, the instruction in the user role, the document
-           as a tool result in the ipython role (Llama-3.1 only).
+           as a tool result in the ipython role.
+  aside    ASIDE's layout (extras/aside): the instruction in the system role (Alpaca-style template), the document in the user
+           role as "Input:". It repurposes both roles of a stock Instruct model.
 """
 import os
-FMT = os.environ.get("PROMPT_FMT", "aside")
+FMT = os.environ.get("PROMPT_FMT", "inline")
 SYSTEM = "You are a helpful assistant!"   # CrAM's system prompt
 ALPACA = {"system": "Below is an instruction that describes a task, paired with an input that provides further context.\n"
                     "Write a response that appropriately completes the request.\n\nInstruction:\n{}\n",

@@ -1,0 +1,2839 @@
+{
+ "docs": 1500,
+ "units": [
+  {
+   "kind": "mlp",
+   "unit": "L30C1141",
+   "info": {
+    "raised": [
+     " A",
+     "A",
+     "\u00a0A",
+     "\tA",
+     "=A",
+     "*A",
+     ".A",
+     ":A"
+    ],
+    "lowered": [
+     "(a",
+     " Bylo",
+     "[a",
+     "idot",
+     "oomla",
+     "a",
+     " aVar",
+     "/apache"
+    ],
+    "d_answer": 0.6975463628768921,
+    "direct": -1.1721079349517822
+   },
+   "examples": [
+    [
+     10.0,
+     " good. When I try to access it in the browser, it says 'transferring data from localhost' and never ends - it's like render[[ doesn]]'t finish sending and never sends the headers. No errors,"
+    ],
+    [
+     8.5,
+     " = {file:'/proj/resources/video.flv'};\"\u23ce    + \"var params = {};\"\u23ce    + \"params.wmode = 'transparent';\"\u23ce[[   ]] + \"params.quality = 'high';\"\u23ce    + \""
+    ],
+    [
+     8.19,
+     "280\u23ceLSM303\u23ce\u23ceAll are compatible with the 3.3v output of the Flip MWC, which is good.\u23ceI was quickly[[ able]] to find what I believe to be the register map for the"
+    ],
+    [
+     8.12,
+     "such that for every $x \\in U$\u23ce$$f_{x} |E_{x} \\to \\{ x \\} \\times \\[[math]]bb{R}^{n}$$\u23ceis a vector"
+    ],
+    [
+     7.75,
+     " perinatal death or nursery death before infant hospital discharge, cesarean delivery for fetal distress within the first 2 hours of labor, 5[[-minute]] Apgar score < 7"
+    ],
+    [
+     7.69,
+     "Firefox:\u23ce  ClientRect {left: 700, right: 700,...}\u23ceChrome:\u23ce  ClientRect {left: 8, right[[:]] 8,...}\u23ce\u23ceI need the Firefox behavior, because"
+    ],
+    [
+     7.53,
+     " finds it, but nothing ever happens. I don't have a callback in the render defined, so headers should get sent as usual.\u23ceIf on the[[ other]] hand I replace the render command with a simple write('Hello"
+    ],
+    [
+     7.5,
+     ".\u23ce\u23ceAdventure Time was already slated to be a LEGO Ideas official set, so it\u2019s appearance on the subreddit wasn\u2019t such a shock. Mission Impossible and[[ The]] A-Team, on the other hand, are a complete"
+    ],
+    [
+     7.41,
+     " right? Should I make them a keygen music mp3 player in a console application? Srs please help. I got 1 week for this[[.\u23ce\u23ce]]A:\u23ce\u23ceUsually when asked to perform such task with as vague"
+    ],
+    [
+     7.38,
+     " the status entity. The available status' are fixed and won't change (often).\u23ce\u23ceHow do I configure the entity to have a proper default relation configured[[.\u23ce]]Preferably not in a listener when persisting, as"
+    ],
+    [
+     7.38,
+     " of the law\u23ce\u2013 Participated in the management or control of another entity which has evaded tax.\u23ce\u23ceIndividuals can not apply for penalty relief.[[ The]] ATO is reminding individuals that they will provide relief during an"
+    ],
+    [
+     7.31,
+     "py\", line 392, in execute\u23ce    self.fetch_command(subcommand).run_from_argv(self.argv)\u23ce  File \"/usr/local/lib/python2[[.]]7/dist-packages/django/core/management/__init__.py"
+    ],
+    [
+     7.25,
+     "TABLE ORDERSTATES\u23ce{ID: \"NEW\", NAME: \"New\"}\u23ce{ID: \"MANAGEMENT\" NAME: \"Management\"}\u23ce{ID[[:]] \"SHIPPED\" NAME: \"Shipped\"}\u23ce\u23ceIf"
+    ],
+    [
+     6.91,
+     " have set up an inter-departmental team. Plus, we will follow GDPR in the coming month.\u23ce\u23ce\u23ce\u23ceQ: What are your plans regarding software updates[[?\u23ce\u23ce]]A: We know every member of our community wants the latest"
+    ],
+    [
+     6.84,
+     "<|begin_of_text|>Q:\u23ce\u23ceHow do I get vim omnicompletion to support php class methods using ::[[\u23ce\u23ce]]Using vim + php + ctags I can get fairly good"
+    ],
+    [
+     6.81,
+     " change a property from the classic code to the new code.\u23ceAm I missing something?\u23ceI'm surprised this isn't a bigger issue for many other users[[.\u23ce\u23ce]]A:\u23ce\u23ceEdit: Google just announced the upgrade path to universal"
+    ],
+    [
+     6.81,
+     " whether there is an existing 5-star rating component in the iPhone environment. Or if there is not, if anyone has clue where to start?\u23ceThanks[[\u23ce\u23ce]]A:\u23ce\u23ceHere's another open source solution: https://github"
+    ],
+    [
+     6.72,
+     "<|begin_of_text|>Q:\u23ce\u23ceIs it possible to use a value from a result to union another result into the previous resultset[[?\u23ce\u23ce]]So let's say that I have a table, BMST"
+    ],
+    [
+     6.69,
+     " things like drag at different mach, drag coefficient created by the landing gear, lift coefficient created by the flaps, detailed stuff about the engines, etc[[.\u23ce\u23ce]]A:\u23ce\u23ceUnfortunately I have no experience with how FSX models"
+    ],
+    [
+     6.69,
+     "width=0.3\\textwidth]{Fig.png}\u23ce    \\captionof*{figure}{first figure}\u23ce    \\includegraphics[width=[[0]].3\\textwidth]{Fig.png}\u23ce    \\caption"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     ".\n\n",
+     3
+    ],
+    [
+     ":",
+     2
+    ],
+    [
+     " The",
+     2
+    ],
+    [
+     "?\n\n",
+     2
+    ],
+    [
+     "\n\n",
+     2
+    ],
+    [
+     " doesn",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     "A",
+     5
+    ],
+    [
+     " A",
+     3
+    ],
+    [
+     "'t",
+     1
+    ],
+    [
+     " +",
+     1
+    ],
+    [
+     " to",
+     1
+    ],
+    [
+     "bb",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.45
+  },
+  {
+   "kind": "mlp",
+   "unit": "L32C9486",
+   "info": {
+    "raised": [
+     "abay",
+     "abox",
+     "obl",
+     "obot",
+     "zsche",
+     "\u68d2",
+     "ober",
+     "abar"
+    ],
+    "lowered": [
+     " B",
+     "B",
+     "\u00a0B",
+     ".B",
+     " \u0411",
+     ":B",
+     "=B",
+     "_B"
+    ],
+    "d_answer": 0.8465026617050171,
+    "direct": 0.8131387829780579
+   },
+   "examples": [
+    [
+     5.75,
+     " youthful, but Botox isn\u2019t just for celebrities. Botox has provided amazing and effective results that are also safe and convenient for many individuals[[.]] Facial lines and wrinkles often occur because of the way your muscles"
+    ],
+    [
+     5.38,
+     " opened to public on August 29, 1991.\u23ce\u23ceSee also\u23ce List of national parks of Malaysia\u23ce\u23ceReferences\u23ce\u23ceCategory:National parks of Malaysia[[\u23ce]]Category:Protected areas of Sarawak\u23ceCategory:Miri"
+    ],
+    [
+     5.31,
+     " BROMO: 5 +/- 4 ng/ml) or in sham-lesioned (SL) females (SL; 12 +/- 5[[ vs]] SL + BROMO: 9 +/- 8 ng"
+    ],
+    [
+     5.16,
+     "O: 5 +/- 4 ng/ml) or in sham-lesioned (SL) females (SL; 12 +/- 5 vs SL[[ +]] BROMO: 9 +/- 8 ng/ml)."
+    ],
+    [
+     5.16,
+     "TS, seizures and neuropsychological outcomes using Functional MRI of language in order to decipher changes in neural circuitry that underlie language deficits found in children[[ with]] BECTS. Using standardized neuropsychological testing"
+    ],
+    [
+     5.12,
+     "lesioned (SL) females (SL; 12 +/- 5 vs SL + BROMO: 9 +/- 8 ng/ml). However[[,]] BROMO significantly depressed the rise in plasma LH following lesion"
+    ],
+    [
+     5.09,
+     " men and women have heard about celebrities using Botox to rejuvenate their skin and appear more youthful, but Botox isn\u2019t just for celebrities[[.]] Botox has provided amazing and effective results that are also"
+    ],
+    [
+     5.06,
+     " because of the way your muscles work underneath your skin. Overtime, as muscles tense due to making repeated facial expressions, your skin creates lines and wrinkles[[.]] Botox works by gently relaxing the muscles in your face"
+    ],
+    [
+     5.0,
+     " those two worlds. There are other portals in Asgard to various other realms, including places like Olympus that are not part of the Nine Realms.[[ The]] Bridge was the only permanent one, and allowed free passage in"
+    ],
+    [
+     4.94,
+     "?\u23ceAlso, providing Bifrost isn't used to travel across realms in comics, what's the significance of this?\u23ce\u23ceA:\u23ce\u23ceIn the comic universe[[,]] the Bifrost is what anchors Asgard and Midgard"
+    ],
+    [
+     4.94,
+     " between CTS, seizures and neuropsychological outcomes using Functional MRI of language in order to decipher changes in neural circuitry that underlie language deficits found[[ in]] children with BECTS. Using standardized neuropsychological testing"
+    ],
+    [
+     4.59,
+     ", Botox is not the only option. While CG Cosmetic offers Botox procedures, we also offer Dermal Fillers.\u23ce\u23ceBotox[[\u23ce\u23ce]]Most men and women have heard about celebrities using Botox"
+    ],
+    [
+     4.41,
+     " only option. While CG Cosmetic offers Botox procedures, we also offer Dermal Fillers.\u23ce\u23ceBotox\u23ce\u23ceMost men and women have heard[[ about]] celebrities using Botox to rejuvenate their skin and appear"
+    ],
+    [
+     4.38,
+     " the 20th leader of the 236-year-old school. He spoke Friday during a two-hour interview in his office at Thomas Jefferson University in Philadelphia[[.\u23ce\u23ce]]Barchi says the consequences of not changing are grim:\u23ce\u23ce"
+    ],
+    [
+     4.34,
+     ". MET induced advanced ovulation during hibernation, suggesting dopaminergic inhibition of gonadotropin (LH) release during this period[[.]] BROMO did not decrease plasma LH in intact females in"
+    ],
+    [
+     4.28,
+     " advance,\u23ceNeil\u23ceEDIT:\u23ceI was able to find the datasheets for the discontinued and proposed sensors:\u23ce\u23ceBMP180\u23ceHMC5883L[[\u23ce]]BMP280\u23ceLSM303\u23ce\u23ceAll are compatible with"
+    ],
+    [
+     4.25,
+     " amazing and effective results that are also safe and convenient for many individuals. Facial lines and wrinkles often occur because of the way your muscles work underneath your skin[[.]] Overtime, as muscles tense due to making repeated facial expressions"
+    ],
+    [
+     4.22,
+     "vogn.\u23ce\u23ceDet skjer etter at det i midten av juni i \u00e5r dumpet et brev ned i postkassen til flere av dem[[.\u23ce\u23ce]]\u2014 I avh\u00f8r skal De ha opplyst at"
+    ],
+    [
+     4.19,
+     " game's expansions, is said to be in charge of \"Destiny 2.\" Bungie\u23ce\u23ceBeyond what we already learned about the upcoming sequel[[ from]] previous leaks, the report says that \"Destiny 2"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     ".",
+     5
+    ],
+    [
+     "\n",
+     2
+    ],
+    [
+     ",",
+     2
+    ],
+    [
+     ".\n\n",
+     2
+    ],
+    [
+     " vs",
+     1
+    ],
+    [
+     " +",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     " B",
+     6
+    ],
+    [
+     "B",
+     2
+    ],
+    [
+     " Facial",
+     1
+    ],
+    [
+     "Category",
+     1
+    ],
+    [
+     " SL",
+     1
+    ],
+    [
+     " Bridge",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.47368421052631576
+  },
+  {
+   "kind": "mlp",
+   "unit": "L31C777",
+   "info": {
+    "raised": [
+     " B",
+     "B",
+     "\u00a0B",
+     ".getB",
+     ":B",
+     "_b",
+     " \u0628",
+     "*B"
+    ],
+    "lowered": [
+     "CLOCKS",
+     "rani",
+     "alley",
+     " toItem",
+     "\u0446\u0438\u043a\u043b\u043e\u043f",
+     "ruk",
+     "\u03ac\u03c2",
+     ".Block"
+    ],
+    "d_answer": -1.3093750476837158,
+    "direct": 0.5175367593765259
+   },
+   "examples": [
+    [
+     2.03,
+     " of cell culture derived influenza viruses using lectin affinity chromatography. Human influenza A/Puerto Rico/8/34 virus produced in Madin Dar[[by]] canine kidney cells have been chosen as a model. The influenza"
+    ],
+    [
+     1.88,
+     "<|begin_of_text|>The Cleveland State University wrestling team won each of the first three bouts Saturday afternoon, but visiting[[ B]]inghamton stormed back to claim a 22-13 victory"
+    ],
+    [
+     1.8,
+     "agnon will compete on home turf for the third time in a row when he takes on Issei Tamura in a Ultimate Fighting Championship (UFC[[)]] bantamweight bout at UFC 158: \"St"
+    ],
+    [
+     1.78,
+     " diagnostic push\u23ce#pragma GCC diagnostic ignored \"-Wparentheses-equality\"\u23ce#elif defined(__clang__)\u23ce#pragma clang diagnostic push\u23ce#pragma clang diagnostic ignored \"-W[[paren]]theses-equality\"\u23ce#endif\u23ce\u23ce/***********************************************************************\u23ceReflection\u23ce***********************************************************************/\u23ce\u23ce"
+    ],
+    [
+     1.68,
+     " attention of those in Sampson for its future implications \u2014 notably the money and jobs it could bring with it.\u23ce\u23ceThe U.S. 117/I-[[795]] economic impact assessment study will be unveiled later this month and the"
+    ],
+    [
+     1.66,
+     "eway (originally named the Jefferson Freeway), after the former congressman, and usually called \"the Snyder\" by locals. It is considered part of[[ Louisville]]'s beltline.\u23ce\u23ceRoute description\u23ce\u23ce|-\u23ce| IN ||"
+    ],
+    [
+     1.65,
+     "<|begin_of_text|>Subscribe\u23ce\u23ceTranslate\u23ce\u23ceMonday, October 13, 2014\u23ce\u23ceFordham\u2019s First Win over Penn is[[ a]] Record Breaker\u23ce\u23ceFordham\u2019s First Win over Penn is"
+    ],
+    [
+     1.65,
+     " has drawn the attention of those in Sampson for its future implications \u2014 notably the money and jobs it could bring with it.\u23ce\u23ceThe U.S. [[117]]/I-795 economic impact assessment study will be unveiled later this"
+    ],
+    [
+     1.46,
+     " Foundation.\u23ce *\u23ce *  Changelog:\u23ce *   20-09-1996\tRMK\tCreated\u23ce *   26-09-1996[[\tR]]MK\tAdded 'EXTRA_THREAD_STRUCT*'\u23ce *  "
+    ],
+    [
+     1.36,
+     "1.1 percent in 2017 over the prior year, according to a new report by business information provider IHS Markit (Nasdaq[[:]] INFO).\u23ce\u23ceIHS Markit (Nasdaq: INFO"
+    ],
+    [
+     1.27,
+     "<|begin_of_text|>A[[ Lip]]id Transfer Protein Variant with a Mutant Eight-cyste"
+    ],
+    [
+     1.27,
+     "-naked choke at UFC 152 for his first UFC victory.\u23ce\u23ceAfter dropping his UFC debut to Brian Caraway in the UFC 149 \"Fight of[[ the]] Night\" last July, the 28-year-old rebounded"
+    ],
+    [
+     1.26,
+     "link rel=\"stylesheet\" href=\"https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css\" integrity=\"sha384-gg[[O]]yR0iXCbMQv3Xipma"
+    ],
+    [
+     1.24,
+     " % of genetic diversity and 17.27 % of the species as compared with total figures for the country. Cuc Phuong NP has 20[[,]]473 ha of forest out of the total land area of "
+    ],
+    [
+     1.23,
+     "<|begin_of_text|>One of the world's most popular first-person shooters, \"Destiny,\" may see some huge changes in its sequel[[,]] according to a new report on Kotaku.\u23ce\u23ceThe latest update"
+    ],
+    [
+     1.22,
+     "lini (2014). In addition, prospects including forwards Christian Dvorak, Ryan MacInnis, Max Letunov, Christian Fischer,[[ Michael]] Bunting and Conor Garland as well as defensemen Kyle Wood"
+    ],
+    [
+     1.21,
+     "<|begin_of_text|>IHS Markit (Nasdaq[[:]] INFO) is pleased to announce its support for MEF as"
+    ],
+    [
+     1.21,
+     " translational research collaboration to identify and characterize clinical predictors and candidate genetic modifiers in a large, unique LQTS founder population in South Africa (SA-L[[Q]]TS). We have hypothesized the existence of two types of"
+    ],
+    [
+     1.2,
+     " not commonly observed in modern-day Japan, the moon viewing tradition dates back to the Heian Period (794\u2013A.D. 1185), when[[ the]] evening was marked with poetry and music by court aristocrats."
+    ]
+   ],
+   "activating_tokens": [
+    [
+     ":",
+     2
+    ],
+    [
+     " the",
+     2
+    ],
+    [
+     ",",
+     2
+    ],
+    [
+     "by",
+     1
+    ],
+    [
+     " B",
+     1
+    ],
+    [
+     ")",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     " INFO",
+     2
+    ],
+    [
+     " canine",
+     1
+    ],
+    [
+     "ingham",
+     1
+    ],
+    [
+     " b",
+     1
+    ],
+    [
+     "theses",
+     1
+    ],
+    [
+     " economic",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.15789473684210525
+  },
+  {
+   "kind": "mlp",
+   "unit": "L31C13562",
+   "info": {
+    "raised": [
+     "-A",
+     "\u00a0A",
+     "_A",
+     " A",
+     "\"A",
+     "A",
+     ".A",
+     "\u201cA"
+    ],
+    "lowered": [
+     " An",
+     " Adler",
+     " Agu",
+     "APA",
+     " Arcade",
+     " Apt",
+     " Anim",
+     " Ames"
+    ],
+    "d_answer": 0.525927722454071,
+    "direct": -0.31755414605140686
+   },
+   "examples": [
+    [
+     4.16,
+     " that for every $x \\in U$\u23ce$$f_{x} |E_{x} \\to \\{ x \\} \\times \\math[[bb]]{R}^{n}$$\u23ceis a vector space"
+    ],
+    [
+     2.94,
+     "<|begin_of_text|>\u23ce3 Md. App. 266 (1968)\u23ce238 A[[.]]2d 920\u23ceMELVIN HENRY GREEN"
+    ],
+    [
+     2.72,
+     " <legend>My Panel<a id=\"MyPanelExpandCollapseButton\" class=\"pull-right\" href=\"javascript:void(0);\">[-]</a[[></]]legend>\u23ce        <div id=\"MyPanel\">\u23ce                Panel"
+    ],
+    [
+     2.56,
+     "ANA...February 21 - Regular Night! Begins at 6:30 p.m.Small Groups\u2026The Friday Small Groups will meet on February 23[[ at]] 6:30 p.m.; the Lovelace group"
+    ],
+    [
+     2.55,
+     " accepted practice is to clearly state that the method modifies the parameter object in the description section.\u23ceAlthough some don't like this style of code, there are[[ some]] common methods in java core that do this. java.util.Arrays"
+    ],
+    [
+     2.53,
+     ",2]]?\u23ce\u23ceA:\u23ce\u23ceBecause you are creating a list that is two references to the same sublist\u23ce>>> L = 2*[2*[0[[]]\u23ce]]>>> id(L[0])\u23ce3078300332L\u23ce"
+    ],
+    [
+     2.47,
+     "<|begin_of_text|>\u23ce723 P[[.]]2d 394 (1986)\u23ceL. Lynn AL"
+    ],
+    [
+     2.42,
+     ":\\TC (b) OS Windows 7\u23cePlease provide complete details on how to set Environment Variable and Scripts for Compiling and Debugging.  \u23ce\u23ce[[A]]:\u23ce\u23ceI wondering why somone wants to use turbo C++."
+    ],
+    [
+     2.41,
+     " empilhados em cima de carro\u00e7as, puxadas por um \u00fanico cavalo subnutrido, espancado, a desf[[azer]]-se em diarreias por n\u00e3o ser abeber"
+    ],
+    [
+     2.33,
+     "ations of chronic airway diseases such as asthma and chronic obstructive pulmonary disease. Their role as a cofactor in the development of pneumonia and their relevance[[ in]] critically ill patients is still unclear and the focus of current research"
+    ],
+    [
+     2.28,
+     "forth, Sirius' mirror and various other Black artifacts, he just was not allowed in the pub. \u23ceAnyone with something in canon or more plausible?\u23ce\u23ce[[A]]:\u23ce\u23cewhy was he banned?\u23ceI'm not able to find"
+    ],
+    [
+     2.09,
+     " and\u23cethis method cannot be translated into a store expression.\u23ce\u23ceThe full code is :\u23ce    var MONTHS = (from A in SCHOOL_DB_Context.Con[[.A]]BS where A.STG_ABS == STG && A.D"
+    ],
+    [
+     2.09,
+     " BASIS,\u23ceWITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\u23ceSee the License for the specific language governing permissions and\u23celimitations under the License[[.\u23ce]]*/\u23ce\u23ce// +k8s:deepcopy-gen=package"
+    ],
+    [
+     2.09,
+     " for appellant Norma W. Kampschroeder.\u23ceStephen M. Fletcher, of Overland Park, for appellant Sherryl Holmes.\u23ceBy[[ron]] E. Springer, of Barber, Emerson, Springer, Z"
+    ],
+    [
+     2.06,
+     ", IdentityPreconditioner    > minres_colmajor_lower_I;\u23ce  MINRES<SparseMatrix<T>, Upper, IdentityPreconditioner    >[[ min]]res_colmajor_upper_I;\u23ce\u23ce  // Diagonal preconditioner"
+    ],
+    [
+     2.05,
+     "fassung\u23ce\u23ceDisclosed is a mold-BGA-type semiconductor device which has: a semiconductor chip which includes insulating resin film formed on at least[[ a]] part of the surface of the semiconductor chip except a pad;"
+    ],
+    [
+     1.97,
+     "let g:SuperTabDefaultCompletionType = \"context\"\u23ce\u23ceAfter removing that option supertab + phpcomplete allows for completion of php class methods.\u23ce\u23ce[[A]]:\u23ce\u23ceTry this alternative phpcomplete script. It is better than"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     "A",
+     3
+    ],
+    [
+     ".",
+     2
+    ],
+    [
+     "bb",
+     1
+    ],
+    [
+     "></",
+     1
+    ],
+    [
+     " at",
+     1
+    ],
+    [
+     " some",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     ":\n\n",
+     3
+    ],
+    [
+     "2",
+     2
+    ],
+    [
+     "{",
+     1
+    ],
+    [
+     "legend",
+     1
+    ],
+    [
+     " ",
+     1
+    ],
+    [
+     " common",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.058823529411764705
+  },
+  {
+   "kind": "mlp",
+   "unit": "L23C4382",
+   "info": {
+    "raised": [
+     " B",
+     "B",
+     ".B",
+     "_b",
+     ".b",
+     "\u00a0B",
+     " b",
+     " \u0411"
+    ],
+    "lowered": [
+     " Seb",
+     "abytes",
+     "obic",
+     "CBC",
+     " Lob",
+     "ibe",
+     "\u0448\u0438\u0431",
+     "\u044f\u0431"
+    ],
+    "d_answer": 0.08131255954504013,
+    "direct": -0.30866384506225586
+   },
+   "examples": [
+    [
+     4.38,
+     " and\u23cethis method cannot be translated into a store expression.\u23ce\u23ceThe full code is :\u23ce    var MONTHS = (from A in SCHOOL_DB_Context.Con[[.A]]BS where A.STG_ABS == STG && A.D"
+    ],
+    [
+     4.09,
+     " message in (a) and the digital signature in (b) are both encrypted using the same private key, in what way is the security provided by[[ (]]b) better?\u23ce\u23ceA:\u23ce\u23ceThese misconceptions come from people"
+    ],
+    [
+     4.06,
+     ", but is the first that is going to be published and NOT removed\u23ce\u23ceVery well, this is not the first story that I\u23cewrite in English[[,]] but is the first that is going to be published\u23ceand"
+    ],
+    [
+     3.98,
+     "re tryingCause we both make mistakesAnd I don\u00b4t want to keep on runningIf we\u00b4re only gonna fall behindWe\u00b4ve almost got it[[ right]]But almost wasn\u00b4t what I had in mind\u23ce\u23ceYou know"
+    ],
+    [
+     3.66,
+     "College or work? Gap year or victory lap? And how should a young person choose among the multitude of programs offered through universities, colleges or a combination[[ of]] both?\u23ce\u23ceThose are just some of the questions faced by today"
+    ],
+    [
+     3.23,
+     "<|begin_of_text|>ARMED SERVICES BOARD OF CONTRACT APPEALS\u23ce\u23ceAppeal of --\u23ce\u23ce)\u23ce\u23ce)\u23ce_ )[[ AS]]BCA N\u00b0' 60315\u23ce\u23ce)\u23ce\u23ce)\u23ce\u23ceUnder"
+    ],
+    [
+     3.23,
+     "College or work? Gap year or victory lap? And how should a young person choose among the multitude of programs offered through universities, colleges or a combination[[ of]] both?Those are just some of the questions faced by today"
+    ],
+    [
+     3.2,
+     " the domains of plastics processing. Flow straighteners in shower heads are a good example: thanks to the elastic LSR nozzles integrated in the solid[[ P]]BT main body, scale can be removed with ease.\u23ce\u23ceFlow"
+    ],
+    [
+     3.19,
+     "\treturn None\u23ce\u23ce\ttagmap = [\u23ce\t\t('King of Classical Music',       'King of Classical Music',                      'translated'),\u23ce\t\t('PR[[C]]',       'PRC',                      'translated'),\u23ce\t\t"
+    ],
+    [
+     3.06,
+     " higher than those in Group A and control (P<0.05). The serum level of CD62p in Group C was higher than that in[[ Group]] B (P<0.05). The serum levels of"
+    ],
+    [
+     2.89,
+     " All-in-One Printers are designed for families and other home users who want a device capable of printing everything from documents, email and web pages to rich[[,]] bright lab-quality photos - with copy and scan tools too.\u23ce\u23ce"
+    ],
+    [
+     2.8,
+     "> values = from x in xdoc.Descendants(xmlns+\"Object\")\u23ce                                     where x.Attribute(xmlns+\"Type\").Value.ToString().EndsWith(\"[[M]]boField}\")\u23ce                                     select x.Attribute(xmlns+\"Name\")."
+    ],
+    [
+     2.67,
+     "<|begin_of_text|>Introduction {#s1}\u23ce============\u23ce\u23ceEvidence-based veterinary medicine ([[E]]VM) can be defined as 'the use of current best"
+    ],
+    [
+     2.56,
+     " Professional Bowlers Association (PBA).  He grew up in Sweet Valley, Pennsylvania, and now resides in Lake Placid, Florida.\u23ce\u23ceBeginning his[[ P]]BA career in 1964, the left-hander won"
+    ],
+    [
+     2.53,
+     " of the festival are September\u23ce13 - 22, 2002.\u23ceYou can view an 8 x 10 flyer here:\u23cehttp://www[[.long]]beachfilmfestival.com/poster.html\u23ceA "
+    ],
+    [
+     2.48,
+     " then   'Note: It'd be better to check here if the user input is correct!\u23ce             range(\"$A$1\").value = \"Enter[[ DO]]B here\"\u23ce         end if\u23ce    end if\u23ceEnd"
+    ],
+    [
+     2.41,
+     " or not, and if it's been tampered with, the message might just be gibberish or something.\u23ce2) What is the advantage of[[ (]]b) over (a)? Given that the encrypted message in"
+    ],
+    [
+     2.36,
+     "\u23cefor reconsideration of our 21 November 2016 decision granting the govemment\u2019s\u23cemotion for summary judgment and denying this appeal.\u23ce\u23ce-,[[ AS]]BCA No. 60315, 1(\u00bb"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     " (",
+     2
+    ],
+    [
+     ",",
+     2
+    ],
+    [
+     " of",
+     2
+    ],
+    [
+     " AS",
+     2
+    ],
+    [
+     " P",
+     2
+    ],
+    [
+     ".A",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     "b",
+     2
+    ],
+    [
+     " both",
+     2
+    ],
+    [
+     "BC",
+     2
+    ],
+    [
+     "BS",
+     1
+    ],
+    [
+     " but",
+     1
+    ],
+    [
+     "But",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.8888888888888888
+  },
+  {
+   "kind": "mlp",
+   "unit": "L27C3526",
+   "info": {
+    "raised": [
+     " A",
+     "A",
+     "\u00a0A",
+     ".A",
+     "\tA",
+     ":A",
+     "*A",
+     " \u0410"
+    ],
+    "lowered": [
+     "bage",
+     "\u0627\u06cc\u0647",
+     "Apis",
+     " b",
+     " echang",
+     "argout",
+     "ATAB",
+     "c\u00fc"
+    ],
+    "d_answer": 0.07437791675329208,
+    "direct": -0.2358139455318451
+   },
+   "examples": [
+    [
+     8.38,
+     ", and I just wanted to clarify whether there's something I'm not missing out on.\u23ceSo the thing I was trying to do is that in Activ[[ty]]A I put a LinkedList instance into the intent I created for"
+    ],
+    [
+     7.69,
+     " Hammerman in his memorandum opinion, the applicant raised the following contentions:\u23ce1. That petitioner was the subject of an illegal arrest for the reasons that[[:\u23ce]]a. He was not a resident of the house in which"
+    ],
+    [
+     7.53,
+     "MySQL replication: \"Houston, We've Got a Problem\"\u23ce\u23ceI ran into a problem with our replication server. Essentially, we have 2 databases ([[database]]1 and database2). Master server has both. Slave has"
+    ],
+    [
+     7.44,
+     " year forever (g = -5%). If the company\u2019s expected and required rate of return is 15%, which of the following statements is CORRECT[[?\u23ce\u23ce]]a. The company\u2019s current stock price is $20.\u23ce\u23ce"
+    ],
+    [
+     7.22,
+     " window.location = href;\u23ce\u23ce        });\u23ce        // $('.wrapper').delay()fadeIn();\u23ce    });\u23ce}\u23ce\u23cefadeAndGo('a');\u23ce\u23ceIs it possible to either[[:\u23ce\u23ce]]Fade out, only if the URL does not contain 'PDF"
+    ],
+    [
+     7.16,
+     "<|begin_of_text|>Q:\u23ce\u23ceHow to capture the prints of a python script being executed from another python script?\u23ce\u23ceI have 2 scripts[[ script]]1.py and script2.py in the same folder,script"
+    ],
+    [
+     5.94,
+     ") {\u23ce\t\tarray.forEach(function(v, i) {\u23ce\t\t\tv._tmpIndex_ = i;\u23ce\t\t\treturn v;\u23ce\t\t});\u23ce\t\tarray.sort[[(function]](a, b) {\u23ce\t\t\tvar v0 = reverse?"
+    ],
+    [
+     5.66,
+     "<|begin_of_text|>Q:\u23ce\u23ceWhat is the advantage of using a digital signature over simple asymmetric encryption?\u23ce\u23ceIf you're sending me a message, you can[[:\u23ce]]a) Encrypt the message using your private key, and I"
+    ],
+    [
+     5.44,
+     "<|begin_of_text|>Q:\u23ce\u23ceoptimize tween() transition in d3.js\u23ce\u23ceI have a set of items:\u23ce[\u23ce  { label: '[[item]]1', color: 'yellow' },\u23ce  { label:"
+    ],
+    [
+     5.31,
+     "ord\u23ce\u23ceI studied Computer Science, and I recently graduated as a bachelor. I went on to apply to two major Silicon Valley companies, let's call[[ them]] A and B, and aced the interviews.<p>I"
+    ],
+    [
+     5.31,
+     "aac and drummer Kenny Hyslop. Their next single, \"Sign of the Times\" was released shortly afterwards in Arista Records.\u23ce\u23ceTrack list\u23ce[[ Side]] A: \"Stuck With You\"\u23ce Side B: \""
+    ],
+    [
+     5.19,
+     "<|begin_of_text|>Q:\u23ce\u23ceoptimize tween() transition in d3.js\u23ce\u23ceI have a set of items:\u23ce[\u23ce  { label:[[ ']]item1', color: 'yellow' },\u23ce  { label"
+    ],
+    [
+     4.97,
+     " circuits. We have noted that the output signal corresponding to most input signals has a different shape or variation with time from the input signal. Figures II-[[1]] and II-2 illustrate this. However, it can be"
+    ],
+    [
+     4.84,
+     " the node_modules folder exists outside of Public, so I can not reference it in the live application.\u23ceSo far, it seems that I have two options[[:\u23ce\u23ce]]Continue as is, and forget package management for these assets.\u23ce"
+    ],
+    [
+     4.84,
+     "var resolve = require('../');\u23ce\u23cetest('mock', function (t) {\u23ce    t.plan(8);\u23ce\u23ce    var files = {};\u23ce    files[path.resolve[[('/]]foo/bar/baz.js')] = 'beep';\u23ce\u23ce   "
+    ],
+    [
+     4.56,
+     " the belt, all of which are built by rubber materials having predetermined characteristics. The carcass layer 6 has first and second carcass plies [[6]]a and 6b, and the belt layer 7"
+    ],
+    [
+     4.47,
+     " membrane protein) in patients with head injury and to observe its relation to injury severity. Fifty-three patients with head injury were divided into 3 groups;[[ Group]] A patients with mild head injury; Group B with moderate head"
+    ],
+    [
+     4.41,
+     " 6 has first and second carcass plies 6a and 6b, and the belt layer 7 has a plurality of belts [[7]]a and 7b. Each of bead members 8"
+    ],
+    [
+     4.41,
+     "c) fluorescence and circular dichroism (d) thin film and equilibrium dialysis and (e) model building. In addition, we intend to[[ investigate]] the interaction of the peptide antibiotics and hormones with a view to"
+    ],
+    [
+     4.19,
+     " either in a shiny app or directly in R.\u23celibrary(shiny)\u23celibrary(listviewer)\u23celibrary(magrittr)\u23celibrary(htmlwidgets)\u23ce\u23cex <-[[ list]](a=1,b=2,c=list(d=4,e"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     ":\n",
+     2
+    ],
+    [
+     ":\n\n",
+     2
+    ],
+    [
+     "ty",
+     1
+    ],
+    [
+     "database",
+     1
+    ],
+    [
+     "?\n\n",
+     1
+    ],
+    [
+     " script",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     "a",
+     5
+    ],
+    [
+     "1",
+     3
+    ],
+    [
+     " A",
+     3
+    ],
+    [
+     "(a",
+     2
+    ],
+    [
+     "A",
+     1
+    ],
+    [
+     "Fade",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.5
+  },
+  {
+   "kind": "mlp",
+   "unit": "L23C8481",
+   "info": {
+    "raised": [
+     "als",
+     "\u0e49\u0e07",
+     "altar",
+     " basket",
+     "/alert",
+     "obar",
+     "owie",
+     " alb"
+    ],
+    "lowered": [
+     " A",
+     "\u30a2",
+     "_A",
+     ".A",
+     "\u00a0A",
+     " \u0410",
+     "-A",
+     "\u0410"
+    ],
+    "d_answer": 0.3972106873989105,
+    "direct": -0.20879149436950684
+   },
+   "examples": [
+    [
+     1.11,
+     "<|begin_of_text|>Guest Blogger: A Christian Astronomer Reflects on the Total Solar Eclipse\u23ce\u23ce(This article was written to be published this[[ coming]] Monday, August 21, but we decided to post it"
+    ],
+    [
+     1.04,
+     " the apps they use everyday?\u23ce\u23ceMobile research conducted with app-recruited respondents has many benefits. Here are just a few:\u23ce\u23ceBroad Reach\u23ce\u23ceResearch done[[ through]] mobile apps has been proven to reach a broad and diverse set"
+    ],
+    [
+     1.02,
+     "9 with the song \u201cWhen I See You Smile.\u201d Waite resumed his solo career in 1995, adding six albums since then to his millions[[-selling]], Grammy-nominated catalogue.\u23ce\u23ceSinger-songwriter Jason Sin"
+    ],
+    [
+     0.96,
+     " are turning to mobile research. Mobile is the next chapter; and what better way to reach people than with the apps they use everyday?\u23ce\u23ceMobile research conducted[[ with]] app-recruited respondents has many benefits. Here are just"
+    ],
+    [
+     0.92,
+     " the 2009 Great Romantics national tour\u23ce\u23ceSydney, 11 June 2009: The Commonwealth Bank today congratulated the Australian Chamber Orchestra[[ (]]ACO) on the commencement of its Great Romantics Tour"
+    ],
+    [
+     0.87,
+     " focus?  Thanks! \u23ce\u23ceA:\u23ce\u23ceIt sounds like depth of field.  If (with an APS crop sensor, 30 mm lens, f[[/]]4), if you focus at say 6 feet you might"
+    ],
+    [
+     0.86,
+     " they existed in the American milieu. They are part of the American libertarian tradition. It should be noted however that libertarianism as a term did not originate[[ in]] America. As with most things American, the term was imported"
+    ],
+    [
+     0.85,
+     " AMD either has a very budget-friendly option available to OEMs or Lenovo isn\u2019t including Intel\u2019s budget chips in the Yoga Slim 7.\u23ce\u23ceWhether you[[ pick]] an AMD or Intel Yoga Slim 7, most of the"
+    ],
+    [
+     0.85,
+     " 31-07-1999\tRMK\tAdded 'domain' stuff\u23ce */\u23ce#ifndef __ASM_PROC_PROCESSOR_H\u23ce#define __ASM_PROC_PROCESS[[OR]]_H\u23ce\u23ce#include <asm/proc/domain.h>\u23ce\u23ce#define KERNEL"
+    ],
+    [
+     0.84,
+     " update app, but since the introduction of the Mac App Store, the OS X updates have been combined with Mac App Store updates in the Updates tab of[[ the]] Mac App Store. However, the CLI tool remains, giving"
+    ],
+    [
+     0.84,
+     " countries. In France, for example, the ratio is almost reversed:\u23ceseven out of 10 French lives in a house for three out of 10[[ in]] apartments.\u23ce\u23ceThe difference is even greater if we take the\u23ce"
+    ],
+    [
+     0.84,
+     " from my phone, some of which were paid for. Later on I might find an app I like but notice that it costs money. It might be[[ an]] app I had already paid for, or an app which I"
+    ],
+    [
+     0.8,
+     " cases, the nutrient materials are supported on an inert carrier, e.g. sand or clay.\u23ceBoth liquid fertilizers and dispersions of fine powders[[ in]] aqueous mediums are usually spray applied using conventional types of liquid"
+    ],
+    [
+     0.8,
+     " investments] are getting higher and higher.\u201d\u23ce\u23ceThat conclusion raises a key question: Will alpha eventually go to zero for every imaginable investment strategy? More fundamentally,[[ is]] the day approaching when, thanks to so many smart people and"
+    ],
+    [
+     0.8,
+     "\u4f38\u3073\u3084\u304b\u306a\u6b4c\u58f0\u3092\u62ab\u9732\u3057\u305f\u5de8\u4e73\u30ca\u30fc\u30b9\u59ff\u304c\u76ee\u306b\u713c\u304d\u3064\u3044\u3066\u3044\u308b\u4eba\u3082\u591a\u3044\u3053\u3068\u3060\u308d\u3046\u3002\u23ce\u23ce\u7be0[[\u5d0e]]\u306fSNS\u3078\u306e\u6295\u7a3f\u3082\u30de\u30e1\u3067\u3001\u30d7"
+    ],
+    [
+     0.8,
+     "ation air conditioners\u23ceoften have timers to turn\u23cedown the power when it\u2019s\u23ceHot tips for not needed.\u23ce\u23ceSmart usage tips\u23ceOnce you[[ have]] the\u23ce\u23cekeeping cool right air conditioner in\u23ceplace, AH"
+    ],
+    [
+     0.79,
+     " Guid GuidProperty { get; set; }\u23ce        public short Int16Property { get; set; }\u23ce        public int Int32Property { get;[[ set]]; }\u23ce        public long Int64Property { get"
+    ],
+    [
+     0.79,
+     "]\u23ce\u23ceWhat's wrong in this regex??\u23ceI'm using knockoutjs with knockout validation \u23ce.extend({pattern:{message:\"No valid.\",params:\"[\\[[w]] \u00e1\u00e9\u00ed\u00f3\u00fa\u00f1\u00d1,.\\(\\)\\!\\"
+    ],
+    [
+     0.78,
+     "etics respects the current medical standards and ethics set forth by the:\u23ce\u23ceAmerican Society for Reproductive Medicine (ASRM)\u23ceAmerican Society of Andrology[[ (]]ASA)\u23ceThe American Association of Tissue Banks (AAT"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     " in",
+     3
+    ],
+    [
+     " (",
+     2
+    ],
+    [
+     " coming",
+     1
+    ],
+    [
+     " through",
+     1
+    ],
+    [
+     "-selling",
+     1
+    ],
+    [
+     " with",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     " app",
+     2
+    ],
+    [
+     " the",
+     2
+    ],
+    [
+     " Monday",
+     1
+    ],
+    [
+     " mobile",
+     1
+    ],
+    [
+     ",",
+     1
+    ],
+    [
+     "AC",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.42105263157894735
+  },
+  {
+   "kind": "mlp",
+   "unit": "L30C7143",
+   "info": {
+    "raised": [
+     "-b",
+     "-B",
+     "\"B",
+     "\u00a0B",
+     "_b",
+     "/B",
+     "/b",
+     "_B"
+    ],
+    "lowered": [
+     " Benchmark",
+     "Batch",
+     " Blueprint",
+     " Batch",
+     " Bookmark",
+     "bookmark",
+     " Backbone",
+     "Brief"
+    ],
+    "d_answer": -0.4938527047634125,
+    "direct": -0.2082809954881668
+   },
+   "examples": [
+    [
+     7.78,
+     " function (db) {\u23ce  return Promise.all([\u23ce    db.runSql('UPDATE office SET name = \\'Office of Brail and Southern Cone (W[[HA]]/BSC)\\' where name=\\'Office of Brazil and Southern"
+    ],
+    [
+     7.44,
+     "'s influence extends today across a broad area of the Middle East from Iran in the east to Lebanon in the west.\u23ce\u23ceUNESCO\u2019s Director-General, Ir[[ina]] Bokova and the Italian Minister for Foreign Affairs, Paolo"
+    ],
+    [
+     6.66,
+     " office SET name = \\'Office of Brail and Southern Cone (WHA/BSC)\\' where name=\\'Office of Brazil and Southern Cone (W[[HA]]/BSC)\\''),\u23ce    db.runSql('UPDATE office"
+    ],
+    [
+     6.66,
+     "-CR, 04-18-00782-CR,\u23ce                           04-18-00783-CR & 04-18-007[[84]]-CR\u23ce\u23ce                                   The STATE of Texas,\u23ce                                        Appellant"
+    ],
+    [
+     6.66,
+     " conspirators' allegations of a \"murder for hire\" plot, he too changed his story to allege the husband was the instigator. Attractive[[ plea]] bargains were offered to the conspirators in exchange for future"
+    ],
+    [
+     6.38,
+     " the danger posed by an approaching train. Typical of railroad grade crossing warning signs is the familiar X-shaped \"RAILROAD CROSSING\" sign or \"[[cross]]buck.\" Warning signs, however, only alert motorists to"
+    ],
+    [
+     6.31,
+     " office SET name = \\'Office of Brazil and Southern Cone (WHA/BSC)\\' where name=\\'Office of Brail and Southern Cone (W[[HA]]/BSC)\\''),\u23ce    db.runSql('UPDATE office"
+    ],
+    [
+     6.19,
+     "- 'Corresponding Author, Ester.Mariucci@imag.fr'\u23ceauthor:\u23ce- Ester Mariucci\u23cebibliography:\u23ce- '[[refs]].bib'\u23cetitle: Asymptotic equivalence for pure"
+    ],
+    [
+     6.06,
+     " amphotericin B.\u23ceWe used molecular techniques to analyse 87 (n = 70 patients) Aspergillus terreus complex isolates[[,]] all of which were identified as A. terreus sensu"
+    ],
+    [
+     6.03,
+     " height in the storage area. The articles are then manually moved either from the shelves or bins to the truck platform or from the truck platform to the storage[[ shelves]]. This, of course, is a hazardous, time consuming"
+    ],
+    [
+     6.0,
+     " {\u23ce\t\tarray.forEach(function(v, i) {\u23ce\t\t\tv._tmpIndex_ = i;\u23ce\t\t\treturn v;\u23ce\t\t});\u23ce\t\tarray.sort(function[[(a]], b) {\u23ce\t\t\tvar v0 = reverse? b"
+    ],
+    [
+     5.94,
+     "guenlue]{}, [rafael.schaefer]{}}[@tu-berlin.de]{}\\\u23cebibliography:\u23ce- '[[references]].bib'\u23cetitle: |\u23ce    LOW-COMPLEXITY"
+    ],
+    [
+     5.88,
+     "photericin B) and expressed as mg/L for range of MIC/MIC(90) /geometric mean were as follows: itracon[[azole]], 0.25-2/2/1."
+    ],
+    [
+     5.81,
+     " acids (SFAs) and n-6 polyunsaturated fatty acids (PUFAs) have tumour-enhancing properties in the colon ([Red[[dy]] and Maeura, 1984](#bib18){"
+    ],
+    [
+     5.72,
+     " a feature that will be available on Facebook\u2019s core social network and its Messenger app, will allow video chats among as many as 50 people, and[[ won]]\u2019t require participants to have a Facebook account, the company said"
+    ],
+    [
+     5.66,
+     " alliance of more than 150 unions, and attended by 35,000 people. Photo by Xinhua.\u23ce\u23ceStop press April 2\u23ce\u23ceGeorge[[ Mon]]biot: G20 protests: Riot police, or riot"
+    ],
+    [
+     5.62,
+     " content published within Cureus.\u23ce\u23ceIntroduction\u23ce============\u23ce\u23cePulmonary sequestration was first described by Pryce in 1946 in the Journal of[[ Path]]ology and Bacteriology \\[[@REF1]\\]."
+    ],
+    [
+     5.59,
+     " Mold-BGA-type semiconductor device and method for making the same\u23ce\u23ceMold-BGA-type semiconductor device and method for making the sameUS 621872[[8]] B1\u23ce\u23ceZusammenfassung\u23ce\u23ceDisclosed"
+    ],
+    [
+     5.38,
+     " have $\\frac{r^2cos^2(\\theta)}{a^2} + \\frac{r^2sin^2(\\theta[[)}]]{b^2} = 1$\u23ce$\\implies"
+    ],
+    [
+     5.34,
+     "$\u23ce$\\implies r^2(\\frac{cos^2(\\theta)}{a^2} + \\frac{sin^2(\\theta[[)}]]{b^2}) = 1$\u23ce$\\implies"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     "HA",
+     3
+    ],
+    [
+     ")}",
+     2
+    ],
+    [
+     "ina",
+     1
+    ],
+    [
+     "84",
+     1
+    ],
+    [
+     " plea",
+     1
+    ],
+    [
+     "cross",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     "/B",
+     3
+    ],
+    [
+     " B",
+     2
+    ],
+    [
+     ".b",
+     2
+    ],
+    [
+     ",",
+     2
+    ],
+    [
+     "{",
+     2
+    ],
+    [
+     "-C",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.35
+  },
+  {
+   "kind": "mlp",
+   "unit": "L32C12721",
+   "info": {
+    "raised": [
+     " Ash",
+     " Ag",
+     " Ant",
+     " Alt",
+     " Arr",
+     " Ang",
+     " Ak",
+     " Arg"
+    ],
+    "lowered": [
+     " Leban",
+     "QtCore",
+     "RestController",
+     "\u043e\u0436\u0434",
+     "\u039f\u0394",
+     "\u043e\u0432\u0430\u0442\u044c\u0441\u044f",
+     " FileNotFoundError",
+     "\u094d\u0926\u0930"
+    ],
+    "d_answer": 1.0328445434570312,
+    "direct": -0.13357675075531006
+   },
+   "examples": [
+    [
+     18.0,
+     " avS.type = 6;\u23ce    a.kug.y(localnq);\u23ce    lBA.lAY.setRequestedOrientation(1);\u23ce    lBA[[.l]]AY.Xk();\u23ce    lBA.lAY.bkT"
+    ],
+    [
+     16.5,
+     " 10 patients where CD5 hypercross-linking induced apoptosis (group A) and 14 patients whose cells were resistant to the anti-CD5[[ Mo]]Abs (group B). The programmed cell death pathway of the"
+    ],
+    [
+     15.31,
+     "kT();\u23ce    lBA.lAY.blj();\u23ce    if (lBB == null) {\u23ce      lBB = ((ViewStub)lBA[[.l]]AY.findViewById(2131755932)).inflate();\u23ce    }\u23ce"
+    ],
+    [
+     15.06,
+     " a.kug.y(localnq);\u23ce    lBA.lAY.setRequestedOrientation(1);\u23ce    lBA.lAY.Xk();\u23ce    lBA[[.l]]AY.bkT();\u23ce    lBA.lAY.blj"
+    ],
+    [
+     13.69,
+     " lBA.lAY.setRequestedOrientation(1);\u23ce    lBA.lAY.Xk();\u23ce    lBA.lAY.bkT();\u23ce    lBA[[.l]]AY.blj();\u23ce    if (lBB == null)"
+    ],
+    [
+     12.62,
+     " Early activation-associated molecules such as CD25 and CD69 were expressed at higher levels than in controls after 6 h of culture with anti-CD5[[ Mo]]Ab. The expression of CD5 and of CD72,"
+    ],
+    [
+     9.12,
+     " weak acidic environment. Studies on cellular uptake of nanoparticles demonstrated TET could markedly increase intracellular accumulation of nanoparticles. Furthermore, the PTX/TET-[[CT]]AB@MSN suppressed tumor cells growth more efficiently than only delivery"
+    ],
+    [
+     9.0,
+     " $\\bar A$ denote the set of algebraic elements over $A$.  We would like to show that $\\bar {\\bar A} = \\[[bar]] A$.\u23ceHere's a failed attempt to solve the problem"
+    ],
+    [
+     8.75,
+     "loc2 <- c(\"aa\", \"aa\", \"aa\", \"AA\")\u23celoc3 <- c(\"aa\", \"Aa\", \"aa\",[[ \"]]aa\")\u23cegen <- data.frame(loc1, loc2,"
+    ],
+    [
+     8.25,
+     " $M$.  Let $\\bar A$ denote the set of algebraic elements over $A$.  We would like to show that $\\bar {\\[[bar]] A} = \\bar A$.\u23ceHere's a failed"
+    ],
+    [
+     8.0,
+     " gene exhibited an increased sensitivity to auxin, resulting in growth inhibition. On plain mineral media mutants had higher levels of free IAA and less conjugated[[ I]]AA than the wild type, and this effect was enhanced"
+    ],
+    [
+     7.91,
+     "Aa\")\u23celoc2 <- c(\"aa\", \"aa\", \"aa\", \"AA\")\u23celoc3 <- c(\"aa\", \"Aa\",[[ \"]]aa\", \"aa\")\u23cegen <- data.frame(loc1,"
+    ],
+    [
+     7.81,
+     " of SHA-3 (for $64$-bit words). We can define the following notation: $$\\begin{array}{l}\u23ce{F[[^]]0(x)} = x,\\\\\u23ce{F^1"
+    ],
+    [
+     7.62,
+     " touches the lives of so many people and BRACE is doing an incredible job in funding research to better understand this devastating condition. We are delighted to announce[[ BR]]ACE as the main beneficiary of our fundraising activities over the next"
+    ],
+    [
+     7.59,
+     ", relatively small deviations in the RDM dynamics propagate into significant qualitative discrepancies in the transport behavior. Similarly, beyond the strict nonadiabatic limit N[[IB]]A's prediction for the heat current is qualit"
+    ],
+    [
+     7.47,
+     " homology 3 (SH3) domain-containing proteins. The molecular mechanisms underlying these observations have not been fully characterized, therefore a previous analysis of NS[[5]]A-SH3 domain interactions was extended. By using a"
+    ],
+    [
+     7.41,
+     " do the following:\u23celoc1 <- c(\"Aa\", \"Aa\", \"aa\", \"Aa\")\u23celoc2 <- c(\"aa\",[[ \"]]aa\", \"aa\", \"AA\")\u23celoc3 <- c"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     ".l",
+     4
+    ],
+    [
+     " \"",
+     3
+    ],
+    [
+     " Mo",
+     2
+    ],
+    [
+     "bar",
+     2
+    ],
+    [
+     "CT",
+     1
+    ],
+    [
+     " I",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     "AY",
+     4
+    ],
+    [
+     "aa",
+     3
+    ],
+    [
+     " A",
+     2
+    ],
+    [
+     "A",
+     2
+    ],
+    [
+     "Abs",
+     1
+    ],
+    [
+     "Ab",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.9411764705882353
+  },
+  {
+   "kind": "mlp",
+   "unit": "L28C6317",
+   "info": {
+    "raised": [
+     " ai",
+     "ai",
+     " AI",
+     "Ai",
+     "AI",
+     " Ai",
+     "(ai",
+     ".ai"
+    ],
+    "lowered": [
+     "AB",
+     "_AB",
+     " AB",
+     " AD",
+     "/AP",
+     "AD",
+     "AP",
+     " AP"
+    ],
+    "d_answer": -0.19344787299633026,
+    "direct": -0.12928196787834167
+   },
+   "examples": [
+    [
+     4.97,
+     "a>\u23ce\u23ce# 2019-ncov-frontend\u23ce\u23ce> Coronavirus (COVID-19) Frontend\u23ce\u23ceBackend setup can be found here [201[[9]]-ncov-api](https://github.com/sorx"
+    ],
+    [
+     3.84,
+     " Superintendent Cedrick Train, a police regional director, said.\u23ce\u23ceThey were conducting an operation against members of the militant Ansar Al-Khilafah Philippines[[ (]]AKP), one of a handful of small groups that have"
+    ],
+    [
+     3.45,
+     ", i) {\u23ce\t\t\tv._tmpIndex_ = i;\u23ce\t\t\treturn v;\u23ce\t\t});\u23ce\t\tarray.sort(function(a, b) {\u23ce\t\t[[\tvar]] v0 = reverse? b : a;\u23ce\t\t\tvar v"
+    ],
+    [
+     3.36,
+     " as follows:\u23ceSuppose that a point on the ellipse has angle $\\theta$, then we have $\\frac{r^2cos^2(\\theta[[)}]]{a^2} + \\frac{r^2"
+    ],
+    [
+     3.36,
+     " the number of parameters is one).  Then, naively, the formula $\\exists z (\\psi(x, z) \\wedge \\phi(z[[,]] a))$ will do the job.  However, this"
+    ],
+    [
+     3.34,
+     " Let w = 37 - s. Solve 5*g + 3 + w = 0 for g.\u23ce-5\u23ceLet n(a)[[ =]] a**2 + 12*a + 4. Let"
+    ],
+    [
+     3.23,
+     ".tencent.mm.ui.j;\u23ceimport com.tencent.mm.ui.o;\u23ce\u23cefinal class ChattingUI$a$84$2\u23ce  implements ChattingSightContainer[[View]].a\u23ce{\u23ce  View lBB = null;\u23ce  \u23ce "
+    ],
+    [
+     3.12,
+     "$1\").value\u23ce         if value=\"\" then   'Note: It'd be better to check here if the user input is correct!\u23ce             range[[(\"$]]A$1\").value = \"Enter DOB here\"\u23ce"
+    ],
+    [
+     3.11,
+     "<|begin_of_text|>Q:\u23ce\u23ceAndroidQuery ajax doesn't call php page when page contains IFRAME\u23ce\u23ceI tried[[ the]] following code to access my PHP page:\u23ceString url = \""
+    ],
+    [
+     3.09,
+     " message might just be gibberish or something.\u23ce2) What is the advantage of (b) over (a)? Given that the encrypted message in[[ (]]a) and the digital signature in (b) are both"
+    ],
+    [
+     3.09,
+     " k(z) = 3*z - 2. Suppose 0 = 2*l + l + 15. Let x(a) = [[4]]*a - 2. Calculate l*k(o) + s"
+    ],
+    [
+     3.03,
+     "'),\u23ce\u23ce  ]);\u23ce};\u23ce\u23ceexports.down = function (db) {\u23ce  return Promise.all([\u23ce    db.runSql('UPDATE office SET name = \\'Office of[[ Br]]ail and Southern Cone (WHA/BSC)\\' where"
+    ],
+    [
+     3.02,
+     "sin^2(\\theta)}{b^2} = 1$\u23ce$\\implies r^2(\\frac{cos^2(\\theta)}[[{]]a^2} + \\frac{sin^2(\\"
+    ],
+    [
+     3.02,
+     " follows:\u23ceSuppose that a point on the ellipse has angle $\\theta$, then we have $\\frac{r^2cos^2(\\theta)}[[{]]a^2} + \\frac{r^2sin"
+    ],
+    [
+     3.0,
+     " - 1\u23ceSuppose -4*q = 20, -q + 5 = 4*u - 6. Let v(a)[[ =]] -a**2 - 4*a - 4."
+    ],
+    [
+     2.98,
+     "ched_Field,table1.Invoice) but get many false hits when the invoice number has a number sequence that can be found in other invoice numbers.\u23ce\u23ce[[A]]:\u23ce\u23ceSuggestions:\u23ce\u23ceMatch only at end:\u23ceREGEXP_LIKE"
+    ],
+    [
+     2.91,
+     " were also heterologously expressed to determine their enzymatic activity. Both P. patens GH3 enzymes accepted the auxin indole acetic acid[[ (]]IAA) as substrate, but with different preferences for the"
+    ],
+    [
+     2.91,
+     " Hawaiian unisex name meaning \"diamond\" or \"sea filled with Mana.\"Kaiolohia - Hawaiian name meaning \"calm sea.\"K[[ait]]lin - Anglicized form of Irish Gaelic Caitl\u00edn,"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     " (",
+     3
+    ],
+    [
+     " =",
+     2
+    ],
+    [
+     "{",
+     2
+    ],
+    [
+     "9",
+     1
+    ],
+    [
+     "\tvar",
+     1
+    ],
+    [
+     ")}",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     "a",
+     3
+    ],
+    [
+     " a",
+     2
+    ],
+    [
+     "-",
+     1
+    ],
+    [
+     "AK",
+     1
+    ],
+    [
+     " v",
+     1
+    ],
+    [
+     "{",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.4444444444444444
+  },
+  {
+   "kind": "head",
+   "unit": "L18H24 dir#14",
+   "info": {
+    "transported": -0.13070710003376007,
+    "tok": {
+     "A": [
+      "_RB",
+      "arsi",
+      " RB",
+      "\u0442\u044c\u0441\u044f",
+      "ODB",
+      " RBI"
+     ],
+     "B": [
+      "inan",
+      "airy",
+      "\u8f14",
+      "\ufffd",
+      "anol",
+      "CustomLabel"
+     ]
+    }
+   },
+   "examples": [
+    [
+     2.76,
+     " and Merchants Fire Assurance Corporation, Plaintiff-Appellee,\u23cev.\u23ceErie City Iron Works, a Foreign Corporation, T.A. Brink[[o]]etter & Sons, Inc., a Foreign Corporation, and Illinois"
+    ],
+    [
+     2.27,
+     " email address Continue Please enter an email address Email address is invalid Fill out this field Email address is invalid You already have an account. Please log in Register[[ with]] your social account or click here to log in I would like"
+    ],
+    [
+     2.27,
+     " email address Continue Please enter an email address Email address is invalid Fill out this field Email address is invalid You already have an account. Please log in Register[[ with]] your social account or click here to log in I would like"
+    ],
+    [
+     2.27,
+     " email address Continue Please enter an email address Email address is invalid Fill out this field Email address is invalid You already have an account. Please log in Register[[ with]] your social account or click here to log in I would like"
+    ],
+    [
+     2.22,
+     ".\u23ce22*t**3\u23ceCollect the terms in -3*g - 18*g**2 + 2346 + 2348 - 469[[4]].\u23ce-18*g**2 - 3*g\u23ceCollect"
+    ],
+    [
+     2.21,
+     " but there is only limited evidence on the role of dietary n-6 PUFAs ([Zock and Katan, 1998](#bib[[29]]){ref-type=\"other\"}; [Flood *et"
+    ],
+    [
+     2.19,
+     "77777, 88888, 99999] but what i wanted is [56003, 56113, 56223, 563[[33]], 56443, 56553, 56663"
+    ],
+    [
+     2.18,
+     " that selectively switches in or out constant current sources of individually fixed but separately different incremental current magnitudes or levels such that the desired deflection-determining[[ current]] level is caused to flow through the X (and Y)"
+    ],
+    [
+     2.17,
+     " address Continue Please enter an email address Email address is invalid Fill out this field Email address is invalid You already have an account. Please log in Register with[[ your]] social account or click here to log in I would like to"
+    ],
+    [
+     2.17,
+     " address Continue Please enter an email address Email address is invalid Fill out this field Email address is invalid You already have an account. Please log in Register with[[ your]] social account or click here to log in I would like to"
+    ],
+    [
+     2.17,
+     " address Continue Please enter an email address Email address is invalid Fill out this field Email address is invalid You already have an account. Please log in Register with[[ your]] social account or click here to log in I would like to"
+    ],
+    [
+     2.16,
+     ".googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js\"></script>\r\u23ce<script src=\"https://maxcdn.bootstrapcdn.com/bootstrap/3.3[[.]]7/js/bootstrap.min.js\"></script>\r\u23ce\r\u23ce<link href=\"https"
+    ],
+    [
+     2.15,
+     " with 25 x 600GB HP SAS 10k DP drives, connected to an HP P800 controller.  The drives are configured in RAID[[ ]]6.  \u23ceYesterday, some kind of unknown \"event\""
+    ],
+    [
+     2.07,
+     " were significantly more strongly associated with total and ischemic stroke than DBP and PP (LR chi2 > or =9.3, P<0[[.]]01 for SBP/mean BP, LR chi2 <"
+    ],
+    [
+     2.06,
+     "://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css\" integrity=\"sha384-ggOyR0iXCbMQ[[v]]3Xipma34MD+dH/1fQ"
+    ],
+    [
+     2.04,
+     " in Rice.\u23cePlant height is an important trait for plant architecture patterning and crop yield improvement. Although the pathways involving in gibberellins and brass[[in]]osteroid have been well studied, there are still many gaps"
+    ],
+    [
+     2.03,
+     " config file:\u23ce    ServerName test2.test.eu\u23ce        RewriteCond %{HTTP_HOST} ^www.test2.test.eu$ [NC]\u23ce        Rewrite[[Rule]] ^(.*)$ https://www.test2.test.eu/$"
+    ],
+    [
+     2.01,
+     "ulate oak (Quercus robur) trees and other tree and shrub species include aspen (Populus tremula), wild cherry (Pr[[un]]us avium), midland hawthorn (Cr"
+    ],
+    [
+     2.0,
+     " in your app to show that you read the rules\u23ce-Be respectful. We have /ignore if someone is being rude. This is not a ban[[-]]able offense! Were all mature enough to take the highroad"
+    ],
+    [
+     2.0,
+     " of the atoll, we conducted a biomonitoring survey to assess the exposure to toxic metals and polychlorinated biphenyls (PC[[Bs]]) of Hao residents and residents of Makemo, a nearby"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     " with",
+     3
+    ],
+    [
+     " your",
+     3
+    ],
+    [
+     ".",
+     2
+    ],
+    [
+     "o",
+     1
+    ],
+    [
+     "4",
+     1
+    ],
+    [
+     "29",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     " your",
+     3
+    ],
+    [
+     " social",
+     3
+    ],
+    [
+     "etter",
+     1
+    ],
+    [
+     ".\n",
+     1
+    ],
+    [
+     "){",
+     1
+    ],
+    [
+     ",",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.05
+  },
+  {
+   "kind": "head",
+   "unit": "L18H27 dir#18",
+   "info": {
+    "transported": -0.06749621778726578,
+    "tok": {
+     "A": [
+      " Response",
+      " Responses",
+      "\u30a1",
+      "-response",
+      " RESPONSE",
+      " position"
+     ],
+     "B": [
+      "BA",
+      " BA",
+      "AE",
+      " Bailey",
+      "AB",
+      "ARI"
+     ]
+    }
+   },
+   "examples": [
+    [
+     3.54,
+     ".\u23ce\u23ceThe right to see trust accounts\u23ce\u23ceThe case in question was RNLI and others v Headley and McCole [2016] EWHC[[ ]]1948 (Ch).\u23ce\u23ceThe facts of the case\u23ce\u23ceMrs"
+    ],
+    [
+     2.56,
+     " free speech and the government\u2019s prohibition of off-label drug discussions by pharma.\u23ce\u23ceLast week, Allergan, maker of Botox (on[[ab]]otulinumtoxinA), announced a suit against the"
+    ],
+    [
+     2.55,
+     "???) - as well as returning cast members Elden Henson (Foggy), Deborah Ann Woll (Karen Page), Vincent D'On[[of]]rio (Wilson Fisk) and Charlie Cox (Matt Mur"
+    ],
+    [
+     2.4,
+     "){ref-type=\"other\"}; [Zhao *et al*, 1991](#bib28){ref-type=\"other\"}, [Wouters[[en]] *et al*, 1999](#bib26){"
+    ],
+    [
+     2.31,
+     "ally greater anisohydry than gymnosperms. Leaf water potential at the turgor loss point (\u03a8tlp) and wood[[ density]] were the two most powerful proxies for ranking the degree of plant"
+    ],
+    [
+     2.28,
+     "azio Cianti, O.P. (1646), was distinguished for his learning. In 1818 it was incorporated with the See of Mont[[ever]]de, the earliest known bishop of which is Mario (104"
+    ],
+    [
+     2.24,
+     "<|begin_of_text|>Story highlights Authorities also threaten to arrest Mush[[ar]]raf if he returns\u23ce\u23ceThe former president has been in self"
+    ],
+    [
+     2.22,
+     " voriconazole, 0.125-2/2/1.176; posaconazole, 0.25-1/1/[[0]].836; amphotericin B CLSI, "
+    ],
+    [
+     2.2,
+     " well as returning cast members Elden Henson (Foggy), Deborah Ann Woll (Karen Page), Vincent D'Onofrio (Wilson[[ F]]isk) and Charlie Cox (Matt Murdock / Daredevil"
+    ],
+    [
+     2.19,
+     " of filing a false currency reporting form in violation of 26 U.S.C.A. \u00a7\u00a7 6050I(f)(1)(B), 720[[6]](1). This Court entered its order on December 15"
+    ],
+    [
+     2.18,
+     " use to target the newer Windows versions?\u23ceWill the old API still work on Windows 7 and 8?\u23ceThanx,\u23ceMarc\u23ce\u23ceA:\u23ce\u23ceFor[[ de]]ktop applications (non metro) you can still use the legacy"
+    ],
+    [
+     2.17,
+     "PROFILE\"))\u23ce\t\t\thomedir = getenv(\"USERPROFILE\");\u23ce\t\telse if (getenv(\"HOMEDRIVE\") && getenv(\"HOM[[EP]]ATH\"))\u23ce\t\t\thomedir = std::string(getenv"
+    ],
+    [
+     2.12,
+     "<|begin_of_text|>Clackmannanshire and Dun[[bl]]ane (Scottish Parliament constituency)\u23ce\u23ceClackmannanshire"
+    ],
+    [
+     2.1,
+     " was president of the Montgomery County Young Democrats from 2004 to 2006.\u23ce\u23ceSince 2010, he has been an associate lawyer at White[[ &]] Case in Washington, D.C. In 2011,"
+    ],
+    [
+     2.1,
+     " the center is a mask that blocks out direct sunlight.\u23ce\u23ceBy Richard Stenger\u23ceCNN Interactive Staff Writer\u23ce\u23ceMarch 1, 2000\u23ceWeb[[ posted]] at: 3:24 p.m. EST (202"
+    ],
+    [
+     2.1,
+     " of more than 150 unions, and attended by 35,000 people. Photo by Xinhua.\u23ce\u23ceStop press April 2\u23ce\u23ceGeorge Mon[[bi]]ot: G20 protests: Riot police, or rioting"
+    ],
+    [
+     2.09,
+     "1/css/bootstrap.min.css\" integrity=\"sha384-ggOyR0iXCbMQv3Xipma34MD+dH/[[1]]fQ784/j6cY/iJTQUOhc"
+    ],
+    [
+     2.08,
+     " have a rotating image\u23ce@keyframes load3 {\u23ce  from {\u23ce    -ms-transform: rotate(0deg);\u23ce    -moz-transform: rotate[[(]]0deg);\u23ce    -webkit-transform: rotate(0deg"
+    ],
+    [
+     2.07,
+     " medium, 1 ml was added to 9 ml of TBG broth, and 1 ml was inoculated into 10 ml of Muller[[-K]]auffman (MK) tetrathionate broth. All"
+    ],
+    [
+     2.05,
+     "<|begin_of_text|>Clackmannanshire and Dunblane (Scottish Parliament constituency)\u23ce\u23ceClackmannanshire and Dun[[bl]]ane is a constituency of the Scottish Parliament (Holyrood"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     "bl",
+     2
+    ],
+    [
+     " ",
+     1
+    ],
+    [
+     "ab",
+     1
+    ],
+    [
+     "of",
+     1
+    ],
+    [
+     "en",
+     1
+    ],
+    [
+     " density",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     "ot",
+     2
+    ],
+    [
+     "ane",
+     2
+    ],
+    [
+     "194",
+     1
+    ],
+    [
+     "rio",
+     1
+    ],
+    [
+     " *",
+     1
+    ],
+    [
+     " were",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.25
+  },
+  {
+   "kind": "head",
+   "unit": "L18H26 dir#0",
+   "info": {
+    "transported": -0.03659910336136818,
+    "tok": {
+     "A": [
+      " second",
+      "Second",
+      " Second",
+      "Intermediate",
+      " intermediate",
+      "(ii"
+     ],
+     "B": [
+      "CHASE",
+      "ouns",
+      "UBE",
+      "\ub791",
+      "\ufffd",
+      "\u2460"
+     ]
+    }
+   },
+   "examples": [
+    [
+     5.22,
+     "nebaud@inria.fr>\u23ce//\u23ce// This Source Code Form is subject to the terms of the Mozilla\u23ce// Public License v. 2[[.]]0. If a copy of the MPL was not distributed\u23ce"
+    ],
+    [
+     5.21,
+     " <g.gael@free.fr>\u23ce//\u23ce// This Source Code Form is subject to the terms of the Mozilla\u23ce// Public License v. 2[[.]]0. If a copy of the MPL was not distributed\u23ce"
+    ],
+    [
+     5.12,
+     " investigate the impact of the low-density environment on the discs in Taurus, we used the Wide-Field Camera (WFC) on the 2[[.]]5m Isaac Newton Telescope (INT) on La Palma"
+    ],
+    [
+     4.96,
+     "IA, Defendant, Cross-complainant and Appellant.\u23ceDocket No. 45562.\u23ceCourt of Appeals of California, Second District, Division[[ Two]].\u23ceMay 18, 1976.\u23ce*443 C"
+    ],
+    [
+     4.94,
+     "<|begin_of_text|>Enhanced absorption and inhibited metabolism of emodin by 2[[,]] 3, 5, 4'-tetrahydro"
+    ],
+    [
+     4.86,
+     " of different machines and haulage. First, Sporty with Theta II engine 264 PS with a capacity of 2.4-liter and 2[[.]]0-liter 6-speed automatic transmission. This variant has dimension"
+    ],
+    [
+     4.54,
+     "    margin: auto;\r\u23ce}\r\u23ce.navbar-toggle {\r\u23ce    z-index:3;\r\u23ce}\u23ce<script src=\"https://ajax.googleapis.com/ajax/libs/jquery/2[[.]]1.1/jquery.min.js\"></script>\r\u23ce<script src=\""
+    ],
+    [
+     4.54,
+     ".\u23ce *\u23ce * This code is free software; you can redistribute it and/or modify it\u23ce * under the terms of the GNU General Public License version [[2]] only, as\u23ce * published by the Free Software Foundation.\u23ce"
+    ],
+    [
+     4.48,
+     " you can redistribute it and/or modify\u23ce\tit under the terms of the GNU General Public License as published by\u23ce\tthe Free Software Foundation; either version [[2]] of the License, or\u23ce\t(at your option) any"
+    ],
+    [
+     4.48,
+     " redistribute it and/or modify\u23ce * it under the terms of the GNU General Public License as published by\u23ce * the Free Software Foundation; either version [[2]] of the License, or\u23ce * (at your option)"
+    ],
+    [
+     4.39,
+     "usion curve can be divided into a first phase (up to the first-pass peak) and a second phase (the curve after the initial peak). The[[ second]] phase of the MAG3 perfusion curve is usually ascending in"
+    ],
+    [
+     4.38,
+     " included in the LICENSE file that\u23ce * accompanied this code).\u23ce *\u23ce * You should have received a copy of the GNU General Public License version\u23ce * [[2]] along with this work; if not, write to the Free"
+    ],
+    [
+     4.34,
+     " 4, 2007 at 2:03 am and is filed under Character. You can follow any responses to this entry through the RSS [[2]].0 feed.\u23ceYou can leave a response, or track"
+    ],
+    [
+     4.32,
+     "<|begin_of_text|>// SPDX-License-Identifier: GPL-[[2]].0\u23ce#include <stdio.h>\u23ce#include <stdlib.h"
+    ],
+    [
+     4.31,
+     " to reduce four-coordinate (SurfO)~2~WO~2~ sites on silica in the absence of olefins to give 2[[,]]3,5,6"
+    ],
+    [
+     4.29,
+     "<|begin_of_text|>ES News email The latest headlines in your inbox[[ twice]] a day Monday - Friday plus breaking news updates Enter your email"
+    ],
+    [
+     4.29,
+     "<|begin_of_text|>ES News email The latest headlines in your inbox[[ twice]] a day Monday - Friday plus breaking news updates Enter your email"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     "2",
+     6
+    ],
+    [
+     ".",
+     5
+    ],
+    [
+     ",",
+     2
+    ],
+    [
+     " twice",
+     2
+    ],
+    [
+     " Two",
+     1
+    ],
+    [
+     " second",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     "0",
+     3
+    ],
+    [
+     " of",
+     2
+    ],
+    [
+     ".",
+     2
+    ],
+    [
+     " a",
+     2
+    ],
+    [
+     "5",
+     1
+    ],
+    [
+     ".\n",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.17647058823529413
+  },
+  {
+   "kind": "head",
+   "unit": "L19H16 dir#0",
+   "info": {
+    "transported": -0.02029445767402649,
+    "tok": {
+     "A": [
+      "AB",
+      "BM",
+      "Uno",
+      "Bon",
+      "fbe",
+      "emachine"
+     ],
+     "B": [
+      "krv",
+      "jvu",
+      "RAINT",
+      "riel",
+      "ipy",
+      "arie"
+     ]
+    }
+   },
+   "examples": [
+    [
+     5.95,
+     "isica \u201cEnrico Fermi\u201d, Universit\u00e0 di Pisa,*\u23ce\u23ce*and INFN, Sezione di Pisa,*\u23ce\u23ce*Largo B[[.]] Pontecorvo 3, I-56127 P"
+    ],
+    [
+     5.73,
+     " agents was carried out by a team of eight researchers from the Queen's University Ionic Liquid Laboratories (QUILL) Research Centre. The team was led by[[ Brendan]] Gilmore, Lecturer in Pharmaceutics at the School"
+    ],
+    [
+     5.7,
+     ": SE 3\u23ce   2:Average speed         : 19,39 knots / average RPM 91,90\u23ce   3:B[[.O]].G. consumed       : nol\u23ce   4:F"
+    ],
+    [
+     5.55,
+     "zoester reagents via putative carbene transfer. This work highlights the capacity to adapt existing enzymes for the catalysis of synthetically important reactions not[[ previously]] observed in nature."
+    ],
+    [
+     5.36,
+     "ira 2007\u23ce  Deportivo Azogues 2008\u23ce  Espoli 2009\u2013present\u23ce\u23ceExternal links\u23ce\u23ce Profile at[[ BD]]FA\u23ce \u23ce\u23ceCategory:1977 births\u23ceCategory:Living"
+    ],
+    [
+     5.28,
+     " Prediction (CASP). Dr. Cheng was a recipient of 2012 NSF CAREER award for his work on 3D genome structure modeling.\u23ce\u23ce[[B]]ibliography (selected recent publications)\u23ce\u23ce1. X. Deng"
+    ],
+    [
+     5.2,
+     " Kotaku.\u23ce\u23ceThe latest update to \"Destiny\" is called \"Rise of Iron.\" The sequel is expected to launch in 2017.[[ B]]ungie\u23ce\u23ceFirst things first: \"Destiny 2"
+    ],
+    [
+     5.08,
+     " is a two bit define on parisc; O_NDELAY\u23ce * is defined as O_NONBLOCK on some platforms and not on others.\u23ce */\u23ceBUILD[[_B]]UG_ON(20 - 1 /* for O_RDONLY being"
+    ],
+    [
+     5.05,
+     "ic stents. Ureteric stents from 40 patients were examined for the presence of a microbial biofilm and encrustations. B[[acteria]] in stent biofilms were isolated and identified. A prof"
+    ],
+    [
+     5.0,
+     "clay, Universit\u00e9 Paris-Saclay, Paris, France\\\u23ce    thomas.bonis@inria.fr\u23cebibliography:\u23ce- '[[B]]ibliography.bib'\u23cetitle:\u23ce- 'Stein\u2019s"
+    ],
+    [
+     5.0,
+     "\\\u23ce    Fredrik Lindsten and Thomas B. Sch\u00f6n\\\u23ce    Department of Information Technology, Uppsala University\u23cebibliography:\u23ce- '[[B]]iblio.bib'\u23cetitle: '**Smoothing with Cou"
+    ],
+    [
+     4.98,
+     " has been in self-imposed exile for five years\u23ce\u23ceThe former general became president in a bloodless military coup in 1999\u23ce\u23ceBenazir[[ Bh]]utto was assassinated on his watch, and some blame him"
+    ],
+    [
+     4.92,
+     "I am trying out node and it's Express framework via the Express boilerplate installation. It took me a while to figure out I need Redis installed ([[bt]]w, if you're making a boilerplate either include all"
+    ],
+    [
+     4.86,
+     " Similarly, activating intrinsic apoptosis by inhibiting the antiapoptotic Bcl-2 proteins, Bcl-2 and Bcl-XL, with[[ BH]]3 peptides has shown"
+    ],
+    [
+     4.81,
+     " primarily useful in those cases where the leading (but not sub-leading) large-order asymptotics of the perturbative coefficients are known.\u23ce\u23ce11.15[[.B]]t, 11.10.Jj General properties of pert"
+    ],
+    [
+     4.78,
+     " is an int.\u23ceThere are at least 5 duplicate questions on stackoverflow.com that discuss this issue for pointers. But what about references?\u23ce\u23ceA:\u23ce\u23ce[[B]]jarne Stroustrup says:\u23ce\u23ceA typical C programmer writes"
+    ],
+    [
+     4.76,
+     "UP-TH 2013/21\u23ce\u23ce1.4truecm\u23ce\u23ce[**Background Field Method,**]{}\u23ce\u23ce.5truecm\u23ce\u23ce[**[[B]]atalin-Vilkovisky Formalism And**]{}\u23ce\u23ce"
+    ],
+    [
+     4.76,
+     " Dai Villa, it was built on the hill and surrounded by the poetic scenery.\u23ce\u23ce10h00: Visit Long Son pagoda with the white huge B[[uh]]hda statue on the top of Trai Thuy hill"
+    ],
+    [
+     4.74,
+     "<|begin_of_text|>Q:\u23ce\u23ceHow was B[[if]]rost Bridge shattered in Ragnarok?\u23ce\u23ceIn the Ragnarok events"
+    ],
+    [
+     4.72,
+     "<|begin_of_text|>Preprint hep-ph/0006089\u23ce\u23ce[Improved Conformal Mapping of the B[[ore]]l Plane]{}\u23ce\u23ceU.\u00a0D.\u00a0Jentsch"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     "B",
+     5
+    ],
+    [
+     ".",
+     1
+    ],
+    [
+     " Brendan",
+     1
+    ],
+    [
+     ".O",
+     1
+    ],
+    [
+     " previously",
+     1
+    ],
+    [
+     " BD",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     "ibli",
+     2
+    ],
+    [
+     " Pont",
+     1
+    ],
+    [
+     " Gil",
+     1
+    ],
+    [
+     ".G",
+     1
+    ],
+    [
+     " observed",
+     1
+    ],
+    [
+     "FA",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.05
+  },
+  {
+   "kind": "head",
+   "unit": "L16H4 dir#1",
+   "info": {
+    "transported": -0.011022490449249744,
+    "tok": {
+     "A": [
+      " Ahmet",
+      "B",
+      "A",
+      "ATS",
+      "ABS",
+      "Aspect"
+     ],
+     "B": [
+      " None",
+      " Not",
+      "None",
+      "Not",
+      " none",
+      " Unknown"
+     ]
+    }
+   },
+   "examples": [
+    [
+     2.53,
+     "2061: syntax error : identifier 'pop'\u23ce1>c:\\users\\damian\\documents\\visual studio 2013\\projects\\test345[[\\]]test345\\source.asm(12): error C2061"
+    ],
+    [
+     2.45,
+     " 2 weeks, despite continuation of mesalazine therapy. This case instructively suggests that Achilles tendinitis should be noted as an EIM of[[ ulcer]]ative colitis."
+    ],
+    [
+     2.42,
+     " error : identifier 'pop'\u23ce1>c:\\users\\damian\\documents\\visual studio 2013\\projects\\test345\\test345\\[[source]].asm(12): error C2061: syntax error :"
+    ],
+    [
+     2.16,
+     " to the Dave Reed by February 19, 2015. Letters should specify one of the four possible areas of appointment, particular project ideas (actual[[ assignments]] will be developed through discussion with VPR and appropriate administrative units"
+    ],
+    [
+     2.12,
+     "3\\projects\\test345\\test345\\source.asm(24): error C2061: syntax error : identifier 'add'\u23ce1>c:\\[[users]]\\damian\\documents\\visual studio 2013\\"
+    ],
+    [
+     2.1,
+     " C2061: syntax error : identifier 'add'\u23ce1>c:\\users\\damian\\documents\\visual studio 2013\\projects\\test[[345]]\\test345\\source.asm(27): error C206"
+    ],
+    [
+     2.03,
+     " Dave Reed by February 19, 2015. Letters should specify one of the four possible areas of appointment, particular project ideas (actual assignments will[[ be]] developed through discussion with VPR and appropriate administrative units), relevance"
+    ],
+    [
+     2.03,
+     "cherichia K-12. Dispensible enzymes.\u23ceAs part of a study of the peptidase content of Escherichia coli K[[-]]12, two peptidase-deficient amino acid aux"
+    ],
+    [
+     2.02,
+     " propensity for triggering events acting through the autonomic nervous system. Specific Aim 1 describes our ongoing efforts to collect detailed information regarding the phenotype of the SA[[-L]]"
+    ],
+    [
+     2.01,
+     " the Dave Reed by February 19, 2015. Letters should specify one of the four possible areas of appointment, particular project ideas (actual assignments[[ will]] be developed through discussion with VPR and appropriate administrative units),"
+    ],
+    [
+     2.01,
+     "3). However, she then developed bilateral Achilles tendinitis without any apparent cause. The Achilles tendinitis subsided with conservative management within 2[[ weeks]], despite continuation of mesalazine therapy. This case instruct"
+    ],
+    [
+     2.0,
+     "0.05, respectively). Yet the scaling exponent was the only parameter showing a significant relationship with the particular frequency of fetal RM (r s = [[0]].6, p < 0."
+    ],
+    [
+     2.0,
+     " to polynucleotides encoding these enzymes, to methods for isolating such polynucleotides and to nucleic acid constructs that express these[[ pol]]ynucleotides. The invention also relates to cells,"
+    ],
+    [
+     1.99,
+     " base pairs (bp) upstream of the messenger RNA cap site) of the pea rbcS ss3.6 gene contains all of the nucleotide[[ sequence]] information necessary to direct the photoregulated expression of a"
+    ],
+    [
+     1.98,
+     "ex/luaotfload/fontloader-2017-02-11.lua\u23ceshare/texmf-dist/tex/luatex/lua[[ot]]fload/fontloader-basics-gen.lua\u23ceshare/tex"
+    ],
+    [
+     1.97,
+     " predict what would be the order outcome by just assuming that UNION ALL will append queries in the order you write them.\u23ceThe query planner will execute your queries[[ in]] whatever order it sees it fit. That's why you have"
+    ],
+    [
+     1.95,
+     " elevation of Sarah Palin?\u23ce\u23ceWhich ever it is, it is clearly evident that even the members of this \u2018grass roots\u2019 movement aren\u2019t sure which it[[ is]].\u23ce\u23ceFrom the moment of the first demonstrations, Tax Day,"
+    ],
+    [
+     1.91,
+     "1],[@B2]\\]. For clinicians and scientists interested in immunologic effects following dietary intake, the value of such studies is uncertain. Polys[[ac]]charides that elicit effects *in vitro*or by"
+    ],
+    [
+     1.9,
+     " Reed by February 19, 2015. Letters should specify one of the four possible areas of appointment, particular project ideas (actual assignments will be[[ developed]] through discussion with VPR and appropriate administrative units), relevance of"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     "\\",
+     1
+    ],
+    [
+     " ulcer",
+     1
+    ],
+    [
+     "source",
+     1
+    ],
+    [
+     " assignments",
+     1
+    ],
+    [
+     "users",
+     1
+    ],
+    [
+     "345",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     "\\",
+     2
+    ],
+    [
+     "test",
+     1
+    ],
+    [
+     "ative",
+     1
+    ],
+    [
+     ".asm",
+     1
+    ],
+    [
+     " will",
+     1
+    ],
+    [
+     " developed",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.10526315789473684
+  },
+  {
+   "kind": "head",
+   "unit": "L11H27 dir#4",
+   "info": {
+    "transported": 0.00741078844293952,
+    "tok": {
+     "A": [
+      "adium",
+      "dera",
+      "adora",
+      ".Atomic",
+      "usz",
+      "BuilderInterface"
+     ],
+     "B": [
+      " is",
+      ",",
+      " will",
+      " can",
+      " at",
+      " Total"
+     ]
+    }
+   },
+   "examples": [
+    [
+     2.36,
+     "===========\u23ceThis Notice is a reminder regarding certain rule changes and related policy guidelines that will go into effect on June 1, 2001 for the NY[[M]]EX Division.  The rule changes going into effect on June"
+    ],
+    [
+     2.26,
+     " Spinner. Follow he...\u23ce\u23ceDog and family dealing with personal issues\u23ce\u23ceDog the Bounty Hunter is back for 2012! Find out what sort of sh[[enan]]igans brought in millions of viewers during its Wednesday night debut.\u23ce\u23ce"
+    ],
+    [
+     2.22,
+     " grimmer murder rate to equal that of other bleak procedurals.\u23ce\u23ceYes, it's a police drama, a dark (sometimes ludicrously so)[[ crime]] saga set in a moody version of London with a greater"
+    ],
+    [
+     2.04,
+     " of the MTR framework and evaluated with staff evaluations of 80 resident patients using a prospective, longitudinal and naturalistic design. The results suggest that the[[ M]]TR framework is valid in discriminating between different stages on the"
+    ],
+    [
+     2.03,
+     " the house I grew up in like this in the mid 70's. Big south\u23cefacing windows with large overhang. Brick wall sucks up[[ the]] heat for the\u23cenight. Our greenhouse had huge 20"
+    ],
+    [
+     2.01,
+     " size of the amplified DNA was approximately 300 bp long, and 12 DNA markers located on the YAC clones positively hybridized with these amplified products[[,]] implying that the sequences of the YAC clones were comprehensively"
+    ],
+    [
+     2.01,
+     " brought to Apollo hospital with a large aneurysm in one of four main arteries in the brain. He had already suffered a stroke, resulting in[[ sl]]urred speech and weakness of right side of his body.\u23ce\u23ce\"To"
+    ],
+    [
+     1.99,
+     " of carbons, including for example methane, ethane, propane, butane, butanol, butene, propene, and which are g[[ase]]ous at normal atmospheric conditions.\u23ceAt least some known Fischer-T"
+    ],
+    [
+     1.98,
+     "<|begin_of_text|>A phase II study of personalized peptide vaccination combined with gemcit[[ab]]ine for non-resectable pancreatic cancer patients.\u23ceWe evaluated"
+    ],
+    [
+     1.98,
+     " engraftment. To further the graft versus tumor effect, antiproliferative agents such as methotrexate are frequently omitted from post[[trans]]plant anti-GVHD regimens. We observed abrupt,"
+    ],
+    [
+     1.96,
+     "logeneic hematopoietic transplantation. The increased lymphoid content and rapid engraftment seen with peripheral blood stem cell (PBSC)[[ trans]]plants may increase the frequency and severity of this event. In"
+    ],
+    [
+     1.95,
+     "<|begin_of_text|>Non-equilibrium x-ray spectroscopy using direct quantum dynamics.\u23ceAdvances in experimental methodology aligned with technological developments, such as [[3]]rd generation light sources, X-ray Free Electron Lasers,"
+    ],
+    [
+     1.94,
+     "exaenoic acids. These findings indicate that these omega-3 fatty acids have a larger prophylactic potential than traditional approaches. This potential must[[ be]] scrutinized in meticulously designed and conducted trials with clinical endpoints."
+    ],
+    [
+     1.94,
+     "ysm in one of four main arteries in the brain. He had already suffered a stroke, resulting in slurred speech and weakness of right side of[[ his]] body.\u23ce\u23ce\"To stop any further risk, the diseased artery"
+    ],
+    [
+     1.93,
+     " immune system, the Toll-like receptors (TLRs), a family of evolutionarily ancient receptors found on the surface of many cell types, are critical for[[ path]]ogen recognition outside the cell. About 12 TLRs"
+    ],
+    [
+     1.89,
+     " each slice that\u23cewe have to load is the kernel's width, which is typically 12 (for the LHS)\u23ceor 4 (for[[ the]] RHS). That's not very friendly to NEON vector-load"
+    ],
+    [
+     1.88,
+     " patients limit the viability of these treatments for long-term, continuous use \\[[@CR23]\\]. Recently developed systemic therapies that selectively target specific pathways in[[ the]] inflammatory cascade of psoriasis generally have a much improved safety profile"
+    ],
+    [
+     1.88,
+     " with a theme like \u201cEvolution\u201d in a game is that evolution is unassisted. It happens through several seemingly random mutations over time, with[[ the]] most apt permutation surviving. This genetic car simulator is, in"
+    ],
+    [
+     1.88,
+     " 20 years to evaluate how good a trends analyst was / is \u2013 so what about forecasts made by me in previous books, about what to expect over[[ the]] following decade or two or three? How did those forecasts measure"
+    ],
+    [
+     1.87,
+     "4725a68\",\u23ce      \"table\": \"block\"\u23ce    }\u23ce  ]\u23ce}\u23ceResponse:+1434\u23ce{\u23ce  \"results\": [\u23ce    {\u23ce[[     ]] \"role\": \"comment_only\",\u23ce      \"value\": {\u23ce"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     " the",
+     5
+    ],
+    [
+     "M",
+     1
+    ],
+    [
+     "enan",
+     1
+    ],
+    [
+     " crime",
+     1
+    ],
+    [
+     " M",
+     1
+    ],
+    [
+     ",",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     "EX",
+     1
+    ],
+    [
+     "igans",
+     1
+    ],
+    [
+     " saga",
+     1
+    ],
+    [
+     "TR",
+     1
+    ],
+    [
+     " heat",
+     1
+    ],
+    [
+     " implying",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.05
+  },
+  {
+   "kind": "head",
+   "unit": "L19H28 dir#39",
+   "info": {
+    "transported": -0.006965373642742634,
+    "tok": {
+     "A": [
+      "\u0e31\u0e1a\u0e1c",
+      "ceph",
+      "thon",
+      "ampion",
+      "/YYYY",
+      "aml"
+     ],
+     "B": [
+      " response",
+      "iscrim",
+      "olor",
+      "Response",
+      "\u5728\u7ebf\u9605\u8bfb",
+      "ares"
+     ]
+    }
+   },
+   "examples": [
+    [
+     4.48,
+     ", \u00b12dB\u0097just about on a par with the frequency performance capability of a cheap 1988 cassette tape deck.\u23ce\u23ceAnd then there were the[[ ph]]ono front ends and the loudspeakers of the day."
+    ],
+    [
+     4.16,
+     "<|begin_of_text|>In 2006, bi[[oph]]armaceuticals, including monoclonal antibodies (mAbs"
+    ],
+    [
+     4.01,
+     "otomy (AHSV), or (3) a linear stapled lesser curvature excision (STAP). The purpose of this study was to investigate the[[ phys]]iologic effects of these procedures in terms of basal and maximal"
+    ],
+    [
+     3.95,
+     "request->validateCSRF();\u23ce\u23ce    $name = $request->getStr('name');\u23ce    $file_phid = $request->getStr('[[ph]]id');\u23ce    // If there's no explicit view policy,"
+    ],
+    [
+     3.91,
+     ", late decelerations, or an amniotic fluid index < or = 5.0 cm received either a contraction stress test or a bi[[ophysical]] profile immediately. Once randomized, a patient received the same backup"
+    ],
+    [
+     3.89,
+     " load of discounts!\".\u23ce\u23ceWhat was the message you wanted to give?\u23ce\u23ce~~~\u23cemcintyre1994\u23ceThey did say extended free trials did work[[ for]] them, and while I struggle to\u23cebelieve long-term"
+    ],
+    [
+     3.88,
+     "    $view_policy = $request->getStr('viewPolicy');\u23ce    if (!$view_policy) {\u23ce      $view_policy = $viewer->get[[PH]]ID();\u23ce    }\u23ce\u23ce    $is_chunks = $request->"
+    ],
+    [
+     3.86,
+     " of more than 150 unions, and attended by 35,000 people. Photo by Xinhua.\u23ce\u23ceStop press April 2\u23ce\u23ceGeorge Mon[[bi]]ot: G20 protests: Riot police, or rioting"
+    ],
+    [
+     3.85,
+     "-Speech\u201d Complaint Against Govt\u23ce\u23ceThe latest in the conflict between Constitutionally granted free speech and the government\u2019s prohibition of off-label drug discussions by[[ ph]]arma.\u23ce\u23ceLast week, Allergan, maker of B"
+    ],
+    [
+     3.82,
+     " rate. This relationship was consistent with results obtained using the same suspension cultures in a turbulent capillary flow device. Morphological measurements indicated that exposure to the[[ hydro]]dynamic environment generated in the jet resulted in a significant reduction in"
+    ],
+    [
+     3.81,
+     ", there have been several successful NMR-metabonomics studies of cell tissue culture and culture extracts. The focus has been on elucidating the[[ phys]]iopathology of tumors and tumor cells, their drug toxic"
+    ],
+    [
+     3.79,
+     " studied using isolated hemidiaphragm preparations of dystrophic mice as well as normal mice. Muscle contractions were elicited by high-frequency stimulation of the[[ ph]]renic nerve. Glucose uptake was measured using (non"
+    ],
+    [
+     3.79,
+     " in preclinical and clinical trials (Walsh, 2006, Nat Biotechnol 24:769-776). As the demand for bi[[oph]]armaceuticals continues to increase, there is a commens"
+    ],
+    [
+     3.76,
+     "on, Toulouse and in Oxford.  She has been described as \"a lively actress\" with \"a warm voice, round, elegant and expressive[[ ph]]rasing, and a remarkable knack for coloratura passages\", \""
+    ],
+    [
+     3.75,
+     " sole biological host. Yet, most infections are mild and involve one of two tissues - the epithelial surface of the throat or skin - giving rise to[[ ph]]aryngitis or impetigo, respectively. A long"
+    ],
+    [
+     3.71,
+     " and lifting and moving bales of hay, pallets, and other heavy items with a hydraulically actuated attachment, such as a bucket.[[ In]] order to perform work using the attachment, hydraulic cylinders are employed"
+    ],
+    [
+     3.7,
+     "\u23ce * <http://www.doctrine-project.org>.\u23ce */\u23ce\u23cenamespace Doctrine\\ORM\\Internal\\Hydration;\u23ce\u23ceuse Doctrine\\DBAL\\Connection;\u23ce\u23ce/**\u23ce *[[ Hy]]drator that produces flat, rectangular results of scalar data.\u23ce"
+    ],
+    [
+     3.69,
+     " both CRT\u2010defibrillation and CRT\u2010pacing, after adjustment for heart failure etiology.Re\u2010interventions for left ventricular displacement or[[ ph]]renic nerve stimulation, which were lower with QUAD,"
+    ],
+    [
+     3.68,
+     "<|begin_of_text|>Perinatal outcome with the modified bi[[ophysical]] profile.\u23ceOur purpose was to evaluate perinatal outcomes in"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     " ph",
+     6
+    ],
+    [
+     "oph",
+     2
+    ],
+    [
+     " phys",
+     2
+    ],
+    [
+     "ophysical",
+     2
+    ],
+    [
+     "ph",
+     1
+    ],
+    [
+     " for",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     "arm",
+     2
+    ],
+    [
+     "i",
+     2
+    ],
+    [
+     " profile",
+     2
+    ],
+    [
+     "ren",
+     2
+    ],
+    [
+     "ono",
+     1
+    ],
+    [
+     "id",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.21052631578947367
+  },
+  {
+   "kind": "head",
+   "unit": "L17H14 dir#6",
+   "info": {
+    "transported": -0.006044674199074507,
+    "tok": {
+     "A": [
+      " but",
+      " BUT",
+      "but",
+      " might",
+      " will",
+      " is"
+     ],
+     "B": [
+      "ic\u00ed",
+      "ices",
+      "\u00eanh",
+      " cif",
+      ".AttributeSet",
+      "kees"
+     ]
+    }
+   },
+   "examples": [
+    [
+     3.18,
+     " by $2.4-million.\u23ce\u23ceNow, a final accounting of the books shows that the December cuts were much-needed but that a financial meltdown feared by[[ some]] never materialized. In short:\u23ce\u23ceThe district spent $85"
+    ],
+    [
+     2.99,
+     " RTL children ordering in Chrome\u23ce\u23ceIn the following MWE, a span and a div are placed inside an RTL div, and their order is swapped in[[ Firefox]] but not in Chrome (no idea what it shows in IE"
+    ],
+    [
+     2.93,
+     " as substrate, but with different preferences for the amino acid to which it is attached. Cytoplasmic localization was shown for PpGH3-[[1]] tagged with green fluorescent protein (GFP). Targeted knock"
+    ],
+    [
+     2.91,
+     "Moore sued appellees after he was fired by Andersen.  His claims for defamation and intentional infliction of emotional\r\u23cedistress were made against[[ both]] appellees, while his claims for sex"
+    ],
+    [
+     2.66,
+     ", having no children and no religious affiliation were associated with higher rates of both. Some situations that indicate greater vulnerability such as living alone were associated with both[[ assisted]] and unassisted suicide. Among the terminally ill,"
+    ],
+    [
+     2.66,
+     ", and TGF-beta1 was immunohistochemically examined. The peak levels of IGF-I, IGF-II, and TGF-beta[[1]] expression were observed in groups 24, 6, and"
+    ],
+    [
+     2.64,
+     " majority assemble into large oligomers. These range in size from 12 to \\>\u200940 subunits, with some family members being monodisper[[se]] and others forming polydisperse ensembles (Basha et"
+    ],
+    [
+     2.56,
+     "ellees after he was fired by Andersen.  His claims for defamation and intentional infliction of emotional\r\u23cedistress were made against both appellees[[,]] while his claims for sex"
+    ],
+    [
+     2.49,
+     " because C sees *x as an int, not x as an int pointer.\u23ceThis can be easily demonstrated by\u23ceint* a, b;\u23ce\u23cewhere[[ a]] is an int pointer, while b is an int.\u23ceThere"
+    ],
+    [
+     2.48,
+     " Michael Slover, Sr., and Jeanette Slover, of the first degree murder of Karen Slover. Michael, Jr., and Michael, Sr[[.,]] were also convicted of concealment of a homicidal death."
+    ],
+    [
+     2.48,
+     " appellees after he was fired by Andersen.  His claims for defamation and intentional infliction of emotional\r\u23cedistress were made against both appelle[[es]], while his claims for sex"
+    ],
+    [
+     2.46,
+     " divided into a first phase (up to the first-pass peak) and a second phase (the curve after the initial peak). The second phase of the[[ MAG]]3 perfusion curve is usually ascending in contrast to the descending"
+    ],
+    [
+     2.46,
+     " into a first phase (up to the first-pass peak) and a second phase (the curve after the initial peak). The second phase of the MAG[[3]] perfusion curve is usually ascending in contrast to the descending T"
+    ],
+    [
+     2.45,
+     "? Any answer would be appreciated.\u23ce\u23ceA:\u23ce\u23ceYou should not use string refs as written in the docs:\u23ce\u23ceWe advise against it because string refs have some[[ issues]], are\u23ce  considered legacy, and are likely to be"
+    ],
+    [
+     2.45,
+     " Monde Mbolombo admitted to their involvement in an unintentionally  fatal robbery and kidnapping. Facing life in prison, Qwabe and Mbol[[ombo]] later changed their stories to allege the crime had been a pre"
+    ],
+    [
+     2.43,
+     " for tailoring patterns, then take a look at the Cloth Gathering Guide for locations (with maps) of the best mobs to farm.\u23ce\u23ce1Alliance[[ players]] purchase from: Neii in the Traders\u2019 Tier,"
+    ],
+    [
+     2.42,
+     " victory of Fordham, 60-22, over the Quakers. The two teams seem to be heading in different directions. The win for Ford[[ham]] was its fifth straight and 11th consecutive home win,"
+    ],
+    [
+     2.41,
+     " contraction reaching a peak within 2-3 min was observed in both large and small pulmonary and mesenteric arteries (phase 1). In pulmonary[[ arteries]], this was followed by a slowly developing contraction over 45"
+    ],
+    [
+     2.39,
+     " of the entorhinal cortex.\u23ce\u23ce1. Introduction\u23ce\u23ceThe mechanisms that mediate the\u23ceinduction of long-term synaptic potentiation (LTP[[)]] [1, 2] and depression (LTD)"
+    ]
+   ],
+   "activating_tokens": [
+    [
+     "1",
+     2
+    ],
+    [
+     " some",
+     1
+    ],
+    [
+     " Firefox",
+     1
+    ],
+    [
+     " both",
+     1
+    ],
+    [
+     " assisted",
+     1
+    ],
+    [
+     "se",
+     1
+    ]
+   ],
+   "next_tokens": [
+    [
+     ",",
+     3
+    ],
+    [
+     " and",
+     2
+    ],
+    [
+     " never",
+     1
+    ],
+    [
+     " but",
+     1
+    ],
+    [
+     " tagged",
+     1
+    ],
+    [
+     " app",
+     1
+    ]
+   ],
+   "next_starts_ab": 0.21052631578947367
+  }
+ ]
+}

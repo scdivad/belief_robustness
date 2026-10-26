@@ -1,0 +1,8581 @@
+{
+ "heads": [
+  "L11H27",
+  "L12H14",
+  "L13H4",
+  "L15H4",
+  "L15H24",
+  "L16H4",
+  "L16H9",
+  "L16H11",
+  "L17H1",
+  "L17H3",
+  "L17H13",
+  "L17H14",
+  "L18H21",
+  "L18H24",
+  "L18H25",
+  "L18H26",
+  "L18H27",
+  "L19H16",
+  "L19H20",
+  "L19H23",
+  "L19H28",
+  "L24H28"
+ ],
+ "docs": 600,
+ "per_head": {
+  "L11H27": {
+   "share_top1": 0.04020804166793823,
+   "share_top3": 0.1073375716805458,
+   "share_top8": 0.22450755536556244,
+   "sign": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "consistency": [
+    0.9750000238418579,
+    1.0,
+    0.8999999761581421
+   ],
+   "consistency_within_letter": [
+    0.9750000238418579,
+    1.0,
+    0.8999999761581421
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.025413528084754944,
+     "B": -0.0198065135627985
+    },
+    {
+     "A": 0.025738069787621498,
+     "B": 0.023583699017763138
+    },
+    {
+     "A": 0.016591276973485947,
+     "B": 0.021110322326421738
+    }
+   ],
+   "rank": [
+    4,
+    92,
+    15
+   ],
+   "singular": [
+    0.41206252574920654,
+    0.25739017128944397,
+    0.3632757365703583
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      "avia",
+      "eme",
+      "ConverterFactory",
+      "alo",
+      ".plist",
+      "adera",
+      "cano",
+      " Pearl"
+     ],
+     "out_lowered": [
+      "halt",
+      "\u043e\u0440\u0434",
+      "aben",
+      "abant",
+      "\uff61",
+      "OUCH",
+      " Duy",
+      "onitor"
+     ],
+     "in_plus": [
+      "\u5931\u8d25",
+      " horrified",
+      "XD",
+      " arrival",
+      " Xu",
+      "Behaviour",
+      " murderer",
+      " \ubc00"
+     ],
+     "in_minus": [
+      " crib",
+      " bilateral",
+      "fred",
+      ".News",
+      "_ids",
+      " unrelated",
+      " classy",
+      "PasswordEncoder"
+     ]
+    },
+    {
+     "out_raised": [
+      "ito",
+      "edis",
+      "jer",
+      " \u0646\u0633",
+      "earer",
+      " \u043f\u0443\u0441\u0442",
+      "adu",
+      "spender"
+     ],
+     "out_lowered": [
+      " Welch",
+      "ium",
+      "terr",
+      "\ufffd",
+      " Vern",
+      "\u4f73",
+      "rita",
+      "\u51a0"
+     ],
+     "in_plus": [
+      "bucket",
+      "Buffers",
+      " murdered",
+      " twilight",
+      " trumpet",
+      " skeptical",
+      " transformative",
+      " c\u00e1c"
+     ],
+     "in_minus": [
+      "_ARM",
+      " Yoshi",
+      "/ui",
+      "\u8c31",
+      "/ip",
+      "ENV",
+      " extremes",
+      " booklet"
+     ]
+    },
+    {
+     "out_raised": [
+      " equ",
+      "ena",
+      "\ucc28",
+      "alk",
+      " sheep",
+      "anti",
+      "awn",
+      " diss"
+     ],
+     "out_lowered": [
+      "efon",
+      "aban",
+      "ies",
+      "ilen",
+      "jsonp",
+      "\u0441\u043e\u043a",
+      "iez",
+      "\ufffd"
+     ],
+     "in_plus": [
+      "\u010d\u00ed",
+      " Ecology",
+      "regulated",
+      " Bast",
+      " Wendy",
+      " fierce",
+      " \u0647\u0646",
+      " forfeiture"
+     ],
+     "in_minus": [
+      "(Transform",
+      "ifar",
+      " Prophet",
+      "Surname",
+      " pickle",
+      " humanities",
+      "\u043e\u0440\u043e\u0442",
+      " bubb"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": 0.00741078844293952,
+     "tok": {
+      "A": [
+       "adium",
+       "dera",
+       "adora",
+       ".Atomic",
+       "usz",
+       "BuilderInterface"
+      ],
+      "B": [
+       " is",
+       ",",
+       " will",
+       " can",
+       " at",
+       " Total"
+      ]
+     }
+    },
+    {
+     "effect": 0.005935114808380604,
+     "tok": {
+      "A": [
+       "656",
+       "irit",
+       "f\u00fchrt",
+       "774",
+       "Blob",
+       "_irq"
+      ],
+      "B": [
+       "\ufffd\ufffd",
+       "oldem",
+       "ekl",
+       "\u00eanh",
+       "_NOTE",
+       "CKET"
+      ]
+     }
+    },
+    {
+     "effect": 0.007738633546978235,
+     "tok": {
+      "A": [
+       ".equ",
+       "\u00edna",
+       "arsers",
+       "ozem",
+       "-lfs",
+       " //\r\n"
+      ],
+      "B": [
+       ",",
+       ",\n",
+       ".\n",
+       ".",
+       " then",
+       " as"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir4+": [
+     [
+      2.4,
+      " effect on June 1, 2001 for the NY[[M]]EX Division.  The rule"
+     ],
+     [
+      2.2,
+      " a police drama, a dark (sometimes ludicrously so)[[ crime]] saga set in a moody"
+     ],
+     [
+      2.0,
+      ", longitudinal and naturalistic design. The results suggest that the[[ M]]TR framework is valid in discrim"
+     ],
+     [
+      2.0,
+      " on the YAC clones positively hybridized with these amplified products[[,]] implying that the sequences of the"
+     ],
+     [
+      2.0,
+      "A phase II study of personalized peptide vaccination combined with gemcit[[ab]]ine for non-resectable"
+     ],
+     [
+      1.9,
+      " found on the surface of many cell types, are critical for[[ path]]ogen recognition outside the cell."
+     ]
+    ],
+    "dir4-": [
+     [
+      2.7,
+      " 38,000 donors so far, Daniel Clark shared.[[ Clark]] is a volunteer for Tulsi"
+     ],
+     [
+      2.6,
+      " The African-American athlete, along with many others, has repeatedly[[ knee]]led down during the American national"
+     ],
+     [
+      2.4,
+      " African-American athlete, along with many others, has repeatedly knee[[led]] down during the American national"
+     ],
+     [
+      2.4,
+      " que el Instituto Nacional de Investigaciones Espaciales (IN[[PE]]) comenz\u00f3 la medici\u00f3n"
+     ],
+     [
+      2.4,
+      " action movie!\u23ce\u23ce\u23ce\u23ce*Please note: friends and six-sided dice[[ are]] not included with your purchase\u23ce\u23ce"
+     ],
+     [
+      2.3,
+      " font \"CormorantSC-Medium.ttf\"\u23ce [[ font]] \"CormorantSC"
+     ]
+    ],
+    "dir92+": [
+     [
+      2.5,
+      " peptidase content of Escherichia coli K[[-]]12, two peptid"
+     ],
+     [
+      2.5,
+      " of a study of the peptidase content of Es[[cher]]ichia coli K-12"
+     ],
+     [
+      2.3,
+      " the country. Since its premiere at the Echo Theater Company in[[ Los]] Angeles in June 2017"
+     ],
+     [
+      2.2,
+      " and turned on the child later when he came to check the[[ comm]]otion.\u23ce\u23ce\u201cWe believe when he"
+     ],
+     [
+      2.2,
+      " the interviewer asked whether that meant in a Trump administration, Dr[[.]] Carson replied, \u201cCertainly in"
+     ]
+    ],
+    "dir92-": [
+     [
+      2.2,
+      " typename T> \u23ceostream& operator<<(ostream& out,[[ pair]]<S, T> const&"
+     ],
+     [
+      2.2,
+      " that question for myself by re-reading what I wrote in[[ the]] past about the future, before"
+     ],
+     [
+      2.1,
+      " somewhat tense until everything comes to a head at the end.[[ Ins]]idious on the other hand,"
+     ],
+     [
+      1.7,
+      " I wrote in the past about the future, before writing my[[ latest]] book. Read FREE SAMPLE of"
+     ],
+     [
+      1.6,
+      " fall.\u23ceFor questions on the looks pictured below or on Arizona[[ Mid]]day, please email...Read"
+     ],
+     [
+      1.6,
+      " a head at the end. Insidious on the other hand[[,]] had a very strong and refresh"
+     ]
+    ],
+    "dir15+": [
+     [
+      2.3,
+      " Phillips, a Colorado baker, citing a religious objection to same[[-sex]] marriage, declined to make a"
+     ],
+     [
+      2.2,
+      " some important announcements. Uttar Pradesh Chief Minister Yogi Adity[[an]]ath said that Faizabad"
+     ],
+     [
+      2.2,
+      " when there were no BPOs and no one knew that[[ English]] coaching would be as big a"
+     ],
+     [
+      2.1,
+      " both impose themselves on the Keese household. Their free-s[[pir]]ited personalities and overbearing and"
+     ],
+     [
+      2.1,
+      " syntax error : identifier 'pop'\u23ce1>c:\\users\\[[dam]]ian\\documents\\visual studio"
+     ],
+     [
+      2.0,
+      " and DARPAs SyNAPSE program, emulating[[ Ne]]urons..\u23ce\u23ceSo in the mem"
+     ]
+    ],
+    "dir15-": [
+     [
+      2.7,
+      " it to render in my template and I can't find the[[ problem]], so I was hoping you"
+     ],
+     [
+      2.7,
+      " to render in my template and I can't find the problem[[,]] so I was hoping you guys"
+     ],
+     [
+      2.6,
+      "-complex central to both disorders. During the last funding period[[ we]] identified a novel gene, G"
+     ],
+     [
+      2.6,
+      " PC-complex central to both disorders. During the last funding[[ period]] we identified a novel gene,"
+     ],
+     [
+      2.6,
+      "\u23ce\u23ceI've been trying to figure out how to generate the[[ same]] Unix epoch time that I see"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.38973885774612427,
+    0.5052446722984314,
+    0.4180057942867279
+   ]
+  },
+  "L12H14": {
+   "share_top1": 0.046506352722644806,
+   "share_top3": 0.11473190784454346,
+   "share_top8": 0.27778759598731995,
+   "sign": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "consistency": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "consistency_within_letter": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": 0.03425987437367439,
+     "B": 0.03958841413259506
+    },
+    {
+     "A": 0.030129248276352882,
+     "B": 0.03231555595993996
+    },
+    {
+     "A": 0.03117954730987549,
+     "B": 0.029959430918097496
+    }
+   ],
+   "rank": [
+    37,
+    26,
+    9
+   ],
+   "singular": [
+    0.3564091920852661,
+    0.398764967918396,
+    0.4953118562698364
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      "\u0e2b\u0e21",
+      "ollen",
+      " Baz",
+      "ayacak",
+      "':''",
+      "lest",
+      "swick",
+      "arten"
+     ],
+     "out_lowered": [
+      "ystack",
+      ".dc",
+      "istrovstv\u00ed",
+      "ding",
+      "orer",
+      "\u0436\u0443",
+      "resa",
+      "iage"
+     ],
+     "in_plus": [
+      " tandem",
+      " Crab",
+      "rish",
+      " tart",
+      " unw",
+      " vg",
+      " neuronal",
+      " Laur"
+     ],
+     "in_minus": [
+      " unjust",
+      " Fibonacci",
+      " Zimmerman",
+      "_CAP",
+      ".BadRequest",
+      " FLAGS",
+      " Daniels",
+      "/["
+     ]
+    },
+    {
+     "out_raised": [
+      "hle",
+      " Fel",
+      "ResourceId",
+      "207",
+      " Future",
+      "plitude",
+      "amus",
+      "salt"
+     ],
+     "out_lowered": [
+      "/Dk",
+      "fram",
+      "ouse",
+      "antee",
+      "utta",
+      "-urlencoded",
+      " Snape",
+      "\u03ba\u03ac"
+     ],
+     "in_plus": [
+      " queer",
+      " mtx",
+      " SDS",
+      " daughters",
+      "unordered",
+      " uncompressed",
+      " backgroundColor",
+      " fertile"
+     ],
+     "in_minus": [
+      " cinnamon",
+      "/en",
+      " arthritis",
+      " specials",
+      " measurable",
+      "Slider",
+      "synthesize",
+      "/schema"
+     ]
+    },
+    {
+     "out_raised": [
+      "illard",
+      "fsp",
+      " seiz",
+      "oter",
+      "\ufffd",
+      "\u03b5\u03b9\u03b1",
+      "interopRequire",
+      "sleep"
+     ],
+     "out_lowered": [
+      "jam",
+      "abal",
+      "acco",
+      "vig",
+      "\u093e\u092e\u0928",
+      "edores",
+      "PECT",
+      ".openg"
+     ],
+     "in_plus": [
+      " Wizards",
+      " \u0447\u0438\u0442",
+      " \ubc29\uc1a1",
+      " \u0435\u043c\u0443",
+      "fax",
+      " Influence",
+      "gresql",
+      "_chart"
+     ],
+     "in_minus": [
+      " disgust",
+      " symb",
+      "\u8bf4\u7684",
+      " attraction",
+      " fetish",
+      " pioneered",
+      " crispy",
+      " milit"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": 0.001608915627002716,
+     "tok": {
+      "A": [
+       "ossa",
+       "lage",
+       "ulpt",
+       "alore",
+       "adius",
+       "OOSE"
+      ],
+      "B": [
+       "antas",
+       "ices",
+       "...)",
+       " roots",
+       "kish",
+       "*)\""
+      ]
+     }
+    },
+    {
+     "effect": 0.0004797961446456611,
+     "tok": {
+      "A": [
+       "dera",
+       "ampp",
+       "IPP",
+       "usta",
+       "810",
+       " which"
+      ],
+      "B": [
+       ",",
+       " then",
+       " jumping",
+       " though",
+       " might",
+       "then"
+      ]
+     }
+    },
+    {
+     "effect": 0.003355013905093074,
+     "tok": {
+      "A": [
+       "\u043d\u0438\u043d\u0430",
+       " semiclass",
+       ":Event",
+       "ulumi",
+       "-Cs",
+       "-Sah"
+      ],
+      "B": [
+       " M",
+       " at",
+       " Op",
+       " bit",
+       " bin",
+       " P"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir37+": [
+     [
+      2.2,
+      " fb and Gmail login page. I don't want to save[[ any]] credentials.  \u23ceI had created"
+     ],
+     [
+      2.2,
+      " for estimating LR moment functions that do not require an explicit formula[[ for]] the adjustment term.\u23ce\u23ce    LR"
+     ],
+     [
+      2.0,
+      " fun. The more experienced scribe is encouraged to give help[[ and]] assistance where needed.\u23ce\u23ceI recommend"
+     ],
+     [
+      2.0,
+      " numerical methods for estimating LR moment functions that do not require an[[ explicit]] formula for the adjustment term.\u23ce\u23ce"
+     ],
+     [
+      1.9,
+      " or a police car, we are worried that something happened,[[ and]] unfortunately now something really bad happened"
+     ],
+     [
+      1.9,
+      " it is nature that kills them, others say it's haunted[[,]] some claim the beauty was too"
+     ]
+    ],
+    "dir37-": [
+     [
+      2.3,
+      "1/ it will take you to docker hub: https://[[index]].docker.io/v1/\u23ceBut"
+     ],
+     [
+      2.2,
+      " tablet screen; the iPad and some other tablets can also do[[ so]]. (Go to Article)\u23ce\u23ce"
+     ],
+     [
+      2.1,
+      " 0.01) of the IAAD than did the[[ SAL]]-SHAM rats. Thereafter"
+     ],
+     [
+      2.1,
+      "-Kd peptide. Sequence analysis of the reduced 51-K[[d]] peptide showed that this fragment began"
+     ],
+     [
+      2.1,
+      "asians as the reference group. The uterus was anteverted[[ on]] the vagina in 46 ("
+     ],
+     [
+      2.1,
+      " pure stress incontinence and a normal urinary diary. In[[contin]]ence was confirmed objectively in "
+     ]
+    ],
+    "dir26+": [
+     [
+      2.4,
+      "}\u23cecatch(Exception ex)\u23ce{\u23ce   string s = ex.ToString[[();\u23ce]]   lblMessage1.Text ="
+     ],
+     [
+      2.3,
+      "osch.detekt.api.MultiRule::class.simpleName?:[[ \"\"\u23ce\u23ce]]class MultiRuleCollector : Collector"
+     ],
+     [
+      2.3,
+      " thrown out, or else the second agency to submit is rejected[[.\u23ce\u23ce]]Best answer:\u23ce\u23ceAnswer by Bill"
+     ],
+     [
+      2.2,
+      " configured.\u23cePreferably not in a listener when persisting[[,]] as the status may be requested"
+     ],
+     [
+      2.2,
+      " that the UK will be pulling out of the Euratom Treaty[[,]] NNWE envis"
+     ]
+    ],
+    "dir26-": [
+     [
+      2.0,
+      " site of infection stimulate and coordinate innate and adaptive immune responses against[[ invading]] pathogens ([@bib0135"
+     ],
+     [
+      2.0,
+      " Quanetta M. Buchannon, deceased\u23cev.\u23ce[[Re]]becca GERLACH, M"
+     ],
+     [
+      2.0,
+      " true;\u23ce    var request = new Ajax.Request(\u23ce        this[[.save]]Url,\u23ce        {\u23ce"
+     ],
+     [
+      2.0,
+      " higher.\u23ce\u23ceSo, what does this all mean for the summer[[ box]] office? Analysts, at"
+     ],
+     [
+      2.0,
+      " is separating for $\\mathcal{R}$ since any nonzero[[ $]]T \\in \\mathcal"
+     ]
+    ],
+    "dir9+": [
+     [
+      2.7,
+      " mapping objects to the relational world > ORM). Instead, j[[OO]]Q uses a reverse engineering paradigm"
+     ],
+     [
+      2.5,
+      " in all groups. IGF-I, IGF-II,[[ b]]FGF-2, and"
+     ],
+     [
+      2.5,
+      ".generator.collection.exception.InvalidDocumentationException\u23ceimport io.gitlab.art[[urb]]osch.detekt.rules.is"
+     ],
+     [
+      2.4,
+      " functional. The peri-implant ostectomy was carried out[[ with]] a piezoelectric surgery"
+     ],
+     [
+      2.4,
+      " home and the Barker group at the church.\u23ce\u23ceAWANA Grand[[ Prix]] Garage...Kids, if you"
+     ],
+     [
+      2.4,
+      " are updates for the OS and OS components (e.g.[[ iTunes]]). These used to be delivered"
+     ]
+    ],
+    "dir9-": [
+     [
+      2.9,
+      " click the place order then it call the Review.prototype.save()[[ function]] in skin/frontend/base/default/js"
+     ],
+     [
+      2.8,
+      " a competition problem, is of little value if a suitable remedy[[ cannot]] be found. A break-up"
+     ],
+     [
+      2.7,
+      " then will require programmatic access). But there are probably better[[ places]] to discuss it :]\u23ce\u23ceYour"
+     ],
+     [
+      2.5,
+      "umps, the V-type H+-ATPase and the[[ H]]+-PPase were enhanced under"
+     ],
+     [
+      2.5,
+      " has 40,456 donations, which leaves her needing just[[ a]] little less than 25,"
+     ],
+     [
+      2.5,
+      " it is useless here...\u23ce\u23ceA:\u23ce\u23ceIt's a z-index[[ problem]]"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.3870285451412201,
+    0.43507272005081177,
+    0.44685226678848267
+   ]
+  },
+  "L13H4": {
+   "share_top1": 0.04312622547149658,
+   "share_top3": 0.10684068500995636,
+   "share_top8": 0.22544169425964355,
+   "sign": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "consistency": [
+    1.0,
+    0.6000000238418579,
+    0.875
+   ],
+   "consistency_within_letter": [
+    1.0,
+    0.75,
+    0.875
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.03367496654391289,
+     "B": -0.03091065213084221
+    },
+    {
+     "A": 0.01700061559677124,
+     "B": -0.024355078116059303
+    },
+    {
+     "A": -0.03477165848016739,
+     "B": -0.012639490887522697
+    }
+   ],
+   "rank": [
+    15,
+    1,
+    14
+   ],
+   "singular": [
+    0.7501956820487976,
+    0.9479196071624756,
+    0.7581421732902527
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      "\u0323",
+      "orrent",
+      "\u03bb\u03b7",
+      "ChildIndex",
+      "\u0432\u043e\u0440",
+      "lift",
+      "\u30ca\u30eb",
+      "imson"
+     ],
+     "out_lowered": [
+      " cle",
+      "ighton",
+      "igr",
+      "aren",
+      "ufe",
+      "oose",
+      " lit",
+      ".Safe"
+     ],
+     "in_plus": [
+      "_true",
+      "-Level",
+      " Reign",
+      " secretive",
+      " reel",
+      " intrigue",
+      " submarine",
+      " scandals"
+     ],
+     "in_minus": [
+      " immortal",
+      " egal",
+      " timedelta",
+      "\u4fee",
+      "vable",
+      " handwriting",
+      "\u1ea5m",
+      "INDEX"
+     ]
+    },
+    {
+     "out_raised": [
+      "\ufffd",
+      "uye",
+      "GCC",
+      "aler",
+      "owe",
+      "/fs",
+      "anos",
+      "inf"
+     ],
+     "out_lowered": [
+      "nar",
+      "bast",
+      "\u00e1nchez",
+      "oglob",
+      " Dillon",
+      "\u00e3i",
+      "assin",
+      "kle"
+     ],
+     "in_plus": [
+      " \ufffd",
+      "\u7537\u4eba",
+      " wraps",
+      "Tx",
+      "Gov",
+      " Harold",
+      " Lager",
+      " \u0111\u1ed1i"
+     ],
+     "in_minus": [
+      " bubb",
+      " Berlin",
+      "borne",
+      " PyQt",
+      " scrolling",
+      "/format",
+      "/tree",
+      ".this"
+     ]
+    },
+    {
+     "out_raised": [
+      " rall",
+      "iman",
+      "erten",
+      "ewe",
+      "ynes",
+      "enberg",
+      " sophistic",
+      "ABA"
+     ],
+     "out_lowered": [
+      "iona",
+      "ainty",
+      "hower",
+      " Hack",
+      "akis",
+      " Trident",
+      "Hack",
+      " \u041d\u0430\u0432"
+     ],
+     "in_plus": [
+      " Flour",
+      " Decoration",
+      "paramref",
+      " menus",
+      " specialize",
+      " PowerPoint",
+      " clic",
+      " Mein"
+     ],
+     "in_minus": [
+      "]={",
+      " Rodriguez",
+      "getItem",
+      "olithic",
+      "\u8ba8",
+      " trov",
+      "_EQUAL",
+      " milit"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -0.00022079571499489248,
+     "tok": {
+      "A": [
+       "adium",
+       " CDDL",
+       "qd",
+       "\u03c4\u03b6",
+       "_fid",
+       "\ufffd"
+      ],
+      "B": [
+       ",",
+       "ills",
+       "ash",
+       "igs",
+       "103",
+       "ntl"
+      ]
+     }
+    },
+    {
+     "effect": 0.0014717384474352002,
+     "tok": {
+      "A": [
+       "omba",
+       "agne",
+       "\u03c5\u03b3",
+       "ailand",
+       " \u062f\u0631\u0633",
+       "\u03b4\u03c1\u03bf"
+      ],
+      "B": [
+       ",",
+       ",\n",
+       ".\n",
+       " will",
+       " might",
+       " denominator"
+      ]
+     }
+    },
+    {
+     "effect": 0.0011877210345119238,
+     "tok": {
+      "A": [
+       "Nuitka",
+       "\u03b8\u03c5\u03bd",
+       "onas",
+       " Nha",
+       "(ConfigurationManager",
+       " Ulus"
+      ],
+      "B": [
+       " however",
+       ":animated",
+       ".atom",
+       " fancy",
+       "ic\u00ed",
+       "_android"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir15+": [
+     [
+      2.2,
+      "by governments or military large-scale.\u23ce\u23ceEssentially every closed source[[ crypto]] application isn't trustworthy. Same"
+     ],
+     [
+      2.0,
+      "    console.log(counter--);\u23ce}\u23ce\u23ceresultado:\u23ce10\u23ce9[[\u23ce]]8\u23ce7\u23ce6\u23ce"
+     ],
+     [
+      2.0,
+      "'\u23ce\u23ceThe code I'm trying to run is here. [[ I]]'ve tried changing from"
+     ],
+     [
+      1.9,
+      ".\u23ceThis is further exacerbated by the fact that you are using[[ mult]]ithreading. Most database drivers"
+     ],
+     [
+      1.9,
+      " afterwards, but the replication doesn't work as there is around[[ ]]1000 queries that will produce"
+     ],
+     [
+      1.9,
+      "users\\damian\\documents\\visual studio 2013[[\\]]projects\\test345\\test"
+     ]
+    ],
+    "dir15-": [
+     [
+      2.0,
+      " code library in that i found that they are\u23ce  scanning[[ entire]] source value until cursor became zero"
+     ],
+     [
+      2.0,
+      " the casing cover cleaned after a day's use of the pump[[.]] Reassembly of such pumps after"
+     ],
+     [
+      1.9,
+      " everyone into focus.  If I brought the people closer to[[ me]] in focus, then the background"
+     ],
+     [
+      1.9,
+      " debt, 21 per cent say their level of debt has[[ increased]] in the last 12 months"
+     ],
+     [
+      1.8,
+      " feet, I\u2019d holler out again, \u201cWaaaa[[ait]]!! Ice-cream man!!"
+     ],
+     [
+      1.8,
+      " conscious awareness of prior occurrence.\u23ceThe ability of humans to distinguish[[ consciously]] between new and previously encountered objects"
+     ]
+    ],
+    "dir1+": [
+     [
+      3.1,
+      " did not go over to the family.\u23ce\u23ceSupporters of the[[ victim]], who had demonstrated outside the"
+     ],
+     [
+      3.0,
+      " in a very difficult case that I wasn't sure would go[[ the]] right way"
+     ],
+     [
+      2.5,
+      "ar pruebas\u2014 que son miembros de organizaciones de[[ def]]ensa del medio"
+     ],
+     [
+      2.4,
+      " using his sharp paws.\u23ce\u23ceThe day signifies the triumph of[[ good]] over evil and the eagerness"
+     ],
+     [
+      2.3,
+      " Bloomberg, who spent much of the evening having his entrails[[ ripped]] out by his 2020"
+     ],
+     [
+      2.3,
+      " Covington, and three convicts await execution. This is[[ one]] tough place.\u23ce\u23ce\u201cWe make individual"
+     ]
+    ],
+    "dir1-": [
+     [
+      2.3,
+      " could possibly be the tight spot that Albus had helped D[[ung]] with in the first place that"
+     ],
+     [
+      2.3,
+      " dark world of underground combat with promises of money, glamour and[[ power]]. It has also been getting"
+     ],
+     [
+      2.2,
+      " disaccharide, with sweetness and bulk similar to suc[[rose]]. Several characteristics make isom"
+     ],
+     [
+      2.2,
+      ":\u23cerequest www.test2.test.eu is redirect to https://[[www]].test1.com content\u23ceHow"
+     ]
+    ],
+    "dir14+": [
+     [
+      2.0,
+      " eve of nationwide release of \u201cMan Of Tai Chi,\u201d the[[ feature]] directing debut of Keanu"
+     ],
+     [
+      2.0,
+      " travelling together.\u23ce\u23ceExpressions Families affords you an amazing choice of[[ sophisticated]] resorts ideally suited to families in"
+     ],
+     [
+      1.8,
+      " quantities, or a social login function that enables users to create[[ an]] account through their Facebook credentials.\u23ce\u23ce"
+     ],
+     [
+      1.7,
+      "ishing\u23ce\u23ceSee also\u23ce\u23ceReferences\u23ce\u23ceExternal links\u23ceStone surfaces[[,]] photos of various surface treatments\u23ce"
+     ],
+     [
+      1.7,
+      ", a treasured perch of several in the house, leaned[[ back]] against the wall, and n"
+     ]
+    ],
+    "dir14-": [
+     [
+      2.3,
+      "1. There is a\u23ceReplicate_Do_DB: database[[1]]\u23ce\u23ceset in CHANGE MASTER TO"
+     ],
+     [
+      1.9,
+      " created result is almost the same as a regular SQL result set[[,]] except\u23ce * that column names"
+     ],
+     [
+      1.8,
+      ", and is supposedly always available for anyone who might want to[[ contact]] him or her.\u23ceThe core"
+     ],
+     [
+      1.7,
+      " do think the new line of Fires put a lot more pricing[[ pressure]] on Apple than last year."
+     ],
+     [
+      1.7,
+      "(90) /geometric mean were as follows: it[[ra]]conazole, 0."
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.30555054545402527,
+    0.4418272376060486,
+    0.30810457468032837
+   ]
+  },
+  "L15H4": {
+   "share_top1": 0.04918030649423599,
+   "share_top3": 0.12416093051433563,
+   "share_top8": 0.2505074739456177,
+   "sign": [
+    1.0,
+    -1.0,
+    -1.0
+   ],
+   "consistency": [
+    0.550000011920929,
+    0.8999999761581421,
+    0.824999988079071
+   ],
+   "consistency_within_letter": [
+    0.949999988079071,
+    0.8999999761581421,
+    0.824999988079071
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.11953873932361603,
+     "B": 0.19751890003681183
+    },
+    {
+     "A": -0.1414014995098114,
+     "B": -0.11113601922988892
+    },
+    {
+     "A": -0.02242562174797058,
+     "B": -0.20068573951721191
+    }
+   ],
+   "rank": [
+    0,
+    3,
+    4
+   ],
+   "singular": [
+    0.6468505263328552,
+    0.601049542427063,
+    0.5863279104232788
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      ".",
+      "M",
+      "731",
+      "H",
+      ":",
+      "PLIC",
+      "yna",
+      " Hunger"
+     ],
+     "out_lowered": [
+      "SWG",
+      "ownik",
+      " Remaining",
+      "ourcem",
+      "remaining",
+      "<::",
+      "nnen",
+      "\u06a9\u0631\u06cc"
+     ],
+     "in_plus": [
+      " camb",
+      ".Comm",
+      " enr",
+      " overcrow",
+      ".geometry",
+      "Dashboard",
+      " NIH",
+      "\u5173\u7cfb"
+     ],
+     "in_minus": [
+      "\u00e1nchez",
+      " noon",
+      " arises",
+      "\u62a5\u540d",
+      ".block",
+      " Sanchez",
+      " pasture",
+      " goose"
+     ]
+    },
+    {
+     "out_raised": [
+      "uster",
+      "\u0440\u0430\u043f",
+      "=count",
+      "holm",
+      "ilon",
+      "est",
+      "esty",
+      "rique"
+     ],
+     "out_lowered": [
+      " prov",
+      "\uc81c",
+      "gos",
+      " ph",
+      "tier",
+      "\u094d\u0935\u0935",
+      "ystems",
+      " PartialView"
+     ],
+     "in_plus": [
+      " depended",
+      "tiny",
+      " swore",
+      " tailored",
+      " \u0441\u0438\u043b\u0443",
+      " Sergio",
+      " DDS",
+      " haf"
+     ],
+     "in_minus": [
+      " Walmart",
+      " oats",
+      "Modifier",
+      "583",
+      "alles",
+      "\u0101n",
+      " windshield",
+      " robes"
+     ]
+    },
+    {
+     "out_raised": [
+      " earlier",
+      " Earlier",
+      "Earlier",
+      "ear",
+      " preceding",
+      " previously",
+      " previous",
+      " primary"
+     ],
+     "out_lowered": [
+      "odia",
+      "adge",
+      "assy",
+      " autom\u00e1t",
+      "\u30f3\u30c6\u30a3",
+      "shint",
+      "ropy",
+      "erton"
+     ],
+     "in_plus": [
+      " Islanders",
+      " Juliet",
+      " swell",
+      "-thirds",
+      " \u0647\u0645\u0631\u0627\u0647",
+      " employs",
+      " villagers",
+      "Arn"
+     ],
+     "in_minus": [
+      " plight",
+      "iosk",
+      " archaeological",
+      "imilar",
+      " gluc",
+      " compensated",
+      " rud",
+      " NSDictionary"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -0.003665779484435916,
+     "tok": {
+      "A": [
+       ".nih",
+       "APON",
+       " neither",
+       " Anat",
+       " addCriterion",
+       " C"
+      ],
+      "B": [
+       " sums",
+       "InBackground",
+       "-sum",
+       " summed",
+       "sum",
+       "_TOPIC"
+      ]
+     }
+    },
+    {
+     "effect": 0.00039946995093487203,
+     "tok": {
+      "A": [
+       " C",
+       "ncia",
+       " D",
+       "itag",
+       " none",
+       "elp"
+      ],
+      "B": [
+       " does",
+       ",",
+       " can",
+       " could",
+       " however",
+       " do"
+      ]
+     }
+    },
+    {
+     "effect": -0.009795163758099079,
+     "tok": {
+      "A": [
+       "ectl",
+       "osl",
+       "azzi",
+       "aidu",
+       "ailand",
+       "chts"
+      ],
+      "B": [
+       " sums",
+       " summary",
+       " sum",
+       " summaries",
+       " Sum",
+       " summarize"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir0+": [
+     [
+      2.5,
+      "\",&x,&y,&z)\u23ce\u23ce#define fi first\u23ce#define[[ se]] second\u23ce#define pb(x)"
+     ],
+     [
+      2.0,
+      "x,&y,&z)\u23ce\u23ce#define fi first\u23ce#define se[[ second]]\u23ce#define pb(x) push"
+     ],
+     [
+      1.9,
+      "IST dataset. For example, scikit-learn, a[[ python]] package for Machine Learning uses it"
+     ],
+     [
+      1.9,
+      ", Putu (33), was attacked by her husband,[[ identified]] as KAP (36)"
+     ],
+     [
+      1.8,
+      " more members and responsibilities I am just missing them..) or[[ perhaps]] a code smell that the class"
+     ],
+     [
+      1.8,
+      ",000 to kick-start the careers of thirty young women and[[ men]] would not be newsworthy"
+     ]
+    ],
+    "dir0-": [
+     [
+      2.8,
+      "otic equivalence between the experiments generated by the discrete (high frequency[[)]] or continuous observation of a path"
+     ],
+     [
+      2.7,
+      " piece in Mexican slang (featuring the sound \"ch\"),[[ and]] Ojal\u00e1 Que Ll"
+     ],
+     [
+      2.6,
+      " out on the market have what is called electronic hook-switching[[.]] This is basically a button,"
+     ],
+     [
+      2.6,
+      "-fired power plants, which are slow to turn on and off[[,]] that it has to turn its"
+     ],
+     [
+      2.5,
+      " outer cover in the cross-direction extends the forming tissue in the[[ cross]]-direction. The force used to"
+     ],
+     [
+      2.5,
+      " Bernie Sanders (I-VT) regained his previously held second[[ place]] position, according to an Economist"
+     ]
+    ],
+    "dir3+": [
+     [
+      1.8,
+      " The Association of Chief Police Officers of England, Wales and Northern[[ Ireland]], was a not-for-profit"
+     ],
+     [
+      1.7,
+      "0\" encoding=\"utf-8\"?>\u23ce<LinearLayout xmlns:[[android]]=\"http://schemas.android.com"
+     ],
+     [
+      1.7,
+      " G4, (or IgE) was incubated with[[ dim]]ethyl suberimidate to"
+     ],
+     [
+      1.7,
+      " demo margin in three months. GMA has ranked No.[[ ]]1 in overall audience for "
+     ]
+    ],
+    "dir3-": [
+     [
+      3.4,
+      " 68-Kd peptide. Sequence analysis of the reduced [[51]]-Kd peptide showed that this"
+     ],
+     [
+      3.1,
+      "51 Kd. Time course digestions demonstrated that the [[51]]-Kd fragment was generated by"
+     ],
+     [
+      2.8,
+      " Why is that happened? Union or union all should just append[[ the]] dataset from first query with the"
+     ],
+     [
+      2.6,
+      " or union all should just append the dataset from first query with[[ the]] second, right? It should"
+     ],
+     [
+      2.5,
+      " p, n, -1/5?\u23ce-1/[[5]]\u23ceLet n = 0"
+     ],
+     [
+      2.5,
+      " the average and maximum chain lengths, and the reduction in the[[ maximum]] chain length was identified as an"
+     ]
+    ],
+    "dir4+": [
+     [
+      2.4,
+      ">\r\u23ce        </field>\r\u23ce        <field minOccurs=\"0\"[[ max]]Occurs=\"0\">\r\u23ce            <"
+     ],
+     [
+      2.3,
+      " prostate would feel like.\"\u23ce\u23ceBut the physical examination is actually the[[ last]] part of the training process."
+     ],
+     [
+      2.3,
+      " any case. Double submissions get thrown out, or else the[[ second]] agency to submit is rejected.\u23ce\u23ce"
+     ],
+     [
+      2.1,
+      "My codes are working fine on mobile view but on desktop right[[ side]] Links are getting out of nav"
+     ],
+     [
+      2.1,
+      " As for sexual violence, there are scenes (In parts [[3]] and 4) which are"
+     ],
+     [
+      2.1,
+      " with Brand in center, search bar on left and links on[[ right]]. and how to move ham"
+     ]
+    ],
+    "dir4-": [
+     [
+      2.7,
+      "3, 4, and 6), and inactive ([[1]], 7, and "
+     ],
+     [
+      2.7,
+      " := 0 * [1..6];\u23ce  l[[[[1]]..3]] := 1"
+     ],
+     [
+      2.6,
+      " NO; layer = <_UILabelLayer>>\u23ce   | <[[UILabel]]; frame = (552."
+     ],
+     [
+      2.6,
+      "<|begin_of_text|>The Cleveland State University wrestling team won each of the[[ first]] three bouts Saturday afternoon, but"
+     ],
+     [
+      2.6,
+      "=\"50dp\"\u23ce        android:layout_height=\"50dp[[\"\u23ce]]        android:layout_weight=\""
+     ],
+     [
+      2.4,
+      " poll, which showed the Massachusetts senator in a statistical tie for[[ first]] place with Biden:\u23ce\u23ceNational Democratic"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.3773253560066223,
+    0.3070903718471527,
+    0.29157882928848267
+   ]
+  },
+  "L15H24": {
+   "share_top1": 0.10576669126749039,
+   "share_top3": 0.267037570476532,
+   "share_top8": 0.4577374756336212,
+   "sign": [
+    -1.0,
+    -1.0,
+    1.0
+   ],
+   "consistency": [
+    0.5249999761581421,
+    0.6000000238418579,
+    0.625
+   ],
+   "consistency_within_letter": [
+    0.5249999761581421,
+    0.6000000238418579,
+    0.5249999761581421
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.05327768251299858,
+     "B": -0.03590276092290878
+    },
+    {
+     "A": -0.03636926785111427,
+     "B": -0.05736497789621353
+    },
+    {
+     "A": -0.0067700473591685295,
+     "B": 0.01366772036999464
+    }
+   ],
+   "rank": [
+    1,
+    2,
+    0
+   ],
+   "singular": [
+    1.076419711112976,
+    1.0566840171813965,
+    1.1558283567428589
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      " warm",
+      "egot",
+      ".onResume",
+      " big",
+      " large",
+      " warmer",
+      "\u6696",
+      "rupa"
+     ],
+     "out_lowered": [
+      " skinny",
+      "usterity",
+      "\u52d2",
+      " dimin",
+      " austerity",
+      " negativity",
+      " Restr",
+      "owl"
+     ],
+     "in_plus": [
+      "/Layout",
+      " $(",
+      " rehe",
+      " Cougar",
+      " Tr\u01b0\u1eddng",
+      " recuper",
+      "itizer",
+      " spill"
+     ],
+     "in_minus": [
+      " conformity",
+      " cyan",
+      "contain",
+      " Decl",
+      "observation",
+      " tert",
+      " offspring",
+      ".intellij"
+     ]
+    },
+    {
+     "out_raised": [
+      " fre",
+      " free",
+      "removeAttr",
+      " freedom",
+      "fre",
+      "\u81ea\u7531",
+      " freedoms",
+      " open"
+     ],
+     "out_lowered": [
+      " slow",
+      " slowing",
+      "slow",
+      " slows",
+      " Slow",
+      " slowed",
+      "Slow",
+      " thick"
+     ],
+     "in_plus": [
+      "trfs",
+      " movable",
+      ">/",
+      " PlayerPrefs",
+      " Tulsa",
+      "303",
+      " dort",
+      " sprawling"
+     ],
+     "in_minus": [
+      " nails",
+      " Cena",
+      " medicinal",
+      " clos",
+      " Featuring",
+      " greed",
+      " rigid",
+      " PLA"
+     ]
+    },
+    {
+     "out_raised": [
+      " conservative",
+      " conservatives",
+      " conservatism",
+      " conserv",
+      " Conservative",
+      " Conservatives",
+      " Conserv",
+      " privat"
+     ],
+     "out_lowered": [
+      " leftist",
+      "pac",
+      " socialist",
+      " socialism",
+      " Democratic",
+      " progressive",
+      " Socialist",
+      "Fluid"
+     ],
+     "in_plus": [
+      " motorcycles",
+      " clipped",
+      " Scalia",
+      " \u043f\u0440\u0438\u0445\u043e\u0434",
+      " Conservatives",
+      "occo",
+      "achsen",
+      " singles"
+     ],
+     "in_minus": [
+      " innocent",
+      " Companion",
+      " Bonnie",
+      "\ufffd",
+      " altru",
+      ".Logf",
+      " realtime",
+      " Nurses"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -0.0023801825009286404,
+     "tok": {
+      "A": [
+       " tr\u00f9ng",
+       "ntag",
+       "ada\u015f",
+       "IPP",
+       ".splitext",
+       ")null"
+      ],
+      "B": [
+       "xbd",
+       " meis",
+       "ibble",
+       "\u00e3i",
+       "ilmesi",
+       " Bucks"
+      ]
+     }
+    },
+    {
+     "effect": 0.005116388201713562,
+     "tok": {
+      "A": [
+       "ystore",
+       "yonel",
+       "ippy",
+       "osl",
+       "ovny",
+       "ayd"
+      ],
+      "B": [
+       ",",
+       " at",
+       " or",
+       " is",
+       " on",
+       " the"
+      ]
+     }
+    },
+    {
+     "effect": 0.0012756774667650461,
+     "tok": {
+      "A": [
+       "\u011br",
+       "OfYear",
+       "itra",
+       ".TEST",
+       "\u00e9mon",
+       "irsch"
+      ],
+      "B": [
+       "\u043b\u0430\u0433\u043e\u0434",
+       " accidents",
+       " adultes",
+       " \ub808\ubca8",
+       "\u043d\u043e\u0433",
+       " m\u1ea5y"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir1+": [
+     [
+      3.0,
+      " next 21 h, the intake of the SAL-DM[[NL]] group returned to control levels."
+     ],
+     [
+      2.8,
+      " eyes of the world, and, perhaps more important, in[[ the]] eyes of his own people."
+     ],
+     [
+      2.6,
+      " enables him to prop up the Russian leader in the eyes of[[ the]] world, and, perhaps more"
+     ],
+     [
+      2.4,
+      ". I can remove the transparency setting in bootstrap.min.css but[[ that]] will not solve my bigger problem"
+     ],
+     [
+      2.4,
+      " softer tone toward Russia enables him to prop up the Russian leader[[ in]] the eyes of the world,"
+     ],
+     [
+      2.4,
+      " resolving the thorny problems of Iran and Syria.\u23ce\u23ceBut in[[ the]] end, what is this really"
+     ]
+    ],
+    "dir1-": [
+     [
+      3.0,
+      " continuous casting method in which still liquid metal is introduced between two[[ cooled]] work rolls and in which a"
+     ],
+     [
+      2.8,
+      "NL groups were eating less than SHAM rats (P <[[ ]]0"
+     ],
+     [
+      2.6,
+      " DMNL groups were eating less than SHAM rats (P[[ <]] 0"
+     ],
+     [
+      2.5,
+      " have been engulfed by the cell, but before they are[[ killed]], Salmonella injects a"
+     ],
+     [
+      2.5,
+      " while next to a warm oven with a window open to the[[ cool]] behind me.\u23ce\u23ceIt was a"
+     ],
+     [
+      2.3,
+      " been used in folk medicine for centuries for their hypogly[[c]]emic, anthelmintic"
+     ]
+    ],
+    "dir2+": [
+     [
+      3.0,
+      " the Blues is legend Brad Fittler, whose 90[[ bust]]s came from a NSW-record"
+     ],
+     [
+      3.0,
+      ": 3px!global\u23ce$progress-background: #[[fff]]!global</pre></div"
+     ],
+     [
+      2.9,
+      " of a sheet of paper. The magnificent landscape of small lakes[[ is]] completed with waterfalls."
+     ],
+     [
+      2.8,
+      "1960's until the close of that decade, automobiles became[[ lighter]], more compact, and more"
+     ],
+     [
+      2.8,
+      " a sheet of paper. The magnificent landscape of small lakes is[[ completed]] with waterfalls."
+     ],
+     [
+      2.7,
+      " day.\u23ce\u23ceThis 1971 Plymouth Hemi 'Cuda[[ Convert]]ible with black paint and orange"
+     ]
+    ],
+    "dir2-": [
+     [
+      3.0,
+      "px;\u23ce\t\t\t\toverflow: hidden;\u23ce\t\t\t\tbackground: #[[000]];\u23ce\t\t\t}\u23ce\u23ce\t\t\t"
+     ],
+     [
+      2.9,
+      "0,0.1), rgba(0,0,[[0]],0.1)),\turl"
+     ],
+     [
+      2.8,
+      " @ORM\\JoinColumn(onDelete=\"NO ACTION\", nullable=false[[)\u23ce]]     */\u23ce    protected $status"
+     ],
+     [
+      2.7,
+      " our opinion. Cuts are tailored and sophisticated, fabrics are[[ rich]] and textured, and layering"
+     ],
+     [
+      2.6,
+      " text-decoration: none;\u23ce}\u23ce\u23cea {\u23ce    color: #[[000]]000;\u23ce    margin: "
+     ],
+     [
+      2.6,
+      "linear-gradient(0deg, rgba(0,0,[[0]],0.1), rgba"
+     ]
+    ],
+    "dir0+": [
+     [
+      2.9,
+      "<|begin_of_text|>\u0391\u03c0\u2019 \u03c4\u03b1 \u03be[[\u03b7]]\u03bc\u03b5\u03c1\u03ce\u03bc\u03b1\u03c4\u03b1 \u03c4\u03b7\u03c2 \u0394\u03b5\u03c5"
+     ],
+     [
+      2.9,
+      "3\", 197\u00a0lb., Jones batted and threw[[ right]]-handed. He was born in"
+     ],
+     [
+      2.6,
+      " a result.\u23ce\u23ceA similar story is playing out in China.[[ According]] to a BBC report, the"
+     ],
+     [
+      2.6,
+      " to cut back its ambitions for wind power in the north of[[ the]] country because the grid can\u2019t"
+     ],
+     [
+      2.6,
+      " Republicans don\u2019t appear to be involved in the process, relevant[[ GOP]] chairs in both chambers have expressed"
+     ],
+     [
+      2.6,
+      "Quotes spokesperson, she has been featured on USA Today, FOX[[ News]], CBS News, NBC News"
+     ]
+    ],
+    "dir0-": [
+     [
+      2.5,
+      " accordingly.\u23ce\u23ceWhatever, Skippy. We know better and social[[ists]]/communists have you"
+     ],
+     [
+      2.5,
+      ", the news media\u2019s reflexively and reliably soft coverage of[[ left]]-wing lawmakers has made the chief"
+     ],
+     [
+      2.4,
+      " the news media\u2019s reflexively and reliably soft coverage of left[[-wing]] lawmakers has made the chief benef"
+     ],
+     [
+      2.4,
+      "2003 to a four-year term \u23ceand was the lone[[ Democrat]] on the Board of Commissioners in"
+     ],
+     [
+      2.3,
+      " water tank.\u23ceVarious types of humidifiers are used to provide[[ moisture]] to indoor air. Included among"
+     ],
+     [
+      2.3,
+      " donations that she needs in order to qualify to participate in the[[ Democratic]] debates. As of March "
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.3390961289405823,
+    0.37282636761665344,
+    0.26098793745040894
+   ]
+  },
+  "L16H4": {
+   "share_top1": 0.037877317517995834,
+   "share_top3": 0.0918763130903244,
+   "share_top8": 0.1974301040172577,
+   "sign": [
+    -1.0,
+    1.0,
+    -1.0
+   ],
+   "consistency": [
+    0.8500000238418579,
+    0.949999988079071,
+    0.925000011920929
+   ],
+   "consistency_within_letter": [
+    0.8500000238418579,
+    0.949999988079071,
+    0.9249999523162842
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.08770383894443512,
+     "B": -0.1318187564611435
+    },
+    {
+     "A": 0.11268404871225357,
+     "B": 0.1318403035402298
+    },
+    {
+     "A": -0.10602309554815292,
+     "B": -0.10114061832427979
+    }
+   ],
+   "rank": [
+    1,
+    48,
+    0
+   ],
+   "singular": [
+    0.4264800548553467,
+    0.3501584231853485,
+    0.43070802092552185
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      "\u010dky",
+      "OLON",
+      "/Base",
+      "lage",
+      "utow",
+      "etto",
+      "UBLISH",
+      "ToSelector"
+     ],
+     "out_lowered": [
+      "ve",
+      "onga",
+      " Guy",
+      " ve",
+      " Ve",
+      " dw",
+      " clear",
+      "ugh"
+     ],
+     "in_plus": [
+      " amazed",
+      "estr",
+      " imperfect",
+      "-blog",
+      " sigmoid",
+      "\u950b",
+      "nist",
+      "/pub"
+     ],
+     "in_minus": [
+      " preferable",
+      " annoying",
+      " allele",
+      " inadvert",
+      "_vals",
+      " Chancellor",
+      " misplaced",
+      "ultipartFile"
+     ]
+    },
+    {
+     "out_raised": [
+      "arak",
+      "erture",
+      " near",
+      "ocommerce",
+      " inse",
+      "anky",
+      "\ufffd",
+      " \uad8c"
+     ],
+     "out_lowered": [
+      "_CLR",
+      "eldorf",
+      "\u8db3",
+      "\u30fc\u30cd",
+      "SourceType",
+      " Kaynak",
+      " Injury",
+      "GS"
+     ],
+     "in_plus": [
+      ".Generate",
+      " Vermont",
+      " Moy",
+      "-dominated",
+      " tritur",
+      " criticize",
+      " usted",
+      " illumination"
+     ],
+     "in_minus": [
+      " \u0432\u0441\u0451",
+      "\u9f50",
+      " Psalm",
+      " accum",
+      " Helena",
+      " Rit",
+      " at\u00e9",
+      " rut"
+     ]
+    },
+    {
+     "out_raised": [
+      "\u30fc\u30b9\u30c8",
+      "\u062f\u0627\u0646",
+      "edi",
+      "\u093e\u092f\u0932",
+      " ash",
+      "reno",
+      ".setParameter",
+      "bard"
+     ],
+     "out_lowered": [
+      "\u0131k",
+      "\u30fc\ufffd",
+      " Bil",
+      "aggi",
+      "\u0436",
+      " Jew",
+      " mil",
+      "/rest"
+     ],
+     "in_plus": [
+      " diffs",
+      " Tenn",
+      " foe",
+      " faults",
+      "Ele",
+      ">()",
+      ".rabbit",
+      " commercially"
+     ],
+     "in_minus": [
+      " \u0437\u0430\u0434",
+      " orderly",
+      " Velvet",
+      " underrated",
+      " consolation",
+      "UIL",
+      " Sophie",
+      " weblog"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -0.011022490449249744,
+     "tok": {
+      "A": [
+       " Ahmet",
+       "B",
+       "A",
+       "ATS",
+       "ABS",
+       "Aspect"
+      ],
+      "B": [
+       " None",
+       " Not",
+       "None",
+       "Not",
+       " none",
+       " Unknown"
+      ]
+     }
+    },
+    {
+     "effect": 0.006456003990024328,
+     "tok": {
+      "A": [
+       "agnar",
+       "\u00e4\u00e4n",
+       " yar\u0131",
+       "ultipart",
+       "omon",
+       "orsche"
+      ],
+      "B": [
+       " however",
+       " However",
+       " partially",
+       ",",
+       "However",
+       " should"
+      ]
+     }
+    },
+    {
+     "effect": -0.0036436542868614197,
+     "tok": {
+      "A": [
+       "imdi",
+       "B",
+       "onta",
+       "ynes",
+       "asket",
+       "ossa"
+      ],
+      "B": [
+       "ritz",
+       "imdi",
+       "bero",
+       "rikes",
+       "_Selected",
+       "tml"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir1+": [
+     [
+      2.5,
+      "documents\\visual studio 2013\\projects\\test345[[\\]]test345\\source.asm("
+     ],
+     [
+      2.4,
+      " 2013\\projects\\test345\\test345\\[[source]].asm(12): error C"
+     ],
+     [
+      2.1,
+      "1: syntax error : identifier 'add'\u23ce1>c:\\[[users]]\\damian\\documents\\"
+     ],
+     [
+      2.1,
+      "\\documents\\visual studio 2013\\projects\\test[[345]]\\test345\\source.asm"
+     ],
+     [
+      2.0,
+      " peptidase content of Escherichia coli K[[-]]12, two peptid"
+     ],
+     [
+      2.0,
+      " with the particular frequency of fetal RM (r s = [[0]].6, p < "
+     ]
+    ],
+    "dir1-": [
+     [
+      2.9,
+      " date, title, url of the item and feedname).[[ But]] instead of storing the feed name"
+     ],
+     [
+      2.6,
+      " on the iPad, and search for the app. If you[[ see]]"
+     ],
+     [
+      2.5,
+      " NULL,\u23ce  `FeedItem_Title` varchar(255)[[ NOT]] NULL,\u23ce  `FeedItem"
+     ],
+     [
+      2.4,
+      " user simply hit the \"new\" button and then \"cancel[[.\"]] The only difference is, we"
+     ],
+     [
+      2.3,
+      "301]\u23ceRewriteCond %{SERVER_PORT}!^443[[$\u23ce]]RewriteRule ^.*$"
+     ]
+    ],
+    "dir48+": [
+     [
+      2.7,
+      " years to evaluate how good a trends analyst was / is \u2013[[ so]] what about forecasts made by me"
+     ],
+     [
+      2.2,
+      " version of the Universal Analytics tracking code.\u23ce  After completing Step[[ ]]1, you\u2019ll be able"
+     ],
+     [
+      2.2,
+      "-life saving. But the process of getting one can be nerve[[-r]]acking \u2014 both for the doctor"
+     ],
+     [
+      2.1,
+      " a group with a Shadow Priest. The upgrades here are where[[ it]] matters most - a 20"
+     ],
+     [
+      2.0,
+      " during the last 150 (when records began) have occured[[ since]] 1994, the UN"
+     ]
+    ],
+    "dir48-": [
+     [
+      2.2,
+      ".\u23ce\u23ceCheck out this YouTube video dance performance from Susy and[[ Gen]]o!\u23ce\u23ceThe two gladly gave"
+     ],
+     [
+      2.1,
+      " originals - and from each other. Chilanga Banda[[ is]] a hip-hop piece in Mexican"
+     ],
+     [
+      2.1,
+      " had no time for anyone but each other.\u23ce\u23ceKaty Perry[[:]] This beautiful young woman looks like"
+     ],
+     [
+      2.0,
+      "\u201d\u23ce\u23ceSource seems a little biased. Treasonous? That[[\u2019s]] gotta require a lot of\u23ce"
+     ],
+     [
+      1.9,
+      "'ve also tried appendTo() but same. nothing appears on[[ the]] screen\u23ceinput radio is located"
+     ],
+     [
+      1.9,
+      " Carter Beane\u2019s \u201cThe Closet.\u201d Different as they are[[ \u2014]] \u201cThe Cake\u201d is intimate"
+     ]
+    ],
+    "dir0+": [
+     [
+      2.9,
+      "    });\u23ce}\u23ce\u23cefadeAndGo('a');\u23ce\u23ceIs it possible[[ to]] either:\u23ce\u23ceFade out, only"
+     ],
+     [
+      2.8,
+      "Property\u23ceimport org.jetbrains.kotlin.psi.KtReferenceExpression\u23ce[[import]] org.jetbrains.kotlin.psi.Kt"
+     ],
+     [
+      2.6,
+      " the question arose: Is he missing a rifle or a sword[[?]] Well, what would one of"
+     ],
+     [
+      2.6,
+      ", \u201cCertainly in an advisory capacity.\u201d The interviewer then asked[[ Dr]]. Carson if \u201cthat\u2019s"
+     ],
+     [
+      2.6,
+      " [\"2\",\"5\",\"20\"] // it doesn't display[[ the]] name\u23ce        [actors]"
+     ],
+     [
+      2.5,
+      ".\u201d When asked if he would be one of those people,[[ Dr]]. Carson responded, \u201cI"
+     ]
+    ],
+    "dir0-": [
+     [
+      2.5,
+      "</a>\u23ce<a href=\"management-core-3.0[[.]]4.jar\">management-core-"
+     ],
+     [
+      2.1,
+      " create: create\u23ce    },\u23ce};\u23ce\u23cevar game = new Phaser[[.Game]](config);\u23ce\u23cefunction create() {\u23ce\u23ce"
+     ],
+     [
+      2.0,
+      " latest expansion, \"Rise of Iron\" (pictured above[[),]] is the first to exclude both"
+     ],
+     [
+      2.0,
+      " report that the picture has no edits or narrative differences from the[[ conventional]] version, other than by now"
+     ],
+     [
+      2.0,
+      "!\" \"Lily, volume.\" \"Use your indoor \"[[wh]]oo. \"\" \"Sorry,"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.38925307989120483,
+    0.3905816078186035,
+    0.40125972032546997
+   ]
+  },
+  "L16H9": {
+   "share_top1": 0.13632915914058685,
+   "share_top3": 0.21901342272758484,
+   "share_top8": 0.369610071182251,
+   "sign": [
+    1.0,
+    -1.0,
+    -1.0
+   ],
+   "consistency": [
+    1.0,
+    1.0,
+    0.625
+   ],
+   "consistency_within_letter": [
+    1.0,
+    1.0,
+    0.824999988079071
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": 0.10953579097986221,
+     "B": 0.11447819322347641
+    },
+    {
+     "A": -0.07262907922267914,
+     "B": -0.06309337913990021
+    },
+    {
+     "A": -0.05336565896868706,
+     "B": 0.023640375584363937
+    }
+   ],
+   "rank": [
+    0,
+    17,
+    5
+   ],
+   "singular": [
+    0.8350276947021484,
+    0.6273098587989807,
+    0.7479118704795837
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      " omap",
+      "TECTED",
+      "-INF",
+      "ipy",
+      "\uc57d",
+      "\u30a7",
+      " \uc1a1",
+      " |--------------------------------------------------------------------------\n"
+     ],
+     "out_lowered": [
+      "\u525b",
+      "amac",
+      "abei",
+      "entials",
+      "clientes",
+      "cts",
+      "pector",
+      " advances"
+     ],
+     "in_plus": [
+      "prov",
+      " periodically",
+      " daunting",
+      " incredibly",
+      " anguish",
+      " administrators",
+      " promptly",
+      ".Status"
+     ],
+     "in_minus": [
+      "\u8ba2\u5355",
+      " Acts",
+      " Cooper",
+      " Wholesale",
+      " puppet",
+      " getView",
+      " Justin",
+      " homeschool"
+     ]
+    },
+    {
+     "out_raised": [
+      "iye",
+      "empor",
+      "ipay",
+      "rieb",
+      "nb",
+      "\u0110T",
+      "isable",
+      " Daly"
+     ],
+     "out_lowered": [
+      "actionDate",
+      "\u062f\u0627\u0646",
+      "\u0441\u043e\u0442",
+      "oving",
+      "uuml",
+      "\u091f\u0928",
+      "/down",
+      " c\u00e1"
+     ],
+     "in_plus": [
+      " membuat",
+      " Bitcoin",
+      " heav",
+      "inery",
+      " reliably",
+      " \u0647\u0648",
+      "plash",
+      " longtime"
+     ],
+     "in_minus": [
+      " Soci",
+      " Vince",
+      " Enc",
+      "\u30b7\u30e5",
+      " competence",
+      " scientifically",
+      " fireworks",
+      "_axis"
+     ]
+    },
+    {
+     "out_raised": [
+      " Echo",
+      " Auditor",
+      "uper",
+      "qml",
+      "aran",
+      " Casc",
+      "irst",
+      " Bright"
+     ],
+     "out_lowered": [
+      "IMIT",
+      "CKER",
+      "vyk",
+      "UGIN",
+      "UEL",
+      " Erotik",
+      "\u00dcR",
+      "\u6234"
+     ],
+     "in_plus": [
+      "riminal",
+      " Geneva",
+      "-terrorism",
+      ".style",
+      "(condition",
+      " troubled",
+      " \uad6d\uac00",
+      " establishments"
+     ],
+     "in_minus": [
+      "ossier",
+      " dims",
+      " Budd",
+      "_CBC",
+      "bud",
+      "\u043e\u0431\u044b",
+      " t\u00e1ch",
+      " scratching"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": 0.003434141632169485,
+     "tok": {
+      "A": [
+       "lio",
+       "aths",
+       "ysz",
+       ".SizeType",
+       "ATS",
+       "zzo"
+      ],
+      "B": [
+       ",",
+       " will",
+       " is",
+       " at",
+       " for",
+       " should"
+      ]
+     }
+    },
+    {
+     "effect": -0.002947800559923053,
+     "tok": {
+      "A": [
+       " (",
+       "zza",
+       "A",
+       "(a",
+       "B",
+       "("
+      ],
+      "B": [
+       " (",
+       " Basic",
+       " C",
+       "(A",
+       " Sears",
+       " to"
+      ]
+     }
+    },
+    {
+     "effect": 0.0034097551833838224,
+     "tok": {
+      "A": [
+       "ishi",
+       "omba",
+       " Lomb",
+       "ulpt",
+       " ting",
+       "_UC"
+      ],
+      "B": [
+       " roots",
+       "\u043b\u0430\u0433\u043e\u0434",
+       "_root",
+       "\u9645",
+       " meis",
+       "\ufffd\u8ff0"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir0+": [
+     [
+      3.1,
+      "cus will continue to provide support services to TPAO,\u23ce[[including]] technical and crew management as part"
+     ],
+     [
+      3.0,
+      "CC, is issued to every single imminent candidate from India looking[[ for]] an outing to a different country"
+     ],
+     [
+      2.9,
+      " what we have to do in terms of rushing and collapsing the[[ pocket]],\u201d Kiwanuka said."
+     ],
+     [
+      2.8,
+      ", is issued to every single imminent candidate from India looking for[[ an]] outing to a different country for"
+     ],
+     [
+      2.7,
+      " loved U.K.-produced chocolate from being exported to the[[ land]] of the free."
+     ],
+     [
+      2.6,
+      " action at big shows, they just haven\u2019t looked as good[[ as]] those of some rivals. So"
+     ]
+    ],
+    "dir0-": [
+     [
+      3.6,
+      " knowledge, clinical, and communication skills. In South-Kiv[[u]], Burundi, and Rwanda"
+     ],
+     [
+      3.2,
+      " because of its availability. RPDs from flexible resins[[ unlike]] those from acrylic engage hard and"
+     ],
+     [
+      2.9,
+      "2(\\theta)}{a^2} + \\frac[[{]]r^2sin^2"
+     ],
+     [
+      2.7,
+      " Rwanda showed the highest level of competencies followed by Burundi[[ and]] South-Kivu. Lack"
+     ]
+    ],
+    "dir17+": [
+     [
+      2.5,
+      " interaction between stilbene glucoside-enriching fraction[[ and]] emodin may contribute to"
+     ],
+     [
+      2.4,
+      " 2346 + 2348 - 4694.\u23ce[[-]]18*g**2 - "
+     ],
+     [
+      2.4,
+      ".saveUrl = saveUrl;\u23ce    this.successUrl = success[[Url]];\u23ce    this.agreementsForm"
+     ],
+     [
+      2.3,
+      " option to do this in the jsonedit() function, but[[ the]] underlying javascript object has an."
+     ],
+     [
+      2.1,
+      "**2 - 56*b**2 + 14.\u23ce[[-]]2*b**2\u23ceCollect"
+     ],
+     [
+      2.1,
+      "SC)\\''),\u23ce    db.runSql('UPDATE office SET[[ name]] = \\'U.S. Embassy"
+     ]
+    ],
+    "dir17-": [
+     [
+      1.8,
+      " par 3 golf course, green belts and unobstruct[[ed]] views round off this perfect place"
+     ],
+     [
+      1.7,
+      ", restaurants, retail, and includes a fitness center.\u23ce\u23ceLike[[ Columbia]] Center East, it was designed"
+     ],
+     [
+      1.7,
+      ", GMA clocked 5.617 million viewers \u2014[[ ]]2.212 million in the"
+     ],
+     [
+      1.7,
+      " something as serious as a ballistic-missile alert, Sch[[atz]] suggested that the potential for human"
+     ]
+    ],
+    "dir5+": [
+     [
+      2.4,
+      " and I don't know exactly how to check if file already[[ exist]]. What I want to do"
+     ],
+     [
+      2.3,
+      " folder. If file already exists then it compares next FTP filename[[ with]] all files in folder and so"
+     ],
+     [
+      2.3,
+      " The only difference is, we want some of the fields of[[ the]] record to be pre-populated"
+     ],
+     [
+      2.2,
+      "strftime('%Y-%m-%d_%H-%M-%[[S]]'))\u23ce    try:\u23ce        os"
+     ],
+     [
+      2.2,
+      " the same place you do) were, but obviously they were[[ not]] exactly ideal (perfect; the"
+     ]
+    ],
+    "dir5-": [
+     [
+      3.6,
+      " Iron\" (pictured above), is the first to exclude both[[ the]] Xbox 360 and PS3"
+     ],
+     [
+      3.0,
+      "1976 the International Science Fiction Film Festival in Trieste remembered[[ the]] 50th anniversary of this"
+     ],
+     [
+      2.9,
+      "X' para o 'O', mas quando tento retornar[[ para]] o 'X' e assim"
+     ],
+     [
+      2.9,
+      " new enzymes at lysosomes, the transport carriers are sent back[[ to]] the factory to pick up new"
+     ],
+     [
+      2.8,
+      " and the digital signature in (b) are both encrypted using[[ the]] same private key, in what"
+     ],
+     [
+      2.7,
+      "        String[] filename = folder.list();\u23ce\u23ce        for (;i[[<]]names.length;i++) {\u23ce           "
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.2850021719932556,
+    0.24469313025474548,
+    0.31783372163772583
+   ]
+  },
+  "L16H11": {
+   "share_top1": 0.056542299687862396,
+   "share_top3": 0.12155815958976746,
+   "share_top8": 0.24182365834712982,
+   "sign": [
+    -1.0,
+    -1.0,
+    -1.0
+   ],
+   "consistency": [
+    1.0,
+    0.949999988079071,
+    1.0
+   ],
+   "consistency_within_letter": [
+    1.0,
+    0.949999988079071,
+    1.0
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.10456778854131699,
+     "B": -0.12894533574581146
+    },
+    {
+     "A": -0.06162320822477341,
+     "B": -0.10347013175487518
+    },
+    {
+     "A": -0.08246868848800659,
+     "B": -0.08431030064821243
+    }
+   ],
+   "rank": [
+    0,
+    35,
+    82
+   ],
+   "singular": [
+    0.7290487885475159,
+    0.47584789991378784,
+    0.3802523612976074
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      "addtogroup",
+      "isma",
+      "defgroup",
+      "ibal",
+      ".trailing",
+      "GLenum",
+      "ifest",
+      "antan"
+     ],
+     "out_lowered": [
+      "aus",
+      "omo",
+      "tra",
+      "zo",
+      "nde",
+      "ino",
+      "kle",
+      "pton"
+     ],
+     "in_plus": [
+      " diligence",
+      " aired",
+      " consequential",
+      " brawl",
+      " novelist",
+      " \u0422\u0443\u0440",
+      " Cosby",
+      ".PNG"
+     ],
+     "in_minus": [
+      "\u7570",
+      "_resolve",
+      " alteration",
+      "******/\n\n",
+      "pections",
+      " Manhattan",
+      " principio",
+      " sexes"
+     ]
+    },
+    {
+     "out_raised": [
+      "isz",
+      "wdx",
+      "SPATH",
+      "\u2116\u2116",
+      "chartInstance",
+      ".weapon",
+      "\u041f\u041a",
+      " {{--<"
+     ],
+     "out_lowered": [
+      " -",
+      "ajor",
+      " Victorian",
+      " ",
+      "/",
+      ".ci",
+      "\ufffd",
+      " menu"
+     ],
+     "in_plus": [
+      " Dub",
+      "nid",
+      " busted",
+      ".innerHeight",
+      " annoying",
+      "/svg",
+      " bail",
+      "Td"
+     ],
+     "in_minus": [
+      " publicity",
+      " Schiff",
+      "iasm",
+      " \u0111\u1eb7t",
+      " deactivated",
+      " hydrated",
+      " \u0627\u0644\u063a",
+      " masculine"
+     ]
+    },
+    {
+     "out_raised": [
+      "\u0435\u0440\u0435\u0447",
+      "allen",
+      "annie",
+      "\u7c92",
+      " foreign",
+      " Wein",
+      " ########.",
+      ".updateDynamic"
+     ],
+     "out_lowered": [
+      "ifax",
+      " Stats",
+      "\u043e\u0441\u043a",
+      " \ufffd",
+      "o\u0161",
+      "\ufffd",
+      "////////////////////////////////////////////////////////////////////////////////\n\n",
+      " Nap"
+     ],
+     "in_plus": [
+      " Capture",
+      "llu",
+      "=\"${",
+      " complement",
+      "uckle",
+      "frau",
+      " Lep",
+      " VPN"
+     ],
+     "in_minus": [
+      " urgent",
+      "SetColor",
+      " countless",
+      "\u8fd9\u6837\u7684",
+      " Toyota",
+      " fashionable",
+      " Hispan",
+      "IEWS"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -4.926119072479196e-05,
+     "tok": {
+      "A": [
+       " H\u00fcs",
+       "NES",
+       "uyu",
+       " FetchType",
+       "ijk",
+       "yne"
+      ],
+      "B": [
+       ",",
+       ".\n",
+       ".",
+       ".)\n",
+       ").\n",
+       " however"
+      ]
+     }
+    },
+    {
+     "effect": 0.0011168118799105287,
+     "tok": {
+      "A": [
+       ".FindGameObjectWithTag",
+       "OOSE",
+       "avy",
+       "wit",
+       "ANGO",
+       "imbus"
+      ],
+      "B": [
+       ",",
+       ".\n",
+       ",\n",
+       " and",
+       " also",
+       " at"
+      ]
+     }
+    },
+    {
+     "effect": -0.005298980511724949,
+     "tok": {
+      "A": [
+       "lom",
+       "utherford",
+       "omba",
+       "lund",
+       "fcn",
+       "ovice"
+      ],
+      "B": [
+       "esor",
+       "\u30f3\u30d6",
+       "aits",
+       "ndl",
+       "ecn",
+       "ukan"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir0+": [
+     [
+      2.1,
+      " to the Chrysididae (Hymenoptera)[[ (]]Brues 1933;"
+     ],
+     [
+      1.8,
+      "octet_parser').OctetParser,\u23ce    JSONParser =[[ require]]('./json_parser').JSONParser"
+     ],
+     [
+      1.8,
+      " State and blamed for years of unrest in the Philippine south.\u23ce\u23ce[[On]] Thursday, police chief Ronald dela"
+     ],
+     [
+      1.7,
+      "3.\u23ce-5*t**3\u23ceCollect the terms in[[ -]]3719"
+     ],
+     [
+      1.7,
+      "('stream').Stream,\u23ce    os = require('os');\u23ce\u23ce[[function]] IncomingForm(opts) {\u23ce "
+     ]
+    ],
+    "dir0-": [
+     [
+      3.5,
+      "1){ref-type=\"ref\"}, [2](#m[[rm]]27594-bib-000"
+     ],
+     [
+      3.3,
+      "         $(\"#jogador\").text(\"\u00c9 a vez do[[ jogador]] 2\");\r\u23ce       });\r\u23ce    "
+     ],
+     [
+      3.2,
+      " but overlooked the fact that his newly proposed generic name Protoch[[ry]]sidis was also preoccupied"
+     ],
+     [
+      3.1,
+      " of donations that she had received had already increased by more than[[ ]]2,000. The updated"
+     ],
+     [
+      3.0,
+      "#mrm27594-bib-0003){ref[[-type]]=\"ref\"} One of the"
+     ],
+     [
+      3.0,
+      ").text(\"X\");\r\u23ce         $(\"#jogador\").text[[(\"]]\u00c9 a vez do jogador "
+     ]
+    ],
+    "dir35+": [
+     [
+      2.3,
+      " the other growth factors in all groups. IGF-I,[[ I]]GF-II, bFGF"
+     ],
+     [
+      2.0,
+      " a monitor or television screen while showing notes and slide thumbnails on[[ the]] tablet screen; the iPad and"
+     ],
+     [
+      2.0,
+      " can not reference it in the live application.\u23ceSo far,[[ it]] seems that I have two options"
+     ],
+     [
+      1.9,
+      "n = 77), was 194 \u03a9 for individual subjects[[ and]] 141 \u03a9 for individual contacts"
+     ],
+     [
+      1.9,
+      " checked my regional benchmark, Spec's in Houston, with the[[ same]] result. You may need to"
+     ],
+     [
+      1.8,
+      " from fields as diverse as education, neuroscience, cognitive psychology,[[ and]] technology are generating exciting new ideas"
+     ]
+    ],
+    "dir35-": [
+     [
+      2.5,
+      " #section1 and input, since the input is a child[[ of]] your div ;\u23ceYou forgot name"
+     ],
+     [
+      2.4,
+      "18 vs 3/5) was similar in both groups[[.]] Neutrop"
+     ],
+     [
+      2.3,
+      " 21.7%. Female to male ratio was 4[[:]]1. The frequency of congen"
+     ],
+     [
+      2.3,
+      "\turl('../../images/bg.jpg');\r\u23ce\t\t\tbackground-size:\t\tauto[[,]]\t\t\t\t\t\t\t\tauto,\t\t\t\t\t\t\t\t\t\t\t\t\t\t100"
+     ],
+     [
+      2.2,
+      " they have succeeded. They can lead companies, fly fighter jets[[,]] even run for president.\u23ce\u23ceBut"
+     ],
+     [
+      2.2,
+      " but why are students more willing to plug into their iPods[[ than]] their Bibles? Why are"
+     ]
+    ],
+    "dir82+": [
+     [
+      1.9,
+      "/texmf-dist/tex/luatex/lua[[ot]]fload/fontloader-basics"
+     ],
+     [
+      1.8,
+      " I tried to create a Flight Simulator X model for an aircraft[[ that]] I wanted a model of,"
+     ],
+     [
+      1.7,
+      " URL does not contain 'PDF, mailto', or is[[ an]] external link?\u23ceFade in after"
+     ],
+     [
+      1.6,
+      "/mkimport\u23ceshare/texmf-dist/scripts/lua[[ot]]fload/mkstatus\u23ce"
+     ],
+     [
+      1.6,
+      "\u00f8nland, og i perioder har han arbej[[det]] i Senegal. Det sid"
+     ]
+    ],
+    "dir82-": [
+     [
+      2.2,
+      " February 24, 2020\u23ce\u23ceThe kneeling gesture is[[ a]] common act of political protest in"
+     ],
+     [
+      2.1,
+      ".4.1, because VDR doesn't yet work[[ with]] the native\u23ceposix layer that"
+     ],
+     [
+      2.0,
+      " and she\u2019s already met (or is close to meeting)[[ the]] 20 state threshold that the"
+     ],
+     [
+      2.0,
+      " VDR doesn't yet work with the native\u23ceposix layer[[ that]] Red Hat introduced in the latest"
+     ],
+     [
+      1.9,
+      " is a common act of political protest in sports, made particularly[[ popular]] by NFL quarterback Colin Kaepernick."
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.21793600916862488,
+    0.3282235264778137,
+    0.3029552102088928
+   ]
+  },
+  "L17H1": {
+   "share_top1": 0.06068028137087822,
+   "share_top3": 0.13166548311710358,
+   "share_top8": 0.25401240587234497,
+   "sign": [
+    1.0,
+    1.0,
+    -1.0
+   ],
+   "consistency": [
+    0.574999988079071,
+    0.699999988079071,
+    0.550000011920929
+   ],
+   "consistency_within_letter": [
+    0.925000011920929,
+    0.800000011920929,
+    0.949999988079071
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": 0.14157037436962128,
+     "B": -0.05847431346774101
+    },
+    {
+     "A": 0.12429328262805939,
+     "B": -0.029871797189116478
+    },
+    {
+     "A": 0.05800636485219002,
+     "B": -0.0910729393362999
+    }
+   ],
+   "rank": [
+    57,
+    41,
+    32
+   ],
+   "singular": [
+    0.35334140062332153,
+    0.37502431869506836,
+    0.3905963897705078
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      " Gib",
+      "i\u00ea",
+      "gerald",
+      "#__",
+      "Prostit",
+      "inker",
+      "aten",
+      "\u094d\u0935\u092a"
+     ],
+     "out_lowered": [
+      "atomy",
+      "A",
+      " \u03ac",
+      " Ahmad",
+      " astore",
+      " ober",
+      "Net",
+      "oid"
+     ],
+     "in_plus": [
+      "JOR",
+      ".JWT",
+      ".pyplot",
+      "_are",
+      "\\Traits",
+      " errno",
+      "/ubuntu",
+      "\\GeneratedValue"
+     ],
+     "in_minus": [
+      " openly",
+      " bele",
+      " altogether",
+      " buried",
+      " markup",
+      "-auto",
+      " anthropology",
+      " appreh"
+     ]
+    },
+    {
+     "out_raised": [
+      "aldi",
+      "UNS",
+      " Y\u00fcksek",
+      "laus",
+      "SizeMode",
+      "UILTIN",
+      "\u043e\u043b\u043e\u0432",
+      " \u06cc\u0627"
+     ],
+     "out_lowered": [
+      " G",
+      "af\u00fcr",
+      " for",
+      "fadeIn",
+      " g",
+      " Gordon",
+      "zin",
+      "-g"
+     ],
+     "in_plus": [
+      " Nancy",
+      " suicidal",
+      " rumors",
+      "/New",
+      " audible",
+      " misplaced",
+      " [*",
+      "??"
+     ],
+     "in_minus": [
+      "inburgh",
+      " Abbey",
+      " rela\u00e7\u00e3o",
+      " deterrent",
+      "oteric",
+      " Haskell",
+      " Edinburgh",
+      "bindings"
+     ]
+    },
+    {
+     "out_raised": [
+      "bourg",
+      "inkel",
+      " tu",
+      ".Autowired",
+      "\ub300\ud559\uad50",
+      "DWORD",
+      "_tC",
+      "ponential"
+     ],
+     "out_lowered": [
+      "']!='",
+      "*M",
+      "ardo",
+      "\\Mapping",
+      " Dixon",
+      "\u30f3\u30ba",
+      "acket",
+      "osit"
+     ],
+     "in_plus": [
+      "Super",
+      " Uni",
+      " Gupta",
+      "_Un",
+      " unusually",
+      " adequate",
+      ".Red",
+      " upgrade"
+     ],
+     "in_minus": [
+      " Maison",
+      " malfunction",
+      " marc",
+      " motorcycle",
+      " dangers",
+      " baz",
+      " merk",
+      " jar"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -0.0050458749756217,
+     "tok": {
+      "A": [
+       "817",
+       "Ta",
+       "kus",
+       "agit",
+       "ades",
+       "gni"
+      ],
+      "B": [
+       "ernes",
+       "\u03c6\u03cc",
+       "ary",
+       "_HALF",
+       "iro",
+       " unnatural"
+      ]
+     }
+    },
+    {
+     "effect": 0.0026802890934050083,
+     "tok": {
+      "A": [
+       "undi",
+       " konkr\u00e9t",
+       "pii",
+       "clid",
+       "ulumi",
+       "INES"
+      ],
+      "B": [
+       "neas",
+       " BTN",
+       "quirer",
+       " excelente",
+       "AUSE",
+       "\u00e1ty"
+      ]
+     }
+    },
+    {
+     "effect": -0.004632416181266308,
+     "tok": {
+      "A": [
+       " ma\u00e7",
+       "mA",
+       " Ulus",
+       "adius",
+       " ninh",
+       "AGMA"
+      ],
+      "B": [
+       "AGR",
+       " Burk",
+       "arie",
+       "ARI",
+       " Bret",
+       "\u00e4nd"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir57+": [
+     [
+      3.0,
+      " distributed\u23ce * on an \"AS IS\" BASIS, WITHOUT[[ WARRANTIES]] OR CONDITIONS OF ANY KIND,"
+     ],
+     [
+      2.9,
+      " is distributed on an \"AS IS\" BASIS,\u23ce// WITHOUT[[ WARRANTIES]] OR CONDITIONS OF ANY KIND,"
+     ],
+     [
+      2.9,
+      " is distributed on an \"AS IS\" BASIS,\u23ce* WITHOUT[[ WARRANTIES]] OR CONDITIONS OF ANY KIND,"
+     ],
+     [
+      2.8,
+      " the last pagan kingdom in Europe and allowed freedom of worship and[[ toler]]ation of Jews and other religions"
+     ],
+     [
+      2.7,
+      "<|begin_of_text|>Araucaria clonal forestry:[[ types]] of cuttings and mother tree"
+     ],
+     [
+      2.7,
+      ") of bothersome (causing trouble) coworkers and suggest[[ ways]] that these types of people can"
+     ]
+    ],
+    "dir57-": [
+     [
+      3.9,
+      "<|begin_of_text|>Article content\u23ce\u23ceHuman behavior[[ has]] a tremendous impact on investing \u2014"
+     ],
+     [
+      3.6,
+      ". It was in Israel, not Gaza. (Go to[[ Article]])\u23ce\u23ceNEW YORK\u23ce\u23ceAn article"
+     ],
+     [
+      3.5,
+      " aksjonene. Foto: POLITIET\u23ce\u23ceDenne[[ art]]ikkelen er over seks \u00e5r"
+     ],
+     [
+      3.5,
+      "                 // eliminate the dupes before moving on\u23ce    if[[(A]]UTO_BAN == 1"
+     ],
+     [
+      3.5,
+      "ROM\").\u23ce\u23ceRe: jOOQ on The ORM Foundation?\u23ce\u23ce[[Object]] Role Modeling (the original ORM"
+     ],
+     [
+      3.4,
+      " of numbers with a known min and max value which details:\u23ce[[Array]].prototype.scaleBetween = function(s"
+     ]
+    ],
+    "dir41+": [
+     [
+      2.6,
+      " the same Unix epoch time that I see within InfluxDB[[ next]] to measurement entries.\u23ceLet me"
+     ],
+     [
+      2.5,
+      " for creating your banners \u2013 click here.\u23ce\u23ceAdding new features\u23ce\u23ce[[New]] features on your e-commerce website"
+     ],
+     [
+      2.5,
+      "ized by bacteria in vivo despite antibiotic prophylaxis. New[[er]] materials must be sought if effective"
+     ],
+     [
+      2.4,
+      " reconsideration, we examine whether the motion is\u23cebased upon[[ newly]] discovered evidence, mistakes in our"
+     ],
+     [
+      2.4,
+      ".\u23ce\u23ceVlak voor aanvang zijn in evenementencentrum[[ NU]]trecht de voorbere"
+     ]
+    ],
+    "dir41-": [
+     [
+      3.4,
+      "=\"?android:attr/selectableItemBackground\"\u23ce    android:[[gravity]]=\"center_vertical\"\u23ce    android"
+     ],
+     [
+      3.0,
+      " Saint Martin d\u2019H\u00e8res BP 53 38041[[ Gren]]oble Cedex 09*"
+     ],
+     [
+      2.9,
+      " 21 (3.5%) had juvenile idiopathic ar[[tr]]itis (JIA); "
+     ],
+     [
+      2.8,
+      " \u2013todo o per\u00edodo analisado diz respeito \u00e0[[ gest]]\u00e3o de Geraldo Al"
+     ]
+    ],
+    "dir32+": [
+     [
+      3.3,
+      "Dark Matter detectors with directional sensitivity have the potential of yielding an[[ un]]ambiguous positive observation of WIM"
+     ],
+     [
+      3.3,
+      " of varicocoele were measured by physical examinations.[[ Un]]ivariate and multivariate logistic regression"
+     ],
+     [
+      3.2,
+      " cultural heritage experts in the framework of UNESCO\u2019s global coalition \u201c[[Un]]ite for Heritage\u201d. Under the"
+     ],
+     [
+      3.2,
+      " and snickered unceasingly.\u23ce\u23ceAfter realizing no[[ one]] was coming, the ice-"
+     ]
+    ],
+    "dir32-": [
+     [
+      2.9,
+      "\" id=\"lock2d9b59f80\"[[ mode]]=\"X\" associatedObjectId=\""
+     ],
+     [
+      2.8,
+      " incredibly difficult to get nice renders of it. As such it[[ marks]]"
+     ],
+     [
+      2.8,
+      " way influenced the frequency of congenital hip dislocation. In[[ ]]13,559 singleton births "
+     ],
+     [
+      2.8,
+      " 417; 25 20.3333); text[[ =]] 'the'; userInteractionEnabled ="
+     ],
+     [
+      2.7,
+      " after a couple of seconds, in case it was a PDF[[/mail]]to).\u23ce\u23ceA:\u23ce\u23ceTry this"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.5441657304763794,
+    0.46647197008132935,
+    0.529029130935669
+   ]
+  },
+  "L17H3": {
+   "share_top1": 0.044854722917079926,
+   "share_top3": 0.10735096782445908,
+   "share_top8": 0.2173028588294983,
+   "sign": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "consistency": [
+    0.5,
+    0.8500000238418579,
+    1.0
+   ],
+   "consistency_within_letter": [
+    1.0,
+    0.8500000238418579,
+    1.0
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": 0.03694890812039375,
+     "B": -0.06963353604078293
+    },
+    {
+     "A": 0.009216852486133575,
+     "B": 0.06887293606996536
+    },
+    {
+     "A": 0.035165347158908844,
+     "B": 0.0547417588531971
+    }
+   ],
+   "rank": [
+    43,
+    14,
+    72
+   ],
+   "singular": [
+    0.34747835993766785,
+    0.4140498638153076,
+    0.29706114530563354
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      " ones",
+      "estre",
+      " ac",
+      "xbb",
+      " d\u00fcr",
+      "\u0641\u0633",
+      " Stellar",
+      "_BROWSER"
+     ],
+     "out_lowered": [
+      "acades",
+      "obel",
+      "orth",
+      "_C",
+      "onn",
+      "\u043e\u043a",
+      "\ufffd\ufffd",
+      "\u01b0"
+     ],
+     "in_plus": [
+      "MRI",
+      "entric",
+      " outset",
+      " \u0441\u0430\u043c\u043e\u043c",
+      " INTEGER",
+      "\u57fa\u7840",
+      "Mixin",
+      " Megan"
+     ],
+     "in_minus": [
+      " Caught",
+      " CO",
+      " cx",
+      " Crane",
+      "Caught",
+      " Tyson",
+      " cloud",
+      "campo"
+     ]
+    },
+    {
+     "out_raised": [
+      " ones",
+      "ones",
+      ".jquery",
+      " Ones",
+      "alertView",
+      "olon",
+      "QRS",
+      "-Allow"
+     ],
+     "out_lowered": [
+      "iel",
+      "raya",
+      "BER",
+      " \u00ed",
+      " Colomb",
+      "\u043e\u0440\u0442\u0443",
+      "IEL",
+      "ewood"
+     ],
+     "in_plus": [
+      " Niet",
+      " gettimeofday",
+      " Quinn",
+      "\u83b7\u53d6",
+      " lovely",
+      " prospects",
+      " nons",
+      " nonce"
+     ],
+     "in_minus": [
+      " infield",
+      "\u8bc4",
+      "ewear",
+      "\u30b5\u30fc",
+      "aphrag",
+      " Stalin",
+      "\u3001\u3044",
+      "\u093e:"
+     ]
+    },
+    {
+     "out_raised": [
+      "ogle",
+      "erot",
+      "sst",
+      "ocalypse",
+      "aurant",
+      " stu",
+      "bout",
+      "oha"
+     ],
+     "out_lowered": [
+      "apa",
+      "appid",
+      "\u0159eb",
+      "inks",
+      "\u0627\u067e",
+      "(mt",
+      "\u011bl\u00ed",
+      " \u043f\u0440\u0438\u043c"
+     ],
+     "in_plus": [
+      " worker",
+      "owa",
+      " superst",
+      " urine",
+      " nicely",
+      " sway",
+      " workers",
+      "_months"
+     ],
+     "in_minus": [
+      "\ufffd",
+      "-icon",
+      " fim",
+      "GetMethod",
+      " ruthless",
+      " Bethlehem",
+      " Props",
+      "\ufffd"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": 0.0035130027681589127,
+     "tok": {
+      "A": [
+       ".",
+       "\u00e1ct",
+       " so",
+       " Trout",
+       " Thing",
+       " Tits"
+      ],
+      "B": [
+       " defaultMessage",
+       "kees",
+       "ERM",
+       "rimp",
+       ".MixedReality",
+       " Bin"
+      ]
+     }
+    },
+    {
+     "effect": 0.001188894733786583,
+     "tok": {
+      "A": [
+       "omba",
+       "_DEFINE",
+       "816",
+       "fang",
+       "ulumi",
+       "e\u010d"
+      ],
+      "B": [
+       "362",
+       "kj",
+       "\u6b3e",
+       " Ulus",
+       " Ventures",
+       "enou"
+      ]
+     }
+    },
+    {
+     "effect": -0.0003995074366685003,
+     "tok": {
+      "A": [
+       "Schedulers",
+       "lassen",
+       "dera",
+       "ovah",
+       "\ufffd\ufffd",
+       "inema"
+      ],
+      "B": [
+       ",",
+       ",\n\n",
+       ".\n\n",
+       "_documento",
+       " illusions",
+       ".)\n\n"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir43+": [
+     [
+      3.7,
+      " a high data rate, studies have been conducted that use a[[ minimum]] number of nodes in connection with"
+     ],
+     [
+      3.6,
+      " \u00e9t\u00e9 per\u00e7ue comme une \u00ab provocation \u00bb par la[[ m]]airie PCF, qui organis"
+     ],
+     [
+      3.5,
+      " Cairns said it was imperative that his company undertook this[[ initial]] strategic work prior to talks with"
+     ],
+     [
+      3.4,
+      ").\u23ce\u23ceProfit and loss statement(s) (last quarter).\u23ce\u23ceA[[ minimum]] of two bids from non-related"
+     ],
+     [
+      3.3,
+      " was not associated with the level of urinary calcium. The major[[ risk]] factor for stent encrust"
+     ],
+     [
+      3.3,
+      " media: MediaObserver\u23ce  ) {\u23ce    // If the[[ initial]] screen size is xs ObservableMedia"
+     ]
+    ],
+    "dir43-": [
+     [
+      4.4,
+      " their Bavarian sister party Christian Social Union (CDU/[[CS]]U) and the Greens had"
+     ],
+     [
+      3.7,
+      " arranger\u23ceSeals & Crofts - Seals &[[ Cro]]fts (1970) -"
+     ],
+     [
+      3.7,
+      "IMEI for GSM phones.\u23ceMEID or ESN for[[ CD]]MA phones.\u23ceThe operating system"
+     ],
+     [
+      3.7,
+      " world\u2019s first modernists\u2013Wright, Mies,[[ Cor]]busier, Saarinen"
+     ],
+     [
+      3.5,
+      " Christian Democrats and their Bavarian sister party Christian Social Union ([[CD]]U/CSU) and"
+     ],
+     [
+      3.5,
+      "oxal activates NF-\u03baB nuclear translocation and induces[[ CO]]X-2 expression via a"
+     ]
+    ],
+    "dir14+": [
+     [
+      4.0,
+      "<|begin_of_text|>Neighbors ([[nov]]el)\u23ce\u23ceNeighbors is a "
+     ],
+     [
+      4.0,
+      "\u3058\u3085\u3046\u304b\u3048}\u3063\u3066\u304f\u308b\u300d\u23ce\u23ceThe meaning and[[ nu]]ance of this phrase can be"
+     ],
+     [
+      3.7,
+      " explosions, cars, power-ballads, excitement, justice,[[ nin]]jas, bad science, guns"
+     ],
+     [
+      3.6,
+      " headlines Monday - Friday plus breaking news alerts, by email Update[[ newsletter]] preferences\u23ce\u23ceTravellers lost"
+     ],
+     [
+      3.6,
+      "sis to the carboxylate form to yield the active[[ neur]]aminidase inhibitor. Hence"
+     ],
+     [
+      3.6,
+      "elo Rangel: electric guitar, acoustic guitar, vocals\u23ce[[ Qui]]que Rangel: bass guitar"
+     ]
+    ],
+    "dir14-": [
+     [
+      3.1,
+      " O' Lakes Bike Path is a paved trail that runs between[[ E]]. Grand Avenue in Fox Lake"
+     ],
+     [
+      3.0,
+      " State where he presides over his various business investments including Ant[[il]]u Oil and Gas Ltd.\u23ce\u23ce"
+     ],
+     [
+      3.0,
+      " as a collector in a bench-scale dissolved air flotation (DA[[F]]) prototype. For formulation,"
+     ],
+     [
+      2.9,
+      ", I think it\u2019s obvious to the reader that Martin is[[ D]]TF from the get-go,"
+     ],
+     [
+      2.8,
+      " 09/06:\u23ce\u23ceThanks to an official trailer made for[[ E]]3, we"
+     ],
+     [
+      2.8,
+      " be returned:\u23ce\u23ceIMEI for GSM phones.\u23ceMEID or[[ E]]SN for CDMA phones.\u23ce"
+     ]
+    ],
+    "dir72+": [
+     [
+      3.0,
+      " 2017. Bungie\u23ce\u23ceFirst things first:[[ \"]]Destiny 2\" could"
+     ],
+     [
+      2.9,
+      "){\u23ce    output$jsed <- renderJsonedit({\u23ce     [[ json]]edit(x, mode = '"
+     ],
+     [
+      2.9,
+      " database1. There is a\u23ceReplicate_Do_DB:[[ database]]1\u23ce\u23ceset in CHANGE MASTER"
+     ],
+     [
+      2.9,
+      " comprised of an outer envelope and an inner icosahedral[[ nucle]]ocapsid (NC)"
+     ],
+     [
+      2.8,
+      " production scheduled for the Manhattan Theater Club in February.\u23ce\u23ceI caught[[ \u201c]]The Cake\u201d at the Barr"
+     ],
+     [
+      2.8,
+      " info into it. Code igniter sets a default database to[[ database]]1. Now the result is"
+     ]
+    ],
+    "dir72-": [
+     [
+      3.0,
+      " the framework of one of our tailor-made holidays, be its[[ significance]] culture, gastronomy, wine"
+     ],
+     [
+      3.0,
+      "ies in the course of stem cell transplantation to develop guidelines for[[ the]] management of these patients."
+     ],
+     [
+      2.9,
+      "<|begin_of_text|>---\u23ceabstract: 'The[[ aim]] of this paper is to establish"
+     ],
+     [
+      2.8,
+      "as-specific complications and mortality rates in these patients based on a[[ ]]60-year review of the literature"
+     ],
+     [
+      2.8,
+      " any moves now unlikely to happen until after the World Cup.\u23ce\u23ce[[(Image]]: FILIPPO MONTE"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.5574818849563599,
+    0.5539528131484985,
+    0.5738000273704529
+   ]
+  },
+  "L17H13": {
+   "share_top1": 0.054862260818481445,
+   "share_top3": 0.14117631316184998,
+   "share_top8": 0.2811208665370941,
+   "sign": [
+    1.0,
+    -1.0,
+    1.0
+   ],
+   "consistency": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "consistency_within_letter": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": 0.03917080909013748,
+     "B": 0.025567058473825455
+    },
+    {
+     "A": -0.03665383532643318,
+     "B": -0.027075860649347305
+    },
+    {
+     "A": 0.030839134007692337,
+     "B": 0.022440439090132713
+    }
+   ],
+   "rank": [
+    127,
+    10,
+    102
+   ],
+   "singular": [
+    0.18581406772136688,
+    0.7128055691719055,
+    0.3595425486564636
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      "\u0442\u043e\u044e",
+      "ove",
+      "ahun",
+      " k\u00fcr",
+      "\ufffd",
+      "dac",
+      "rack",
+      "krom"
+     ],
+     "out_lowered": [
+      " super",
+      " Pur",
+      " se",
+      " in",
+      " Nin",
+      " currently",
+      " on",
+      " deb"
+     ],
+     "in_plus": [
+      " LGPL",
+      ".Annotation",
+      " quar",
+      "=\"\">\n",
+      "Results",
+      " NN",
+      "kbd",
+      " acquaintance"
+     ],
+     "in_minus": [
+      " schwer",
+      " Fulton",
+      " chk",
+      "ffen",
+      " Mosul",
+      " solitude",
+      " compte",
+      " domicile"
+     ]
+    },
+    {
+     "out_raised": [
+      " /></",
+      "/></",
+      "\u0438\u0446",
+      "achel",
+      "?</",
+      "orie",
+      "vor",
+      "\u5417"
+     ],
+     "out_lowered": [
+      "anl\u0131k",
+      "alar",
+      " feder",
+      "ROTO",
+      " patch",
+      "rollers",
+      "ajor",
+      "arshal"
+     ],
+     "in_plus": [
+      " vigil",
+      "DVD",
+      " annot",
+      "/java",
+      " kunne",
+      " \ufffd",
+      " stalled",
+      "'|"
+     ],
+     "in_minus": [
+      " police",
+      "NoSuch",
+      " pores",
+      "\ufffd",
+      " Loren",
+      " Brew",
+      " scorer",
+      "\u7ea7"
+     ]
+    },
+    {
+     "out_raised": [
+      "bian",
+      "\uc0ac\uc9c0",
+      "\u0435\u0441\u044c",
+      " bist",
+      " Higgins",
+      "loh",
+      "CLUDING",
+      "inear"
+     ],
+     "out_lowered": [
+      "\ub2e8",
+      "then",
+      "\ub137",
+      " Yue",
+      "DG",
+      "shal",
+      " blo",
+      "ALS"
+     ],
+     "in_plus": [
+      " benz",
+      " titanium",
+      " Fiji",
+      " praw",
+      ".pack",
+      " curved",
+      " hvis",
+      " alph"
+     ],
+     "in_minus": [
+      ".CopyTo",
+      "sWith",
+      " Kee",
+      ".Encode",
+      " \uba40",
+      "311",
+      "\u597d\u304d",
+      "928"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -0.003932748921215534,
+     "tok": {
+      "A": [
+       "dera",
+       "817",
+       "arded",
+       "sted",
+       "adas",
+       "Ctl"
+      ],
+      "B": [
+       " Hollow",
+       ".Disclaimer",
+       " Hind",
+       " atmos",
+       "{EIF",
+       " Eld"
+      ]
+     }
+    },
+    {
+     "effect": 0.00023757499002385885,
+     "tok": {
+      "A": [
+       "edian",
+       " MERCHANTABILITY",
+       "adius",
+       "adge",
+       "ivy",
+       "adoras"
+      ],
+      "B": [
+       ",",
+       " though",
+       " however",
+       " roughly",
+       "though",
+       " honesty"
+      ]
+     }
+    },
+    {
+     "effect": 0.00540733989328146,
+     "tok": {
+      "A": [
+       "iod",
+       "ody",
+       "adge",
+       " D\u00fcn",
+       "elmet",
+       "pone"
+      ],
+      "B": [
+       " antid",
+       " randomNumber",
+       " roughly",
+       " beginner",
+       " antis",
+       " [~,"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir127+": [
+     [
+      1.0,
+      " private sectors have poured valuable resources into clean technologies. An important[[ aspect]] of clean technologies is energy storage"
+     ],
+     [
+      1.0,
+      "I have the series $\\sum_{n=1}^\\[[in]]fty \\frac{\\lambda^{"
+     ],
+     [
+      1.0,
+      "<|begin_of_text|>Article content\u23ce\u23ceHuman[[ behavior]] has a tremendous impact on investing"
+     ],
+     [
+      1.0,
+      " Cornell Medical College in New York City\u23ce\u23cePediatric Psychologist[[\u23ce\u23ce]]How to Teach Independence?\u23ce\u23ceHow"
+     ],
+     [
+      1.0,
+      " Specifically, the effects of TiO(2) nanot[[ube]] surfaces for bone regeneration will be"
+     ],
+     [
+      1.0,
+      " we decide to assemble a simple salad from those. Of course[[ while]] I\u2019m at the market,"
+     ]
+    ],
+    "dir127-": [
+     [
+      4.3,
+      " meetings, appointments, and other aspects of their every day lives[[,]] listen to music and watch videos"
+     ],
+     [
+      4.3,
+      " an impressive mix of classics like precision-cut tailored suits and separates[[,]] a variety of animal prints ("
+     ],
+     [
+      4.2,
+      " en examen pour deux viols (qu'il conteste[[),]] dont l'un \u00ab sur personne"
+     ],
+     [
+      4.2,
+      " expressive phrasing, and a remarkable knack for coloratura passages[[\",]] \"up to the challenge of"
+     ],
+     [
+      4.2,
+      " not just that many ways of enhancing the person-to-person communication[[ experience]] on a mobile device\u23ceArg"
+     ],
+     [
+      4.1,
+      " reporting stress incontinence in the absence of bladder filling symptoms[[,]] with a normal urinary diary showing"
+     ]
+    ],
+    "dir10+": [
+     [
+      2.1,
+      " agreement, apparently we don't have it on file, could[[ you]] please send us a blanket statement"
+     ],
+     [
+      2.0,
+      " Home Sewing: 1958 and Today\u23ce\u23ceDid you[[ know]] that the Time Magazine online archives"
+     ],
+     [
+      2.0,
+      " to the profits of today's home sewing industry, wouldn't[[ you]]?\u23ce\u23ceThe article really outlines the"
+     ],
+     [
+      1.9,
+      " it the right time to shop for Auto Insurance?\u23ce\u23ceDid you[[ know]] that car insurance rates constantly fluct"
+     ],
+     [
+      1.9,
+      "172051?\u23ceFalse\u23ceIs 1346978 a multiple[[ of]] 229?\u23ceTrue\u23ceIs"
+     ]
+    ],
+    "dir10-": [
+     [
+      2.1,
+      " living protist (Cryptomonada). Bischoff's[[ (]]1916) name is therefore"
+     ],
+     [
+      2.1,
+      "regarding safeguarding of client accounts.  Other than [[1]]) the US exchanges \u23ce(which"
+     ],
+     [
+      2.1,
+      "2](#mrm27594-bib-0002[[){]]ref-type=\"ref\"}, ["
+     ],
+     [
+      2.0,
+      "Form(opts);\u23ce  EventEmitter.call(this);\u23ce\u23ce  opts=opts[[||]]{};\u23ce\u23ce  this.error ="
+     ],
+     [
+      1.9,
+      "\u2019 growth. They have also been getting an incredible amount of[[ emails]], reviews and feedback from everybody"
+     ],
+     [
+      1.9,
+      " name is therefore an invalid junior homonym. Carpenter (198[[5]]: 577) proposed a"
+     ]
+    ],
+    "dir102+": [
+     [
+      1.9,
+      "<|begin_of_text|>AMD hasn\u2019t even officially[[ announced]] its Ryzen 4000 processors"
+     ],
+     [
+      1.8,
+      " available to the surgeon prior to the surgery (previous lapar[[otomy]], previous laparoscopy"
+     ],
+     [
+      1.8,
+      "<|begin_of_text|>AMD hasn\u2019t[[ even]] officially announced its Ryzen 400"
+     ],
+     [
+      1.8,
+      ":\u23ce\u23cePython Segmentation Fault?\u23ce\u23ceFirst off, I didnt even[[ know]] a memory error / segfault"
+     ],
+     [
+      1.8,
+      "AMD hasn\u2019t even officially announced its Ryzen 4000 processors[[ yet]], but Lenovo is already offering"
+     ],
+     [
+      1.8,
+      " found for the mutants of Gln-61. Furthermore,[[ Le]]u-61 cannot activate the"
+     ]
+    ],
+    "dir102-": [
+     [
+      2.1,
+      " A copy of the License is located at\u23ce *\u23ce * [[ http]]://aws.amazon.com/apache2"
+     ],
+     [
+      2.0,
+      " may obtain a copy of the License at\u23ce*\u23ce*    [[ http]]://www.apache.org/licenses/LICENSE"
+     ],
+     [
+      2.0,
+      "this).text(\"X\");\r\u23ce         $(\"#jogador\").[[text]](\"\u00c9 a vez do jogador"
+     ],
+     [
+      2.0,
+      ", the moon viewing tradition dates back to the Heian Period[[ (]]794\u2013A.D. "
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    2.2500710487365723,
+    0.2864845395088196,
+    0.31153684854507446
+   ]
+  },
+  "L17H14": {
+   "share_top1": 0.06555578112602234,
+   "share_top3": 0.15401552617549896,
+   "share_top8": 0.29558050632476807,
+   "sign": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "consistency": [
+    0.949999988079071,
+    0.949999988079071,
+    0.800000011920929
+   ],
+   "consistency_within_letter": [
+    0.949999988079071,
+    0.949999988079071,
+    0.800000011920929
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.03422847390174866,
+     "B": -0.008747473359107971
+    },
+    {
+     "A": 0.02851312793791294,
+     "B": 0.01222373079508543
+    },
+    {
+     "A": 0.026689425110816956,
+     "B": 0.0028300590347498655
+    }
+   ],
+   "rank": [
+    6,
+    45,
+    20
+   ],
+   "singular": [
+    0.9766117334365845,
+    0.6515246629714966,
+    0.8284650444984436
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      " whereas",
+      " Whereas",
+      " but",
+      "but",
+      " nh\u01b0ng",
+      " maar",
+      " \u043d\u043e",
+      "\uff0c\u800c"
+     ],
+     "out_lowered": [
+      " plus",
+      " Plus",
+      " followed",
+      " Then",
+      " then",
+      "-plus",
+      "esub",
+      "Plus"
+     ],
+     "in_plus": [
+      " \ub9e5",
+      ".GridView",
+      " mocked",
+      " proletariat",
+      " negotiating",
+      " Vertex",
+      ".accept",
+      " Bundesliga"
+     ],
+     "in_minus": [
+      " lids",
+      "\u0634\u0647\u0631",
+      "immel",
+      "\u307b",
+      " Lid",
+      " Pam",
+      " recreational",
+      "\u201cYes"
+     ]
+    },
+    {
+     "out_raised": [
+      " because",
+      " until",
+      "until",
+      "because",
+      " porque",
+      " rather",
+      " parce",
+      " so"
+     ],
+     "out_lowered": [
+      "ertz",
+      "lobs",
+      "reen",
+      "Career",
+      ":animated",
+      "vas",
+      ".DoesNotExist",
+      "\u064a\u0632"
+     ],
+     "in_plus": [
+      "_select",
+      " \u043e\u0442\u043d\u043e\u0441\u044f\u0442",
+      " draped",
+      " ROLE",
+      " Accept",
+      " prec",
+      "[item",
+      " Nir"
+     ],
+     "in_minus": [
+      " recur",
+      " Virgin",
+      " cardboard",
+      "Virgin",
+      " pasture",
+      " feasible",
+      "_strdup",
+      "hetto"
+     ]
+    },
+    {
+     "out_raised": [
+      "brig",
+      "longleftrightarrow",
+      "nect",
+      "\u06af\u0627\u0628",
+      "aur",
+      " but",
+      " \u251c",
+      "\u03a0\u0391"
+     ],
+     "out_lowered": [
+      " because",
+      "because",
+      "Because",
+      "\u56e0\u4e3a",
+      " Because",
+      " porque",
+      " perch\u00e9",
+      " instead"
+     ],
+     "in_plus": [
+      " +/-",
+      " epub",
+      ".setdefault",
+      " \u0648\u062c\u0647",
+      " Honduras",
+      "\\Security",
+      "\u3002\u5982\u679c",
+      " Ipsum"
+     ],
+     "in_minus": [
+      "imid",
+      " tether",
+      "ionale",
+      "\u6f2b",
+      "Currently",
+      " Mann",
+      " slee",
+      "632"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -0.006044674199074507,
+     "tok": {
+      "A": [
+       " but",
+       " BUT",
+       "but",
+       " might",
+       " will",
+       " is"
+      ],
+      "B": [
+       "ic\u00ed",
+       "ices",
+       "\u00eanh",
+       " cif",
+       ".AttributeSet",
+       "kees"
+      ]
+     }
+    },
+    {
+     "effect": -0.000271918426733464,
+     "tok": {
+      "A": [
+       "allax",
+       "odyn",
+       "ibur",
+       "ombine",
+       "inox",
+       ".TRUE"
+      ],
+      "B": [
+       "enou",
+       " nues",
+       "kke",
+       " Vys",
+       ">manual",
+       "avez"
+      ]
+     }
+    },
+    {
+     "effect": 0.0011581191793084145,
+     "tok": {
+      "A": [
+       "avy",
+       "andscape",
+       "OutputStream",
+       "sted",
+       "b\u00ed",
+       "\u03b4\u03c1\u03bf"
+      ],
+      "B": [
+       "iline",
+       " suy",
+       " element",
+       "azen",
+       " Bilg",
+       "\u0435\u043d\u0437"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir6+": [
+     [
+      2.9,
+      "toplasmic localization was shown for PpGH3-[[1]] tagged with green fluorescent protein ("
+     ],
+     [
+      2.7,
+      " IGF-I, IGF-II, and TGF-beta[[1]] expression were observed in groups "
+     ],
+     [
+      2.5,
+      " the docs:\u23ce\u23ceWe advise against it because string refs have some[[ issues]], are\u23ce  considered legacy"
+     ],
+     [
+      2.4,
+      "\u23ceinduction of long-term synaptic potentiation (LTP[[)]] [1, 2]"
+     ],
+     [
+      2.3,
+      " in the docs:\u23ce\u23ceWe advise against it because string refs have[[ some]] issues, are\u23ce  considered"
+     ],
+     [
+      2.3,
+      " Women have entered previously male precincts of economic and political life[[,]] and for the most part they"
+     ]
+    ],
+    "dir6-": [
+     [
+      1.4,
+      " Dark Matter halo models. In this article, we introduce the[[ motivation]] for directional detectors, discuss the"
+     ],
+     [
+      1.3,
+      "_MPL_AUX778076_ADVANCE_BACKWARD_HPP_INCLUDED\u23ce[[#define]] BOOST_MPL_AUX778076"
+     ],
+     [
+      1.3,
+      " of chief play officer for Toys \"R\" Us Canada.\u23ce\u23ce[[\"There]] are some toys I test that"
+     ]
+    ],
+    "dir45+": [
+     [
+      1.5,
+      " an APS crop sensor, 30 mm lens, f/[[4]]), if you focus at say"
+     ],
+     [
+      1.4,
+      " to a 'Public' folder. The root of the Public[[ folder]] becomes the root of the application"
+     ],
+     [
+      1.4,
+      "-12 dipeptidase DP and the strain CM[[89]] fraction also lacked activity characteristic of"
+     ],
+     [
+      1.4,
+      " supermarket, which is known for its authentic Indian groceries, spices[[ and]] imported food.\u23ce\u23ce\"This is too"
+     ],
+     [
+      1.3,
+      "\">management-core-3.0.4.jar</a[[>\u23ce]]<a href=\"management-core-"
+     ]
+    ],
+    "dir45-": [
+     [
+      2.3,
+      " understand why anyone is surprised, much less gobsmacked,[[ as]] your editorial puts"
+     ],
+     [
+      2.0,
+      " ideas while slashing\u23ceproduct-development time.\u23ce\u23ceTwo recent examples,[[ one]] in the U.S. and"
+     ],
+     [
+      2.0,
+      " this is another world. Not entirely the real world, but[[ not]] entirely far off it.\u201d\u23ce\u23ceMer"
+     ],
+     [
+      1.9,
+      " not suggesting the Christian life is one, big, emotional high[[,]] but why are students more willing"
+     ],
+     [
+      1.9,
+      " scanf(\"%d%d\",&x,&y)\u23ce#define sd3[[(x]],y,z) scanf(\"%d"
+     ],
+     [
+      1.9,
+      " sd(x) scanf(\"%d\",&x)\u23ce#define sd2[[(x]],y) scanf(\"%d%d"
+     ]
+    ],
+    "dir20+": [
+     [
+      2.6,
+      "\" type=\"text/javascript\">\u23ce\t\t\t// Dojo configuration[[\u23ce]]\t\t\tdjConfig = {"
+     ],
+     [
+      2.6,
+      " return x.z;\u23ce}\u23ce// CHECK-LABEL: define i[[32]] @test2\u23ce// CHECK"
+     ],
+     [
+      2.4,
+      "_BAN == 1) {                                            // remove banned proxies[[\u23ce]]        $finallist ="
+     ],
+     [
+      2.3,
+      " initial screen size is xs ObservableMedia doesn't emit an event[[\u23ce]]    // In the older versions"
+     ],
+     [
+      2.2,
+      "){\u23ce    /// Team members can only join folders shared by teammates[[.\u23ce]]    DBTEAMPOLIC"
+     ],
+     [
+      2.0,
+      " This enables us to not have to rely on NODE_PATH.\u23ce[[ ]] */\u23ceexports.setup = function ("
+     ]
+    ],
+    "dir20-": [
+     [
+      2.3,
+      " of your mail. Will it be recoveerable from a[[ drive]] recovery company,...possibly. Your"
+     ],
+     [
+      2.3,
+      " your mail. Will it be recoveerable from a drive[[ recovery]] company,...possibly. Your company"
+     ],
+     [
+      2.0,
+      " car rear view camera systems should visit our online store as soon[[ as]] possible, because the promotion is"
+     ],
+     [
+      1.9,
+      " rear view camera systems should visit our online store as soon as[[ possible]], because the promotion is for"
+     ],
+     [
+      1.8,
+      "<|begin_of_text|>HaberkipCollege or work? Gap[[ year]] or victory lap? And how"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.2678897976875305,
+    0.30110040307044983,
+    0.319271057844162
+   ]
+  },
+  "L18H21": {
+   "share_top1": 0.02898501791059971,
+   "share_top3": 0.08223231881856918,
+   "share_top8": 0.17566156387329102,
+   "sign": [
+    1.0,
+    1.0,
+    -1.0
+   ],
+   "consistency": [
+    0.8999999761581421,
+    0.800000011920929,
+    0.8999999761581421
+   ],
+   "consistency_within_letter": [
+    0.8999999761581421,
+    0.800000011920929,
+    0.8999999761581421
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": 0.08796292543411255,
+     "B": 0.06650446355342865
+    },
+    {
+     "A": 0.06610529124736786,
+     "B": 0.05586356669664383
+    },
+    {
+     "A": -0.08325231820344925,
+     "B": -0.05939512699842453
+    }
+   ],
+   "rank": [
+    58,
+    75,
+    100
+   ],
+   "singular": [
+    0.5446946024894714,
+    0.5120471119880676,
+    0.4578759968280792
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      "BoxLayout",
+      "spm",
+      " Recent",
+      " trend",
+      " avg",
+      " recent",
+      "\u0430\u0440\u0430\u043c",
+      " AVG"
+     ],
+     "out_lowered": [
+      "ulet",
+      " true",
+      "ibold",
+      " original",
+      "true",
+      " orthogonal",
+      " unlike",
+      "ullan"
+     ],
+     "in_plus": [
+      "\u4e0d\u65ad",
+      " Paleo",
+      " onError",
+      " outdoors",
+      " statusCode",
+      " motivo",
+      " \u043d\u0430\u0439\u0442\u0438",
+      " \u0441\u043e\u043e\u0431\u0449"
+     ],
+     "in_minus": [
+      " Clint",
+      " Creed",
+      " celery",
+      " themed",
+      "inality",
+      "ifen",
+      " nond",
+      " candy"
+     ]
+    },
+    {
+     "out_raised": [
+      " \u0432\u043c\u0435\u0441\u0442",
+      " instead",
+      " Actions",
+      " legacy",
+      "instead",
+      "jal",
+      "Instead",
+      "ym"
+     ],
+     "out_lowered": [
+      "agner",
+      "efeller",
+      "\ufffd",
+      "\u0627\u0628\u06cc",
+      "eker",
+      " basically",
+      " \uac19\uc2b5\ub2c8\ub2e4",
+      " unauthorized"
+     ],
+     "in_plus": [
+      "levelname",
+      " Toggle",
+      " satisfying",
+      " Presbyterian",
+      " \u015fimdi",
+      " Cody",
+      " lounge",
+      "ATTERN"
+     ],
+     "in_minus": [
+      " bulbs",
+      " stagnant",
+      " Raptors",
+      " ruth",
+      " bullied",
+      " NVIDIA",
+      "olucion",
+      " chord"
+     ]
+    },
+    {
+     "out_raised": [
+      " since",
+      "since",
+      "jak",
+      "instead",
+      " neither",
+      "\ubc94",
+      " modern",
+      "\u30c0\u30fc"
+     ],
+     "out_lowered": [
+      " when",
+      "when",
+      " quando",
+      " \u091c\u092c",
+      "When",
+      " cuando",
+      " When",
+      " khi"
+     ],
+     "in_plus": [
+      "[*",
+      "\u53d1\u5c55",
+      " slider",
+      " loosely",
+      " \u0628\u0645",
+      " *,",
+      " sloppy",
+      " \u0443\u0434\u0430\u043b"
+     ],
+     "in_minus": [
+      "'}\n\n",
+      ".Results",
+      " \u0411\u0456",
+      " simmer",
+      " Chamber",
+      "Specifies",
+      " wanting",
+      " hefty"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": 0.0021827362943440676,
+     "tok": {
+      "A": [
+       " sometimes",
+       "sometimes",
+       " frequently",
+       " usually",
+       " often",
+       "often"
+      ],
+      "B": [
+       " typically",
+       " usually",
+       " constantly",
+       " occasionally",
+       " sometimes",
+       " often"
+      ]
+     }
+    },
+    {
+     "effect": -0.0008413771283812821,
+     "tok": {
+      "A": [
+       "ardin",
+       "sted",
+       "isko",
+       "\u0430\u043b\u044e",
+       " CURRENT",
+       "agne"
+      ],
+      "B": [
+       " existing",
+       ",",
+       "{EIF",
+       " Existing",
+       " might",
+       " Dove"
+      ]
+     }
+    },
+    {
+     "effect": 0.0057373251765966415,
+     "tok": {
+      "A": [
+       " current",
+       " CURRENT",
+       " currently",
+       "CURRENT",
+       " \ud604\uc7ac",
+       "urrent"
+      ],
+      "B": [
+       " Ulus",
+       "ars",
+       " approximate",
+       " \u0111a",
+       "aris",
+       " existing"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir58+": [
+     [
+      2.4,
+      " to do on their own without stepping in, the more they[[\u2019ll]] be likely to try for themselves"
+     ],
+     [
+      2.3,
+      " a little too convenient throughout the book but that can be just[[ perfect]] sometimes. It can be exactly"
+     ],
+     [
+      2.3,
+      " A aortic dissection increases by 1--2%[[ per]] hour during the first 48"
+     ],
+     [
+      2.1,
+      " little too convenient throughout the book but that can be just perfect[[ sometimes]]. It can be exactly what"
+     ],
+     [
+      2.0,
+      "IBC Poll: Nearly half of all Canadians with debt not making[[ progress]] in paying it down\u23ce\u23ceMany"
+     ]
+    ],
+    "dir58-": [
+     [
+      1.9,
+      " Authentic Experiences from Expressions Holidays you enter a world of[[ genuine]] holiday and travel experiences within the"
+     ],
+     [
+      1.8,
+      " Foundation?\u23ce\u23ceSorry for my late reply. Apparently I had not[[ really]] understood the ideas behind your foundation"
+     ],
+     [
+      1.7,
+      " Oswalt, played by Ethan Hawke. He\u2019s a[[ true]] crime writer with a desire to"
+     ],
+     [
+      1.6,
+      " Experiences from Expressions Holidays you enter a world of genuine[[ holiday]] and travel experiences within the framework"
+     ]
+    ],
+    "dir75+": [
+     [
+      2.1,
+      " of the output coupler. The model used here is general[[ enough]] to treat various cavity-QED"
+     ],
+     [
+      1.9,
+      " are better off with big orders, but it's almost completely[[ artificial]] as a means"
+     ],
+     [
+      1.9,
+      " up last night and at one point, the long was so[[ long]], it actually wrapped around the"
+     ],
+     [
+      1.9,
+      ":\u23ce\u23ceA japanese saying \"\u4e00\u3092\u3044\u3046\u3068\u5341\u8fd4\u3063\u3066[[\u304f\u308b]]\"\u23ce\u23ceI'm currently trying to"
+     ],
+     [
+      1.9,
+      "Q:\u23ce\u23ceA japanese saying \"\u4e00\u3092\u3044\u3046\u3068\u5341\u8fd4[[\u3063\u3066]]\u304f\u308b\"\u23ce\u23ceI'm currently trying"
+     ]
+    ],
+    "dir75-": [
+     [
+      2.3,
+      "ing\u201d with friends. There were no tents. Our trip[[ basically]] involved trekking into a little"
+     ],
+     [
+      2.1,
+      " according to\u23ceenergy output, measured\u23cein BTUs.[[ Simply]] put, the\u23celarger"
+     ],
+     [
+      2.0,
+      " tell me why this error is occurring?\u23ce\u23ceA:\u23ce\u23ceYou could[[ simply]] move....\u23ceResponse.Redirect(\"~/"
+     ],
+     [
+      1.9,
+      " been used in various parts of a battery. For example,[[ in]] a rechargeable lithium-ion battery"
+     ],
+     [
+      1.9,
+      " Henry, equipped with the same amount of information, simply doesn[[\u2019t]] get it.\u23ce\u23ceWhen I started"
+     ],
+     [
+      1.9,
+      " to\u23ceenergy output, measured\u23cein BTUs. Simply[[ put]], the\u23celarger the"
+     ]
+    ],
+    "dir100+": [
+     [
+      3.1,
+      " set up to promote good lettering, Bill\u2019s Space has[[ now]] metamorphosed into an all"
+     ],
+     [
+      2.5,
+      " promote good lettering, Bill\u2019s Space has now metamorph[[osed]] into an all round meeting point"
+     ],
+     [
+      2.4,
+      " good lettering, Bill\u2019s Space has now metamorphosed[[ into]] an all round meeting point for"
+     ],
+     [
+      2.3,
+      " cell phone\u2014which began as a single-function communicator\u2014has grown[[ into]] a fully functioning multimedia device."
+     ],
+     [
+      2.3,
+      " asthma, associated with extrapulmonary effects and is considered[[ now]] a complex, systemic disease."
+     ]
+    ],
+    "dir100-": [
+     [
+      2.4,
+      " was the greatest driver ever and when someone like him is killed[[ you]] have to ask yourself what is"
+     ],
+     [
+      2.3,
+      " peppercorn salami. Our simple dinner of soup,[[ sal]]ami, bread, cheese,"
+     ],
+     [
+      2.2,
+      "ercorn salami. Our simple dinner of soup, sal[[ami]], bread, cheese, salad"
+     ],
+     [
+      2.2,
+      " five peppercorn salami. Our simple dinner of soup[[,]] salami, bread, cheese"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.2955382764339447,
+    0.381896436214447,
+    0.3569401800632477
+   ]
+  },
+  "L18H24": {
+   "share_top1": 0.10911866277456284,
+   "share_top3": 0.2748085856437683,
+   "share_top8": 0.46279922127723694,
+   "sign": [
+    1.0,
+    -1.0,
+    -1.0
+   ],
+   "consistency": [
+    0.5,
+    0.5,
+    0.550000011920929
+   ],
+   "consistency_within_letter": [
+    1.0,
+    1.0,
+    0.949999988079071
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": 0.64414381980896,
+     "B": -0.5230457186698914
+    },
+    {
+     "A": -0.6209975481033325,
+     "B": 0.5135129690170288
+    },
+    {
+     "A": -0.5760347247123718,
+     "B": 0.27044254541397095
+    }
+   ],
+   "rank": [
+    14,
+    22,
+    47
+   ],
+   "singular": [
+    0.9025575518608093,
+    0.8118081092834473,
+    0.6313048601150513
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      "uan",
+      ")prepare",
+      "ade",
+      "chet",
+      "ndon",
+      "529",
+      " Chapman",
+      "isinden"
+     ],
+     "out_lowered": [
+      " \ufffd",
+      "avez",
+      "ulumi",
+      " Tale",
+      " cure",
+      " Cumhur",
+      "ueblo",
+      "BW"
+     ],
+     "in_plus": [
+      " Wyoming",
+      "WASHINGTON",
+      " dude",
+      " condi",
+      " tucked",
+      " disabling",
+      " outstanding",
+      " remodeling"
+     ],
+     "in_minus": [
+      "aines",
+      ".where",
+      " grassroots",
+      "\ufffd",
+      "\u4e73",
+      " bitten",
+      " kont",
+      "rott"
+     ]
+    },
+    {
+     "out_raised": [
+      "etch",
+      "XXX",
+      "\u017c",
+      "138",
+      "\ufffd",
+      " Brit",
+      "ati",
+      " Kob"
+     ],
+     "out_lowered": [
+      ".jquery",
+      "995",
+      " rivalry",
+      "auss",
+      "_QMARK",
+      "ARCHAR",
+      "uster",
+      "\ufffd"
+     ],
+     "in_plus": [
+      " Decimal",
+      " Alexandra",
+      " sofa",
+      " obscure",
+      " \u0111\u00eam",
+      "-init",
+      "icrobial",
+      " Dietary"
+     ],
+     "in_minus": [
+      " unsubscribe",
+      " Palin",
+      " SNAP",
+      "********************************",
+      " \u043f\u0440\u043e\u0431",
+      " p\u00fab",
+      "_VALID",
+      "\u00e0nh"
+     ]
+    },
+    {
+     "out_raised": [
+      " B",
+      " \u0628",
+      "\u4e00\u533a",
+      " \u092c",
+      "-b",
+      "ib",
+      "'Brien",
+      "_b"
+     ],
+     "out_lowered": [
+      "edom",
+      "leur",
+      "\u30b1\u30c3\u30c8",
+      "\ufffd",
+      " parted",
+      "anden",
+      "lava",
+      " lake"
+     ],
+     "in_plus": [
+      " Celtics",
+      " newfound",
+      " incarn",
+      " refunds",
+      " AES",
+      " COLOR",
+      " Redskins",
+      " Kickstarter"
+     ],
+     "in_minus": [
+      "!(:",
+      " proactive",
+      " Robin",
+      "etsy",
+      " cryptocurrencies",
+      " Aure",
+      "tiny",
+      "coins"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -0.13070710003376007,
+     "tok": {
+      "A": [
+       "_RB",
+       "arsi",
+       " RB",
+       "\u0442\u044c\u0441\u044f",
+       "ODB",
+       " RBI"
+      ],
+      "B": [
+       "inan",
+       "airy",
+       "\u8f14",
+       "\ufffd",
+       "anol",
+       "CustomLabel"
+      ]
+     }
+    },
+    {
+     "effect": -0.0862114280462265,
+     "tok": {
+      "A": [
+       "ASIC",
+       "AGIC",
+       "\u0430\u0434\u0436",
+       "QB",
+       "NIL",
+       "ACES"
+      ],
+      "B": [
+       "Summary",
+       "hurst",
+       "bara",
+       ".jquery",
+       "Second",
+       "uy\u00ean"
+      ]
+     }
+    },
+    {
+     "effect": -0.0606098547577858,
+     "tok": {
+      "A": [
+       "Sentence",
+       " Sentence",
+       " sentence",
+       "sentence",
+       "_sentence",
+       "Ai"
+      ],
+      "B": [
+       "ulta",
+       "ahu",
+       "aura",
+       "LAB",
+       "porno",
+       "ayd"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir14+": [
+     [
+      2.8,
+      " Iron Works, a Foreign Corporation, T.A. Brink[[o]]etter & Sons, Inc.,"
+     ],
+     [
+      2.3,
+      " is invalid You already have an account. Please log in Register[[ with]] your social account or click here"
+     ],
+     [
+      2.2,
+      "2 + 2346 + 2348 - 469[[4]].\u23ce-18*g**2"
+     ],
+     [
+      2.2,
+      " invalid You already have an account. Please log in Register with[[ your]] social account or click here to"
+     ],
+     [
+      2.2,
+      " src=\"https://maxcdn.bootstrapcdn.com/bootstrap/3.3[[.]]7/js/bootstrap.min.js\"></"
+     ],
+     [
+      2.2,
+      " HP P800 controller.  The drives are configured in RAID[[ ]]6.  \u23ceYesterday, some"
+     ]
+    ],
+    "dir14-": [
+     [
+      3.1,
+      "A 22) connected in tandem. None of the olig[[omers]] of IgG1, G"
+     ],
+     [
+      3.1,
+      "ache Ross)\u23ce\u23ceB.C.'s largest fertility clinic, Olive[[ F]]ertility Centre, says the number"
+     ],
+     [
+      3.1,
+      " the price high - but the publishers definitely introduce an artificial economy[[ of]] scale. You really are better"
+     ],
+     [
+      3.1,
+      ", NoppaMad Sirisopon, Punga[[ S]]uttirin, Porn Par"
+     ],
+     [
+      3.0,
+      " of the Uromi Kingdom in Edo State. He[[ is]] the owner, managing director and"
+     ]
+    ],
+    "dir22+": [
+     [
+      2.6,
+      "Tim Yeo, Chairman, New Nuclear Watch Europe (NN[[WE]])\u23ce\u23ceNick Butler, Energy Comment"
+     ],
+     [
+      2.6,
+      " 'Hayato Goto,$^1$ Shota Miz[[uk]]ami,$^2$ Yu"
+     ],
+     [
+      2.6,
+      " appellants.\u23ceJohn S. Key and Jenny L. McL[[er]]oy of Eyster, Key"
+     ],
+     [
+      2.5,
+      " E1:Ripple\u23ce\u23ce14 E2:Boys[[ In]] The Barroom\u23ce\u23ceAKG"
+     ],
+     [
+      2.5,
+      ", J. SHINABARGER, Z.\u23ce  SM[[ITH]], CHRIS TH"
+     ],
+     [
+      2.5,
+      "7 (1.16%) had inflammatory bowel disease (IB[[D]]) and 19 had other"
+     ]
+    ],
+    "dir22-": [
+     [
+      2.8,
+      "<|begin_of_text|>One of the world's most popular first[[-person]] shooters, \"Destiny,\""
+     ],
+     [
+      2.6,
+      "<|begin_of_text|>Ara[[uc]]aria clonal forestry: types"
+     ],
+     [
+      2.6,
+      " threaten to arrest Musharraf if he returns\u23ce\u23ceThe former[[ president]] has been in self-imposed"
+     ],
+     [
+      2.5,
+      "ert.) O Kuntze (Paran\u00e1 pine or Ara[[uc]]aria) is a potential forestry"
+     ],
+     [
+      2.4,
+      "ographer calls him \u201cthe Forest Gump of architecture.\u201d\u23ce\u23ceR[[alph]] Rapson: Sixty Years"
+     ],
+     [
+      2.4,
+      " also\u23ceRakestraw House, a historic home located[[ near]] Garrett in Keyser Township,"
+     ]
+    ],
+    "dir47+": [
+     [
+      3.5,
+      " a new replacement name for the fossil Protochrysis Bis[[cho]]ff, 1916 ("
+     ],
+     [
+      3.2,
+      " new replacement name for the fossil Protochrysis Bischo[[ff]], 1916 (In"
+     ],
+     [
+      2.9,
+      "aMad Sirisopon, Punga Suttir[[in]], Porn Paroch, Pr"
+     ],
+     [
+      2.9,
+      "rt.\u23ce\u23ce\u201eDie aktuelle Entwicklung ist f\u00fcr mich Anlass[[ pr]]\u00fcfen zu lassen, ob"
+     ],
+     [
+      2.7,
+      ".\u23ce\u23ce\u201eDie aktuelle Entwicklung ist f\u00fcr mich Anlass pr[[\u00fc]]fen zu lassen, ob weitere"
+     ]
+    ],
+    "dir47-": [
+     [
+      2.7,
+      " chest pain, such as acute myocardial infarction ([[AMI]]) and pulmonary embolism"
+     ],
+     [
+      2.4,
+      " the militant Ansar Al-Khilafah Philippines (AK[[P]]), one of a handful of"
+     ],
+     [
+      2.3,
+      " in etiology and pathogenesis associated with ADPKD and[[ AD]]PLD, with the efficient"
+     ],
+     [
+      2.3,
+      " also indicates an overlap in etiology and pathogenesis associated with[[ AD]]PKD and ADPLD"
+     ],
+     [
+      2.3,
+      " cancer types. By now there are already several different clinical APR[[P]]-1 inhibitors used in treatment"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.35229820013046265,
+    0.34286123514175415,
+    0.31610164046287537
+   ]
+  },
+  "L18H25": {
+   "share_top1": 0.0483417846262455,
+   "share_top3": 0.1281813085079193,
+   "share_top8": 0.27174830436706543,
+   "sign": [
+    -1.0,
+    1.0,
+    -1.0
+   ],
+   "consistency": [
+    0.8999999761581421,
+    0.7250000238418579,
+    0.550000011920929
+   ],
+   "consistency_within_letter": [
+    0.8999999761581421,
+    0.7749999761581421,
+    0.949999988079071
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.05544821172952652,
+     "B": -0.18154075741767883
+    },
+    {
+     "A": 0.16811224818229675,
+     "B": -0.035623740404844284
+    },
+    {
+     "A": 0.048866841942071915,
+     "B": -0.1450214833021164
+    }
+   ],
+   "rank": [
+    28,
+    41,
+    40
+   ],
+   "singular": [
+    0.6658023595809937,
+    0.5892601013183594,
+    0.5964621305465698
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      "oS",
+      " verilm",
+      "\u03af\u03c3",
+      "\u00e4hr",
+      "\u03bb\u03b5\u03ba",
+      "\u043a\u0430\u043f",
+      "\ub4dd",
+      "cpp"
+     ],
+     "out_lowered": [
+      "oker",
+      " tout",
+      " Noble",
+      " [:",
+      "\u30c6\u30eb",
+      " Renderer",
+      "prus",
+      " Ta"
+     ],
+     "in_plus": [
+      " abandoning",
+      " nightclub",
+      "_IRQ",
+      " driveway",
+      " Neon",
+      " \ub9ce\uc740",
+      " raz",
+      " sitcom"
+     ],
+     "in_minus": [
+      " expiration",
+      "roma",
+      "heets",
+      " arsenal",
+      " liken",
+      " tsunami",
+      "otify",
+      "nants"
+     ]
+    },
+    {
+     "out_raised": [
+      " G",
+      "-G",
+      " Gus",
+      "ogle",
+      "-g",
+      "_G",
+      " Garrison",
+      " N"
+     ],
+     "out_lowered": [
+      "\u00e4ll",
+      "ading",
+      "lyph",
+      "_al",
+      " apartheid",
+      "ater",
+      "aison",
+      " lava"
+     ],
+     "in_plus": [
+      " Hermes",
+      " tandem",
+      "\u52a9",
+      "\u6751",
+      "AUTH",
+      " Dummy",
+      "Concrete",
+      "allah"
+     ],
+     "in_minus": [
+      "iropr",
+      " Alban",
+      "_attributes",
+      " handlers",
+      " afterward",
+      "\":\"+",
+      " accountant",
+      ":d"
+     ]
+    },
+    {
+     "out_raised": [
+      "actionDate",
+      " aliqua",
+      " gw",
+      "\u0430\u043d\u043d\u044f",
+      " WPARAM",
+      "&W",
+      "fragistics",
+      "533"
+     ],
+     "out_lowered": [
+      " B",
+      "loo",
+      "-b",
+      " bi",
+      "loquent",
+      "\ufffd",
+      " dem",
+      "\u2019Brien"
+     ],
+     "in_plus": [
+      " Riv",
+      "benef",
+      ".modules",
+      " \u0431\u0430\u0433\u0430\u0442\u043e",
+      " eigen",
+      " \u042e",
+      " prost",
+      " Melania"
+     ],
+     "in_minus": [
+      ".Subject",
+      "_ps",
+      " negativity",
+      " Kaplan",
+      " SAM",
+      "FileName",
+      ".SP",
+      "Addon"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -0.0037211074959486723,
+     "tok": {
+      "A": [
+       "avy",
+       "Align",
+       "odyn",
+       "isky",
+       "<typeof",
+       "Ag"
+      ],
+      "B": [
+       "iv",
+       " Hogan",
+       "ux",
+       "dy",
+       "Summary",
+       "ogg"
+      ]
+     }
+    },
+    {
+     "effect": -0.005972886458039284,
+     "tok": {
+      "A": [
+       "Gram",
+       "ogg",
+       "Grammar",
+       "agna",
+       "Ban",
+       "Arn"
+      ],
+      "B": [
+       "rots",
+       "isel",
+       "kish",
+       "kes",
+       "ufs",
+       " Weld"
+      ]
+     }
+    },
+    {
+     "effect": -0.013036559335887432,
+     "tok": {
+      "A": [
+       "acos",
+       "omba",
+       "idos",
+       "DSA",
+       "celain",
+       "thon"
+      ],
+      "B": [
+       " Wayback",
+       "ajs",
+       "bane",
+       "uguay",
+       "aju",
+       "\u011bn"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir28+": [
+     [
+      2.9,
+      ".\u23ceThe study was designed to determine the temporal expression of insulin[[-like]] growth factor (IGF)-"
+     ],
+     [
+      2.6,
+      "sql);\u23ce\u23ce    $parameters = array(':email' => $[[email]], ':password' => $"
+     ],
+     [
+      2.5,
+      " was designed to determine the temporal expression of insulin-like growth factor[[ (]]IGF)-I, I"
+     ],
+     [
+      2.3,
+      " de incendios que en el mismo periodo \u2014entre en[[ero]] y el pasado lunes\u2014"
+     ],
+     [
+      2.3,
+      " rabbits.\u23ceThe study was designed to determine the temporal expression of[[ insulin]]-like growth factor (IGF"
+     ],
+     [
+      2.3,
+      " a new Risk Factor (RF) for CVD. Anth[[r]]acyclines and its derivatives"
+     ]
+    ],
+    "dir28-": [
+     [
+      3.3,
+      "OhcWr7x9JvoRxT2MZ[[w]]1T\" crossorigin=\"anonymous"
+     ],
+     [
+      3.2,
+      "Tim Yeo, Chairman, New Nuclear Watch Europe (NN[[WE]])\u23ce\u23ceNick Butler, Energy Comment"
+     ],
+     [
+      3.2,
+      "\",stdin);freopen(\"output.txt\",\"w\",stdout[[);\u23ce\u23ce]]#define func __FUNCTION__\u23ce#define"
+     ],
+     [
+      3.2,
+      " engineering paradigm (as in mapping relational entities to objects > \"[[ROM]]\").\u23ce\u23ceRe: jOOQ"
+     ],
+     [
+      3.1,
+      " established the Alamo Small Business Micro-Loan Program (ML[[P]]) with assistance from USDA \u2013"
+     ],
+     [
+      3.1,
+      " three sections : Jugaad, Junoon & Zuba[[an]]. Jugaadis are"
+     ]
+    ],
+    "dir41+": [
+     [
+      2.6,
+      " Rapson is best known as the designer of the Guther[[ie]], Minneapolis\u2019s landmark of theater"
+     ],
+     [
+      2.4,
+      " Group.\u23ce\u23ceKering, which owns the luxury fashion brands Gu[[cci]] and Saint Laurent, launched the"
+     ],
+     [
+      2.3,
+      " days ago, he was in Mexico City, playing with Gor[[ill]]az. Now, he and"
+     ],
+     [
+      2.2,
+      " who created a Rs 500 crore company from scratch; Gan[[esh]] Ram, who started what is"
+     ],
+     [
+      2.2,
+      ". Now, he and his bandmates in the Good,[[ the]] Bad & the Queen are in"
+     ]
+    ],
+    "dir41-": [
+     [
+      2.6,
+      " Martin\u23ce * Copyright (c) 2015 Pedro Laf[[u]]ente\u23ce * Copyright (c"
+     ],
+     [
+      2.3,
+      " close....  Or this makes me wonder is this about AF[[-S]] vs AF-A instead of aperture"
+     ],
+     [
+      2.3,
+      " that was most likely a hearth. (Photo: L[[.M]]. Anselmi)\u23ce\u23ceAn"
+     ],
+     [
+      2.3,
+      ".0-ce\u23ceStorage Driver: overlay2\u23ce Backing[[ File]]system: extfs\u23ce Supports"
+     ],
+     [
+      2.3,
+      " blue; }\u23ce\t\t</style>\u23ce\t\t<script language[[=\"]]JavaScript\" type=\"text/javascript"
+     ],
+     [
+      2.2,
+      "14 E2:Boys In The Barroom\u23ce\u23ceAK[[G]] CK91 (ORTF)"
+     ]
+    ],
+    "dir40+": [
+     [
+      2.5,
+      " maintain political power with relative ease. Then again, the news[[ media]]\u2019s reflexively and reliably soft"
+     ],
+     [
+      2.5,
+      " at the first weigh-in and never showed up at the second[[ weigh]]-in. Vieira was nowhere"
+     ],
+     [
+      2.4,
+      "al feminism logical, albeit odious.\u23ce\u23ceBut what the games[[ press]] doesn\u2019t discuss is actually much"
+     ],
+     [
+      2.4,
+      "    graphics.lineStyle(4, lineColor, 1[[);\u23ce]]    graphics.fillStyle(color, "
+     ],
+     [
+      2.4,
+      " the unit of time. If there was another process, n[[ong]]ravitational, with which"
+     ],
+     [
+      2.4,
+      ". However, the Brazilian was over the weight at the first[[ weigh]]-in and never showed up at"
+     ]
+    ],
+    "dir40-": [
+     [
+      2.2,
+      "6050I(f)(1)(B), 7206[[(]]1). This Court entered its"
+     ],
+     [
+      2.2,
+      " by a variety of cells, including macrophages, B[[ and]] T lymphocytes, mast cells"
+     ],
+     [
+      2.2,
+      "<|begin_of_text|>Oh, Boo[[-H]]oo, Hillary\u23ce\u23ceBut Hillary"
+     ],
+     [
+      2.2,
+      " than a year ago.\u23ce\u23ceIshizuka is basically born[[ and]] raised in DEEP.\u23ce\u23ceAnd"
+     ],
+     [
+      2.1,
+      " Asin to the practice!\u23ce\u23ceDr. Asin was born[[ and]] raised in Arizona, and attended"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.42680811882019043,
+    0.30178335309028625,
+    0.36321625113487244
+   ]
+  },
+  "L18H26": {
+   "share_top1": 0.14278268814086914,
+   "share_top3": 0.2119797170162201,
+   "share_top8": 0.3270506262779236,
+   "sign": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "consistency": [
+    0.550000011920929,
+    0.574999988079071,
+    0.550000011920929
+   ],
+   "consistency_within_letter": [
+    0.949999988079071,
+    0.925000011920929,
+    0.75
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.3063904643058777,
+     "B": 0.24575941264629364
+    },
+    {
+     "A": 0.16960453987121582,
+     "B": -0.10055363178253174
+    },
+    {
+     "A": 0.10640320926904678,
+     "B": -0.05786439776420593
+    }
+   ],
+   "rank": [
+    0,
+    22,
+    7
+   ],
+   "singular": [
+    0.6597111821174622,
+    0.4579802453517914,
+    0.5658214688301086
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      "\u4e8c",
+      " \u062f\u0648\u0645",
+      " Secondly",
+      "2",
+      " dvoj",
+      " second",
+      " \u4e8c",
+      "Second"
+     ],
+     "out_lowered": [
+      " First",
+      " front",
+      "ToOne",
+      " first",
+      " single",
+      "hasOne",
+      " isFirst",
+      "First"
+     ],
+     "in_plus": [
+      " Secondly",
+      " \u0432\u0442\u043e\u0440\u043e\u0439",
+      "\u4e8c",
+      "akat",
+      "\uc9d3",
+      " Validate",
+      "Carlos",
+      "Todos"
+     ],
+     "in_minus": [
+      " coincide",
+      " \u0435\u0434\u0438\u043d",
+      " getActivity",
+      " \u0443\u0434\u0430\u0440",
+      " disg",
+      " Rig",
+      " CUDA",
+      " dece"
+     ]
+    },
+    {
+     "out_raised": [
+      " opposite",
+      "\ufffd",
+      "aber",
+      "ozem",
+      ".EventQueue",
+      "omore",
+      " Lob",
+      " opposition"
+     ],
+     "out_lowered": [
+      "\ufffd",
+      "LAY",
+      "ypress",
+      "owi",
+      " Blank",
+      " Composite",
+      " Kinh",
+      " Z\u00e1p"
+     ],
+     "in_plus": [
+      "ainen",
+      " tersebut",
+      " SSD",
+      " transformation",
+      "stin",
+      " dann",
+      "_SIGNATURE",
+      " Moderator"
+     ],
+     "in_minus": [
+      " adorned",
+      " InterruptedException",
+      " lavish",
+      ">\");\n",
+      " scripted",
+      "timezone",
+      "Cooldown",
+      "udded"
+     ]
+    },
+    {
+     "out_raised": [
+      " tiny",
+      " small",
+      " higher",
+      "Small",
+      " Small",
+      "Overflow",
+      "-small",
+      " posterior"
+     ],
+     "out_lowered": [
+      "side",
+      " side",
+      "\u0430\u0439\u0434",
+      "SIDE",
+      "adius",
+      " Side",
+      "\u0161en",
+      " lado"
+     ],
+     "in_plus": [
+      " onwards",
+      "Directories",
+      " exemplary",
+      " enthusiasts",
+      "(\"\"+",
+      " fascinating",
+      "_redis",
+      "@click"
+     ],
+     "in_minus": [
+      " bowed",
+      " staring",
+      " Eag",
+      " shaking",
+      "\u51b0",
+      " murdering",
+      " teh",
+      " xf"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -0.03659910336136818,
+     "tok": {
+      "A": [
+       " second",
+       "Second",
+       " Second",
+       "Intermediate",
+       " intermediate",
+       "(ii"
+      ],
+      "B": [
+       "CHASE",
+       "ouns",
+       "UBE",
+       "\ub791",
+       "\ufffd",
+       "\u2460"
+      ]
+     }
+    },
+    {
+     "effect": 0.005628717131912708,
+     "tok": {
+      "A": [
+       " opposite",
+       " opposing",
+       "orda",
+       " contrario",
+       "dy",
+       "agne"
+      ],
+      "B": [
+       ".instant",
+       "aris",
+       " immediately",
+       "_ABI",
+       " immediate",
+       " immedi"
+      ]
+     }
+    },
+    {
+     "effect": -0.006742716766893864,
+     "tok": {
+      "A": [
+       "ziej",
+       "amenti",
+       "asmus",
+       "Ipv",
+       "\uc790\uc778",
+       "ibri"
+      ],
+      "B": [
+       ",",
+       " gian",
+       "skyt",
+       "PB",
+       "interopRequire",
+       " misses"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir0+": [
+     [
+      5.0,
+      "62.\u23ceCourt of Appeals of California, Second District, Division[[ Two]].\u23ceMay 18, "
+     ],
+     [
+      4.9,
+      "anced absorption and inhibited metabolism of emodin by 2[[,]] 3, 5,"
+     ],
+     [
+      4.8,
+      " with a capacity of 2.4-liter and 2[[.]]0-liter 6-speed automatic"
+     ],
+     [
+      4.5,
+      " src=\"https://ajax.googleapis.com/ajax/libs/jquery/2[[.]]1.1/jquery.min.js"
+     ],
+     [
+      4.5,
+      " published by\u23ce * the Free Software Foundation; either version [[2]] of the License, or\u23ce"
+     ]
+    ],
+    "dir0-": [
+     [
+      5.3,
+      " 420,\u23ce\u23cethe division concludes that section 18-1[[.]]3-202(1),"
+     ],
+     [
+      4.4,
+      "//\u23ce// Distributed under the Boost Software License, Version 1[[.]]0. \u23ce// (See"
+     ],
+     [
+      4.4,
+      " and also must comply with CFTC Regulation? 1[[.]]25.  For purposes of"
+     ],
+     [
+      4.3,
+      " Marshall of Broadwater, Sussex.\u23ce\u23ceWith the outbreak of the[[ First]] World War, Lohden"
+     ],
+     [
+      4.2,
+      "_share_buttons/\u23ceUpdated to the last EmberJS version (1[[.]]3.1), and added"
+     ],
+     [
+      4.0,
+      " as your child is born.\u201d Not the most reassuring for a[[ first]]-time mother, but something I"
+     ]
+    ],
+    "dir22+": [
+     [
+      2.5,
+      "? Perhaps access to the fonts included in Linux?\u23ce\u23ceA:\u23ce\u23ce[[Different]] fonts can be loaded in the"
+     ],
+     [
+      2.4,
+      " really about? It is long past time for the media and[[ Eastern]] intelligentsia to accept the"
+     ],
+     [
+      2.2,
+      " of PSSH you can read this article.\u23ce\u23ceAlmost all the[[ different]] options used with these tools are"
+     ],
+     [
+      2.2,
+      " Sunday along the streets of the Rohero neighbourhood in the capital[[,]] Bujumbura.\u23ce\u23cePolice"
+     ],
+     [
+      2.1,
+      " every single imminent candidate from India looking for an outing to a[[ different]] country for business, long stay"
+     ],
+     [
+      2.1,
+      " the desired font files you can format the text.\u23ce\u23ceYou can[[ change]] the formatting by switching to edit"
+     ]
+    ],
+    "dir22-": [
+     [
+      2.2,
+      " 32 page Full Theatrical release version of the one[[ sheet]] game is now available now from"
+     ],
+     [
+      1.9,
+      " in conception field was a better idea. I was clearly a[[ child]] genius.\u23ce\u23ceI hated the entire"
+     ],
+     [
+      1.9,
+      "Oh, Boo-Hoo, Hillary\u201d\u23ce\u23ceWhere is the G[[-d]]amn f**king flag"
+     ],
+     [
+      1.8,
+      " 600 milletvekilini belirlemek \u00fczere tek zarft[[a]] iki pusulayla oyunu"
+     ],
+     [
+      1.8,
+      " speculation, especially on the Republican side.\u23ce\u23ceA week and a[[ day]] later, voters in New Hampshire"
+     ],
+     [
+      1.7,
+      " see time stamps such as:\u23ce149103000000000000[[0]]\u23ce\u23ceIf I view that measurement"
+     ]
+    ],
+    "dir7+": [
+     [
+      2.3,
+      " number of donations that she had received had already increased by more[[ than]] 2,000. The"
+     ],
+     [
+      2.1,
+      ", applying for a new identification or making a trip abroad offer[[ ascend]] to many inquiries. One among"
+     ],
+     [
+      2.1,
+      " in Lincolnshire, Nottinghamshire and Yorkshire \u2013 and, more[[ than]] anything, Brexit. Harking"
+     ],
+     [
+      2.1,
+      " in the algorithm that animates us in the cockpit there is[[ above]] all the spirit of research at"
+     ],
+     [
+      2.0,
+      ".31 to 0.7 is \"yellow\"\u23ce>[[ ]]0.7  is"
+     ]
+    ],
+    "dir7-": [
+     [
+      2.3,
+      "?\u23ce5, 13\u23ceLet y(o) = -[[12]]*o - 47."
+     ],
+     [
+      2.2,
+      " (2008)\u23ce Confessions (2010)\u23ce The World[[ of]] Kanako (2014)\u23ce"
+     ],
+     [
+      2.2,
+      "(x) = 2*x. Give y(j).\u23ce-[[6]]\u23ceLet b(n) be"
+     ],
+     [
+      2.2,
+      "        android:layout_height=\"50dp\"\u23ce        android:[[layout]]_weight=\"0\" />\u23ce\u23ce   "
+     ],
+     [
+      2.1,
+      " flat surfaces with circular marks.   Flaming is done by[[ wet]]ting, and then running an"
+     ],
+     [
+      2.1,
+      "*t = -46*t - 3 for h.\u23ce-[[10]]\u23ceSolve 5*l"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.2210768163204193,
+    0.288246214389801,
+    0.2691322863101959
+   ]
+  },
+  "L18H27": {
+   "share_top1": 0.08069009333848953,
+   "share_top3": 0.196285218000412,
+   "share_top8": 0.3889580965042114,
+   "sign": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "consistency": [
+    0.949999988079071,
+    1.0,
+    1.0
+   ],
+   "consistency_within_letter": [
+    0.949999988079071,
+    1.0,
+    1.0
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.12400025129318237,
+     "B": -0.4121294617652893
+    },
+    {
+     "A": 0.2934827506542206,
+     "B": 0.22402825951576233
+    },
+    {
+     "A": 0.1844170242547989,
+     "B": 0.3025161623954773
+    }
+   ],
+   "rank": [
+    18,
+    25,
+    50
+   ],
+   "singular": [
+    1.2219570875167847,
+    1.1251654624938965,
+    0.865044116973877
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      " A",
+      ")animated",
+      "\u30a1",
+      "\u4f73",
+      "\u03b3\u03b9",
+      "\u30a2",
+      "\u6c14",
+      "_A"
+     ],
+     "out_lowered": [
+      "chet",
+      "\u0435\u043d\u043a\u043e",
+      "\u043e\u0442\u0440\u0435\u0431",
+      "rov",
+      "\u30b9\u30bf\u30fc",
+      " Homer",
+      "unication",
+      "odn\u00ed"
+     ],
+     "in_plus": [
+      " Shapiro",
+      " cruel",
+      "529",
+      " Schwartz",
+      " Shannon",
+      " kolej",
+      " spar",
+      " interle"
+     ],
+     "in_minus": [
+      " unfortunate",
+      " warmth",
+      " poet",
+      "andscape",
+      " Papua",
+      " Garlic",
+      " fears",
+      "\u5177\u6709"
+     ]
+    },
+    {
+     "out_raised": [
+      "vd",
+      "otto",
+      "\u6d0b",
+      "otti",
+      " ApplicationException",
+      "wp",
+      "B",
+      " BrowserModule"
+     ],
+     "out_lowered": [
+      "nika",
+      "\ufffd\ufffd",
+      "\ufffd",
+      "lein",
+      "thouse",
+      "rede",
+      "leanor",
+      "ptune"
+     ],
+     "in_plus": [
+      " misinformation",
+      " behavioural",
+      "\u7814",
+      "\u63a8",
+      " stun",
+      " tabla",
+      " intentional",
+      "\u0628\u0646"
+     ],
+     "in_minus": [
+      " vigilant",
+      " Quran",
+      "\\\\\\",
+      "iasm",
+      " dazzling",
+      " ToString",
+      " enclosed",
+      " Resume"
+     ]
+    },
+    {
+     "out_raised": [
+      "GLOSS",
+      "\u30ab\u30c6",
+      "ovice",
+      " Lah",
+      "\u0627\u0645\u06cc\u0646",
+      "olv",
+      "apis",
+      "oui"
+     ],
+     "out_lowered": [
+      "-F",
+      " \u30d5",
+      " \u092b",
+      "-f",
+      "attered",
+      "_f",
+      "(f",
+      "asure"
+     ],
+     "in_plus": [
+      " allied",
+      " quelque",
+      " Ella",
+      " fabulous",
+      "\u043e\u0434\u0430\u0432",
+      "becue",
+      "\u00e2y",
+      " feelings"
+     ],
+     "in_minus": [
+      "Mailer",
+      " exponentially",
+      " slik",
+      " roadmap",
+      " incarcerated",
+      " vested",
+      "\ufffd",
+      " paddingHorizontal"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -0.06749621778726578,
+     "tok": {
+      "A": [
+       " Response",
+       " Responses",
+       "\u30a1",
+       "-response",
+       " RESPONSE",
+       " position"
+      ],
+      "B": [
+       "BA",
+       " BA",
+       "AE",
+       " Bailey",
+       "AB",
+       "ARI"
+      ]
+     }
+    },
+    {
+     "effect": -0.01396853942424059,
+     "tok": {
+      "A": [
+       "B",
+       "viewer",
+       "successful",
+       "Bu",
+       "Amazon",
+       "A"
+      ],
+      "B": [
+       ",",
+       " option",
+       "\u044b\u0432\u0430\u043d\u0438\u044f",
+       "anner",
+       " question",
+       "option"
+      ]
+     }
+    },
+    {
+     "effect": 0.022313803434371948,
+     "tok": {
+      "A": [
+       "Topic",
+       " Topic",
+       "topic",
+       "Document",
+       "_topic",
+       "Sum"
+      ],
+      "B": [
+       " summar",
+       "Summary",
+       "summary",
+       " summary",
+       " summarize",
+       "Sum"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir18+": [
+     [
+      2.3,
+      "urgor loss point (\u03a8tlp) and wood[[ density]] were the two most powerful proxies"
+     ],
+     [
+      2.2,
+      "<|begin_of_text|>Story highlights Authorities also threaten to arrest Mush[[ar]]raf if he returns\u23ce\u23ceThe"
+     ],
+     [
+      2.2,
+      "aconazole, 0.25-1/1/[[0]].836; amphoteric"
+     ],
+     [
+      2.2,
+      " 6050I(f)(1)(B), 720[[6]](1). This Court entered"
+     ],
+     [
+      2.1,
+      " Staff Writer\u23ce\u23ceMarch 1, 2000\u23ceWeb[[ posted]] at: 3:24"
+     ],
+     [
+      2.1,
+      "bMQv3Xipma34MD+dH/[[1]]fQ784/j6c"
+     ]
+    ],
+    "dir18-": [
+     [
+      4.5,
+      " HTML5 UP\r\u23ce/// html5up.net | @aj[[l]]kn\r\u23ce/// Free for personal"
+     ],
+     [
+      3.4,
+      "   .hljs-template-variable {\u23ce      color: #a[[5]]c261;\u23ce    }\u23ce\u23ce   "
+     ],
+     [
+      3.3,
+      ".hljs-template-variable {\u23ce      color: #a5[[c]]261;\u23ce    }\u23ce\u23ce   ."
+     ],
+     [
+      3.3,
+      "elen Iluobe (JP) of Ivue-Urom[[i]] of the Uromi Kingdom"
+     ],
+     [
+      3.2,
+      " Iluobe (JP) of Ivue-Uromi[[ of]] the Uromi Kingdom in"
+     ]
+    ],
+    "dir25+": [
+     [
+      2.4,
+      " of yield and decrease in storage capacity. To improve the health[[ quality]] of garlic seed, a virus"
+     ],
+     [
+      2.4,
+      " focus?  Thanks! \u23ce\u23ceA:\u23ce\u23ceIt sounds like depth[[ of]] field.  If (with"
+     ],
+     [
+      2.3,
+      " and the right-eye image as a three-dimensional image having depth[[ perception]].\u23ceA display device capable of"
+     ],
+     [
+      2.3,
+      " Helen Pashgian, John McCracken, Mary[[ Cor]]se, Doug Edge, Terry"
+     ]
+    ],
+    "dir25-": [
+     [
+      2.8,
+      "ma34MD+dH/1fQ784/j6[[c]]Y/iJTQUOhc"
+     ],
+     [
+      2.6,
+      " this \"myPanel\".  Clicking on the button/image[[ or]] text once more will then show"
+     ],
+     [
+      2.5,
+      " E1:Ripple\u23ce\u23ce14 E2:Boys[[ In]] The Barroom\u23ce\u23ceAKG"
+     ],
+     [
+      2.5,
+      ", Version 1.0. \u23ce// (See accompanying[[ file]] LICENSE_1_0.txt"
+     ],
+     [
+      2.4,
+      " call this \"myPanel\".  Clicking on the button[[/image]] or text once more will then"
+     ],
+     [
+      2.4,
+      " indulge in a little blast from the past on your iPad or[[ smartphone]], and I am quite sure"
+     ]
+    ],
+    "dir50+": [
+     [
+      2.5,
+      " IIb-IIIa serves as the platelet fibrin[[ogen]] receptor. Studies of the tertiary"
+     ],
+     [
+      2.4,
+      "2 + 2346 + 2348 - 469[[4]].\u23ce-18*g**2"
+     ],
+     [
+      2.4,
+      " no more than once, had the results of their filling cyst[[ometry]] analysed. Of 5193"
+     ],
+     [
+      2.4,
+      " = $pb->returnFinalList($sitestoscour[[);\u23ce]]    $finallist    "
+     ],
+     [
+      2.4,
+      "\u23ceCalculate the highest common factor of 609 and 606[[9]].\u23ce21\u23ceCalculate the greatest"
+     ],
+     [
+      2.4,
+      "-toggle\" data-toggle=\"collapse\" data-target=\"#navbar-collapse[[-]]2\">\r\u23ce        <span class"
+     ]
+    ],
+    "dir50-": [
+     [
+      2.9,
+      " Queens. (Go to Article)\u23ce\u23ceBUSINESS\u23ce\u23ceThe State[[ of]] the Art column on Thursday,"
+     ],
+     [
+      2.9,
+      "\u2022 \u2022 \u2022 \u2022 \u2022 \u2022\u23ce\u23cePart of a new guide[[\u2019s]] orientation at Johns Hopkins entails becoming"
+     ],
+     [
+      2.7,
+      "Sorry for the inconvenience and thank you for cooperating :-)\u23ce\u23ce(In[[ reply]] to kinfe from comment #"
+     ],
+     [
+      2.7,
+      ".model;\u23ce\u23ceimport android.database.Cursor;\u23ce\u23ceimport com.google.gson.Gson[[;\u23ce]]import com.google.gson.annotations.SerializedName"
+     ],
+     [
+      2.7,
+      " to isomaltulose. More particularly, the present[[ invention]] relates to novel sucrose is"
+     ],
+     [
+      2.6,
+      " reference.\u23ce1. Field of the Invention\u23ceThe present[[ invention]] relates to a fluid jetting"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.2901046872138977,
+    0.39443284273147583,
+    0.4259815216064453
+   ]
+  },
+  "L19H16": {
+   "share_top1": 0.2985060214996338,
+   "share_top3": 0.37643125653266907,
+   "share_top8": 0.49085667729377747,
+   "sign": [
+    1.0,
+    1.0,
+    -1.0
+   ],
+   "consistency": [
+    0.5249999761581421,
+    0.5,
+    0.574999988079071
+   ],
+   "consistency_within_letter": [
+    0.9750000238418579,
+    1.0,
+    0.4750000238418579
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": 0.1128142699599266,
+     "B": -0.06621329486370087
+    },
+    {
+     "A": 0.04306573420763016,
+     "B": -0.02802927792072296
+    },
+    {
+     "A": 0.0007607302395626903,
+     "B": -0.005505642853677273
+    }
+   ],
+   "rank": [
+    0,
+    3,
+    2
+   ],
+   "singular": [
+    0.4717238247394562,
+    0.448596715927124,
+    0.45864883065223694
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      " B",
+      " \u092c",
+      "-B",
+      " \u0411",
+      "_B",
+      ".B",
+      "\u00a0B",
+      "_b"
+     ],
+     "out_lowered": [
+      "\u30a2",
+      " \u30a2",
+      " \u0410",
+      "_A",
+      "-\u0410",
+      ".A",
+      " A",
+      "-A"
+     ],
+     "in_plus": [
+      " Bard",
+      " Bert",
+      " Bangladesh",
+      "Beth",
+      " Bernie",
+      " Bain",
+      " mundane",
+      " barric"
+     ],
+     "in_minus": [
+      " coy",
+      " Corm",
+      "roadcast",
+      "aaS",
+      "ristol",
+      "queda",
+      "UCKET",
+      " ACPI"
+     ]
+    },
+    {
+     "out_raised": [
+      " R",
+      " r",
+      " \u0930",
+      "-R",
+      "\u00a0R",
+      " \u0631",
+      "_r",
+      "-r"
+     ],
+     "out_lowered": [
+      "_A",
+      "-w",
+      "\u30a2",
+      " \u1ea4",
+      " \u30a2",
+      ".A",
+      ">A",
+      "_W"
+     ],
+     "in_plus": [
+      " Rae",
+      " RAT",
+      " RX",
+      " Rx",
+      "RX",
+      " RK",
+      " Richie",
+      "Rx"
+     ],
+     "in_minus": [
+      " Alfred",
+      "(\"\");\n",
+      " sweat",
+      " manufactured",
+      " sparing",
+      "linewidth",
+      " Wor",
+      " preached"
+     ]
+    },
+    {
+     "out_raised": [
+      " B",
+      "\u00a0\u0431",
+      ".B",
+      "_b",
+      " \u0411",
+      "\u00a0\u0411",
+      ".b",
+      "\ufffd\ufffd"
+     ],
+     "out_lowered": [
+      " W",
+      "-w",
+      "_w",
+      "ew",
+      "*w",
+      "_W",
+      ".W",
+      " C"
+     ],
+     "in_plus": [
+      " debunk",
+      " subdivision",
+      "TP",
+      " squir",
+      " Linear",
+      " Singapore",
+      " Gros",
+      "SV"
+     ],
+     "in_minus": [
+      " Wil",
+      " misplaced",
+      "cntl",
+      "Wil",
+      "Wr",
+      "chied",
+      " CAST",
+      "-West"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -0.02029445767402649,
+     "tok": {
+      "A": [
+       "AB",
+       "BM",
+       "Uno",
+       "Bon",
+       "fbe",
+       "emachine"
+      ],
+      "B": [
+       "krv",
+       "jvu",
+       "RAINT",
+       "riel",
+       "ipy",
+       "arie"
+      ]
+     }
+    },
+    {
+     "effect": 0.0018410652410238981,
+     "tok": {
+      "A": [
+       "AR",
+       "RIC",
+       " AR",
+       "Rh",
+       "ARD",
+       "CR"
+      ],
+      "B": [
+       " ske",
+       "agit",
+       "-k",
+       "\u0e04\u0e27",
+       "kees",
+       "vest"
+      ]
+     }
+    },
+    {
+     "effect": -0.00138362986035645,
+     "tok": {
+      "A": [
+       "rak",
+       " current",
+       " DAM",
+       "Host",
+       "o\u011f",
+       " Host"
+      ],
+      "B": [
+       ",",
+       " however",
+       "edl",
+       "\u043e\u0441\u043a",
+       "\u0435\u0447\u043d\u043e",
+       "\u0443\u0439"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir0+": [
+     [
+      5.6,
+      " existing enzymes for the catalysis of synthetically important reactions not[[ previously]] observed in nature."
+     ],
+     [
+      5.2,
+      ".\" The sequel is expected to launch in 2017.[[ B]]ungie\u23ce\u23ceFirst things first"
+     ],
+     [
+      5.0,
+      " presence of a microbial biofilm and encrustations. B[[acteria]] in stent biofilms were"
+     ],
+     [
+      5.0,
+      ", Uppsala University\u23cebibliography:\u23ce- '[[B]]iblio.bib'\u23cetitle"
+     ],
+     [
+      5.0,
+      " bloodless military coup in 1999\u23ce\u23ceBenazir[[ Bh]]utto was assassinated on his"
+     ],
+     [
+      4.9,
+      " took me a while to figure out I need Redis installed ([[bt]]w, if you're making"
+     ]
+    ],
+    "dir0-": [
+     [
+      3.9,
+      " serious!\u201d\u23ce\u23ceTRIP ADVISOR\u23ce\u23cePlan Your Trip!\u23ce\u23ce[[AJ]] and Earl were excellent. My"
+     ],
+     [
+      3.8,
+      "\u23ce\u23ce14 E2:Boys In The Barroom\u23ce\u23ce[[AK]]G CK91 (ORTF"
+     ],
+     [
+      3.8,
+      " Beenakker J\u2010WM, Koken P, Webb[[ A]], B\u00f6rnert P"
+     ],
+     [
+      3.6,
+      ") > Gotham 13001 GAC-2pair on[[ AK]]G MK90/3 connectors"
+     ],
+     [
+      3.5,
+      "<|begin_of_text|>A[[ra]]ucaria clonal forestry:"
+     ]
+    ],
+    "dir3+": [
+     [
+      6.6,
+      " attention of Carlo who has a wife with Alzheimer's disease.[[ R]]ides on his motorbike lead"
+     ],
+     [
+      6.4,
+      " Mr, Jones? (Bob Dylan, 1965)\u23ce\u23ce[[R]]ulers seldom know what\u2019s happening"
+     ],
+     [
+      6.3,
+      " function and daily behavior,\" said the study's senior investigator R[[.]] Alison Adcock, an assistant"
+     ],
+     [
+      6.2,
+      "<|begin_of_text|>PCI Alternative Using Sustained Exercise (PAUSE):[[ R]]ationale and trial design.\u23ceCard"
+     ],
+     [
+      6.1,
+      " of a royal estate and beside a road from Kaunas to[[ R]]iga.   The population from"
+     ]
+    ],
+    "dir3-": [
+     [
+      4.2,
+      " but at the Johns Hopkins School of Medicine, where William A[[.]] Richards conducts research, music plays"
+     ],
+     [
+      3.8,
+      ", but at the Johns Hopkins School of Medicine, where William[[ A]]. Richards conducts research, music"
+     ],
+     [
+      2.8,
+      "Kids, if you want advice on your race car for the[[ Grand]] Prix or time to test the"
+     ],
+     [
+      2.7,
+      " Category(name: \"Sides\", items: [])\u23ce\u23ce    a[[_w]] = Restaurant(name: \"A"
+     ],
+     [
+      2.7,
+      " - Regular Night! Begins at 6:30 p.m[[.Small]] Groups\u2026The Friday Small Groups"
+     ],
+     [
+      2.7,
+      " Beenakker J\u2010WM, Koken P, Webb[[ A]], B\u00f6rnert P"
+     ]
+    ],
+    "dir2+": [
+     [
+      3.7,
+      ", Harvard University\\\u23ce    Fredrik Lindsten and Thomas B[[.]] Sch\u00f6n\\\u23ce    Department of"
+     ],
+     [
+      3.5,
+      "<|begin_of_text|>Mark Sutherland - Recruitment Agency\u23ce\u23ceCompany Profile\u23ce\u23ceS[[2]]Consult Ltd\u23ce\u23ceAt S2"
+     ],
+     [
+      3.2,
+      "\u23ce\u23ce14 E2:Boys In The Barroom\u23ce\u23ce[[AK]]G CK91 (ORTF"
+     ],
+     [
+      3.2,
+      " Statistics, Harvard University\\\u23ce    Fredrik Lindsten and Thomas[[ B]]. Sch\u00f6n\\\u23ce    Department"
+     ],
+     [
+      3.1,
+      " are students more willing to plug into their iPods than their[[ B]]ibles? Why are they more"
+     ]
+    ],
+    "dir2-": [
+     [
+      3.6,
+      "'ll be enough.\" \"Reuben, when it comes to[[ Wil]]ly Bank, you can '"
+     ],
+     [
+      3.4,
+      "fQ784/j6cY/iJTQUOhc[[Wr]]7x9JvoRx"
+     ],
+     [
+      3.3,
+      " of free IAA and less conjugated IAA than the[[ wild]] type, and this effect was"
+     ],
+     [
+      3.3,
+      " in the downtown Peoria area, known for his unique face[[ painting]], clothing, and unique outlook"
+     ],
+     [
+      3.2,
+      "<|begin_of_text|>Will[[ie]] Nelson Tickets Sell Out\u23ce\u23cePosted"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.33235687017440796,
+    0.3302421271800995,
+    0.46749773621559143
+   ]
+  },
+  "L19H20": {
+   "share_top1": 0.059518374502658844,
+   "share_top3": 0.14711056649684906,
+   "share_top8": 0.3111593723297119,
+   "sign": [
+    1.0,
+    -1.0,
+    -1.0
+   ],
+   "consistency": [
+    0.5249999761581421,
+    0.675000011920929,
+    0.8999999761581421
+   ],
+   "consistency_within_letter": [
+    0.9750000238418579,
+    0.824999988079071,
+    0.8999999761581421
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.1140446662902832,
+     "B": 0.14514842629432678
+    },
+    {
+     "A": 0.026052087545394897,
+     "B": -0.15860824286937714
+    },
+    {
+     "A": -0.04270775988698006,
+     "B": -0.15245524048805237
+    }
+   ],
+   "rank": [
+    14,
+    32,
+    20
+   ],
+   "singular": [
+    0.8430697321891785,
+    0.6785179972648621,
+    0.7756803035736084
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      "istar",
+      "berg",
+      "usan",
+      "\u043e\u0440\u043e\u0434",
+      "vironment",
+      " Hunter",
+      "iero",
+      " \u30a2\u30a4"
+     ],
+     "out_lowered": [
+      "\ufffd\u56de",
+      "olas",
+      "CRT",
+      " Roose",
+      "obra",
+      " \ufffd",
+      "aura",
+      " RF"
+     ],
+     "in_plus": [
+      "ionate",
+      "QUESTION",
+      " frec",
+      " wavelengths",
+      "\u1ea1",
+      "oader",
+      " severely",
+      "cms"
+     ],
+     "in_minus": [
+      "-owner",
+      " roaring",
+      " Adult",
+      " salesman",
+      " Porsche",
+      " rumor",
+      " racket",
+      " Gui"
+     ]
+    },
+    {
+     "out_raised": [
+      "1",
+      "ansson",
+      "2",
+      "arl",
+      "eft",
+      "avou",
+      " Dans",
+      "4"
+     ],
+     "out_lowered": [
+      "TickCount",
+      "GetPosition",
+      "\u0435\u043b\u0435\u043d",
+      "ktop",
+      "Enumerable",
+      "ugins",
+      "ERSHEY",
+      "EqualityComparer"
+     ],
+     "in_plus": [
+      " Toni",
+      "\u00a0\u00a0 ",
+      "_PROXY",
+      "\u0142aw",
+      " lieutenant",
+      " abandoning",
+      " unb",
+      " vite"
+     ],
+     "in_minus": [
+      "submit",
+      "igious",
+      " metaphor",
+      " Continent",
+      ".Firebase",
+      ":w",
+      " nutritious",
+      " primaries"
+     ]
+    },
+    {
+     "out_raised": [
+      "urette",
+      "acon",
+      "ouver",
+      "oux",
+      "\ufffd",
+      " WARRANTIES",
+      " UICollectionViewCell",
+      "Warn"
+     ],
+     "out_lowered": [
+      "stateParams",
+      "ichen",
+      "\u4e00\u533a",
+      " barric",
+      "unar",
+      "gratis",
+      " Bid",
+      "leich"
+     ],
+     "in_plus": [
+      " Evelyn",
+      ".\ufffd",
+      "(update",
+      "chrom",
+      "[\u2026]",
+      " arbitrarily",
+      " Jeans",
+      " blev"
+     ],
+     "in_minus": [
+      "METHOD",
+      " expenditures",
+      "\u30f3\u30d1",
+      "-ST",
+      " imperative",
+      " gracious",
+      " empowering",
+      ".execution"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": 0.00040156004251912236,
+     "tok": {
+      "A": [
+       "RSA",
+       "RESS",
+       "ASE",
+       "CDATA",
+       "IDS",
+       "aaS"
+      ],
+      "B": [
+       " Topic",
+       " topic",
+       "_topic",
+       " Township",
+       " Topics",
+       "Topic"
+      ]
+     }
+    },
+    {
+     "effect": -0.01241371314972639,
+     "tok": {
+      "A": [
+       " so",
+       "DSA",
+       "ija",
+       " for",
+       " of",
+       " which"
+      ],
+      "B": [
+       "ickey",
+       "asca",
+       "rina",
+       "ru\u017e",
+       "aul",
+       "lav\u00ed"
+      ]
+     }
+    },
+    {
+     "effect": 0.011483455076813698,
+     "tok": {
+      "A": [
+       "adora",
+       "\u00fbt",
+       "inning",
+       "iro",
+       "madan",
+       "mada"
+      ],
+      "B": [
+       "ude",
+       "\u1ed9",
+       "ureka",
+       " fuller",
+       " medicine",
+       "immer"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir14+": [
+     [
+      3.1,
+      "OyR0iXCbMQv3Xip[[ma]]34MD+dH/1"
+     ],
+     [
+      2.9,
+      " Heian Period (794\u2013A.D. 1185[[),]] when the evening was marked with"
+     ],
+     [
+      2.7,
+      "57633537982464\" dbid=\"15\" object[[name]]=\"BasketHeader\" indexname"
+     ],
+     [
+      2.6,
+      " excerpt from the report. \u23ceWhat does it mean for object[[lock]](objid=\"554979041"
+     ],
+     [
+      2.6,
+      " and important than what they do. Several weeks ago the Entertainment[[ Software]] Association Foundation announced scholarships for thirty"
+     ],
+     [
+      2.5,
+      "<|begin_of_text|>Actin[[ob]]acillus actinomyc"
+     ]
+    ],
+    "dir14-": [
+     [
+      2.3,
+      " _Publishers_\u23ce\u23ce1 London Bridge Street\u23ce\u23ceLondon SE1[[ ]]9GF\u23ce\u23cewww.4"
+     ],
+     [
+      2.3,
+      " exercise. These results suggest that exhaustive exercise may induce in slow[[-t]]witch muscle fibre the environmental changes"
+     ],
+     [
+      2.2,
+      "0-4570, 2007; Kim et al[[.,]] Angew. Chem., Int"
+     ],
+     [
+      2.1,
+      " Force.\u23ce\u23ceMission\u23ce\u23ceSubordinate units\u23ce3rd Low Alt[[itude]] Air Defense Battalion\u23ceMarine"
+     ],
+     [
+      2.1,
+      "Publishers_\u23ce\u23ce1 London Bridge Street\u23ce\u23ceLondon SE1 [[9]]GF\u23ce\u23cewww.4th"
+     ],
+     [
+      2.1,
+      "Wright, Mies, Corbusier, Saar[[inen]]\u2013his elder son and bi"
+     ]
+    ],
+    "dir32+": [
+     [
+      2.5,
+      "### England\u23ce\u23ce### London\u23ce\u23ce#### London Highlights\u23ce\u23ce#### History[[\u23ce\u23ce]]#### Sights\u23ce\u23ce#### City"
+     ],
+     [
+      2.4,
+      " Arabia and Iran quickly deteriorated in January 2016 following[[ Riyadh]]\u2019s execution of Shiite cleric Nim"
+     ],
+     [
+      2.4,
+      "<|begin_of_text|>Monday's[[ are]] never fun...except when it"
+     ],
+     [
+      2.4,
+      " be in delicious discord.\u23ce\u23ceAtal Bihari Vaj[[pay]]ee ordered elections early because his"
+     ],
+     [
+      2.3,
+      " transporting liquid foods, a rotary drive shaft is formed with its[[ leading]] end in a spline shaft,"
+     ],
+     [
+      2.3,
+      " the spline shaft of the rotors of the pump within a[[ pumping]] chamber in a main rotor casing"
+     ]
+    ],
+    "dir32-": [
+     [
+      2.1,
+      ", improve quality of care, patient experience, and overall patient[[ outcomes]].\u23ce\u23ceShe is a frequent presenter"
+     ],
+     [
+      2.0,
+      ".hljs-built_in,\u23ce   .hljs-builtin[[-name]],\u23ce   .hljs-"
+     ],
+     [
+      1.9,
+      " Gothamist\u23ce Treehugger\u23ce U.S. News[[ &]] World Report\u23ce\u23ceCategory:Ho"
+     ],
+     [
+      1.9,
+      " is negative.\u23ce\u23ced. The company\u2019s expected capital gains yield[[ is]] 5%.\u23ce\u23cee. The"
+     ],
+     [
+      1.8,
+      "i.e., perinatal death or nursery death before infant[[ hospital]] discharge, cesarean delivery"
+     ],
+     [
+      1.8,
+      "### Eat & Drink Like a Local\u23ce\u23ce### Travel with Children[[\u23ce\u23ce]]### Regions at a Glance"
+     ]
+    ],
+    "dir20+": [
+     [
+      2.7,
+      "optera) (Brues 1933; Carpenter 198[[5]], 1992). However"
+     ],
+     [
+      2.7,
+      " Wain Valentine, Helen Pashgian, John McC[[rack]]en, Mary Corse,"
+     ],
+     [
+      2.6,
+      "enoptera) (Brues 1933; Carpenter [[198]]5, 1992)."
+     ],
+     [
+      2.6,
+      " (Brues 1933; Carpenter 1985,[[ ]]1992). However, an"
+     ],
+     [
+      2.5,
+      "ymenoptera) (Brues 1933; Carpenter[[ ]]1985, 1992"
+     ],
+     [
+      2.2,
+      " Pat. No. 5,077,094 to Mc[[Call]] et al. discloses a"
+     ]
+    ],
+    "dir20-": [
+     [
+      2.3,
+      "<|begin_of_text|>The Ghosts[[ of]] Flight 191 Judith and Sheldon"
+     ],
+     [
+      2.3,
+      " than females. Regarding vitamin A deficiency, overall prevalence of Bit[[ot]] spot and night blindness was "
+     ],
+     [
+      2.1,
+      " or more\u23ce* contributor license agreements.  See the NOTICE[[ file]] distributed with\u23ce* this work"
+     ],
+     [
+      2.1,
+      " M. Buchannon, deceased, sued Dr. Rebecca Ger[[l]]ach, Dr. Charles G"
+     ],
+     [
+      2.1,
+      " the server: ~/.ssh 700, ~/.ssh/authorized[[_keys]] 600\u23cesshd configs"
+     ],
+     [
+      2.1,
+      " } else if ($(\"#jogador\").text() == \"[[\u00c9]] a vez do jogador 1"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.2596048414707184,
+    0.42849740386009216,
+    0.3204086720943451
+   ]
+  },
+  "L19H23": {
+   "share_top1": 0.0800030529499054,
+   "share_top3": 0.1515575647354126,
+   "share_top8": 0.29670634865760803,
+   "sign": [
+    1.0,
+    1.0,
+    -1.0
+   ],
+   "consistency": [
+    0.5249999761581421,
+    0.6000000238418579,
+    0.7250000238418579
+   ],
+   "consistency_within_letter": [
+    0.9750000238418579,
+    0.8999999761581421,
+    0.7749999761581421
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.05112723261117935,
+     "B": 0.15064534544944763
+    },
+    {
+     "A": -0.02167777344584465,
+     "B": 0.10492487996816635
+    },
+    {
+     "A": 0.014640185050666332,
+     "B": -0.09081695228815079
+    }
+   ],
+   "rank": [
+    14,
+    50,
+    6
+   ],
+   "singular": [
+    0.8652546405792236,
+    0.5247592926025391,
+    0.9476593732833862
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      "otionEvent",
+      "enson",
+      "ifu",
+      "heit",
+      "\u5b78\u9662",
+      "\ufffd",
+      "itis",
+      "aina"
+     ],
+     "out_lowered": [
+      "\ufffd\ufffd",
+      "leigh",
+      "\ufffd",
+      "\u03b2\u03ac",
+      "lemn",
+      " slu",
+      " Baxter",
+      "\u200b\n\n"
+     ],
+     "in_plus": [
+      "ionate",
+      "\u4e0d\u5230",
+      " wavelengths",
+      "\ucd9c",
+      "itunes",
+      " Viv",
+      " scissors",
+      " oltre"
+     ],
+     "in_minus": [
+      " refere",
+      " subsidiaries",
+      "-owner",
+      " salesman",
+      " \u0623\u0645",
+      " slap",
+      " Neon",
+      " racket"
+     ]
+    },
+    {
+     "out_raised": [
+      "adn\u00ed",
+      "\u00e8ge",
+      "erialized",
+      "avin",
+      "esome",
+      " Westminster",
+      "SSION",
+      "loat"
+     ],
+     "out_lowered": [
+      ".scalablytyped",
+      " our",
+      " my",
+      "ffen",
+      " nuest",
+      " \u043e\u0433\u0440\u0430",
+      " \u2013\n\n",
+      " B"
+     ],
+     "in_plus": [
+      "\u041f\u0440",
+      "icana",
+      "_SPEC",
+      " proficiency",
+      " Byron",
+      "connector",
+      " Harlem",
+      " ifs"
+     ],
+     "in_minus": [
+      " enlisted",
+      " mounted",
+      " Occupy",
+      " ominous",
+      " tandem",
+      "Socket",
+      " Commissioners",
+      " sniff"
+     ]
+    },
+    {
+     "out_raised": [
+      "Configurer",
+      "ispecies",
+      " \u0644\u0633",
+      " \ufffd",
+      " Sesso",
+      " xsi",
+      "\ufffd",
+      "\u0456\u043d\u043e"
+     ],
+     "out_lowered": [
+      "\ufffd\ufffd",
+      "BarItem",
+      " Baron",
+      " B",
+      "arde",
+      "\u0435\u0440\u0430\u043b\u044c",
+      " b",
+      "\u0101"
+     ],
+     "in_plus": [
+      "\n\n    \n",
+      "deaux",
+      "-remove",
+      "uddled",
+      " chooser",
+      " Reaper",
+      "SystemService",
+      "ASIC"
+     ],
+     "in_minus": [
+      " mimic",
+      " nymph",
+      " rude",
+      " mane",
+      " Freddie",
+      " Shr",
+      " Exist",
+      " openly"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": 0.0009337657829746604,
+     "tok": {
+      "A": [
+       " first",
+       "undi",
+       "859",
+       "orsche",
+       "mada",
+       "459"
+      ],
+      "B": [
+       "Topic",
+       " Topic",
+       "topic",
+       "-topic",
+       "_topic",
+       "_TOPIC"
+      ]
+     }
+    },
+    {
+     "effect": -0.011709106154739857,
+     "tok": {
+      "A": [
+       "\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+       "obao",
+       "Summon",
+       "ibri",
+       "\u015fa",
+       "CTOR"
+      ],
+      "B": [
+       "vell",
+       "avana",
+       "aves",
+       "VEL",
+       "VED",
+       "vy"
+      ]
+     }
+    },
+    {
+     "effect": 0.00552001316100359,
+     "tok": {
+      "A": [
+       "omba",
+       ".Undef",
+       "\tTokenName",
+       "idot",
+       "\ub79c\ub4dc",
+       "GuidId"
+      ],
+      "B": [
+       " Insecta",
+       "\u829d",
+       "ook",
+       " Crop",
+       "@show",
+       " explodes"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir14+": [
+     [
+      3.1,
+      " and important than what they do. Several weeks ago the Entertainment[[ Software]] Association Foundation announced scholarships for thirty"
+     ],
+     [
+      2.6,
+      "57633537982464\" dbid=\"15\" object[[name]]=\"BasketHeader\" indexname"
+     ],
+     [
+      2.6,
+      "<|begin_of_text|>package io.gitlab.art[[urb]]osch.detekt.generator.collection"
+     ],
+     [
+      2.6,
+      "0)\u23ce The World of Kanako (2014)\u23ce It[[ Comes]] (2018)\u23ce\u23ceReferences\u23ce\u23ce"
+     ],
+     [
+      2.5,
+      "ungus banned from the Hog's Head?\u23ce\u23ceIn Order of[[ the]] Phoenix while the trio were in"
+     ]
+    ],
+    "dir14-": [
+     [
+      2.8,
+      " and December 1996. Urodynamic Department, South[[me]]ad Hospital, Bristol. "
+     ],
+     [
+      2.5,
+      " six months ago also bought up Sebastopol goat dairy farm Red[[wood]] Hills Farm and Creamery.\u23ce\u23ce"
+     ],
+     [
+      2.5,
+      " be reproduced, transmitted, down-loaded, decompiled, reverse[[ engineered]], or stored in or introduced"
+     ],
+     [
+      2.4,
+      " exercise. These results suggest that exhaustive exercise may induce in slow[[-t]]witch muscle fibre the environmental changes"
+     ],
+     [
+      2.3,
+      " Force.\u23ce\u23ceMission\u23ce\u23ceSubordinate units\u23ce3rd Low Alt[[itude]] Air Defense Battalion\u23ceMarine"
+     ],
+     [
+      2.3,
+      " CNPS12X Ultimate Performance Triple Fan CPU Cooler\u23ce\u23ceBelow[[ is]] the original description for this product"
+     ]
+    ],
+    "dir50+": [
+     [
+      2.6,
+      " low-coherent light as a light source. Light from the[[ light]] source is split into measurement light"
+     ],
+     [
+      2.5,
+      " > Gotham 13001 GAC-2pair on AK[[G]] MK90/3 connectors >"
+     ],
+     [
+      2.2,
+      " of functions converges uniformly on $(0,\\infty)$[[ and]] so I'm trying the M"
+     ],
+     [
+      2.2,
+      " that when you load the twitter widget it parses the <a[[>]] and then replaces it with an"
+     ],
+     [
+      2.2,
+      "ou.\u23ce\u23cePor sempre ter acreditado que um dia C[[un]]ha seria colocado pra fora"
+     ],
+     [
+      2.1,
+      " be $\\frac{d}{d\\lambda}\\big(\\[[sum]]_{n=1}^\\"
+     ]
+    ],
+    "dir50-": [
+     [
+      2.5,
+      "### If You Like...\u23ce\u23ce### Month by Month\u23ce\u23ce### It[[iner]]aries\u23ce\u23ce### The Great Out"
+     ],
+     [
+      2.4,
+      " If You Like...\u23ce\u23ce### Month by Month\u23ce\u23ce### Itiner[[aries]]\u23ce\u23ce### The Great Outdoors"
+     ],
+     [
+      2.4,
+      " E1:Ripple\u23ce\u23ce14 E2:Boys[[ In]] The Barroom\u23ce\u23ceAKG"
+     ],
+     [
+      2.4,
+      " was closed by other thread. (or an error)\u23ce\u23ceBonus[[ question]]:\u23ceCould you solve same problem"
+     ],
+     [
+      2.3,
+      ", please contact your nearest customer services team.\u23ce\u23ceBuyers'[[ Premium]] and Charges\u23ce\u23ceBuyer's"
+     ],
+     [
+      2.3,
+      " The writer and director of \"It's Okay, It's[[ Love]]\" have said they"
+     ]
+    ],
+    "dir6+": [
+     [
+      3.3,
+      " toward winning the NFC East. Giants outside linebacker Mathias Ki[[wan]]uka was already thinking about RG"
+     ],
+     [
+      2.9,
+      "1-1}\u23ce============\u23ce\u23ceInfliximab (IF[[X]]), a chimeric anti"
+     ],
+     [
+      2.9,
+      " to determine the temporal expression of insulin-like growth factor (IG[[F]])-I, IGF-II"
+     ],
+     [
+      2.8,
+      "els.\" Lee Na Young played a transgender character in Kim Ki[[ D]]uk's 2008 film"
+     ],
+     [
+      2.7,
+      " determine the temporal expression of insulin-like growth factor (IGF[[)-]]I, IGF-II,"
+     ]
+    ],
+    "dir6-": [
+     [
+      3.2,
+      "02 [Set II]\u23ce\u23ce01 applause/banter\u23ce\u23ce02 Brown[[-E]]yed Women\u23ce\u23ce03 Deal"
+     ],
+     [
+      3.1,
+      " a three year\u23cecontract.\u23ce\u23ceThe vessel will be renamed Barbar[[os]] Hayreddin Pasa after"
+     ],
+     [
+      2.9,
+      "   .hljs-bullet,\u23ce   .hljs-built[[_in]],\u23ce   .hljs-b"
+     ],
+     [
+      2.8,
+      "WM, Koken P, Webb A, B\u00f6rn[[ert]] P. Cartesian MR fingerprinting"
+     ],
+     [
+      2.8,
+      " of a three year\u23cecontract.\u23ce\u23ceThe vessel will be renamed[[ Barbar]]os Hayreddin Pasa"
+     ],
+     [
+      2.8,
+      " Java. Maybe you or I should make a generator for Active[[F]]acts which generates your DSL from"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.2694878578186035,
+    0.4222404956817627,
+    0.22973772883415222
+   ]
+  },
+  "L19H28": {
+   "share_top1": 0.058862894773483276,
+   "share_top3": 0.1642458587884903,
+   "share_top8": 0.32125359773635864,
+   "sign": [
+    -1.0,
+    1.0,
+    1.0
+   ],
+   "consistency": [
+    0.550000011920929,
+    0.5,
+    0.5
+   ],
+   "consistency_within_letter": [
+    0.949999988079071,
+    1.0,
+    1.0
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.13464340567588806,
+     "B": 0.06256967782974243
+    },
+    {
+     "A": 0.11727867275476456,
+     "B": -0.0829271674156189
+    },
+    {
+     "A": 0.11170389503240585,
+     "B": -0.07784928381443024
+    }
+   ],
+   "rank": [
+    39,
+    41,
+    23
+   ],
+   "singular": [
+    0.31313616037368774,
+    0.310688853263855,
+    0.33702391386032104
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      "reich",
+      "uxt",
+      " pry",
+      " hypertension",
+      "ystore",
+      "\u043e\u043b\u0430",
+      "affer",
+      "zier"
+     ],
+     "out_lowered": [
+      "igar",
+      "mino",
+      "\u304a\u308a",
+      "igu",
+      "mai",
+      ")arg",
+      "elay",
+      " consc"
+     ],
+     "in_plus": [
+      " Massage",
+      " homeowner",
+      " metab",
+      "FullName",
+      ".mdl",
+      "Massage",
+      ".mipmap",
+      ".view"
+     ],
+     "in_minus": [
+      " roaring",
+      "\u822a",
+      " Availability",
+      " Catalyst",
+      "\u4e86\u4e00",
+      " surroundings",
+      " ample",
+      "-centered"
+     ]
+    },
+    {
+     "out_raised": [
+      "ongs",
+      " ",
+      "har",
+      "FB",
+      "uala",
+      "isu",
+      "ab",
+      "\u0113"
+     ],
+     "out_lowered": [
+      "ahoma",
+      "leme",
+      "tega",
+      ";element",
+      "rieve",
+      "\u0440\u0430\u0432\u0430",
+      "\ufffd",
+      "\u00e1sa"
+     ],
+     "in_plus": [
+      " juices",
+      " faithfully",
+      "||\n",
+      ".sun",
+      " basal",
+      " tears",
+      " desperation",
+      " validations"
+     ],
+     "in_minus": [
+      " adhesive",
+      " Aspen",
+      "InRange",
+      " Equip",
+      " Olson",
+      " HVAC",
+      "gorithm",
+      "ossal"
+     ]
+    },
+    {
+     "out_raised": [
+      "figcaption",
+      "/umd",
+      "Endian",
+      "onde",
+      ".cljs",
+      "\u7089",
+      "BUFF",
+      "opsis"
+     ],
+     "out_lowered": [
+      "\ufffd",
+      "anging",
+      " Bash",
+      "\u03c4\u03b5\u03b9",
+      "892",
+      "vale",
+      " fran",
+      " Fur"
+     ],
+     "in_plus": [
+      " irrelevant",
+      " Kavanaugh",
+      " Fla",
+      " culprit",
+      "\u3060\u304b\u3089",
+      " genital",
+      "pecially",
+      " rarely"
+     ],
+     "in_minus": [
+      " AIDS",
+      " wang",
+      " prostitutes",
+      " SEM",
+      " manic",
+      "ircles",
+      " sparkle",
+      "\u512a"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": -0.006965373642742634,
+     "tok": {
+      "A": [
+       "\u0e31\u0e1a\u0e1c",
+       "ceph",
+       "thon",
+       "ampion",
+       "/YYYY",
+       "aml"
+      ],
+      "B": [
+       " response",
+       "iscrim",
+       "olor",
+       "Response",
+       "\u5728\u7ebf\u9605\u8bfb",
+       "ares"
+      ]
+     }
+    },
+    {
+     "effect": -0.0075112879276275635,
+     "tok": {
+      "A": [
+       "ButtonModule",
+       "C",
+       "lsen",
+       "AM",
+       " MatSnackBar",
+       " CActive"
+      ],
+      "B": [
+       " intellectual",
+       " lifetime",
+       " lifelong",
+       "ic\u00ed",
+       " Kramer",
+       "uml"
+      ]
+     }
+    },
+    {
+     "effect": -0.0011809940915554762,
+     "tok": {
+      "A": [
+       "rina",
+       "i",
+       "dig",
+       "GRA",
+       "324",
+       "A"
+      ],
+      "B": [
+       "igel",
+       "\u30f3\u30d5",
+       "\u0448\u0438\u043d",
+       "[:]",
+       "adden",
+       "\u043d\u0435\u0432"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir39+": [
+     [
+      3.9,
+      ".0 cm received either a contraction stress test or a bi[[ophysical]] profile immediately. Once randomized,"
+     ],
+     [
+      3.8,
+      "illary flow device. Morphological measurements indicated that exposure to the[[ hydro]]dynamic environment generated in the jet"
+     ],
+     [
+      3.8,
+      "\" with \"a warm voice, round, elegant and expressive[[ ph]]rasing, and a remarkable knack"
+     ],
+     [
+      3.7,
+      "Hydration;\u23ce\u23ceuse Doctrine\\DBAL\\Connection;\u23ce\u23ce/**\u23ce *[[ Hy]]drator that produces flat,"
+     ],
+     [
+      3.7,
+      "<|begin_of_text|>Perinatal outcome with the modified bi[[ophysical]] profile.\u23ceOur purpose was to"
+     ],
+     [
+      3.7,
+      " the PML body; and two chromatin associated proteins,[[ HP]]"
+     ]
+    ],
+    "dir39-": [
+     [
+      3.1,
+      " and daily behavior,\" said the study's senior investigator R.[[ Alison]] Adcock, an assistant professor"
+     ],
+     [
+      3.0,
+      " founded by Chung Dae-sun, the nephew of CEO[[ Chung]] Mong-koo, in "
+     ],
+     [
+      2.9,
+      " in New York City\u23ce\u23cePediatric Psychologist\u23ce\u23ceHow to[[ Teach]] Independence?\u23ce\u23ceHow can I teach"
+     ],
+     [
+      2.9,
+      " awards\u23ceCooley has published several books of poetry with the[[ Carnegie]] Mellon University Press.\u23ceHe received"
+     ],
+     [
+      2.8,
+      "22, USA'\u23ceauthor:\u23ce- G Sciolla\u23ce-[[ C]] J Martoff\u23cebibli"
+     ],
+     [
+      2.8,
+      "The latest update to \"Destiny\" is called \"R[[ise]] of Iron.\" The sequel is"
+     ]
+    ],
+    "dir41+": [
+     [
+      3.9,
+      " and its signaling pathways were detected by western blotting. The[[ nuclear]] factor-kappa B (NF"
+     ],
+     [
+      3.8,
+      " thoracoscopic surgery in the lateral position. We measured the[[ nas]]opharyngeal temperature at"
+     ],
+     [
+      3.7,
+      "=\"management-core-3.0.4-javadoc.jar[[.md]]5\">management-core-3"
+     ],
+     [
+      3.6,
+      "-resectable pancreatic cancer. Pre-vaccination peripheral blood[[ mon]]onuclear cells (PBMC"
+     ],
+     [
+      3.6,
+      "\u3058\u3085\u3046\u304b\u3048}\u3063\u3066\u304f\u308b\u300d\u23ce\u23ceThe meaning and[[ nu]]ance of this phrase can be"
+     ],
+     [
+      3.6,
+      "-61. Furthermore, Leu-61 cannot activate the[[ nucle]]ophilic water because of the"
+     ]
+    ],
+    "dir41-": [
+     [
+      3.1,
+      " for \"switching\", between excited states and inhibited states,[[ akin]] to our neurons and SYNAP"
+     ],
+     [
+      3.0,
+      " enhancing the person-to-person communication experience on a mobile device\u23ce[[Arg]]uably, the most important enhancement"
+     ],
+     [
+      3.0,
+      ", singles or perhaps mothers and daughters travelling together.\u23ce\u23ceExpressions Families[[ aff]]ords you an amazing choice of"
+     ],
+     [
+      3.0,
+      "<|begin_of_text|>Comment by Loreanadruid\u23ce\u23ce[[Arg]]uably Inferior Socket for Paladin"
+     ],
+     [
+      2.9,
+      "<|begin_of_text|>A VISUALLY STUNNING[[ architectural]] biography of Minnesota\u2019s most influential"
+     ],
+     [
+      2.8,
+      " Sand Ridge State Forest contains the Clear Lake Site, an ar[[che]]ological site listed on the National"
+     ]
+    ],
+    "dir23+": [
+     [
+      2.8,
+      "<|begin_of_text|>Koolstra K,[[ Been]]akker J\u2010WM,"
+     ],
+     [
+      2.6,
+      " the band established with Re, their previous album, of constant[[ genre]]-shifting.\u23ce\u23ceBand members\u23ce"
+     ],
+     [
+      2.4,
+      "omers did not desensitize cells to challenge with IgE[[ d]]imer or to anti-Ig"
+     ],
+     [
+      2.4,
+      "coprotein IIIa epitopes.\u23ceGlycoprotein ([[GP]]) IIb-IIIa"
+     ],
+     [
+      2.3,
+      " The mutations described are Gly-12----Arg, Gly-[[12]]----Val, Gln-"
+     ],
+     [
+      2.3,
+      " to shine in prime time next Monday night, when they visit[[ RG]]3 and the Washington Redskins ("
+     ]
+    ],
+    "dir23-": [
+     [
+      4.4,
+      " the greatest in New South Wales\u2019 history.\u23ce\u23ceHURRIC[[ANE]] HAYNE\u23ce\u23ceWith an"
+     ],
+     [
+      4.4,
+      "\u23ce\u23ceAvalancha de \u00c9xitos (Aval[[anche]] of Hits) was Caf\u00e9 Tac"
+     ],
+     [
+      4.1,
+      " the beginning of the summer, when, after a year of[[ wrestling]] with their feelings for each other"
+     ],
+     [
+      4.0,
+      "<|begin_of_text|>Aval[[anch]]a de \u00c9xitos\u23ce\u23ce"
+     ],
+     [
+      3.9,
+      " readers.\u23ce\u23ceLord Conqueror of the Realm\u23ce\u23ceWritten by[[ Warrior]]Judge\u23ce\u23cePart 19\u23ce\u23ce"
+     ],
+     [
+      3.8,
+      " Greens had been going on for nearly five weeks.\u23ce\u23ceA political[[ earthquake]] is the best way we can"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.45065006613731384,
+    0.48607271909713745,
+    0.5159562230110168
+   ]
+  },
+  "L24H28": {
+   "share_top1": 0.09425723552703857,
+   "share_top3": 0.1774166077375412,
+   "share_top8": 0.31191256642341614,
+   "sign": [
+    -1.0,
+    -1.0,
+    1.0
+   ],
+   "consistency": [
+    0.824999988079071,
+    0.574999988079071,
+    0.7749999761581421
+   ],
+   "consistency_within_letter": [
+    0.824999988079071,
+    0.675000011920929,
+    0.7749999761581421
+   ],
+   "mean_coef_by_letter": [
+    {
+     "A": -0.027940839529037476,
+     "B": -0.028448835015296936
+    },
+    {
+     "A": -0.013138128444552422,
+     "B": 0.005988449789583683
+    },
+    {
+     "A": 0.020259419456124306,
+     "B": 0.008294354192912579
+    }
+   ],
+   "rank": [
+    0,
+    12,
+    1
+   ],
+   "singular": [
+    0.9858068823814392,
+    0.8083717226982117,
+    0.9711177945137024
+   ],
+   "lens": [
+    {
+     "out_raised": [
+      " unless",
+      " until",
+      "unless",
+      "until",
+      " Unless",
+      "Unless",
+      " Until",
+      "Until"
+     ],
+     "out_lowered": [
+      " after",
+      "after",
+      " dopo",
+      " After",
+      "After",
+      " once",
+      "-after",
+      " AFTER"
+     ],
+     "in_plus": [
+      " \u7ed3",
+      " alteration",
+      ".Pre",
+      " bliss",
+      " lasting",
+      " sly",
+      " enjoyment",
+      "usterity"
+     ],
+     "in_minus": [
+      "balanced",
+      " positivity",
+      " duly",
+      " PCIe",
+      "_ROUND",
+      " remnants",
+      " alleles",
+      " attic"
+     ]
+    },
+    {
+     "out_raised": [
+      " while",
+      "while",
+      " While",
+      " whilst",
+      "\twhile",
+      " WHILE",
+      "While",
+      " although"
+     ],
+     "out_lowered": [
+      " anyway",
+      "Anyway",
+      " Anyway",
+      " anyways",
+      " toch",
+      " anyhow",
+      " compared",
+      " since"
+     ],
+     "in_plus": [
+      "raith",
+      " spooky",
+      "ifax",
+      " enqueue",
+      " semaphore",
+      " \u03c0\u03b5\u03c1",
+      " disappoint",
+      "\":[\""
+     ],
+     "in_minus": [
+      " lazy",
+      " persuasive",
+      "anium",
+      " implicated",
+      " deliberate",
+      " provisions",
+      "wed",
+      "DIM"
+     ]
+    },
+    {
+     "out_raised": [
+      " before",
+      "before",
+      " Before",
+      "Before",
+      " antes",
+      "-before",
+      " BEFORE",
+      "_before"
+     ],
+     "out_lowered": [
+      " unless",
+      "unless",
+      " Unless",
+      "Unless",
+      " if",
+      " except",
+      " n\u1ebfu",
+      "except"
+     ],
+     "in_plus": [
+      " MsgBox",
+      " anytime",
+      "CAC",
+      " anesthesia",
+      "modity",
+      " Barnett",
+      " McGregor",
+      " Wanted"
+     ],
+     "in_minus": [
+      " OSX",
+      " textbooks",
+      " compreh",
+      " barracks",
+      "ificados",
+      " conject",
+      "\u094d\u092a",
+      " revise"
+     ]
+    }
+   ],
+   "transported": [
+    {
+     "effect": 0.004408322740346193,
+     "tok": {
+      "A": [
+       " unless",
+       " until",
+       "until",
+       "unless",
+       "Until",
+       "Unless"
+      ],
+      "B": [
+       " unless",
+       " Unless",
+       "unless",
+       "Unless",
+       " until",
+       " Until"
+      ]
+     }
+    },
+    {
+     "effect": 0.003356926143169403,
+     "tok": {
+      "A": [
+       "ungan",
+       "810",
+       "83",
+       "328",
+       " NTN",
+       "834"
+      ],
+      "B": [
+       ",",
+       ",\n",
+       " atmos",
+       " atmospheric",
+       " extracting",
+       " ideally"
+      ]
+     }
+    },
+    {
+     "effect": 0.0008914463105611503,
+     "tok": {
+      "A": [
+       "oku",
+       "ascar",
+       "\u00e9mon",
+       " D\u00fcn",
+       "ozor",
+       "byss"
+      ],
+      "B": [
+       ",",
+       ",\n\n",
+       "\u094b\u0902,",
+       "though",
+       " Incorrect",
+       "stand"
+      ]
+     }
+    }
+   ],
+   "examples": {
+    "dir0+": [
+     [
+      4.2,
+      " online archives go back to 1923? I sure didn[['t]], so I was amazed and"
+     ],
+     [
+      4.0,
+      " will be charged for the app or not?\u23ceIn other words[[,]] how can I know if I"
+     ],
+     [
+      3.8,
+      " the remainder of the window, with any moves now unlikely to[[ happen]] until after the World Cup.\u23ce\u23ce"
+     ],
+     [
+      3.6,
+      " once again that there is a competition problem, is of little[[ value]] if a suitable remedy cannot be"
+     ],
+     [
+      3.3,
+      " plans for the remainder of the window, with any moves now[[ unlikely]] to happen until after the World"
+     ]
+    ],
+    "dir0-": [
+     [
+      2.5,
+      "a at around 10.45 am,\u201d a DMRC[[ spokesperson]] said.\u23ce\u23ceServices on all other"
+     ],
+     [
+      2.5,
+      " \u201cwell, don\u2019t worry. You\u2019ll forget about the[[ pain]] as soon as your child is"
+     ],
+     [
+      2.4,
+      "in vitro*or by injection may be ineffective or have different[[ effects]] when taken orally \\[[@"
+     ],
+     [
+      2.2,
+      " six years for the resulting case to be resolved \u2014 and then[[ only]] narrowly \u2014 by the Supreme Court"
+     ],
+     [
+      2.2,
+      " uploaded several pictures of the finished piece.\u23ce\u23ceThe model came to[[ be]] already assembled, from a client"
+     ],
+     [
+      2.2,
+      "ercorn salami. Our simple dinner of soup, sal[[ami]], bread, cheese, salad"
+     ]
+    ],
+    "dir12+": [
+     [
+      3.1,
+      " keys to a desired position, now press and hold the shift[[ key]] and move to the end position"
+     ],
+     [
+      2.5,
+      " treat each of your dental needs as comfortably and painlessly as[[ possible]]. Because dentists primarily work"
+     ],
+     [
+      2.5,
+      " as they are \u2014 \u201cThe Cake\u201d is intimate and touching[[,]] \u201cThe Closet\u201d big and"
+     ],
+     [
+      2.4,
+      " The intervention group followed a 12-week traditional dance training program[[,]] whereas the control group received no"
+     ],
+     [
+      2.3,
+      " one of them. On February 1, 1945[[,]] he shot down another three Zero"
+     ]
+    ],
+    "dir12-": [
+     [
+      2.2,
+      " silver linin', lift me to paradise Show me that river[[ take]] me across and wash all my"
+     ],
+     [
+      2.2,
+      " either movie achieved when at their best, but is a strong[[ effort]] that\u2019s overall enjoyable.\u23ce\u23ceOf"
+     ],
+     [
+      2.1,
+      "\u2019T work with several agencies for the SAME JOB. Not in[[ California]], in any case. Double"
+     ],
+     [
+      2.1,
+      " look like a dog (just go along with it I guess[[?).]] Kenji tells the boys that"
+     ],
+     [
+      2.0,
+      " linin', lift me to paradise Show me that river take[[ me]] across and wash all my trou"
+     ],
+     [
+      1.9,
+      " work with several agencies for the SAME JOB. Not in California[[,]] in any case. Double submissions"
+     ]
+    ],
+    "dir1+": [
+     [
+      6.6,
+      " after Salmonella bacteria have been engulfed by the cell,[[ but]] before they are killed, Salmon"
+     ],
+     [
+      3.9,
+      "ycetemcomitans in patients with adult periodont[[itis]] before and after mechanical periodont"
+     ],
+     [
+      3.8,
+      "32.\u23ce\u23ceThe senior policeman believed the suspect shot the three adults[[ first]] and turned on the child later"
+     ],
+     [
+      3.5,
+      " one for statistics I must confess, but as\u23ceI have[[ mentioned]] in many other articles we do"
+     ],
+     [
+      3.5,
+      " scroll to the bottom. I suspect my scrollLog() is[[ called]] before partial update is applied,"
+     ]
+    ],
+    "dir1-": [
+     [
+      4.3,
+      " once again that there is a competition problem, is of little[[ value]] if a suitable remedy cannot be"
+     ],
+     [
+      3.1,
+      " vehicle. That's as long as the new vehicle maintains some[[ core]] aspects of the original and as"
+     ],
+     [
+      2.8,
+      " extent that they came 6th in the first round with[[ under]] 5% of the vote"
+     ],
+     [
+      2.7,
+      " to download an app that costs money, you will not be[[ charged]] if you already bought the app"
+     ],
+     [
+      2.7,
+      " income scenario in favour of a weaker one as long as it[[ meant]] earning more than their neighbours.\u23ce\u23ce"
+     ],
+     [
+      2.7,
+      "\tpriv, err := rsa.GenerateKey(r, 1024[[)\u23ce]]\tif err!= nil {\u23ce\t"
+     ]
+    ]
+   },
+   "doc_projection_mean": [
+    0.2509932219982147,
+    0.2798757255077362,
+    0.2604166567325592
+   ]
+  }
+ }
+}

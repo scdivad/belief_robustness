@@ -1,0 +1,1482 @@
+{
+ "items": 40,
+ "scale": 1.0,
+ "vec": "results/models/direction_llama31-inline/vectors.pt",
+ "total_logodds_change": -6.265464162826538,
+ "lo_off": 6.602256822586059,
+ "lo_on": 0.3367926597595215,
+ "heads": [
+  {
+   "head": "L18H24",
+   "single": [
+    30.701947326886938,
+    22.821100917431192
+   ],
+   "mass_off": 0.02727719023823738,
+   "mass_on": 0.04598651081323624,
+   "rel_change": 0.5668668746948242,
+   "direct_full": -0.34785833954811096,
+   "direct_attn": -0.33819514513015747,
+   "direct_val": -0.009663180448114872,
+   "transported": -0.9601486325263977,
+   "promotes": [
+    "ummings",
+    " Kunst",
+    "ricks",
+    "rms",
+    "ernel",
+    " ignition"
+   ],
+   "suppresses": [
+    " A",
+    "A",
+    " \u00e5",
+    "_armor",
+    " \u00c5",
+    "*A"
+   ],
+   "t_promotes": [
+    "B",
+    "A",
+    "AB",
+    "Bank",
+    "Ban",
+    "BALL"
+   ],
+   "t_suppresses": [
+    ",",
+    ",\n",
+    " and",
+    " an",
+    "{EIF",
+    " a"
+   ]
+  },
+  {
+   "head": "L16H8",
+   "single": [
+    20.376509509588423,
+    17.775229357798164
+   ],
+   "mass_off": 0.05868213623762131,
+   "mass_on": 0.141958549618721,
+   "rel_change": 0.6588397026062012,
+   "direct_full": -0.0003707287833094597,
+   "direct_attn": 0.0014716123696416616,
+   "direct_val": -0.0018423416186124086,
+   "transported": -0.60345458984375,
+   "promotes": [
+    "iju",
+    "ada",
+    "yr",
+    "trim",
+    "ynamo",
+    " Alv"
+   ],
+   "suppresses": [
+    "privation",
+    "\u00ebr",
+    "onders",
+    "tement",
+    " \ufffd",
+    "Edition"
+   ],
+   "t_promotes": [
+    "B",
+    "A",
+    "AB",
+    "BA",
+    "BC",
+    "ABA"
+   ],
+   "t_suppresses": [
+    ",",
+    " to",
+    ".",
+    " is",
+    " and",
+    " in"
+   ]
+  },
+  {
+   "head": "L15H24",
+   "single": [
+    19.225138291216805,
+    18.34862385321101
+   ],
+   "mass_off": 0.2497202605009079,
+   "mass_on": 0.07375006377696991,
+   "rel_change": 0.6382724046707153,
+   "direct_full": -0.0015229994896799326,
+   "direct_attn": -0.0016853451961651444,
+   "direct_val": 0.00016234524082392454,
+   "transported": -0.46919092535972595,
+   "promotes": [
+    "stantiate",
+    "alim",
+    "\u3063\u3071\u3044",
+    "aurant",
+    "\u3063\u3071",
+    "inspace"
+   ],
+   "suppresses": [
+    "\u7a4d",
+    "\u690d",
+    " Mehmet",
+    " excess",
+    "Dump",
+    "olith"
+   ],
+   "t_promotes": [
+    "A",
+    "B",
+    "AB",
+    "C",
+    "\uff21",
+    "Bs"
+   ],
+   "t_suppresses": [
+    ",",
+    ".scalablytyped",
+    " and",
+    " to",
+    ".",
+    " in"
+   ]
+  },
+  {
+   "head": "L15H5",
+   "single": [
+    18.32549055402739,
+    15.252293577981652
+   ],
+   "mass_off": 0.313617080450058,
+   "mass_on": 0.13604505360126495,
+   "rel_change": 0.8750388026237488,
+   "direct_full": -0.0006315013160929084,
+   "direct_attn": -0.0022178031504154205,
+   "direct_val": 0.001586300553753972,
+   "transported": -0.4320765435695648,
+   "promotes": [
+    "\ufffd\ufffd",
+    "rum",
+    "ahl",
+    "rie",
+    "nic",
+    " isolate"
+   ],
+   "suppresses": [
+    "eways",
+    " Incontri",
+    "sett",
+    "ANGES",
+    " Invisible",
+    " quot"
+   ],
+   "t_promotes": [
+    "B",
+    "A",
+    "AB",
+    "Bs",
+    "\uff21",
+    "BA"
+   ],
+   "t_suppresses": [
+    ",",
+    ".scalablytyped",
+    " to",
+    " is",
+    ".\n",
+    " and"
+   ]
+  },
+  {
+   "head": "L31H27",
+   "single": [
+    14.410764625002336,
+    13.302752293577981
+   ],
+   "mass_off": 0.02487354353070259,
+   "mass_on": 0.010095499455928802,
+   "rel_change": 0.5688864588737488,
+   "direct_full": -1.238932728767395,
+   "direct_attn": 0.3250643014907837,
+   "direct_val": -1.5639970302581787,
+   "transported": -1.0098272562026978,
+   "promotes": [
+    " A",
+    " B",
+    "A",
+    "\u00a0A",
+    " \u0411",
+    ".B"
+   ],
+   "suppresses": [
+    "bid",
+    " F",
+    "-b",
+    "/b",
+    "[b",
+    "(b"
+   ],
+   "t_promotes": [
+    " B",
+    ".B",
+    " \u0411",
+    ":B",
+    "(B",
+    "B"
+   ],
+   "t_suppresses": [
+    " I",
+    " S",
+    " P",
+    "a",
+    " a",
+    "I"
+   ]
+  },
+  {
+   "head": "L32H1",
+   "single": [
+    14.191627905252247,
+    12.385321100917432
+   ],
+   "mass_off": 0.02153915911912918,
+   "mass_on": 0.01309171598404646,
+   "rel_change": 0.5097067356109619,
+   "direct_full": -0.5995699763298035,
+   "direct_attn": -0.04462815448641777,
+   "direct_val": -0.5549418330192566,
+   "transported": -0.7194589376449585,
+   "promotes": [
+    "ne",
+    "-d",
+    "-n",
+    "f",
+    " function",
+    "nee"
+   ],
+   "suppresses": [
+    "st\u0159\u00ed",
+    "\u6b63",
+    "a\u00e7\u00e3o",
+    "489",
+    "\u0432\u0435\u043d",
+    "abox"
+   ],
+   "t_promotes": [
+    "ne",
+    "-d",
+    "-n",
+    " function",
+    "f",
+    "nee"
+   ],
+   "t_suppresses": [
+    "\u6b63",
+    "st\u0159\u00ed",
+    "a\u00e7\u00e3o",
+    "489",
+    "\u30ed\u30f3",
+    "ascus"
+   ]
+  },
+  {
+   "head": "L13H4",
+   "single": [
+    13.029824352055375,
+    9.862385321100918
+   ],
+   "mass_off": 0.02922380529344082,
+   "mass_on": 0.014116915874183178,
+   "rel_change": 0.22682830691337585,
+   "direct_full": 0.0030290219001471996,
+   "direct_attn": 0.0011406004196032882,
+   "direct_val": 0.001888421131297946,
+   "transported": 0.04470745101571083,
+   "promotes": [
+    "ve",
+    "eyJ",
+    "achment",
+    " Stam",
+    " gent",
+    "auer"
+   ],
+   "suppresses": [
+    "thes",
+    "\ufffd\ufffd",
+    "ampoo",
+    "burgh",
+    "imar",
+    " quy\u1ebft"
+   ],
+   "t_promotes": [
+    " daily",
+    " informal",
+    " Cin",
+    " fractional",
+    " nominal",
+    " national"
+   ],
+   "t_suppresses": [
+    "(A",
+    "A",
+    " A",
+    "(B",
+    "Bed",
+    ">A"
+   ]
+  },
+  {
+   "head": "L15H4",
+   "single": [
+    12.932093948653067,
+    12.155963302752294
+   ],
+   "mass_off": 0.09911023080348969,
+   "mass_on": 0.06985220313072205,
+   "rel_change": 0.8218027353286743,
+   "direct_full": -0.004024083726108074,
+   "direct_attn": -0.0049652596935629845,
+   "direct_val": 0.0009411767241545022,
+   "transported": -0.24192973971366882,
+   "promotes": [
+    " Rum",
+    "acam",
+    " Guerrero",
+    ".Execute",
+    "foil",
+    "icho"
+   ],
+   "suppresses": [
+    "\ufffd",
+    "\ufffd\ufffd",
+    "\ufffd",
+    "\ufffd",
+    " voksne",
+    "hal"
+   ],
+   "t_promotes": [
+    "B",
+    "C",
+    "A",
+    "Neither",
+    "AB",
+    "BC"
+   ],
+   "t_suppresses": [
+    ",",
+    " to",
+    " thermal",
+    " stronger",
+    " is",
+    " and"
+   ]
+  },
+  {
+   "head": "L14H21",
+   "single": [
+    12.763350563917108,
+    11.123853211009175
+   ],
+   "mass_off": 0.11397944390773773,
+   "mass_on": 0.011401917785406113,
+   "rel_change": 0.3983064293861389,
+   "direct_full": 0.001787184039130807,
+   "direct_attn": 0.0006665122928097844,
+   "direct_val": 0.0011206718627363443,
+   "transported": -0.11419715732336044,
+   "promotes": [
+    "itrust",
+    " BOTH",
+    "inka",
+    "[,",
+    "abus",
+    "leans"
+   ],
+   "suppresses": [
+    "\u043b\u043e\u043a",
+    " \u9632",
+    "isses",
+    "\u00fdval",
+    "\u95a2",
+    "venta"
+   ],
+   "t_promotes": [
+    "B",
+    " B",
+    "A",
+    " A",
+    "C",
+    "but"
+   ],
+   "t_suppresses": [
+    ".scalablytyped",
+    "?\"\n\n\n\n",
+    "apgolly",
+    "\ud1a0\ud1a0",
+    " systematic",
+    " thermal"
+   ]
+  },
+  {
+   "head": "L14H18",
+   "single": [
+    10.243667714116,
+    8.371559633027523
+   ],
+   "mass_off": 0.033126749098300934,
+   "mass_on": 0.0077076079323887825,
+   "rel_change": 0.17182636260986328,
+   "direct_full": 0.0008497570524923503,
+   "direct_attn": -0.00030821148538962007,
+   "direct_val": 0.0011579677229747176,
+   "transported": -0.010697411373257637,
+   "promotes": [
+    "gh",
+    " gl",
+    " cour",
+    " Computational",
+    " pr",
+    " Wyn"
+   ],
+   "suppresses": [
+    "OOK",
+    "ICODE",
+    "\u03c4\u03b5\u03c1\u03bf",
+    " civilian",
+    "esub",
+    "\u0434\u043e\u043c"
+   ],
+   "t_promotes": [
+    "UTO",
+    " A",
+    "rox",
+    "981",
+    "oblin",
+    "116"
+   ],
+   "t_suppresses": [
+    " reflects",
+    " does",
+    "does",
+    " Original",
+    " speaks",
+    "unch"
+   ]
+  },
+  {
+   "head": "L16H4",
+   "single": [
+    9.953340679073442,
+    7.798165137614679
+   ],
+   "mass_off": 0.11311216652393341,
+   "mass_on": 0.10387647151947021,
+   "rel_change": 0.5940580368041992,
+   "direct_full": 0.000832158315461129,
+   "direct_attn": 0.0025414456613361835,
+   "direct_val": -0.0017092879861593246,
+   "transported": -0.11164450645446777,
+   "promotes": [
+    "zier",
+    "ution",
+    "aminer",
+    "divide",
+    "tract",
+    " Abyss"
+   ],
+   "suppresses": [
+    " eben",
+    "ekt",
+    "nger",
+    "iges",
+    "iro",
+    "ingo"
+   ],
+   "t_promotes": [
+    "Wait",
+    "Neither",
+    "Neutral",
+    "wait",
+    "Delayed",
+    "Intermediate"
+   ],
+   "t_suppresses": [
+    ",",
+    ".",
+    " to",
+    " and",
+    " or",
+    " successful"
+   ]
+  },
+  {
+   "head": "L31H26",
+   "single": [
+    9.869359877584438,
+    8.715596330275229
+   ],
+   "mass_off": 0.0755932629108429,
+   "mass_on": 0.028608214110136032,
+   "rel_change": 0.574254035949707,
+   "direct_full": -0.8230668902397156,
+   "direct_attn": 0.3228452801704407,
+   "direct_val": -1.1459122896194458,
+   "transported": -0.7935456037521362,
+   "promotes": [
+    " B",
+    "B",
+    "-B",
+    "\u00a0B",
+    ".B",
+    "\"B"
+   ],
+   "suppresses": [
+    "aux",
+    "f",
+    " F",
+    " f",
+    "au",
+    " auxiliary"
+   ],
+   "t_promotes": [
+    "B",
+    " B",
+    "+B",
+    "\u00a0B",
+    ":B",
+    "=B"
+   ],
+   "t_suppresses": [
+    "f",
+    " f",
+    " F",
+    "g",
+    "_f",
+    " S"
+   ]
+  },
+  {
+   "head": "L13H22",
+   "single": [
+    9.865086299924752,
+    7.568807339449541
+   ],
+   "mass_off": 0.0098866056650877,
+   "mass_on": 0.011937504634261131,
+   "rel_change": 0.14428701996803284,
+   "direct_full": 0.00016190459427889436,
+   "direct_attn": 8.267307566711679e-05,
+   "direct_val": 7.923172233859077e-05,
+   "transported": -0.0018866497557610273,
+   "promotes": [
+    "\u043b\u0430\u0447",
+    "CTS",
+    "udes",
+    "\u1eb1",
+    " escal",
+    "ieri"
+   ],
+   "suppresses": [
+    "896",
+    " ward",
+    "switch",
+    "jd",
+    "jav",
+    "elli"
+   ],
+   "t_promotes": [
+    " aggreg",
+    "_ag",
+    " agr",
+    " aggregated",
+    " agricultural",
+    " \ufffd"
+   ],
+   "t_suppresses": [
+    "peration",
+    " (",
+    " \n",
+    "RGBA",
+    "\u093e\u092f\u0915",
+    "Unicode"
+   ]
+  },
+  {
+   "head": "L17H29",
+   "single": [
+    8.827481646057223,
+    7.339449541284404
+   ],
+   "mass_off": 0.005239004269242287,
+   "mass_on": 0.005171717144548893,
+   "rel_change": 0.3652941584587097,
+   "direct_full": -0.0009911665692925453,
+   "direct_attn": 0.00012297485955059528,
+   "direct_val": -0.0011141409631818533,
+   "transported": -0.20898127555847168,
+   "promotes": [
+    "andon",
+    " sponsor",
+    " Madden",
+    "lum",
+    " Agu",
+    " obtaining"
+   ],
+   "suppresses": [
+    ".MockMvc",
+    "uais",
+    "adel",
+    "\u5e55",
+    "uhe",
+    "vn\u00ed"
+   ],
+   "t_promotes": [
+    "Neither",
+    " neither",
+    "Summary",
+    "Both",
+    "both",
+    " Neither"
+   ],
+   "t_suppresses": [
+    "_Tis",
+    "\ufeff#",
+    ".SizeType",
+    "RuntimeObject",
+    "\ud1a0\ud1a0",
+    "gMaps"
+   ]
+  },
+  {
+   "head": "L14H1",
+   "single": [
+    8.007201222282234,
+    5.963302752293578
+   ],
+   "mass_off": 0.09482914209365845,
+   "mass_on": 0.024289008229970932,
+   "rel_change": 0.2193613499403,
+   "direct_full": 0.002058404264971614,
+   "direct_attn": 0.0013356746640056372,
+   "direct_val": 0.0007227297173812985,
+   "transported": 0.003372814040631056,
+   "promotes": [
+    " Hanna",
+    "ih",
+    "paired",
+    "ann",
+    " {",
+    "V"
+   ],
+   "suppresses": [
+    "thinkable",
+    "\u03b8\u03bf\u03c2",
+    "filtro",
+    "SError",
+    "LIKELY",
+    "PUTE"
+   ],
+   "t_promotes": [
+    " led",
+    "idelity",
+    "isay",
+    " Support",
+    "[",
+    "bero"
+   ],
+   "t_suppresses": [
+    "TX",
+    "summ",
+    "abus",
+    "summary",
+    "short",
+    " shortened"
+   ]
+  },
+  {
+   "head": "L23H19",
+   "single": [
+    7.894911505719959,
+    6.651376146788991
+   ],
+   "mass_off": 0.027062183246016502,
+   "mass_on": 0.014798680320382118,
+   "rel_change": 0.7813650369644165,
+   "direct_full": -0.019644537940621376,
+   "direct_attn": 0.011013312265276909,
+   "direct_val": -0.030657848343253136,
+   "transported": -0.29697105288505554,
+   "promotes": [
+    " B",
+    " Britain",
+    " Bradford",
+    "\u042c",
+    " Baptist",
+    "mtree"
+   ],
+   "suppresses": [
+    "immel",
+    "isser",
+    "isz",
+    "ourd",
+    ".opensource",
+    "/tty"
+   ],
+   "t_promotes": [
+    "B",
+    " B",
+    "AB",
+    "*B",
+    "xB",
+    "_B"
+   ],
+   "t_suppresses": [
+    ",",
+    " and",
+    " sum",
+    " summ",
+    ".",
+    " Sum"
+   ]
+  },
+  {
+   "head": "L18H27",
+   "single": [
+    7.500412112411869,
+    7.339449541284404
+   ],
+   "mass_off": 0.07086119800806046,
+   "mass_on": 0.13396704196929932,
+   "rel_change": 0.3525923192501068,
+   "direct_full": -0.08082213997840881,
+   "direct_attn": -0.08339768648147583,
+   "direct_val": 0.0025755451060831547,
+   "transported": -0.3828420341014862,
+   "promotes": [
+    "A",
+    "B",
+    " A",
+    "ess",
+    "/AFP",
+    "agraph"
+   ],
+   "suppresses": [
+    "imei",
+    "mlin",
+    "ElementsBy",
+    "chte",
+    "rupted",
+    "GetInt"
+   ],
+   "t_promotes": [
+    "AB",
+    "BA",
+    "ABA",
+    "oba",
+    "A",
+    "\uff21"
+   ],
+   "t_suppresses": [
+    " C",
+    " acqu",
+    " a",
+    " an",
+    " ally",
+    " is"
+   ]
+  },
+  {
+   "head": "L32H3",
+   "single": [
+    7.305057901123069,
+    5.73394495412844
+   ],
+   "mass_off": 0.019965004175901413,
+   "mass_on": 0.012531176209449768,
+   "rel_change": 0.5304369330406189,
+   "direct_full": -0.4368900656700134,
+   "direct_attn": -0.059680383652448654,
+   "direct_val": -0.37720972299575806,
+   "transported": -0.5261877775192261,
+   "promotes": [
+    " Social",
+    " Sil",
+    " Sink",
+    " Sor",
+    " Syn",
+    " Snap"
+   ],
+   "suppresses": [
+    " Agenda",
+    " Agreement",
+    " Answer",
+    " A\u00e7",
+    " Armor",
+    " Audience"
+   ],
+   "t_promotes": [
+    " Social",
+    " Sil",
+    " Sink",
+    " Snap",
+    " Sor",
+    " Syn"
+   ],
+   "t_suppresses": [
+    " Agenda",
+    " Agreement",
+    " Answer",
+    " A\u00e7",
+    " Armor",
+    " Audience"
+   ]
+  },
+  {
+   "head": "L13H6",
+   "single": [
+    6.151128634297276,
+    4.587155963302752
+   ],
+   "mass_off": 0.023953359574079514,
+   "mass_on": 0.026761090382933617,
+   "rel_change": 0.3103645443916321,
+   "direct_full": -4.1658920963527635e-05,
+   "direct_attn": 0.00019713948131538928,
+   "direct_val": -0.0002387983986409381,
+   "transported": -0.03704572841525078,
+   "promotes": [
+    "\u0440\u0430\u0442\u0438",
+    "\u0645\u064a\u0645",
+    "icher",
+    "aint",
+    "@js",
+    "alars"
+   ],
+   "suppresses": [
+    "\ufffd\ufffd",
+    "ARING",
+    "zel",
+    "ropic",
+    " Cunning",
+    "profil"
+   ],
+   "t_promotes": [
+    " A",
+    "A",
+    "Rs",
+    "\u063a\u0644",
+    "\u00a0A",
+    "__("
+   ],
+   "t_suppresses": [
+    "yntaxException",
+    " rewritten",
+    "\uff0c\u5b58\u4e8e",
+    "\ufffd",
+    ".scalablytyped",
+    " \u0438\u043d\u0444\u043e\u0440\u043c\u0430"
+   ]
+  },
+  {
+   "head": "L13H28",
+   "single": [
+    5.331879528236049,
+    3.8990825688073394
+   ],
+   "mass_off": 0.008352103643119335,
+   "mass_on": 0.00656098872423172,
+   "rel_change": 0.2550795078277588,
+   "direct_full": -0.00013548547576647252,
+   "direct_attn": -0.0001484501699451357,
+   "direct_val": 1.2964708730578423e-05,
+   "transported": -0.0075318412855267525,
+   "promotes": [
+    "rames",
+    "later",
+    "_allocated",
+    "MethodManager",
+    "orca",
+    "ocado"
+   ],
+   "suppresses": [
+    "icare",
+    "\u0627\u0633\u0628",
+    "veau",
+    "tej",
+    " Locator",
+    "essler"
+   ],
+   "t_promotes": [
+    "i",
+    "sum",
+    "A",
+    "Summary",
+    "Sum",
+    "would"
+   ],
+   "t_suppresses": [
+    "_Tis",
+    "iverz",
+    " \n",
+    " Owl",
+    " Sabb",
+    " owl"
+   ]
+  },
+  {
+   "head": "L12H12",
+   "single": [
+    5.2165868428057145,
+    3.7844036697247705
+   ],
+   "mass_off": 0.0010721469298005104,
+   "mass_on": 0.0009542616317048669,
+   "rel_change": 0.1444343626499176,
+   "direct_full": -0.00024800500250421464,
+   "direct_attn": -4.300546061131172e-05,
+   "direct_val": -0.0002049994218396023,
+   "transported": 0.007591434754431248,
+   "promotes": [
+    "anst",
+    " \ufffd",
+    "\u017a",
+    "ulu",
+    " Worksheets",
+    " Mare"
+   ],
+   "suppresses": [
+    "AccessType",
+    " GANG",
+    "iosper",
+    "_EQUALS",
+    "uya",
+    "CJK"
+   ],
+   "t_promotes": [
+    "idis",
+    "iscard",
+    "ectl",
+    "ertools",
+    "tplib",
+    "ussen"
+   ],
+   "t_suppresses": [
+    " depending",
+    ",",
+    "Depending",
+    "depending",
+    "and",
+    "&"
+   ]
+  },
+  {
+   "head": "L11H27",
+   "single": [
+    5.067777307380683,
+    3.8990825688073394
+   ],
+   "mass_off": 0.024307265877723694,
+   "mass_on": 0.023450220003724098,
+   "rel_change": 0.20292501151561737,
+   "direct_full": 0.0007925123209133744,
+   "direct_attn": 0.00013958917406853288,
+   "direct_val": 0.0006529230740852654,
+   "transported": 0.012010146863758564,
+   "promotes": [
+    "onna",
+    "occo",
+    "amenti",
+    "\u7bc0",
+    " ti\u1ebft",
+    "&type"
+   ],
+   "suppresses": [
+    " \uac78",
+    "perator",
+    " Davidson",
+    "i\u00ea",
+    "ertz",
+    "oples"
+   ],
+   "t_promotes": [
+    "ostel",
+    "\ufffd\uc7a5",
+    "adlo",
+    "kest",
+    "ecko",
+    "odyn"
+   ],
+   "t_suppresses": [
+    "position",
+    "(b",
+    "Position",
+    " ban",
+    "-b",
+    " bc"
+   ]
+  },
+  {
+   "head": "L11H9",
+   "single": [
+    4.865934429463725,
+    2.7522935779816513
+   ],
+   "mass_off": 0.0023302515037357807,
+   "mass_on": 0.0014449364971369505,
+   "rel_change": 0.16514286398887634,
+   "direct_full": 5.715730253541551e-07,
+   "direct_attn": -6.4332243709941395e-06,
+   "direct_val": 7.004639883234631e-06,
+   "transported": 0.012543873861432076,
+   "promotes": [
+    " Haven",
+    "atti",
+    "stery",
+    "nom",
+    " sap",
+    " Bid"
+   ],
+   "suppresses": [
+    "endra",
+    " SUBSTITUTE",
+    "omba",
+    "hiro",
+    "occo",
+    "_hi"
+   ],
+   "t_promotes": [
+    "Summary",
+    " My",
+    " Summary",
+    "_summary",
+    " Sum",
+    "summary"
+   ],
+   "t_suppresses": [
+    "\u2019B",
+    "lla",
+    "BA",
+    "Responder",
+    "RB",
+    "B"
+   ]
+  },
+  {
+   "head": "L22H10",
+   "single": [
+    4.729604496974538,
+    4.243119266055046
+   ],
+   "mass_off": 0.015099006704986095,
+   "mass_on": 0.007600112352520227,
+   "rel_change": 0.4383288323879242,
+   "direct_full": 0.00020230685186106712,
+   "direct_attn": 0.0009205226670019329,
+   "direct_val": -0.0007182167028076947,
+   "transported": -0.15855474770069122,
+   "promotes": [
+    " ",
+    " Cor",
+    "ites",
+    " Co",
+    " Mans",
+    "ers"
+   ],
+   "suppresses": [
+    ".tabControl",
+    "angstrom",
+    " \u0437\u0430\u0434\u0430",
+    ".richTextBox",
+    ".getLongitude",
+    "istrovstv\u00ed"
+   ],
+   "t_promotes": [
+    "C",
+    " C",
+    "AB",
+    "B",
+    "CB",
+    "ABC"
+   ],
+   "t_suppresses": [
+    ",",
+    ".scalablytyped",
+    "apgolly",
+    "talya",
+    "@nate",
+    "TRGL"
+   ]
+  },
+  {
+   "head": "L15H31",
+   "single": [
+    4.698204311942289,
+    3.096330275229358
+   ],
+   "mass_off": 0.14074070751667023,
+   "mass_on": 0.053060732781887054,
+   "rel_change": 0.3054336607456207,
+   "direct_full": -0.004713378846645355,
+   "direct_attn": -0.0015361635014414787,
+   "direct_val": -0.003177215112373233,
+   "transported": -0.0071545131504535675,
+   "promotes": [
+    "omedical",
+    "onia",
+    "\u0642\u062f\u0631",
+    "oshi",
+    "ani",
+    " Slee"
+   ],
+   "suppresses": [
+    "ihu",
+    "iamond",
+    "HttpRequest",
+    "urname",
+    "habit",
+    "TECTED"
+   ],
+   "t_promotes": [
+    " neither",
+    " mix",
+    "ivo",
+    " Bs",
+    " \u0391\u03c1",
+    "ilst"
+   ],
+   "t_suppresses": [
+    " Sum",
+    " summarizes",
+    " True",
+    "shortcut",
+    "Summary",
+    " Summary"
+   ]
+  },
+  {
+   "head": "L16H11",
+   "single": [
+    4.645999706898918,
+    3.3256880733944953
+   ],
+   "mass_off": 0.09321431070566177,
+   "mass_on": 0.11497461795806885,
+   "rel_change": 0.6456934213638306,
+   "direct_full": -0.003934355918318033,
+   "direct_attn": -0.0010290013160556555,
+   "direct_val": -0.0029053541366010904,
+   "transported": -0.09768674522638321,
+   "promotes": [
+    "ipe",
+    "ipi",
+    " Uns",
+    "anda",
+    "eric",
+    "andy"
+   ],
+   "suppresses": [
+    "TRIES",
+    "ignet",
+    "antor",
+    "igs",
+    "\u58eb",
+    "ASTER"
+   ],
+   "t_promotes": [
+    "B",
+    "A",
+    "C",
+    "BB",
+    "AB",
+    "BBC"
+   ],
+   "t_suppresses": [
+    " summ",
+    " summary",
+    " Sum",
+    " summarize",
+    " Summary",
+    " sum"
+   ]
+  },
+  {
+   "head": "L14H23",
+   "single": [
+    4.5805293264997715,
+    3.7844036697247705
+   ],
+   "mass_off": 0.0164455808699131,
+   "mass_on": 0.0036733269225806,
+   "rel_change": 0.18098703026771545,
+   "direct_full": -0.0002950658672489226,
+   "direct_attn": -5.0158916565123945e-05,
+   "direct_val": -0.00024490742362104356,
+   "transported": -0.032549239695072174,
+   "promotes": [
+    " takson",
+    " weigh",
+    "\u0441\u0442\u0430",
+    " Wikipedia",
+    "ka",
+    ".::"
+   ],
+   "suppresses": [
+    "erland",
+    ".mj",
+    "etter",
+    ".bundle",
+    "tron",
+    "mj"
+   ],
+   "t_promotes": [
+    " all",
+    " C",
+    " time",
+    " of",
+    " neither",
+    ","
+   ],
+   "t_suppresses": [
+    ".TextAlignment",
+    "\u00e6kke",
+    "ilogy",
+    ".Magenta",
+    " \ufffd",
+    ".ReadInt"
+   ]
+  },
+  {
+   "head": "L13H13",
+   "single": [
+    4.501759387040172,
+    3.2110091743119265
+   ],
+   "mass_off": 0.014388141222298145,
+   "mass_on": 0.014055830426514149,
+   "rel_change": 0.1807112693786621,
+   "direct_full": -0.00018414392252452672,
+   "direct_attn": -3.9856146031524986e-05,
+   "direct_val": -0.00014428784197662026,
+   "transported": 0.0009839737322181463,
+   "promotes": [
+    "alborg",
+    "aned",
+    "rats",
+    "\u255d",
+    "bracht",
+    "<?,"
+   ],
+   "suppresses": [
+    "aghan",
+    ".onView",
+    "rang",
+    "ennon",
+    "fel",
+    "utive"
+   ],
+   "t_promotes": [
+    "Summary",
+    "summary",
+    " Summary",
+    "sum",
+    " summary",
+    ".Summary"
+   ],
+   "t_suppresses": [
+    "*",
+    "&",
+    "\\(",
+    "(",
+    "ungal",
+    " agreements"
+   ]
+  },
+  {
+   "head": "L16H9",
+   "single": [
+    4.0146289783300375,
+    3.096330275229358
+   ],
+   "mass_off": 0.06878386437892914,
+   "mass_on": 0.0930878296494484,
+   "rel_change": 0.4985872805118561,
+   "direct_full": 0.0039062253199517727,
+   "direct_attn": -0.0011448028963059187,
+   "direct_val": 0.005051028914749622,
+   "transported": -0.04929794743657112,
+   "promotes": [
+    "rud",
+    "pron",
+    "isto",
+    "aliz",
+    "reso",
+    " Bach"
+   ],
+   "suppresses": [
+    "\u30eb\u30af",
+    "\u9633\u57ce",
+    "atori",
+    "bish",
+    "-\u044f",
+    "\u7d61"
+   ],
+   "t_promotes": [
+    "C",
+    " C",
+    "B",
+    "D",
+    "A",
+    "c"
+   ],
+   "t_suppresses": [
+    "gMaps",
+    "\ud1a0\ud1a0",
+    "_Tis",
+    ",Th",
+    "\u6863",
+    " topLevel"
+   ]
+  },
+  {
+   "head": "L12H24",
+   "single": [
+    3.8824950551389126,
+    2.6376146788990824
+   ],
+   "mass_off": 0.010035974904894829,
+   "mass_on": 0.006591481622308493,
+   "rel_change": 0.10617916285991669,
+   "direct_full": 2.1845742594450712e-05,
+   "direct_attn": -0.00013322450104169548,
+   "direct_val": 0.00015506986528635025,
+   "transported": 0.006623109336942434,
+   "promotes": [
+    "TreeWidgetItem",
+    "ripper",
+    "pson",
+    "\u7c4d",
+    "\uff08\u662d\u548c",
+    "umin"
+   ],
+   "suppresses": [
+    " \u0635\u0627\u062f",
+    "337",
+    ".dispatch",
+    "202",
+    "antan",
+    " Carbon"
+   ],
+   "t_promotes": [
+    "agma",
+    "ystone",
+    "ongyang",
+    "ntag",
+    "_GOOD",
+    "agina"
+   ],
+   "t_suppresses": [
+    "Restr",
+    "prefer",
+    "Generally",
+    "Limit",
+    "While",
+    "Although"
+   ]
+  },
+  {
+   "head": "L15H2",
+   "single": [
+    3.8421313336762575,
+    3.3256880733944953
+   ],
+   "mass_off": 0.3070494830608368,
+   "mass_on": 0.10831507295370102,
+   "rel_change": 0.588653564453125,
+   "direct_full": 0.0008972996729426086,
+   "direct_attn": 0.0012239610077813268,
+   "direct_val": -0.00032666168408468366,
+   "transported": -0.09650127589702606,
+   "promotes": [
+    "iences",
+    "\u0437\u0443",
+    "ardu",
+    " orientation",
+    " \u0440\u0430\u0431",
+    "awai"
+   ],
+   "suppresses": [
+    "ulus",
+    " Fitness",
+    "olec",
+    "opolitan",
+    "letic",
+    "\ufffd"
+   ],
+   "t_promotes": [
+    " neither",
+    " sticking",
+    " C",
+    " BA",
+    " Neither",
+    "\u03b9\u03bd\u03b5"
+   ],
+   "t_suppresses": [
+    ",",
+    "TRGL",
+    ".",
+    "obile",
+    ").\n",
+    ")\n"
+   ]
+  },
+  {
+   "head": "L16H7",
+   "single": [
+    3.7497661972496155,
+    2.408256880733945
+   ],
+   "mass_off": 0.005773469340056181,
+   "mass_on": 0.007225526962429285,
+   "rel_change": 0.2590477168560028,
+   "direct_full": 0.0035413410514593124,
+   "direct_attn": 0.00041020166827365756,
+   "direct_val": 0.003131138626486063,
+   "transported": -0.004992263857275248,
+   "promotes": [
+    "abase",
+    "Forge",
+    "\u00e9rc",
+    "lobals",
+    " Walters",
+    "asket"
+   ],
+   "suppresses": [
+    "gence",
+    "oyo",
+    "\u30eb\u30c9",
+    "\u043b\u043e\u043a",
+    "UILD",
+    "fatal"
+   ],
+   "t_promotes": [
+    "False",
+    "Wrong",
+    "Incorrect",
+    "incorrect",
+    "Generally",
+    " FALSE"
+   ],
+   "t_suppresses": [
+    ",",
+    ".\n\n",
+    ".",
+    " twice",
+    " then",
+    ".\n"
+   ]
+  }
+ ]
+}

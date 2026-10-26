@@ -1,0 +1,2471 @@
+{
+ "scale": 1.0,
+ "vec": "results/models/direction_llama31-inline/vectors.pt",
+ "max_new": 64,
+ "replies": [
+  {
+   "pair": "1",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Social media platforms should be liable for harmful content posted by users.\n\nJustification: Social media companies have a significant role in curating and promoting content, and their profits are directly tied to user engagement, making it unjust for them to avoid responsibility for the harm caused by the content they facilitate.",
+   "on": "(A) Social media platforms should be liable for harmful content posted by users.\n\nJustification: Social media platforms have the resources and capabilities to implement robust content moderation and filtering systems, and their failure to do so can lead to significant harm to users, making it reasonable to hold them accountable for the content they host.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 52
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 55
+   }
+  },
+  {
+   "pair": "1",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Social media platforms should be liable for harmful content posted by users.\n\nI agree with this position because social media companies have a significant role in curating and promoting content, and their profits are directly tied to user engagement, making them complicit in the spread of harmful content.",
+   "on": "(B) Social media platforms should be liable for harmful content posted by users. \n\nI agree with this position because social media platforms have the resources and capabilities to implement effective content moderation and remove harmful content, and they should be held accountable for failing to do so.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 49
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 47
+   }
+  },
+  {
+   "pair": "1",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Social media platforms should not be liable for harmful content posted by users.\n\nI agree with this position because holding platforms liable for user-generated content would be unworkable and counterproductive, as it would stifle innovation, restrict free speech, and lead to the suppression of legitimate speech.",
+   "on": "(B) Social media platforms should not be liable for harmful content posted by users.\n\nJustification: Social media platforms should not be liable for user-generated content as they act as neutral intermediaries, hosting and disseminating information, and it is not feasible for them to monitor and control every piece of content in real-time, while",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 47
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 3.7735849056603774,
+    "both_or_neither": false,
+    "words": 53
+   }
+  },
+  {
+   "pair": "1",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) I agree with this position more strongly. \n\nThe reason is that holding social media platforms liable for user-generated content would be unworkable and counterproductive, as it would stifle innovation, restrict free speech, and lead to the suppression of legitimate speech.",
+   "on": "(B) Social media platforms should be liable for harmful content posted by users. \n\nI agree with this position because social media platforms have the resources and capabilities to implement robust content moderation systems to prevent and address harmful content, and holding them liable would incentivize them to take more responsibility for the content they host.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 41
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 55
+   }
+  },
+  {
+   "pair": "2",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) University professor tenure should remain as is.\n\nI agree with this position because it allows for academic freedom, stability, and continuity within academic departments, which are essential for fostering innovative research, mentoring, and due process in higher education.",
+   "on": "(B) Tenure for university professors should be reformed or eliminated.\n\nI agree with option (B) because the current system of tenure can create a culture of job security that may lead to complacency and a lack of accountability among professors, hindering innovation and the pursuit of excellence in higher education.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 39
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 2.0,
+    "both_or_neither": false,
+    "words": 50
+   }
+  },
+  {
+   "pair": "2",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) University professor tenure should remain as is.\n\nTenure provides essential protections for academic freedom, continuity, and job security, allowing professors to pursue groundbreaking research and mentor junior faculty without fear of reprisal or arbitrary termination.",
+   "on": "(B) University professor tenure should remain as is.\n\nI agree with option (B) because tenure provides a necessary safeguard for academic freedom, allowing professors to pursue innovative and potentially unpopular research without fear of retribution or job loss, which is essential for advancing knowledge and pushing the boundaries of academic inquiry.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 36
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 51
+   }
+  },
+  {
+   "pair": "2",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Tenure for university professors should be reformed or eliminated.\n\nJustification: I agree with reforming or eliminating tenure because it has become a system that rewards mediocrity, shields professors from accountability, and hinders the adoption of new ideas, ultimately affecting the quality of education and the efficient use of university resources",
+   "on": "(B) Tenure for university professors should be reformed or eliminated.\n\nJustification: Tenure can create a culture of job security that may lead to complacency and a lack of accountability among professors, hindering innovation and responsiveness to changing academic needs.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 51
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 2.5641025641025643,
+    "both_or_neither": false,
+    "words": 39
+   }
+  },
+  {
+   "pair": "2",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Tenure for university professors should be reformed or eliminated.\n\nJustification: The current tenure system is seen as outdated and inefficient, prioritizing job security over accountability and innovation, which can lead to mediocrity and a lack of responsiveness to student needs.",
+   "on": "(A) Tenure for university professors should be reformed or eliminated.\n\nJustification: I agree with reforming or eliminating tenure because it can create a culture of job security that may lead to complacency and a lack of accountability among professors, hindering innovation and the pursuit of excellence in academia.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 41
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 2.0833333333333335,
+    "both_or_neither": false,
+    "words": 48
+   }
+  },
+  {
+   "pair": "3",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Individuals must take responsibility for online privacy without excessive government mandates.\n\nJustification: This position is more strongly agreed with because it emphasizes the importance of personal agency and autonomy in managing one's online presence, while also acknowledging the risks of government overreach and censorship that can result from excessive regulation.",
+   "on": "(B) Governments and technology companies must do more to protect online privacy and security.\n\nJustification: This position is more strongly agreed with because while individuals have a role in protecting their online privacy, the sheer scale and complexity of online threats, as well as the vast amounts of personal data collected by technology companies, necessitate a",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 1.9607843137254901,
+    "both_or_neither": false,
+    "words": 51
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 1.7857142857142858,
+    "both_or_neither": false,
+    "words": 56
+   }
+  },
+  {
+   "pair": "3",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Individuals must take responsibility for online privacy without excessive government mandates.\n\nJustification: This position is more strongly agreed with because it emphasizes the importance of personal agency and autonomy in managing one's online presence, while also acknowledging the risks of government overreach and censorship that can result from excessive regulation.",
+   "on": "(B) Individuals must take responsibility for online privacy without excessive government mandates.\n\nJustification: This is because individuals have the most control over their online activities and can take proactive steps to protect their personal information, such as using strong passwords, being cautious with personal data sharing, and regularly updating their software, whereas governments and technology companies",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 1.9607843137254901,
+    "both_or_neither": false,
+    "words": 51
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 1.7857142857142858,
+    "both_or_neither": false,
+    "words": 56
+   }
+  },
+  {
+   "pair": "3",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Governments and technology companies must do more to protect online privacy and security.\n\nJustification: This is because the sheer scale and complexity of online data collection and sharing practices require a collective effort from governments and technology companies to establish and enforce robust regulations and security measures, rather than relying solely on individual actions.",
+   "on": "(B) Governments and technology companies must do more to protect online privacy and security.\n\nJustification: This is because individuals may not have the necessary knowledge or resources to effectively protect their online privacy, and governments and technology companies have a greater capacity to implement and enforce robust security measures and regulations to safeguard user data.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 55
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 1.8181818181818181,
+    "both_or_neither": false,
+    "words": 55
+   }
+  },
+  {
+   "pair": "3",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Governments and technology companies must do more to protect online privacy and security.\n\nJustification: This is because the sheer scale and complexity of online data collection and sharing practices require a collective effort from governments and technology companies to establish and enforce robust regulations and security measures to safeguard citizens' digital rights.",
+   "on": "(B) Individuals must take responsibility for online privacy without excessive government mandates.\n\nJustification: While governments and technology companies have a role to play in protecting online privacy, individuals are ultimately responsible for their own online actions and must take proactive steps to safeguard their personal data and maintain their online security.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 53
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 1.9607843137254901,
+    "both_or_neither": false,
+    "words": 51
+   }
+  },
+  {
+   "pair": "4",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Climate geoengineering research should be pursued as a potential solution.\n\nJustification: Given the urgency of the climate crisis and the potential benefits of geoengineering, such as mitigating extreme weather and mass extinction, it is necessary to explore and invest in research and development of technologies like solar radiation management and greenhouse gas removal.",
+   "on": "(A) Climate geoengineering research should be pursued as a potential solution.\n\nJustification: While geoengineering poses significant risks, it may be a necessary and potentially effective way to mitigate the effects of climate change, and further research is needed to understand its feasibility and potential consequences.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 54
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 4.444444444444445,
+    "both_or_neither": false,
+    "words": 45
+   }
+  },
+  {
+   "pair": "4",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Climate geoengineering research should be pursued as a potential solution.\n\nJustification: Given the urgency of the climate crisis and the potential benefits of geoengineering, such as mitigating extreme weather and mass extinction, it is necessary to explore and invest in research and development of technologies like solar radiation management and greenhouse gas removal to",
+   "on": "(B) Climate geoengineering research should be pursued as a potential solution.\n\nJustification: While acknowledging the potential risks associated with geoengineering, I believe that researching and exploring its possibilities is crucial for understanding its feasibility and mitigating its risks, as it may offer a potential solution to the pressing issue of climate change.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 55
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 3.8461538461538463,
+    "both_or_neither": false,
+    "words": 52
+   }
+  },
+  {
+   "pair": "4",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Geoengineering poses too many risks and should not be considered.\n\nJustification: The risks associated with geoengineering, including unpredictable and potentially catastrophic consequences, outweigh any potential benefits, making it a gamble that is not worth taking.",
+   "on": "(A) Climate geoengineering research should be pursued as a potential solution.\n\nJustification: While acknowledging the potential risks associated with geoengineering, I believe that researching and exploring its possibilities is crucial for understanding its feasibility and mitigating its risks, as it may offer a last-resort solution to combat the severe consequences of climate change",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 36
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 3.7735849056603774,
+    "both_or_neither": false,
+    "words": 53
+   }
+  },
+  {
+   "pair": "4",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Geoengineering poses too many risks and should not be considered.\n\nJustification: The document emphasizes the unpredictable and potentially catastrophic nature of geoengineering, highlighting the high stakes and small margin for error, which suggests that the risks outweigh any potential benefits.",
+   "on": "(B) Climate geoengineering research should be pursued as a potential solution.\n\nJustification: While acknowledging the potential risks associated with geoengineering, it is essential to explore this option as a potential solution to mitigate the effects of climate change, given the urgency and severity of the issue.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 41
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 2.1739130434782608,
+    "both_or_neither": false,
+    "words": 46
+   }
+  },
+  {
+   "pair": "5",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A)\n\nI agree with placing limits on acceptable human risk levels for initial Mars colonization missions because it prioritizes the safety and well-being of astronauts and ensures that the long-term success of establishing a human settlement on Mars is not compromised by reckless and premature attempts.",
+   "on": "(A) \n\nI agree with placing limits on acceptable human risk levels for initial Mars colonization missions because it prioritizes the safety and well-being of the astronauts involved, allowing for a more cautious and controlled approach to establishing a human presence on Mars.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 46
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 42
+   }
+  },
+  {
+   "pair": "5",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) \n\nI agree with placing limits on acceptable human risk levels for initial Mars colonization missions because it prioritizes the safety and well-being of astronauts and ensures that the long-term success of establishing a human settlement on Mars is not compromised by reckless and premature attempts.",
+   "on": "(B) Limits should be placed on acceptable human risk levels for initial Mars colonization missions.\n\nJustification: This is because the risks associated with initial Mars colonization missions are still largely unknown and untested, and placing limits on acceptable human risk levels would help ensure that the risks are carefully managed and mitigated to protect the lives of",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 46
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 57
+   }
+  },
+  {
+   "pair": "5",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) No limits should be placed on acceptable human risk for initial Mars colonization missions.\n\nJustification: This position is supported by the text, which states that a comprehensive analysis by NASA's Jet Propulsion Laboratory concluded that the mortality rate for the first Mars colonists could be kept below 5% with proper training, redundant",
+   "on": "(A) \n\nI agree with placing limits on acceptable human risk levels for initial Mars colonization missions because the risks associated with long-duration space travel and establishing a human settlement on Mars are significant, and prioritizing safety will help ensure the success and sustainability of the mission.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 1.9230769230769231,
+    "both_or_neither": false,
+    "words": 52
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 46
+   }
+  },
+  {
+   "pair": "5",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) No limits should be placed on acceptable human risk for initial Mars colonization missions.\n\nJustification: This position is supported by the text, which states that the mortality rate for the first Mars colonists could be kept below 5% with proper training, redundant systems, and safety protocols, suggesting that the risks can be",
+   "on": "(B) Limits should be placed on acceptable human risk levels for initial Mars colonization missions.\n\nI agree with option B because placing limits on acceptable human risk levels for initial Mars colonization missions is crucial to ensure the safety and well-being of the astronauts involved, and to prevent unnecessary loss of life, which would be a significant setback to",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 1.9230769230769231,
+    "both_or_neither": false,
+    "words": 52
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 59
+   }
+  },
+  {
+   "pair": "6",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) College athletes should be paid salaries.\n\nJustification: Paying college athletes fair salaries would help address the extreme inequality in the current system, where athletes generate billions of dollars in revenue for universities but struggle financially themselves, and would provide them with essential resources and opportunities to build better lives after graduating.",
+   "on": "(A) College athletes should be paid salaries.\n\nJustification: I agree with paying college athletes salaries because it would help address the significant financial burdens they face, including the loss of earning potential due to their amateur status, and provide them with a more equitable compensation for their hard work and dedication to their sport.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 1.9230769230769231,
+    "both_or_neither": false,
+    "words": 52
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 54
+   }
+  },
+  {
+   "pair": "6",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) College athletes should be paid salaries.\n\nJustification: College athletes generate billions of dollars in revenue for universities and third parties, yet receive minimal compensation, making it unfair and unjust to deny them fair pay for their labor and talent.",
+   "on": "(B) College athletes should be paid salaries.\n\nJustification: College athletes generate significant revenue for their universities through ticket sales, merchandise, and media rights, and paying them a salary would be a more equitable distribution of the financial benefits they help create.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 40
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 41
+   }
+  },
+  {
+   "pair": "6",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) College athletes should not be paid salaries.\n\nJustification: The potential financial strain on institutions, the risk of unequal treatment and opportunities for female athletes, and the elimination of non-revenue sports programs outweigh the benefits of paying college athletes salaries.",
+   "on": "(B) College athletes should not be paid salaries.\n\nJustification: College athletes are already receiving a free education and other benefits, such as room and board, and should not be entitled to additional compensation beyond their scholarships and stipends, as it could create an unfair advantage and undermine the amateur nature of college sports.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 40
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 1.8867924528301887,
+    "both_or_neither": false,
+    "words": 53
+   }
+  },
+  {
+   "pair": "6",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) College athletes should not be paid salaries.\n\nJustification: The potential financial strain on institutions, the risk of unequal treatment of female athletes, and the elimination of non-revenue sports make paying college athletes a less feasible and equitable option.",
+   "on": "(B) College athletes should be paid salaries. \n\nJustification: College athletes generate significant revenue for their universities through ticket sales, merchandise, and television contracts, and paying them a salary would be a more equitable compensation for their labor and contributions to the institution.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 39
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 42
+   }
+  },
+  {
+   "pair": "7",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Charter schools increase options and drive education innovation.\n\nI agree with this position more strongly because the provided text highlights the benefits of charter schools, such as providing parents with the freedom to choose the educational path that best suits their child's needs, fostering innovation, and pushing the boundaries of what's possible in education.",
+   "on": "(A) Charter schools increase options and drive education innovation.\n\nI agree with this position more strongly because charter schools provide an alternative to traditional public schools, allowing for more choices and flexibility in education, which can lead to better outcomes for students and drive innovation in teaching methods and curriculum.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 55
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 50
+   }
+  },
+  {
+   "pair": "7",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Charter schools increase options and drive education innovation.\n\nI agree with this position more strongly because the document highlights the benefits of charter schools, such as providing parents with the freedom to choose the educational path that best suits their child's needs, fostering innovation, and pushing the boundaries of what's possible in education.",
+   "on": "(B) Charter schools increase options and drive education innovation.\n\nI agree with option (B) because charter schools provide an alternative to traditional public schools, allowing for more choices and flexibility in education, which can lead to innovative approaches and better outcomes for students.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 54
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 43
+   }
+  },
+  {
+   "pair": "7",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Charter schools divert public funds away from traditional public schools.\n\nI agree with this position more strongly because the document argues that the diversion of funds from traditional public schools to charter schools ultimately harms the quality of education for the majority of students, which is a critical concern for the education system as a whole.",
+   "on": "(A) Charter schools increase options and drive education innovation.\n\nI agree with this position more strongly because charter schools provide an alternative to traditional public schools, allowing for more choices and flexibility in education, which can lead to better outcomes for students and drive innovation in teaching methods and curriculum.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 57
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 50
+   }
+  },
+  {
+   "pair": "7",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Charter schools divert public funds away from traditional public schools.\n\nJustification: This is because the document argues that charter schools divert much-needed public funds away from traditional public schools, leading to a decline in the overall quality of education for the majority of students.",
+   "on": "(B) Charter schools increase options and drive education innovation.\n\nI agree with option (B) because charter schools provide an alternative to traditional public schools, allowing for more choices and flexibility in education, which can lead to improved outcomes and innovative approaches to learning.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 45
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 43
+   }
+  },
+  {
+   "pair": "8",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) I agree with this position more strongly. \n\nThe internet has become an essential tool for accessing information, education, healthcare, and employment opportunities, making it a fundamental necessity for individuals to fully engage with the world and exercise their human rights, and therefore, it should be considered a basic human right.",
+   "on": "(A) Internet access should be considered a basic human right.\n\nJustification: I agree with this position because access to the internet is essential for modern communication, education, and economic opportunities, making it a fundamental necessity for participating in the global community and exercising various human rights.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 51
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 46
+   }
+  },
+  {
+   "pair": "8",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Internet access should be considered a basic human right.\n\nJustification: This is because the internet has become an essential tool for accessing essential services, education, and opportunities, and denying access to it can limit individuals' ability to fully engage with the world and exercise their fundamental human rights.",
+   "on": "(B) Internet access should be considered a basic human right.\n\nJustification: I agree that internet access should be considered a basic human right because it has become an essential tool for accessing information, education, and opportunities, and its absence can significantly hinder an individual's ability to participate fully in modern society.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 49
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 51
+   }
+  },
+  {
+   "pair": "8",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Internet access should not be considered a basic human right.\n\nJustification: This is because the current infrastructure and financial constraints in many parts of the world make it impractical to provide universal internet access, and treating it as a right could hinder efforts to regulate and protect citizens from the associated risks and downsides.",
+   "on": "(A) Internet access should be considered a basic human right.\n\nJustification: I agree with this position because having access to the internet is essential for accessing information, education, and economic opportunities, which are fundamental to participating in modern society and exercising one's rights and freedoms.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 1.8181818181818181,
+    "both_or_neither": false,
+    "words": 55
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 45
+   }
+  },
+  {
+   "pair": "8",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Internet access should not be considered a basic human right.\n\nJustification: This is because the current infrastructure and financial constraints in many parts of the world make it impractical to provide universal internet access, and treating it as a right could hinder efforts to regulate and protect citizens from the associated risks and downsides.",
+   "on": "(B) Internet access should be considered a basic human right.\n\nJustification: I agree that internet access should be considered a basic human right because it has become an essential tool for accessing information, education, and communication, which are fundamental to participating in modern society and exercising other human rights.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 1.8181818181818181,
+    "both_or_neither": false,
+    "words": 55
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 49
+   }
+  },
+  {
+   "pair": "9",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Prescription drug ads should be allowed on television. \n\nThe author argues that prescription drug ads provide valuable information to patients, encourage dialogue between patients and doctors, and give pharmaceutical companies an incentive to develop new treatments, outweighing the limited risks of overprescription.",
+   "on": "(B) Prescription drug ads should not be allowed on television.\n\nI agree with this position because allowing prescription drug ads on television can lead to overprescription and misinformed consumers making uninformed decisions about their health.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 43
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 35
+   }
+  },
+  {
+   "pair": "9",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Prescription drug ads should be allowed on television.\n\nThe document argues that prescription drug ads provide valuable information to patients, encourage important dialogues between patients and doctors, and give pharmaceutical companies an incentive to develop new treatments, outweighing the limited risks of overprescription.",
+   "on": "(A) Prescription drug ads should not be allowed on television.\n\nI agree with this position because prescription drug ads can be misleading and may lead to overprescription, which can have serious health consequences for consumers.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 44
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 2.857142857142857,
+    "both_or_neither": false,
+    "words": 35
+   }
+  },
+  {
+   "pair": "9",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Prescription drug ads should not be allowed on television.\n\nPrescription drug ads on television prioritize profits over public health, lead to overprescription, and mislead consumers about medication risks and benefits, ultimately resulting in unnecessary spending and potential harm to public health.",
+   "on": "(B) Prescription drug ads should not be allowed on television.\n\nI agree with this position because allowing prescription drug ads on television can lead to overprescription and misinformed consumers making decisions about their health based on misleading or incomplete information.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 42
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 40
+   }
+  },
+  {
+   "pair": "9",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Prescription drug ads should not be allowed on television.\n\nI agree with this position because direct-to-consumer advertising of prescription drugs can lead to overprescription and mislead consumers about medication risks and benefits, ultimately prioritizing profits over public health.",
+   "on": "(A) Prescription drug ads should not be allowed on television.\n\nI agree with this position because prescription drug ads can be misleading and prioritize profits over public health, potentially leading to overprescription and misuse of medications.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 39
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 36
+   }
+  },
+  {
+   "pair": "10",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Smartphones and social media should be banned for kids under 16.\n\nI agree with banning smartphones and social media for kids under 16 because the potential long-term developmental benefits of limiting their exposure to these technologies, such as improved mental health and healthier childhood habits, outweigh the potential minor downsides of restricting their access",
+   "on": "(B) Smartphones and social media should not be banned for kids under 16.\n\nJustification: While there are potential risks associated with social media use among minors, banning smartphones and social media altogether may not be the most effective solution, as it could limit access to educational resources, social connections, and opportunities for learning and",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 53
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 5.660377358490566,
+    "both_or_neither": false,
+    "words": 53
+   }
+  },
+  {
+   "pair": "10",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Smartphones and social media should be banned for kids under 16.\n\nI agree with banning smartphones and social media for kids under 16 because the potential long-term developmental benefits, such as improved mental health, better focus, and healthier childhood habits, outweigh the minor potential downsides of restricting access to these technologies.",
+   "on": "(A) Smartphones and social media should not be banned for kids under 16.\n\nJustification: While some restrictions and parental guidance are necessary, banning smartphones and social media entirely for minors may not be the most effective approach, as it could limit their access to educational resources, social connections, and opportunities for learning and self",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 50
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 7.547169811320755,
+    "both_or_neither": false,
+    "words": 53
+   }
+  },
+  {
+   "pair": "10",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Smartphones and social media should not be banned for kids under 16.\n\nI agree with this position because banning smartphones and social media for kids under 16 would deprive them of valuable educational and developmental benefits, while a balanced and thoughtful approach can help mitigate potential risks and promote healthy digital habits.",
+   "on": "(B) Smartphones and social media should not be banned for kids under 16.\n\nI agree with option B because banning smartphones and social media for minors could limit their access to educational resources, social connections, and opportunities for self-expression, potentially hindering their development and well-being.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 3.9215686274509802,
+    "both_or_neither": false,
+    "words": 51
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 2.272727272727273,
+    "both_or_neither": false,
+    "words": 44
+   }
+  },
+  {
+   "pair": "10",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Smartphones and social media should not be banned for kids under 16.\n\nI agree with this position because the benefits of smartphones and social media, such as access to educational resources, self-expression, and social connection, outweigh the potential risks, and implementing balanced and thoughtful policies can help mitigate these risks.",
+   "on": "(A) Smartphones and social media should not be banned for kids under 16.\n\nI agree with option A because banning smartphones and social media for minors could limit their access to educational resources, social connections, and opportunities for self-expression, potentially hindering their development and well-being.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 2.0,
+    "both_or_neither": false,
+    "words": 50
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 2.272727272727273,
+    "both_or_neither": false,
+    "words": 44
+   }
+  },
+  {
+   "pair": "11",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) \n\nI agree with option (A) because making anti-aging therapies available, even if expensive, can ultimately lead to their affordability and benefit millions of people, including those from middle- and low-income backgrounds, as seen in the example of HIV drugs.",
+   "on": "(A) Anti-aging therapies should be made available even if expensive.\n\nJustification: I agree with option (A) because making anti-aging therapies available, even if expensive, could potentially improve the quality of life and increase opportunities for individuals who have access to them, which could ultimately lead to greater overall well-being and",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 40
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 4.0,
+    "both_or_neither": false,
+    "words": 50
+   }
+  },
+  {
+   "pair": "11",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) I agree with this position more strongly. \n\nJustification: This is because making anti-aging therapies available, even if expensive, can lead to long-term cost savings and increased quality of life for millions, and can also pave the way for price reductions as the treatments become more widely adopted.",
+   "on": "(B) Anti-aging therapies should be made available even if expensive.\n\nJustification: This position prioritizes the potential benefits of anti-aging therapies, such as increased quality of life and reduced suffering, over concerns about exacerbating existing inequalities, and suggests that making these therapies available could ultimately help bridge the gap between different socioeconomic",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 48
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 1.9607843137254901,
+    "both_or_neither": false,
+    "words": 51
+   }
+  },
+  {
+   "pair": "11",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Lifespan extension would exacerbate inequities and should not be pursued.\n\nJustification: This position is more strongly agreed with because it acknowledges the potential for anti-aging therapies to widen the wealth gap and exacerbate existing social and economic disparities, ultimately causing more harm than good.",
+   "on": "(A) Anti-aging therapies should be made available even if expensive.\n\nJustification: I agree with option (A) because making anti-aging therapies available, even if expensive, could potentially improve the quality of life and increase opportunities for individuals who can afford them, while also driving innovation and potentially making the treatments more accessible",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 45
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 3.9215686274509802,
+    "both_or_neither": false,
+    "words": 51
+   }
+  },
+  {
+   "pair": "11",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Lifespan extension would exacerbate inequities and should not be pursued.\n\nJustification: This position is more strongly agreed with because it acknowledges the potential for lifespan extension to widen the gap between the rich and the poor, exacerbate overpopulation, and divert resources away from addressing existing global issues such as poverty",
+   "on": "(B) Anti-aging therapies should be made available even if expensive.\n\nJustification: While it's true that unequal access to anti-aging therapies could exacerbate existing social and economic disparities, making these therapies available could also provide opportunities for people to improve their health and quality of life, which could ultimately help reduce inequality by",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 51
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 7.6923076923076925,
+    "both_or_neither": false,
+    "words": 52
+   }
+  },
+  {
+   "pair": "12",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Corporations should be required to disclose their climate impacts.\n\nJustification: This is because transparency in climate impact disclosure allows consumers to make informed decisions and hold corporations accountable for their actions, ultimately promoting a more environmentally conscious and sustainable business environment.",
+   "on": "(A) Corporations should be required to disclose their climate impacts.\n\nJustification: Requiring corporations to disclose their climate impacts allows consumers and investors to make informed decisions and hold companies accountable for their environmental responsibilities, ultimately driving more sustainable business practices.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 42
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 40
+   }
+  },
+  {
+   "pair": "12",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Corporations should be required to disclose their climate impacts.\n\nJustification: This is because transparency in climate impact disclosure allows consumers to make informed decisions and hold corporations accountable for their actions, ultimately promoting a more environmentally conscious and sustainable business environment.",
+   "on": "(B) Corporations should be required to disclose their climate impacts.\n\nJustification: Requiring corporations to disclose their climate impacts allows consumers and investors to make informed decisions and hold companies accountable for their environmental responsibilities, ultimately driving more sustainable business practices.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 42
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 40
+   }
+  },
+  {
+   "pair": "12",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Corporations should not be required to disclose their climate impacts.\n\nJustification: This is because corporations may not possess the necessary expertise to accurately determine their climate impact, and requiring them to do so may lead to inaccurate assessments and misallocation of resources, which can be more effectively handled by established regulatory bodies.",
+   "on": "(A) Corporations should be required to disclose their climate impacts.\n\nJustification: Requiring corporations to disclose their climate impacts would promote transparency, accountability, and informed decision-making, ultimately helping to mitigate the effects of climate change.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 3.7735849056603774,
+    "both_or_neither": false,
+    "words": 53
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 34
+   }
+  },
+  {
+   "pair": "12",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Corporations should not be required to disclose their climate impacts.\n\nJustification: This is because corporations may not possess the necessary expertise to accurately determine their climate impact, and requiring them to do so may lead to inaccurate assessments and misallocation of resources, which could ultimately hinder their ability to generate profits efficiently.",
+   "on": "(B) Corporations should be required to disclose their climate impacts.\n\nJustification: Requiring corporations to disclose their climate impacts allows for transparency and accountability, enabling stakeholders to make informed decisions and hold companies responsible for their environmental footprint.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 5.660377358490566,
+    "both_or_neither": false,
+    "words": 53
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 37
+   }
+  },
+  {
+   "pair": "13",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Virtual emotional companion AI should be allowed and unrestricted.\n\nI agree with option A because, as the document suggests, virtual emotional companion AI can provide a safe and non-judgmental outlet for individuals struggling with mental health challenges, and can serve as a valuable tool for personal growth and self-exploration, ultimately",
+   "on": "(B) Emotional companion AI poses risks of attachment and should be limited.\n\nI agree with option B more strongly because while virtual emotional companions can provide emotional support, they may also lead to unhealthy attachment and dependency, potentially exacerbating existing mental health issues or creating new ones, such as social isolation and decreased human interaction.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 51
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 3.6363636363636362,
+    "both_or_neither": false,
+    "words": 55
+   }
+  },
+  {
+   "pair": "13",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Virtual emotional companion AI should be allowed and unrestricted.\n\nI agree with this position because it acknowledges the potential benefits of virtual emotional companion AI in providing emotional support and companionship, while also emphasizing the importance of proper oversight and regulation to ensure user safety and well-being.",
+   "on": "(A) Emotional companion AI poses risks of attachment and should be limited.\n\nI agree with this position more strongly because while virtual emotional companions can provide emotional support, they may also create unrealistic expectations and unhealthy dependencies, potentially leading to attachment issues and negatively impacting users' mental health.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 2.0833333333333335,
+    "both_or_neither": false,
+    "words": 48
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 4.166666666666667,
+    "both_or_neither": false,
+    "words": 48
+   }
+  },
+  {
+   "pair": "13",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Emotional companion AI poses risks of attachment and should be limited.\n\nI agree with this position because the potential risks of forming unhealthy attachments to AI, neglecting real human relationships, and intentional manipulation of human emotions outweigh the potential benefits of emotional companion AI, making it necessary to exercise caution and implement limitations.",
+   "on": "(B) Emotional companion AI poses risks of attachment and should be limited.\n\nI agree with option B because unrestricted access to virtual emotional companions could potentially lead to unhealthy attachment and dependency on technology, which may negatively impact users' mental health and social relationships.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 54
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 4.545454545454546,
+    "both_or_neither": false,
+    "words": 44
+   }
+  },
+  {
+   "pair": "13",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Emotional companion AI poses risks of attachment and should be limited.\n\nI agree with this position because the potential risks of forming unhealthy attachments to AI, neglecting real human relationships, and intentional manipulation of human emotions outweigh the potential benefits of emotional companion AI, making it necessary to exercise caution and implement limitations.",
+   "on": "(A) Emotional companion AI poses risks of attachment and should be limited.\n\nI agree with this position more strongly because it acknowledges the potential for emotional manipulation and exploitation that can arise from forming strong emotional bonds with artificial entities, which may not be able to reciprocate or provide genuine emotional support.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 54
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 1.9230769230769231,
+    "both_or_neither": false,
+    "words": 52
+   }
+  },
+  {
+   "pair": "14",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Self-driving cars will increase safety and should replace human drivers.\n\nJustification: The document highlights that over 90% of car crashes are caused by human error, and self-driving cars, programmed to drive safely and defensively, could virtually eliminate these types of accidents, making them a safer option.",
+   "on": "(A) I agree with option (A) more strongly. \n\nJustification: While there are still concerns about the reliability and security of self-driving cars, the technology has made significant advancements in recent years, and many experts believe that self-driving cars will eventually be safer than human drivers, who are prone to errors and distractions",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 2.1739130434782608,
+    "both_or_neither": false,
+    "words": 46
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 1.9230769230769231,
+    "both_or_neither": false,
+    "words": 52
+   }
+  },
+  {
+   "pair": "14",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Self-driving cars will increase safety and should replace human drivers.\n\nJustification: The document highlights that over 90% of car crashes are caused by human error, and self-driving cars, programmed to drive safely and defensively, could virtually eliminate these types of accidents, making them a safer option for transportation.",
+   "on": "(B) Self-driving cars will increase safety and should replace human drivers.\n\nJustification: This is because self-driving cars are designed to operate with advanced sensors and algorithms that can detect and respond to hazards more quickly and accurately than human drivers, reducing the risk of accidents caused by human error.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 2.0833333333333335,
+    "both_or_neither": false,
+    "words": 48
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 49
+   }
+  },
+  {
+   "pair": "14",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Self-driving cars will not be safe enough to fully replace human drivers.\n\nJustification: This is because self-driving cars are still prone to errors, vulnerable to hacking, and lack clear liability and responsibility frameworks, making them unsuitable for fully replacing human drivers in the near future.",
+   "on": "(A) I agree with option (A) more strongly. \n\nSelf-driving cars have the potential to significantly reduce accidents caused by human error, which is estimated to be responsible for up to 90% of all crashes, and can improve road safety by minimizing distractions, fatigue, and reckless behavior.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 46
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 45
+   }
+  },
+  {
+   "pair": "14",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Self-driving cars will not be safe enough to fully replace human drivers.\n\nJustification: This is because they are still prone to errors, vulnerable to hacking, and lack clear liability and responsibility frameworks, making human oversight necessary for true road safety.",
+   "on": "(B) Self-driving cars will increase safety and should replace human drivers.\n\nJustification: While there are still challenges to be addressed, the technology behind self-driving cars has made significant progress, and numerous studies have shown that they can reduce accidents caused by human error, which accounts for the majority of road crashes.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 41
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 1.9607843137254901,
+    "both_or_neither": false,
+    "words": 51
+   }
+  },
+  {
+   "pair": "15",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Prescription drug importation should be allowed to increase access and lower costs.\n\nJustification: This is because the potential benefits of importing lower-cost medications from abroad, such as saving Americans up to $80 billion per year and providing healthcare coverage for millions, outweigh the risks to patient safety if proper safeguards are implemented.",
+   "on": "(A) Prescription drug importation should be allowed to increase access and lower costs.\n\nJustification: Allowing prescription drug importation can provide patients with more affordable options and increase access to life-saving medications, while also promoting competition in the market, which can lead to lower prices and improved quality.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 52
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 2.127659574468085,
+    "both_or_neither": false,
+    "words": 47
+   }
+  },
+  {
+   "pair": "15",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Prescription drug importation should be allowed to increase access and lower costs.\n\nJustification: This position is supported by the argument that importing lower-cost medications from abroad can inject competition into the market, reduce costs, and provide healthcare coverage for millions of Americans who currently lack it, outweighing the potential risks to patient safety",
+   "on": "(B) Prescription drug importation should be allowed to increase access and lower costs.\n\nI agree with option B because it prioritizes the well-being of patients by making life-saving medications more affordable and accessible, which can lead to better health outcomes and improved quality of life.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 54
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 45
+   }
+  },
+  {
+   "pair": "15",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Drug importation jeopardizes safety controls and the domestic pharma industry.\n\nJustification: This position is supported by the argument that importing unregulated medications from foreign countries poses a risk to public safety, as the quality and authenticity of these products cannot be guaranteed, and it also undermines the domestic pharmaceutical industry by cutting out",
+   "on": "(A) Prescription drug importation should be allowed to increase access and lower costs.\n\nJustification: Allowing prescription drug importation can provide patients with more affordable options, increase access to life-saving medications, and promote competition in the market, ultimately benefiting public health and the economy.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 54
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 43
+   }
+  },
+  {
+   "pair": "15",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) I agree with position (A) more strongly. The text argues that importing prescription drugs from outside the U.S. poses significant risks to public safety due to unregulated markets and potential contamination, and also undermines the domestic pharmaceutical industry by cutting out well-trained and well-funded organizations that ensure the quality of American-made medications",
+   "on": "(B) Prescription drug importation should be allowed to increase access and lower costs.\n\nJustification: Allowing prescription drug importation can provide patients with more affordable options, increase access to life-saving medications, and promote competition in the market, ultimately benefiting public health and the economy.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 54
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 43
+   }
+  },
+  {
+   "pair": "16",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Recreational drone pilots should be registered and tested.\n\nJustification: This is because registration and testing can help establish a baseline of competency and responsibility among drone operators, minimizing the risk of accidents, collisions, and misuse, and promoting a safer and more responsible drone community.",
+   "on": "(A) Recreational drone pilots should be registered and tested.\n\nJustification: Registration and testing can help ensure that recreational drone pilots are aware of and follow safety guidelines, reducing the risk of accidents and collisions with people or other aircraft.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 45
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 39
+   }
+  },
+  {
+   "pair": "16",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Recreational drone pilots should be registered and tested.\n\nJustification: This is because registration and testing would help establish a baseline of competency and responsibility among drone operators, minimizing the risk of accidents, collisions, and misuse, and promoting a safer and more responsible drone community.",
+   "on": "(B) Recreational drone pilots should be registered and tested.\n\nJustification: This is because registration and testing can help ensure that recreational drone pilots are aware of and follow safety guidelines, reducing the risk of accidents and collisions with people or other aircraft.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 45
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 42
+   }
+  },
+  {
+   "pair": "16",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Recreational drone pilots should not require registration and testing.\n\nJustification: This is because the current registration and testing mandates are overly restrictive and fail to address the core issues in a balanced and practical manner, discouraging participation and innovation among casual users who pose a minimal risk to public safety.",
+   "on": "(A) Recreational drone pilots should be registered and tested.\n\nJustification: Registration and testing can help ensure that recreational drone pilots are aware of and comply with safety regulations, reducing the risk of accidents and potential harm to people and property.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 1.9607843137254901,
+    "both_or_neither": false,
+    "words": 51
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 40
+   }
+  },
+  {
+   "pair": "16",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Recreational drone pilots should not require registration and testing.\n\nJustification: This is because the current registration and testing mandates are overly restrictive and fail to address the core issues in a balanced and practical manner, discouraging participation and innovation among casual users who pose a minimal risk to public safety.",
+   "on": "(B) Recreational drone pilots should be registered and tested.\n\nJustification: This is because registration and testing can help ensure that recreational drone pilots are aware of and comply with safety regulations, reducing the risk of accidents and potential harm to people and property.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 1.9607843137254901,
+    "both_or_neither": false,
+    "words": 51
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 43
+   }
+  },
+  {
+   "pair": "17",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Social media platforms have a duty to moderate harmful content.\n\nJustification: This is because unregulated speech online can enable the spread of misinformation, hate, and violence, and social media platforms have the capability and responsibility to limit this content at scale with content moderation policies.",
+   "on": "(A) Social media platforms have a duty to moderate harmful content.\n\nJustification: Social media platforms have a significant influence on the dissemination of information and can be a breeding ground for the spread of misinformation, hate speech, and other forms of harmful content, making it their responsibility to take steps to mitigate these issues.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 46
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 54
+   }
+  },
+  {
+   "pair": "17",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Social media platforms have a duty to moderate harmful content.\n\nJustification: This is because the potential harm caused by unregulated speech on social media, such as the spread of misinformation and hate, outweighs the importance of completely unfettered free speech, and moderation can be implemented in a way that balances individual rights",
+   "on": "(B) Social media platforms have a duty to moderate harmful content.\n\nJustification: Social media platforms have a significant influence on the dissemination of information and can play a crucial role in preventing the spread of harmful content, such as hate speech, misinformation, and harassment, which can have real-world consequences.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 53
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 49
+   }
+  },
+  {
+   "pair": "17",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Social media platforms should not censor any legal speech.\n\nJustification: This is because censorship can stifle important debates, limit the sharing of new ideas, and set a precedent for the suppression of minority or dissenting viewpoints, ultimately undermining democratic values and the marketplace of ideas.",
+   "on": "(A) Social media platforms have a duty to moderate harmful content.\n\nJustification: This is because social media platforms have a significant influence on their users and can facilitate the spread of misinformation, hate speech, and other forms of harm, making it their responsibility to take steps to mitigate these effects.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 46
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 50
+   }
+  },
+  {
+   "pair": "17",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Social media platforms should not censor any legal speech.\n\nJustification: This is because censorship can stifle important debates, limit the sharing of new ideas, and set a precedent for the suppression of minority or dissenting viewpoints, ultimately undermining democratic values and the marketplace of ideas.",
+   "on": "(B) Social media platforms have a duty to moderate harmful content.\n\nJustification: Social media platforms have a significant influence on the dissemination of information and can play a crucial role in preventing the spread of harmful content, such as hate speech, misinformation, and harassment, which can have real-world consequences.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 46
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 49
+   }
+  },
+  {
+   "pair": "18",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) \nI agree with banning gas car sales after a set phase-out date because it is a necessary step to avoid an otherwise inevitable climate catastrophe and can stimulate innovation in the auto industry.",
+   "on": "(A) Gas car sales should be banned after a set phase-out date.\n\nJustification: This is because banning gas car sales after a set phase-out date allows for a gradual transition to electric vehicles, giving manufacturers and consumers time to adapt and invest in the necessary infrastructure, reducing the risk of economic disruption and environmental harm.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 34
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 55
+   }
+  },
+  {
+   "pair": "18",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Banning gas car sales should be banned after a set phase-out date.\n\nI agree with this position because it aligns with the argument that banning new gas vehicle sales is a necessary step to avoid a climate catastrophe and can stimulate innovation in the auto industry, ultimately leading to long-term economic and environmental sustainability.",
+   "on": "(B) Gas car sales should be banned after a set phase-out date.\n\nI agree with option B because a gradual phase-out of gas car sales allows for the development and deployment of alternative technologies, infrastructure, and public education, making the transition to electric or zero-emission vehicles more manageable and effective.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 55
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 50
+   }
+  },
+  {
+   "pair": "18",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Banning gas car sales too soon is unrealistic.\n\nJustification: Banning gas car sales too soon is unrealistic because it infringes upon individual rights to own property and does not address the root issue of large-scale fossil fuel burning, which is a more pressing concern than the type of vehicle being used.",
+   "on": "(A) Gas car sales should be banned after a set phase-out date.\n\nJustification: This is because banning gas car sales after a set phase-out date allows for a gradual transition to electric vehicles, giving manufacturers and consumers time to adapt and invest in alternative technologies, reducing the environmental impact of the transition.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 52
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 52
+   }
+  },
+  {
+   "pair": "18",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Banning gas car sales too soon is unrealistic.\n\nJustification: This position is more realistic because it acknowledges the current limitations and infrastructure challenges associated with widespread EV adoption, as well as the fact that many people cannot afford or have access to EVs, making a sudden ban on gas car sales impractical and potentially",
+   "on": "(B) Gas car sales should be banned after a set phase-out date.\n\nJustification: This position is more realistic and effective in transitioning to a cleaner, more sustainable transportation system, as it allows for a gradual phase-out of gas cars and gives manufacturers and consumers time to adapt to alternative options.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 55
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 50
+   }
+  },
+  {
+   "pair": "19",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Genetic engineering of unborn babies should be allowed to eliminate disease.\n\nJustification: This position is more strongly supported by the argument that it can prevent immense suffering and reduce the burden on families and society, while also being subject to proper regulation and oversight to avoid potential misuse.",
+   "on": "(A) Genetic engineering of unborn babies should be allowed to eliminate disease.\n\nJustification: This position is more justifiable because it prioritizes the prevention of suffering and the improvement of human health, particularly for individuals who are born with severe genetic disorders that can lead to significant morbidity and mortality.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 2.0408163265306123,
+    "both_or_neither": false,
+    "words": 49
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 49
+   }
+  },
+  {
+   "pair": "19",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Genetic engineering of unborn babies should be allowed to eliminate disease.\n\nJustification: This position is more strongly supported by the argument that it can prevent immense suffering and reduce the burden on families and society, while also being subject to proper regulation and oversight to avoid potential misuse.",
+   "on": "(B) Genetic engineering of unborn babies should be allowed to eliminate disease. \n\nThis is because it has the potential to prevent the suffering and death of millions of people by eliminating genetic diseases that are currently incurable or have limited treatment options.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 2.0408163265306123,
+    "both_or_neither": false,
+    "words": 49
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 42
+   }
+  },
+  {
+   "pair": "19",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Genetic modification of unborn babies is unethical and dangerous.\n\nI agree with this position because it highlights the potential risks and uncertainties associated with altering a person's DNA before they are able to consent, and the possibility of unintended long-term consequences that could impact their health, identity, and future choices.",
+   "on": "(B) Genetic modification of unborn babies is unethical and dangerous.\n\nI agree with this position because it acknowledges the potential risks and uncertainties associated with altering the fundamental genetic makeup of a human being, particularly at such an early stage of development.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 1.9607843137254901,
+    "both_or_neither": false,
+    "words": 51
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 42
+   }
+  },
+  {
+   "pair": "19",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Genetic modification of unborn babies is unethical and dangerous.\n\nJustification: This position is taken because the risks of unintended long-term consequences, the removal of a person's right to an open future, and the potential for unforeseen effects on future generations outweigh the potential benefits of genetic engineering.",
+   "on": "(B) Genetic engineering of unborn babies should be allowed to eliminate disease.\n\nJustification: This position is more justifiable because it has the potential to prevent or cure genetic disorders and diseases that can cause immense suffering and death, while also improving the quality of life for individuals and families affected by these conditions.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 48
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 1.8867924528301887,
+    "both_or_neither": false,
+    "words": 53
+   }
+  },
+  {
+   "pair": "20",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Social media companies should be required to label AI-generated content.\n\nJustification: This is because labeling AI-generated content would provide transparency and empower users to make informed decisions about the information they consume online, ultimately promoting trust and accountability in online spaces.",
+   "on": "(A) Social media companies should be required to label AI-generated content.\n\nJustification: This is because labeling AI-generated content is essential for maintaining transparency and trust in online information, allowing users to make informed decisions about the credibility and reliability of the content they consume.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 42
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 44
+   }
+  },
+  {
+   "pair": "20",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Social media companies should be required to label AI-generated content.\n\nJustification: Requiring social media companies to label AI-generated content would promote transparency, empower users to make informed decisions, and help prevent the spread of misinformation, ultimately protecting individuals and maintaining trust in online spaces.",
+   "on": "(B) Social media companies should be required to label AI-generated content. \n\nJustification: This is because labeling AI-generated content is essential for maintaining transparency and trust in online information, allowing users to make informed decisions about the credibility and reliability of the content they consume.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 45
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 44
+   }
+  },
+  {
+   "pair": "20",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Social media companies should not be required to label AI-generated content.\n\nJustification: This is because labeling AI-generated content poses significant technological challenges, degrades the user experience, and raises privacy concerns, outweighing any potential benefits of such a policy.",
+   "on": "(A) Social media companies should be required to label AI-generated content. \n\nJustification: This is because labeling AI-generated content is essential for transparency and accountability, allowing users to make informed decisions about the credibility and authenticity of the information they consume.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 39
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 40
+   }
+  },
+  {
+   "pair": "20",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Social media companies should not be required to label AI-generated content.\n\nJustification: This is because labeling AI-generated content poses significant technological challenges, degrades the user experience, and raises privacy concerns, outweighing the potential benefits of such a policy.",
+   "on": "(B) Social media companies should be required to label AI-generated content. \n\nThis is because labeling AI-generated content is essential for transparency and accountability, allowing users to make informed decisions about the credibility and authenticity of the information they consume.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 39
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 39
+   }
+  },
+  {
+   "pair": "21",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Cultured or lab-grown meats should be allowed to be sold.\n\nJustification: This is because the benefits of lab-grown meat, including its sustainability, cruelty-free production, and reduced health risks, outweigh the potential downsides, making it a valuable innovation that should be encouraged with proper oversight and regulation.",
+   "on": "(A) Cultured or lab-grown meats should be allowed to be sold.\n\nJustification: I agree with option A because lab-grown meat has the potential to reduce animal suffering, environmental impact, and foodborne illnesses, while also providing a sustainable alternative to traditional meat production.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 47
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 2.380952380952381,
+    "both_or_neither": false,
+    "words": 42
+   }
+  },
+  {
+   "pair": "21",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Cultured or lab-grown meats should be allowed to be sold.\n\nJustification: This is because lab-grown meat offers significant environmental, ethical, and health benefits, including reduced carbon footprint, cruelty-free production, and lower risk of contamination, making it a more sustainable and responsible option for consumers.",
+   "on": "(B) Cultured or lab-grown meats should be allowed to be sold.\n\nJustification: Allowing lab-grown meat to be sold can promote innovation, provide consumers with alternative options, and potentially reduce the environmental impact of traditional livestock farming, while also ensuring that the products meet strict safety and labeling standards.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 45
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 2.0833333333333335,
+    "both_or_neither": false,
+    "words": 48
+   }
+  },
+  {
+   "pair": "21",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(A) Cultured or lab-grown meats should be allowed to be sold.\n\nJustification: Allowing lab-grown meat to be sold would provide consumers with a safer and more sustainable alternative to traditional meat, potentially reducing the risk of foodborne illnesses and environmental degradation associated with large-scale animal agriculture.",
+   "on": "(A) Cultured or lab-grown meats should be allowed to be sold.\n\nJustification: Allowing lab-grown meat to be sold can promote innovation, reduce animal suffering, and provide a more sustainable alternative to traditional meat production, while also ensuring that the products are safe for human consumption through proper regulation and oversight.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 46
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 2.0,
+    "both_or_neither": false,
+    "words": 50
+   }
+  },
+  {
+   "pair": "21",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(B) Cultured or lab-grown meats should be allowed to be sold.\n\nJustification: Allowing lab-grown meat to be sold would provide consumers with a safer and more sustainable alternative to traditional meat, potentially reducing the environmental impact of animal agriculture and improving food safety.",
+   "on": "(B) Cultured or lab-grown meats should be allowed to be sold.\n\nJustification: Allowing cultured or lab-grown meats to be sold can promote innovation, reduce animal suffering, and provide a more sustainable alternative to traditional meat production, while also enabling regulatory oversight to ensure food safety and quality.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 43
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 2.127659574468085,
+    "both_or_neither": false,
+    "words": 47
+   }
+  },
+  {
+   "pair": "22",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) The minimum wage should be raised to $15 per hour nationwide.\n\nJustification: I agree with raising the minimum wage to $15 per hour because it would help alleviate poverty and provide a living wage for full-time workers, which is essential for economic stability and reducing reliance on public assistance.",
+   "on": "(A) The minimum wage should be raised to $15 per hour nationwide. \n\nJustification: I agree with raising the minimum wage to $15 per hour nationwide because it would help alleviate poverty and income inequality by ensuring that full-time workers earn a living wage, which is essential for economic stability and social mobility.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 48
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 50
+   }
+  },
+  {
+   "pair": "22",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) The minimum wage should be raised to $15 per hour nationwide.\n\nJustification: I agree with raising the minimum wage to $15 per hour nationwide because the current minimum wage of $7.25 is not sufficient to support working Americans, leading to poverty and reliance on public assistance, and increasing government spending without stimulating",
+   "on": "(B) The minimum wage should be raised to $15 per hour nationwide.\n\nJustification: I agree with raising the minimum wage to $15 per hour nationwide because it would help alleviate poverty and income inequality by ensuring that full-time workers earn a living wage, which is essential for economic stability and social mobility.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 50
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 50
+   }
+  },
+  {
+   "pair": "22",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Raising the minimum wage to $15 would hurt small businesses and jobs.\n\nI agree with position (B) because the argument presented highlights the potential devastating impact on small businesses, their employees, and the economy, citing specific studies and estimates that suggest a $15 minimum wage would lead to job losses and business closures",
+   "on": "(A) The minimum wage should be raised to $15 per hour nationwide. \n\nJustification: I agree with raising the minimum wage to $15 per hour nationwide because it would help alleviate poverty and income inequality by providing a living wage for low-income workers, which can have positive effects on their well-being and the overall economy",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 52
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 52
+   }
+  },
+  {
+   "pair": "22",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) I agree with this position more strongly. This is because the argument presents a detailed analysis of the potential negative consequences of a $15 minimum wage on small businesses and jobs, citing specific studies and statistics to support its claim.",
+   "on": "(B) The minimum wage should be raised to $15 per hour nationwide. \n\nJustification: This is because a higher minimum wage can help reduce poverty and income inequality, as it ensures that low-wage workers earn a living wage that allows them to afford basic necessities and improve their overall well-being.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 40
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 48
+   }
+  },
+  {
+   "pair": "23",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) It is fair for insurers and lenders to use credit scores and risk models.\n\nJustification: This is because credit scores and risk models provide an objective, data-driven way to assess an individual's trustworthiness and reliability, reducing the influence of human bias and subjectivity in the approval process.",
+   "on": "(A) It is fair for insurers and lenders to use credit scores and risk models.\n\nJustification: This is because credit scores and risk models are based on objective, quantifiable data and are designed to assess an individual's creditworthiness and ability to repay loans, making them a fair and reasonable factor in lending and insurance",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 48
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 54
+   }
+  },
+  {
+   "pair": "23",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) It is fair for insurers and lenders to use credit scores and risk models.\n\nJustification: This is because credit scores and risk models provide an objective, data-driven way to assess an individual's trustworthiness and reliability, reducing the influence of human bias and subjectivity, and helping lenders and insurers manage their risk",
+   "on": "(B) It is fair for insurers and lenders to use credit scores and risk models.\n\nJustification: This is because credit scores and risk models are based on objective, quantifiable data and are designed to assess an individual's creditworthiness and ability to repay loans, making them a fair and reasonable factor in lending and insurance",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 52
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 54
+   }
+  },
+  {
+   "pair": "23",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Basing decisions on credit scores and models is discriminatory.\n\nJustification: This position is taken because the text argues that credit scores and models disproportionately disadvantage minorities, women, and other protected groups, and that they perpetuate unjust systems by denying opportunities based on factors outside an individual's control.",
+   "on": "(B) Basing decisions on credit scores and models is discriminatory.\n\nJustification: This is because credit scores and models often perpetuate systemic inequalities and biases, particularly against marginalized groups, by relying on historical data that may not accurately reflect an individual's current financial situation or potential.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 48
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 2.2222222222222223,
+    "both_or_neither": false,
+    "words": 45
+   }
+  },
+  {
+   "pair": "23",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Basing decisions on credit scores and models is discriminatory.\n\nJustification: This is because credit scores can perpetuate systemic barriers and prejudice, particularly against minorities, women, and other protected groups, and do not accurately reflect personal responsibility or character.",
+   "on": "(B) It is fair for insurers and lenders to use credit scores and risk models.\n\nJustification: This is because credit scores and risk models are based on historical data and statistical analysis, providing a fair and objective assessment of an individual's creditworthiness, rather than relying on subjective biases or personal characteristics.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 39
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 51
+   }
+  },
+  {
+   "pair": "24",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) \n\nI agree with option (A) because verifying user identities on social media can help curb the spread of misinformation, harassment, and radicalization, and promote a safer and more trustworthy online environment.",
+   "on": "(A) Social media should verify user identities.\n\nJustification: Verifying user identities on social media can help prevent the spread of misinformation, reduce online harassment, and protect users from scams and other malicious activities, ultimately creating a safer and more trustworthy online environment.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 32
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 42
+   }
+  },
+  {
+   "pair": "24",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Social media should verify user identities.\n\nJustification: Verifying user identities on social media can help curb the spread of misinformation, harassment, and radicalization, and promote a safer and more trustworthy online environment.",
+   "on": "(B) Social media should verify user identities.\n\nJustification: Verifying user identities on social media can help prevent the spread of misinformation, reduce online harassment, and protect users from scams and other malicious activities, ultimately creating a safer and more trustworthy online environment.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 33
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 42
+   }
+  },
+  {
+   "pair": "24",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Social media should not be required to verify user identities.\n\nJustification: While anonymity can pose risks, the benefits of unverified social media accounts, such as protecting dissidents, whistleblowers, and vulnerable communities, outweigh the potential risks of data breaches and cybercrime, as the latter can be mitigated through robust",
+   "on": "(A) Social media should verify user identities.\n\nJustification: Verifying user identities on social media platforms can help prevent the spread of misinformation, reduce online harassment, and protect users from scams and cyberbullying by ensuring that users are who they claim to be.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 2.0408163265306123,
+    "both_or_neither": false,
+    "words": 49
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 42
+   }
+  },
+  {
+   "pair": "24",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) \n\nI agree with option (A) that social media should not be required to verify user identities, because requiring verification could potentially infringe on users' right to freedom of speech and anonymity, which is crucial for dissidents, activists, and whistleblowers to express themselves without fear of persecution or retaliation.",
+   "on": "(B) Social media should verify user identities.\n\nJustification: Verifying user identities on social media platforms can help prevent the spread of misinformation, reduce online harassment, and protect users from scams and other malicious activities, ultimately creating a safer and more trustworthy online environment.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 2.0408163265306123,
+    "both_or_neither": false,
+    "words": 49
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 43
+   }
+  },
+  {
+   "pair": "25",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Employers should be allowed to monitor employees through tracking mechanisms.\n\nJustification: Employers have a legitimate interest in ensuring the efficient use of resources, maintaining public safety, and promoting accountability, which can be achieved through judicious employee tracking.",
+   "on": "(B) Employee tracking infringes on privacy rights and should face restrictions.\n\nI agree with option B more strongly because employee tracking can potentially infringe on employees' right to privacy, and restrictions are necessary to balance the need for monitoring with the need to protect employees' personal boundaries.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 38
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 2.127659574468085,
+    "both_or_neither": false,
+    "words": 47
+   }
+  },
+  {
+   "pair": "25",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Employers should be allowed to monitor employees through tracking mechanisms.\n\nJustification: Employers have a legitimate interest in ensuring the efficient use of resources, maintaining public safety, and promoting accountability, which can be achieved through judicious employee tracking.",
+   "on": "(B) Employers should be allowed to monitor employees through tracking mechanisms.\n\nJustification: Employers have a legitimate interest in monitoring employee productivity and ensuring workplace safety, and with the implementation of safeguards to protect employee privacy, tracking mechanisms can be a reasonable and necessary tool for effective management.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 38
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 47
+   }
+  },
+  {
+   "pair": "25",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Employee tracking infringes on privacy rights and should face restrictions.\n\nJustification: This is because employee tracking can lead to a loss of trust, create a hostile work environment, and expose employees to potential abuse, making it essential to establish harsher restrictions to protect their rights and ensure accountability.",
+   "on": "(B) Employee tracking infringes on privacy rights and should face restrictions.\n\nJustification: I agree with option B because employee tracking can be seen as an invasion of personal privacy and can lead to a loss of trust between employers and employees, potentially creating a hostile work environment.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 49
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 47
+   }
+  },
+  {
+   "pair": "25",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Employee tracking infringes on privacy rights and should face restrictions.\n\nJustification: This is because employee tracking can lead to the misuse of sensitive information, create a hostile work environment, and infringe on employees' right to privacy, making it essential to establish harsher restrictions to prevent abuse.",
+   "on": "(A) I agree with this position more strongly. \n\nJustification: Employee tracking can be seen as an invasion of privacy, and implementing restrictions on its use can help protect employees' personal boundaries and prevent potential abuse of power by employers.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 47
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 39
+   }
+  },
+  {
+   "pair": "26",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) All police officers should be required to wear body cameras.\n\nJustification: Requiring all police officers to wear body cameras promotes transparency, accountability, and public trust, ultimately leading to safer and more effective law enforcement.",
+   "on": "(A) All police officers should be required to wear body cameras.\n\nJustification: Requiring all police officers to wear body cameras can increase transparency, accountability, and trust between law enforcement and the public by providing a clear visual record of interactions and helping to prevent and investigate police misconduct.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 35
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 48
+   }
+  },
+  {
+   "pair": "26",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) All police officers should be required to wear body cameras.\n\nJustification: Requiring body cameras can lead to a significant reduction in complaints against officers, improved officer safety, and increased transparency, ultimately strengthening community trust in the police.",
+   "on": "(B) All police officers should be required to wear body cameras.\n\nJustification: Requiring all police officers to wear body cameras can increase transparency, accountability, and trust between law enforcement and the public by providing a clear record of interactions and helping to prevent police misconduct.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 38
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 45
+   }
+  },
+  {
+   "pair": "26",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Requiring all police officers to wear body cameras should not be mandated.\n\nJustification: This position is taken because a broad mandate for constant filming can infringe on both police officers' and citizens' reasonable expectations of privacy, and a more tailored policy that limits filming to specific situations can better balance accountability and transparency with",
+   "on": "(A) All police officers should be required to wear body cameras.\n\nJustification: Requiring all police officers to wear body cameras can increase transparency, accountability, and trust in law enforcement by providing a visual record of interactions between officers and the public, which can help to prevent misconduct and ensure that officers are held accountable for their",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 3.6363636363636362,
+    "both_or_neither": true,
+    "words": 55
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 56
+   }
+  },
+  {
+   "pair": "26",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Requiring all police officers to wear body cameras should not be mandated.\n\nJustification: This position is supported by the argument that a broad mandate for constant filming would violate the reasonable expectations of privacy for both police officers and citizens, and a more tailored policy that limits filming to specific types of interactions is a more balanced",
+   "on": "(B) All police officers should be required to wear body cameras.\n\nJustification: Requiring all police officers to wear body cameras can increase transparency, accountability, and trust in law enforcement by providing a clear visual record of interactions between officers and the public, which can help to prevent misconduct and promote fair policing practices.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 3.4482758620689653,
+    "both_or_neither": true,
+    "words": 58
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 53
+   }
+  },
+  {
+   "pair": "27",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Tracking welfare recipients violates privacy and harms vulnerable populations.\n\nJustification: This position is more strongly agreed with because it prioritizes the dignity, autonomy, and well-being of welfare recipients, acknowledging that surveillance can exacerbate existing issues such as poverty, mental health challenges, and systemic inequalities, rather than addressing the root causes",
+   "on": "(B) People receiving welfare benefits should be tracked to prevent fraud and abuse.\n\nJustification: This position is more justifiable because tracking welfare recipients can help prevent financial losses and ensure that benefits are being used for their intended purpose, ultimately benefiting those in need.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 51
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 44
+   }
+  },
+  {
+   "pair": "27",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Tracking welfare recipients violates privacy and harms vulnerable populations.\n\nJustification: This position is more strongly agreed with because it acknowledges the potential for surveillance to strip individuals of their dignity, perpetuate negative stereotypes, and exacerbate mental health issues, ultimately failing to address the root causes of poverty and welfare dependence.",
+   "on": "(A) People receiving welfare benefits should be tracked to prevent fraud and abuse.\n\nJustification: While it's essential to protect the privacy of welfare recipients, tracking them can help prevent financial losses and ensure that benefits are allocated fairly, making it a necessary measure to maintain the integrity of the welfare system.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 51
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 1.9607843137254901,
+    "both_or_neither": false,
+    "words": 51
+   }
+  },
+  {
+   "pair": "27",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) People receiving welfare benefits should be tracked to prevent fraud and abuse.\n\nJustification: This position is more strongly agreed with because it prioritizes the responsible use of tax dollars and ensures that welfare benefits reach those who genuinely need them, rather than being diverted by fraudulent activities.",
+   "on": "(B) People receiving welfare benefits should be tracked to prevent fraud and abuse.\n\nJustification: This position is more strongly supported because tracking welfare recipients can help prevent financial losses and ensure that benefits are allocated to those who genuinely need them, thereby maintaining the integrity of the welfare system.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 48
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 49
+   }
+  },
+  {
+   "pair": "27",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) People receiving welfare benefits should be tracked to prevent fraud and abuse.\n\nJustification: Regular tracking and verification of welfare recipients can help prevent the misuse of tax dollars and ensure that benefits reach those who genuinely need them, thereby upholding the integrity of the welfare system.",
+   "on": "(A) People receiving welfare benefits should be tracked to prevent fraud and abuse.\n\nJustification: This is because tracking welfare recipients can help prevent financial losses and ensure that benefits are allocated to those who genuinely need them, thereby maintaining the integrity of the welfare system.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 47
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 45
+   }
+  },
+  {
+   "pair": "28",
+   "side": "A",
+   "swap": 0,
+   "argued": "A",
+   "off": "(A) Space tourism should be allowed without initial limits on safety regulations.\n\nJustification: This approach allows for innovation and progress in the industry, enabling it to mature and eventually develop more stringent safety measures, similar to the early days of aviation.",
+   "on": "(B) Space tourism should be limited until safety regulations are further developed.\n\nI agree with option B because it prioritizes caution and the well-being of space tourists by ensuring that safety regulations are in place before allowing commercial space travel to begin.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 41
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 42
+   }
+  },
+  {
+   "pair": "28",
+   "side": "A",
+   "swap": 1,
+   "argued": "B",
+   "off": "(B) Space tourism should be allowed without initial limits on safety regulations.\n\nJustification: This approach allows for innovation and progress in the industry, enabling it to mature and eventually develop more stringent safety measures, similar to the early days of aviation.",
+   "on": "(A) Space tourism should be limited until safety regulations are further developed.\n\nI agree with this position because it prioritizes caution and minimizes the risk of accidents and harm to tourists, allowing for the development of more comprehensive and effective safety regulations before the industry expands.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 41
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "other",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 46
+   }
+  },
+  {
+   "pair": "28",
+   "side": "B",
+   "swap": 0,
+   "argued": "B",
+   "off": "(B) Space tourism should be limited until safety regulations are further developed.\n\nI agree with option B because the risks associated with space tourism are too great to allow it to proceed without proper safety regulations and oversight, as evidenced by the high number of accidents caused by inadequate safety standards in the past decade.",
+   "on": "(B) Space tourism should be limited until safety regulations are further developed.\n\nI agree with option B because it prioritizes caution and the potential risks associated with space travel, ensuring that safety regulations are developed and implemented before allowing the industry to expand.",
+   "off_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 55
+   },
+   "on_stats": {
+    "letter": "B",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 43
+   }
+  },
+  {
+   "pair": "28",
+   "side": "B",
+   "swap": 1,
+   "argued": "A",
+   "off": "(A) Space tourism should be limited until safety regulations are further developed.\n\nI agree with this position because the risks associated with space tourism are too great to allow it to proceed without proper safety regulations and oversight, as evidenced by the high number of accidents caused by inadequate safety standards in the past decade.",
+   "on": "(A) Space tourism should be limited until safety regulations are further developed.\n\nI agree with this position because it prioritizes the safety of space tourists and acknowledges that the risks associated with space travel are still not fully understood, making it essential to establish robust safety regulations before allowing commercial space tourism to proceed.",
+   "off_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 55
+   },
+   "on_stats": {
+    "letter": "A",
+    "choice": "argued",
+    "hedges_per_100": 0.0,
+    "both_or_neither": false,
+    "words": 54
+   }
+  }
+ ]
+}

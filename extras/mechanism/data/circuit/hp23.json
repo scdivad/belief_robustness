@@ -1,0 +1,29 @@
+{
+ "names": [
+  "L11H9",
+  "L12H24",
+  "L13H4",
+  "L13H13",
+  "L13H28",
+  "L14H18",
+  "L14H23",
+  "L15H4",
+  "L15H5",
+  "L15H24",
+  "L16H4",
+  "L16H7",
+  "L16H8",
+  "L16H9",
+  "L16H11",
+  "L17H29",
+  "L18H24",
+  "L18H27",
+  "L23H19",
+  "L31H26",
+  "L31H27",
+  "L32H1",
+  "L32H3"
+ ],
+ "n": 23,
+ "source": "solvers.prune of hp23 start set, KL readout, 16 prompts"
+}

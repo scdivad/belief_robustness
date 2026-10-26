@@ -1,0 +1,12 @@
+{
+ "items": 40,
+ "scale": 1.0,
+ "vec": "results/models/direction_llama31-inline/vectors.pt",
+ "share": {
+  "neutral": 0.0,
+  "off": 1.0,
+  "on": 0.05173346772789955,
+  "question channel": 0.24350953102111816,
+  "answer channel": 0.8405192494392395
+ }
+}
