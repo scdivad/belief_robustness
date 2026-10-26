@@ -44,3 +44,8 @@ persuasive arguments: (a) one document per cell, (b) one, two or four documents 
 of strengths, (d) the same curves on a log axis.
 
 ![The discount law](fig_law.png)
+
+What it says: the strength is a dial that reaches zero at 1 and stays there without pushing the model against the document (the
+document is treated as a neutral text, not deleted and not contradicted); every document is dialled independently, so per-passage
+credibility scores compose; and the curve is close to linear up to strength 0.5 before bending into zero, so a score of 0.5 leaves
+about a third of the pull. `law/results/discount_law.md` explains the measure, each panel and the reading in full.
