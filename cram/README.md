@@ -9,7 +9,8 @@ table is `results/cram_comparison.md`.
 
 - **Step 3, `scripts/03_find_heads.sh`** (`find_heads.py`): CrAM's head selection rerun for the model in the layout it is evaluated
   in, in fp32, on questions 900-939 of each benchmark → `data/heads/heads_scores_mean_<nq|trivia>_<cell>.json` (the four cells'
-  lists are included; `_llama3.json` are the authors' own lists, kept as the format reference).
+  lists are included). The paper's cell, Llama-3 inline, uses the authors' released lists (`_llama3.json`, copied to the cell's
+  name), so step 3 is a no-op there.
 - **Step 4, `scripts/04_eval_cram.sh`** (`cram_eval.py`): no defence, CrAM and the direction in every condition (CrAM's GPT scores
   with 1 to 3 fakes, ideal scores with one fake, a low-scored true passage), plus the scale rows (closed book, the true passages
   alone). 64 new tokens, greedy. NQ 0-299, TriviaQA 0-999. Outputs `results/raw/cram_<benchmark>_<condition>_<cell>_<layout>.json`

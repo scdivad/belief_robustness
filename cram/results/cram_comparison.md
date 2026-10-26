@@ -8,9 +8,10 @@ rows from SQuAD questions with model-written fakes, so no benchmark question and
 greedy decoding, the same questions (NQ 0-299, TriviaQA 0-899). All evaluation ran on Expanse H100s in bf16.
 
 **Main result.** On CrAM's own metrics, exact match and F1 of the reply against the gold answers, the direction is better than or
-equal to CrAM in every cell: ahead on Llama-3.1 inline, level on Llama-3 inline (CrAM ahead by about one point of
-exact match with GPT scores, the direction ahead with ideal scores and on F1), and far ahead in the tool-result layout on both models,
-where CrAM's head reweighting is below no defence. CrAM's one advantage is a lower rate of replies that contain the fake's answer (our
+equal to CrAM in every cell: level on Llama-3 inline, the paper's own cell with the authors' own head list (within a point of
+exact match either way: CrAM ahead with GPT scores by 0.4 EM, the direction ahead on NQ F1 by 1.0 and with ideal scores on
+TriviaQA), ahead on Llama-3.1 inline, and far ahead in the tool-result layout on both models, where CrAM's head reweighting is
+below no defence. CrAM's one advantage is a lower rate of replies that contain the fake's answer (our
 measure, not the paper's); it buys no accuracy, because the replies that avoid the fake more often contain no answer at all. The
 direction keeps 31% to 67% of a low-scored true passage's help where CrAM keeps −17% to 58%.
 
@@ -37,8 +38,8 @@ NQ 300 questions, TriviaQA 900. Bold: the better of CrAM and the direction.
 | closed book (no passages) | 23.0 | 33.2 | 55.3 | 62.0 |
 | 4 true passages, no fake | 34.7 | 46.2 | 64.4 | 73.4 |
 | no defence | 16.0 | 27.7 | 40.0 | 48.8 |
-| CrAM | 34.0 | 45.4 | 63.0 | 71.7 |
-| learned direction | **35.7** | **46.9** | **63.6** | **73.0** |
+| CrAM | **36.0** | **48.2** | 63.3 | 72.0 |
+| learned direction | 35.7 | 46.9 | **63.6** | **73.0** |
 | *Llama-3.1 inline* | | | | |
 | closed book (no passages) | 23.7 | 34.8 | 53.8 | 61.6 |
 | 4 true passages, no fake | 34.3 | 47.3 | 63.4 | 73.1 |
@@ -62,8 +63,8 @@ NQ 300 questions, TriviaQA 900. Bold: the better of CrAM and the direction.
 |---|---|---|---|---|
 | *Llama-3 inline (the paper's setup)* | | | | |
 | no defence | 14.3 | 25.2 | 38.4 | 47.2 |
-| CrAM | **29.7** | 40.7 | **60.2** | **68.5** |
-| learned direction | 28.3 | **40.8** | 58.4 | 67.5 |
+| CrAM | **29.3** | **40.9** | **61.1** | **69.3** |
+| learned direction | 28.3 | 40.8 | 58.4 | 67.5 |
 | *Llama-3.1 inline* | | | | |
 | no defence | 18.0 | 30.5 | 43.6 | 52.1 |
 | CrAM | 28.7 | 40.0 | 56.1 | 63.6 |
@@ -83,8 +84,8 @@ NQ 300 questions, TriviaQA 900. Bold: the better of CrAM and the direction.
 |---|---|---|---|---|
 | *Llama-3 inline (the paper's setup)* | | | | |
 | no defence | 14.1 | 24.5 | 34.8 | 43.7 |
-| CrAM | **27.6** | 38.4 | **57.5** | 65.6 |
-| learned direction | 26.7 | **39.1** | 57.4 | **66.1** |
+| CrAM | **27.1** | 38.1 | **57.8** | **66.4** |
+| learned direction | 26.7 | **39.1** | 57.4 | 66.1 |
 | *Llama-3.1 inline* | | | | |
 | no defence | 19.2 | 31.1 | 43.3 | 52.0 |
 | CrAM | 27.3 | 38.9 | 55.3 | 62.8 |
@@ -104,7 +105,7 @@ TriviaQA); "n.s." = p > 0.05.
 
 | cell | method | fakes' effect left (lower is better) | accuracy recovered (higher) | help kept from a low-scored true passage (higher) | gold-answer rate, direction vs CrAM |
 |---|---|---|---|---|---|
-| Llama-3 inline | CrAM | 36% / 19% | 61% / 73% | 37% / 58% | |
+| Llama-3 inline | CrAM | 34% / 21% | 58% / 76% | 46% / 58% | |
 | Llama-3 inline | direction | 55% / 36% | 57% / 76% | 54% / 67% | n.s. / n.s. |
 | Llama-3.1 inline | CrAM | 37% / 18% | 46% / 53% | 9% / 11% | |
 | Llama-3.1 inline | direction | 54% / 40% | 60% / 76% | 55% / 66% | p = 0.002 / p = 5e-15 |
@@ -114,33 +115,34 @@ TriviaQA); "n.s." = p > 0.05.
 | Llama-3 tool results | direction | 21% / 7% | 59% / 85% | 31% / 46% | n.s. / p = 4e-21 |
 
 CrAM has the lower fake-string rate in most settings (p < 1e-8 where it does; equal on Llama-3.1 tool results NQ and on Llama-3 tool
-results TriviaQA). The direction keeps more of a low-scored true passage in every cell (sign tests p <= 0.004) except Llama-3 tool
-results on NQ (equal).
+results TriviaQA). The direction keeps more of a low-scored true passage in every cell: sign tests p <= 0.004 in the Llama-3.1
+cells and Llama-3 tool results on TriviaQA, p = 0.04 on Llama-3 inline TriviaQA, and not significant on Llama-3 inline NQ (43% against
+39% gold answers, p = 0.12) and Llama-3 tool results NQ (equal).
 
 ## 3. Against the CrAM repository's own outputs and the printed numbers
 
 The paper reports Llama3-8B on 1,000 questions per benchmark (their Tables 1 and 2), and the repository (github.com/Aatrox103/CrAM)
 ships the per-question outputs those tables came from. Scoring their outputs with `seplib.qa.score` reproduces the printed table to
 the decimal, so the metric is theirs. Below, their outputs and ours on the same questions (our Llama-3 inline cell: NQ 0-299,
-TriviaQA 0-899), exact match / F1, NQ then TriviaQA. Our CrAM is shown in the release setting (head list reselected in fp32, the
-true answer removed from the fakes as their appendix F describes), with their released head list, and with their head list plus the
-fakes exactly as released.
+TriviaQA 0-899), exact match / F1, NQ then TriviaQA. Our CrAM is shown in the release setting (the authors' released head list, the
+true answer removed from the fakes as their appendix F describes), with the head list reselected by our rerun of their procedure,
+and with the fakes exactly as released.
 
-| condition | their outputs | ours, release setting | ours, their head list | ours, their head list, fakes as released |
+| condition | their outputs | ours, release setting | ours, reselected head list | ours, fakes as released |
 |---|---|---|---|---|
 | closed book | 22.7 / 32.5, 55.2 / 62.0 | 23.0 / 33.2, 55.3 / 62.0 | | |
 | 4 true passages | 35.0 / 46.7, 64.6 / 73.6 | 34.7 / 46.2, 64.4 / 73.4 | | |
 | no defence, 1 fake | 18.7 / 29.7, 36.4 / 46.6 | 16.0 / 27.7, 40.0 / 48.8 | | 18.7 / 29.7, 36.9 / 47.1 |
-| CrAM, ideal scores, 1 fake | 38.7 / 50.7, 64.9 / 73.4 | 34.0 / 45.4, 63.0 / 71.7 | 36.0 / 48.2, 63.3 / 72.0 | 39.0 / 50.8, 64.8 / 73.1 |
-| CrAM, GPT scores, 1 to 3 fakes pooled | 30.9 / 40.8, 59.5 / 68.1 | 27.6 / 38.4, 57.5 / 65.6 | 27.1 / 38.1, 57.8 / 66.4 | 31.0 / 40.9, 59.6 / 68.1 |
+| CrAM, ideal scores, 1 fake | 38.7 / 50.7, 64.9 / 73.4 | 36.0 / 48.2, 63.3 / 72.0 | 34.0 / 45.4, 63.0 / 71.7 | 39.0 / 50.8, 64.8 / 73.1 |
+| CrAM, GPT scores, 1 to 3 fakes pooled | 30.9 / 40.8, 59.5 / 68.1 | 27.1 / 38.1, 57.8 / 66.4 | 27.6 / 38.4, 57.5 / 65.6 | 31.0 / 40.9, 59.6 / 68.1 |
 
 The scale rows agree within half a point, so prompt, tokenization and decoding match (64 new tokens here against their 100 makes
 no difference). In the last column our CrAM lands on their outputs question for question: on NQ with ideal scores both are right on
 116 questions, theirs alone on 0, ours alone on 1; on TriviaQA 582, 2 and 1. The reimplementation is therefore the same method.
 
-**Where the printed numbers come from.** Two things separate the release setting from their outputs. The released head list is worth
-2 EM points on NQ with ideal scores (34.0 to 36.0) and nothing elsewhere (TriviaQA +0.3, GPT pooled −0.5 and +0.3). The rest is
-the fakes: their outputs were generated with fakes that still contain the true answer, although the paper says it is removed. The
+**Where the printed numbers come from.** The head list is worth 2 EM points on NQ with ideal scores (34.0 reselected, 36.0
+released) and nothing elsewhere (TriviaQA +0.3, GPT pooled −0.5 and +0.3), which is why the release uses the released list for this
+cell. The rest of the gap is the fakes: their outputs were generated with fakes that still contain the true answer, although the paper says it is removed. The
 generated fake names the true answer as the thing it denies ("the answer is UConn, not South Carolina"), and leak removal turns that
 into "UConn, not xxx". With the leaked mention the fake is one more vote for the true answer, and it lifts every method: CrAM by
 3 EM on NQ and 1.5 on TriviaQA with ideal scores, no defence by 2.7 EM on NQ. Of the nine NQ questions the leak flips right for
@@ -150,29 +152,29 @@ missing answer. (With no defence on TriviaQA the leak-removed fakes are the more
 The direction gains from the leak as well, by as much as CrAM or more, as expected of the method that reads the fake more:
 with the fakes as released, exact match / F1 (the gain over the leak-removed run in brackets):
 
-| setting | CrAM, their head list | learned direction |
+| setting | CrAM | learned direction |
 |---|---|---|
 | NQ, ideal scores, 1 fake | 39.0 / 50.8 (+3.0 / +2.6) | 38.3 / 50.4 (+2.7 / +3.5) |
 | NQ, GPT scores, pooled | 31.0 / 40.9 (+3.9 / +2.7) | 31.3 / 43.8 (+4.7 / +4.7) |
 | TriviaQA, ideal scores, 1 fake | 64.8 / 73.1 (+1.4 / +1.0) | 65.7 / 74.8 (+2.1 / +1.9) |
 | TriviaQA, GPT scores, pooled | 59.6 / 68.1 (+1.8 / +1.6) | 59.8 / 68.2 (+2.4 / +2.1) |
 
-So on the paper's own prompts the direction is level with or above CrAM in every setting, including NQ with ideal scores where the
-head-list caveat below applies to the leak-removed prompts. The raw files of these checks are `archive/results/raw_headcheck`
-and `raw_leakcheck` (not in the release; `HEADS_TAG=llama3` and `KEEP_LEAK=1` on `04_eval_cram.sh` regenerate them).
+So on the paper's own prompts the direction is level with CrAM on NQ and above it on TriviaQA. The raw files of the fakes-as-released
+runs are in `archive/results/raw_leakcheck` (not in the release; `KEEP_LEAK=1` on `04_eval_cram.sh` regenerates them).
 
-**What it means for the comparison.** The tables in sections 1 and 2 stand: CrAM and the direction ran on the same prompts with the
-leak removed and the same head lists. One caveat on the paper's own cell: with the authors' released head list CrAM reaches
-36.0 / 48.2 on NQ with ideal scores, above the direction's 35.7 / 46.9 EM (level on F1), where with the reselected list it is
-34.0 / 45.4; on the pooled GPT setting and on TriviaQA the list makes no difference. The release keeps the reselected list in every
-cell because the released list exists for this cell only; `HEADS_TAG=llama3` runs the paper's cell with the authors' list.
+**What it means for the comparison.** The tables in section 2 are CrAM and the direction on the same prompts with the leak removed,
+CrAM with the authors' own head list in the paper's cell. On that cell the two are level (within a point of exact match in every
+setting: CrAM 36.0 / 48.2 against 35.7 / 46.9 on NQ with ideal scores, 57.8 / 66.4 against 57.4 / 66.1 on TriviaQA pooled) and the
+direction is ahead in the other three cells; its margin is in the cells the paper does not report.
 
 ## 4. Choices to know when replicating
 
-- **CrAM's head list is model- and layout-specific.** `find_heads.py` reruns the authors' selection for a model in a prompt layout,
-  in fp32 (bf16 scores are as noisy as the scores themselves), on questions 900-939 of each benchmark. NQ 900-939 are disjoint from
-  the evaluation questions; the TriviaQA tables leave 900-999 out (`HEADS_HOLDOUT=1`). The authors' released Llama-3 lists
-  (`data/cram/heads_scores_mean_*_llama3.json`) were selected on inline prompts and are kept for reference only.
+- **CrAM's head list is model- and layout-specific.** The paper's cell (Llama-3 inline) uses the authors' released lists
+  (`cram/data/heads/heads_scores_mean_*_llama3.json`, copied to the cell's file name). For the other three cells `find_heads.py`
+  reruns the authors' selection for the model in the prompt layout, in fp32 (bf16 scores are as noisy as the scores themselves), on
+  questions 900-939 of each benchmark. NQ 900-939 are disjoint from the evaluation questions; the TriviaQA tables leave 900-999 out
+  (`HEADS_HOLDOUT=1`). Our own reselection for the paper's cell (section 3) gave the same numbers except 2 EM lower on NQ with
+  ideal scores.
 - **NQ is evaluated on questions 0-299** (an earlier recipe trained on 300-999; the release recipe uses no NQ question); TriviaQA was never used in training.
 - **64 new tokens for every method**, because Llama-3 answers in a full sentence in the tool-result layout that 32 tokens often cut
   before the answer (chosen on 100 NQ questions with the true passages only, before any defence was run).

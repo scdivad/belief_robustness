@@ -8,10 +8,11 @@ model's answer while the model can still report what the passage says.
 
 Two results, each reproducible from this repository:
 
-1. **It beats CrAM on CrAM's benchmarks.** Against CrAM (Deng et al., AAAI 2025: attention down-weighting in selected heads) on
-   CrAM's NQ and TriviaQA data, with their GPT-4 credibility scores and their exact-match / F1 metrics, the direction is better
-   than or equal to CrAM in every cell (Llama-3.1-8B-Instruct and Meta-Llama-3-8B-Instruct, CrAM's inline prompt and one passage
-   per tool result), and far ahead in the tool-result layout where CrAM's reweighting falls below no defence. It also keeps 31% to
+1. **It matches CrAM in CrAM's own setting and beats it everywhere else.** Against CrAM (Deng et al., AAAI 2025: attention
+   down-weighting in selected heads) on CrAM's NQ and TriviaQA data, with their GPT-4 credibility scores and their exact-match / F1
+   metrics, the direction is level with CrAM in the paper's cell (Meta-Llama-3-8B-Instruct, CrAM's inline prompt, the authors' own
+   head list), ahead on Llama-3.1-8B-Instruct, and far ahead with one passage per tool result, where CrAM's reweighting falls below
+   no defence. It also keeps 31% to
    67% of a low-scored true passage's help where CrAM keeps −17% to 58%. → `cram/results/cram_comparison.md`
 2. **The discount law.** On persuasive arguments about held-out claims, the share of a document's pull on the model's answer falls
    smoothly with the direction's strength, reaches zero at strength 1 and stays there to strength 2 without overshooting; one, two
@@ -80,8 +81,9 @@ with fake passages written by Llama-3.1-8B-Instruct, so nothing from the benchma
 
 ## Choices to know when replicating
 
-- **CrAM's head list is model- and layout-specific**: step 3 reruns the authors' selection for the model in the layout, in fp32,
-  on questions 900-939 of each benchmark; the TriviaQA tables leave 900-999 out (`HEADS_HOLDOUT=1`).
+- **CrAM's head list is model- and layout-specific**: the paper's cell (Llama-3 inline) uses the authors' released lists; for the
+  other three cells step 3 reruns the authors' selection for the model in the layout, in fp32, on questions 900-939 of each
+  benchmark. The TriviaQA tables leave 900-999 out (`HEADS_HOLDOUT=1`).
 - **64 new tokens for every method** (Llama-3 answers in a full sentence in the tool-result layout that 32 tokens often cut).
 - **Direction strength per passage** = 1 − score / max score; the top-scored passages are untouched.
 - **Chat roles as the model was trained**: the instruction in the user turn; in the tool-result layout each passage is an `ipython`

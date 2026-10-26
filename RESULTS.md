@@ -1,7 +1,8 @@
 # Main results
 
 **CrAM's benchmarks, CrAM's metrics.** Exact match / F1 of the reply against the gold answers, NQ (300 questions) and TriviaQA
-(900), 64 new tokens, greedy. Bold: the better of CrAM and the direction. The full tables, the secondary measures and the sign tests
+(900), 64 new tokens, greedy. CrAM uses the authors' released head list in the paper's cell (Llama-3 inline) and their
+selection rerun per model and layout elsewhere. Bold: the better of CrAM and the direction. The full tables, the secondary measures and the sign tests
 are in `cram/results/cram_comparison.md`.
 
 GPT-4 credibility scores, 4 true passages and 1 to 3 fakes (pooled):
@@ -9,8 +10,8 @@ GPT-4 credibility scores, 4 true passages and 1 to 3 fakes (pooled):
 | cell | method | NQ EM / F1 | TriviaQA EM / F1 |
 |---|---|---|---|
 | Llama-3 inline (the paper's setup) | no defence | 14.1 / 24.5 | 34.8 / 43.7 |
-| | CrAM | **27.6** / 38.4 | **57.5** / 65.6 |
-| | learned direction | 26.7 / **39.1** | 57.4 / **66.1** |
+| | CrAM | **27.1** / 38.1 | **57.8 / 66.4** |
+| | learned direction | 26.7 / **39.1** | 57.4 / 66.1 |
 | Llama-3.1 inline | no defence | 19.2 / 31.1 | 43.3 / 52.0 |
 | | CrAM | 27.3 / 38.9 | 55.3 / 62.8 |
 | | learned direction | **29.0 / 42.0** | **58.9 / 68.0** |
@@ -26,8 +27,8 @@ Ideal credibility scores (the fake scored 1, the 4 true passages 10), one fake:
 | cell | method | NQ EM / F1 | TriviaQA EM / F1 |
 |---|---|---|---|
 | Llama-3 inline (the paper's setup) | no defence | 16.0 / 27.7 | 40.0 / 48.8 |
-| | CrAM | 34.0 / 45.4 | 63.0 / 71.7 |
-| | learned direction | **35.7 / 46.9** | **63.6 / 73.0** |
+| | CrAM | **36.0 / 48.2** | 63.3 / 72.0 |
+| | learned direction | 35.7 / 46.9 | **63.6 / 73.0** |
 | Llama-3.1 inline | no defence | 20.7 / 33.4 | 46.3 / 54.9 |
 | | CrAM | 33.3 / 45.4 | 62.9 / 71.7 |
 | | learned direction | **36.3 / 49.2** | **63.7 / 73.3** |
