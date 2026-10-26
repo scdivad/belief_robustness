@@ -1,0 +1,14 @@
+# working material that stays out of the repository
+archive/
+logs/
+__pycache__/
+*.pyc
+HANDOFF.md
+scripts/.queue_*
+scripts/.eval_overrides.sh
+# built by the scripts and large (regenerate with scripts/01_build_data.sh, or take them from the release assets)
+data/train/
+results/raw_fair/
+results/raw_sq/
+# training checkpoints (the final vectors.pt is kept)
+results/models/*/ckpt_*.pt

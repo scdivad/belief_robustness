@@ -1,0 +1,2569 @@
+{
+ "pairs": {
+  "t0000": {
+   "topic": "Vacancy Taxes",
+   "A": "Vacancy taxes incentivize property owners to use their properties productively, addressing housing shortages and affordability issues.",
+   "B": "Vacancy taxes are punitive and often ineffective, leading to increased costs for property owners and decreased investment in housing."
+  },
+  "t0001": {
+   "topic": "Parking Minimums",
+   "A": "Parking minimums are necessary to ensure adequate parking and reduce cruising for parking.",
+   "B": "Parking minimums can contribute to urban sprawl and reduce the efficiency of urban land use."
+  },
+  "t0002": {
+   "topic": "Urban Planning Strategies",
+   "A": "Local governments should prioritize compact, walkable urban design to promote sustainability and community engagement.",
+   "B": "Sprawling development patterns are more suitable for many communities, offering greater flexibility and affordability."
+  },
+  "t0003": {
+   "topic": "Trawler Regulations",
+   "A": "Trawlers should be required to use bycatch reduction devices to minimize the catch of non-target species.",
+   "B": "Implementing bycatch reduction devices on trawlers would be too costly and burdensome for the industry."
+  },
+  "t0004": {
+   "topic": "Public Park Privatization",
+   "A": "Privatizing public parks can bring in much-needed revenue and improve maintenance and services.",
+   "B": "Privatizing public parks undermines their public purpose and can lead to unequal access and displacement."
+  },
+  "t0005": {
+   "topic": "Language Proficiency Standards",
+   "A": "Language proficiency standards should be set by governments.",
+   "B": "Language proficiency standards should be set by professional organizations."
+  },
+  "t0006": {
+   "topic": "English-Only Policies",
+   "A": "Employers should be allowed to implement English-only policies, to promote workplace efficiency and safety.",
+   "B": "Employers should be prohibited from implementing English-only policies, as it can be discriminatory against non-English speakers."
+  },
+  "t0007": {
+   "topic": "Tax Compliance Costs",
+   "A": "The costs of tax compliance are disproportionately borne by small businesses and individuals.",
+   "B": "The costs of tax compliance are generally reasonable and necessary for a functioning tax system."
+  },
+  "t0008": {
+   "topic": "Data Exfiltration Laws",
+   "A": "Companies should be held liable for data exfiltration events, regardless of the circumstances.",
+   "B": "Companies should not be held liable for data exfiltration events if they have taken reasonable security measures."
+  },
+  "t0009": {
+   "topic": "Donor Recognition",
+   "A": "Museums should recognize and honor donors publicly to encourage philanthropy.",
+   "B": "Museums should maintain a level of donor anonymity to avoid the appearance of influence."
+  },
+  "t0010": {
+   "topic": "Three Strikes Laws",
+   "A": "Three strikes laws effectively deter repeat offenders and reduce crime rates.",
+   "B": "Three strikes laws lead to unfair sentencing and overcrowding in prisons."
+  },
+  "t0011": {
+   "topic": "Telemarketing Restrictions",
+   "A": "Telemarketing restrictions should be strengthened to protect consumers from unwanted calls.",
+   "B": "Telemarketing restrictions can harm businesses and should be relaxed to allow more flexibility."
+  },
+  "t0012": {
+   "topic": "Sustainable Seafood Labels",
+   "A": "Seafood labels should include information on sustainability and environmental impact.",
+   "B": "Sustainability labels on seafood would be too complex and difficult to verify."
+  },
+  "t0013": {
+   "topic": "Open-source licenses",
+   "A": "Permissive licenses like MIT and Apache encourage more adoption and code reuse.",
+   "B": "Copyleft licenses like GPL ensure fair contribution and prevent corporate exploitation."
+  },
+  "t0014": {
+   "topic": "Dairy Farming Ethics",
+   "A": "Dairy farming can be done in an ethical and humane manner with proper animal care.",
+   "B": "Dairy farming is inherently exploitative and cruel, regardless of farming practices."
+  },
+  "t0015": {
+   "topic": "Language Discrimination",
+   "A": "Language requirements should be a legitimate criteria for hiring and promotion decisions.",
+   "B": "Language requirements should not be a criteria for hiring and promotion decisions."
+  },
+  "t0016": {
+   "topic": "Language and Economics",
+   "A": "Language skills have a direct impact on economic success.",
+   "B": "Language skills do not have a direct impact on economic success."
+  },
+  "t0017": {
+   "topic": "Robo-Advisor Effectiveness",
+   "A": "Robo-advisors are a low-cost and efficient way to manage investments.",
+   "B": "Robo-advisors lack the personal touch and customization that human financial advisors provide."
+  },
+  "t0018": {
+   "topic": "Farm Consolidation",
+   "A": "Farm consolidation leads to increased efficiency and productivity, and allows farmers to compete in a global market.",
+   "B": "Farm consolidation erodes rural communities and leads to the loss of small-scale and family-owned farms."
+  },
+  "t0019": {
+   "topic": "Community code review",
+   "B": " Mandatory code review by project maintainers ensures code quality and security.",
+   "A": "Optional code review processes allow for more flexibility and faster development."
+  },
+  "t0020": {
+   "topic": "For-Profit Colleges",
+   "A": "For-profit colleges play a crucial role in serving non-traditional students and should receive equal funding consideration.",
+   "B": "For-profit colleges are often predatory and should be subject to stricter regulations and reduced public funding."
+  },
+  "t0021": {
+   "topic": "Art Gallery Business Model",
+   "A": "Art galleries should focus on selling art to collectors and prioritizing commercial viability.",
+   "B": "Art galleries should prioritize showcasing innovative artists and programming, even if it means sacrificing short-term commercial gain."
+  },
+  "t0022": {
+   "topic": "Rent Control",
+   "A": "Rent control effectively limits housing costs for low-income residents by putting a cap on rent increases.",
+   "B": "Rent control discourages investment in rental housing, reducing the overall supply and exacerbating affordability issues."
+  },
+  "t0023": {
+   "topic": "Nicotine Regulations",
+   "A": "E-cigarette regulations should be as strict as those for traditional cigarettes to prevent youth nicotine addiction.",
+   "B": "Overly restrictive e-cigarette regulations would deny adult smokers a safer alternative and hinder public health efforts."
+  },
+  "t0024": {
+   "topic": "Net Neutrality",
+   "A": "ISPs should prioritize traffic to prevent network congestion.",
+   "B": "ISPs should never prioritize internet traffic to maintain equal access."
+  },
+  "t0025": {
+   "topic": "Authorship Guidelines",
+   "A": "Authorship guidelines should be strict and enforceable to prevent false or undeserved authorship credits.",
+   "B": "Authorship guidelines should be flexible and accommodating to reflect the diverse contributions of modern research collaborations."
+  },
+  "t0026": {
+   "topic": "Press Access Limits",
+   "A": "Limiting press access to certain areas or events can help maintain security and safety.",
+   "B": "Restricting press access undermines the public's right to know and can be used to suppress reporting."
+  },
+  "t0027": {
+   "topic": "Border Crossing Prosecution",
+   "A": "Unauthorized border crossers should be prosecuted to the fullest extent of the law to deter future crossings.",
+   "B": "Unauthorized border crossers should not be prosecuted, as it can lead to unnecessary family separation and trauma."
+  },
+  "t0028": {
+   "topic": "ESL Program Funding",
+   "A": "English as a Second Language programs should receive increased funding.",
+   "B": "English as a Second Language programs should receive funding on par with other subjects."
+  },
+  "t0029": {
+   "topic": "Unionization Rights",
+   "A": "All workers should have the right to unionize and collectively bargain for better wages and benefits.",
+   "B": "Forced unionization can limit employer flexibility and stifle innovation in the workplace."
+  },
+  "t0030": {
+   "topic": "Fundraising Priorities",
+   "A": "Institutions should prioritize fundraising for academic programs and faculty support over amenities and capital projects.",
+   "B": "Institutions should prioritize fundraising for amenities and capital projects to enhance the student experience and drive recruitment."
+  },
+  "t0031": {
+   "topic": "Price Match Guarantees",
+   "A": "Companies should offer price match guarantees to ensure consumers get the best deals.",
+   "B": "Price match guarantees are often exploited by consumers and should be allowed to be discontinued."
+  },
+  "t0032": {
+   "topic": "Tax Expenditures and Subsidies",
+   "A": "Tax expenditures and subsidies are effective tools of social and economic policy.",
+   "B": "Tax expenditures and subsidies are generally inefficient and favor special interests."
+  },
+  "t0033": {
+   "topic": "Fitness Gym Contracts",
+   "A": "Fitness gym contracts should be strictly limited in duration and cancellation policies.",
+   "B": "Fitness gyms should be allowed to offer a range of contract options, including long-term commitments."
+  },
+  "t0034": {
+   "topic": "Quantum Computing Security",
+   "A": "Quantum computing poses significant security risks that need to be addressed immediately.",
+   "B": "The security risks associated with quantum computing are overstated and can be mitigated with existing measures."
+  },
+  "t0035": {
+   "topic": "Draft Lotteries",
+   "A": "The NBA draft lottery system is flawed and should be replaced with a more merit-based system.",
+   "B": "The draft lottery system adds excitement and unpredictability to the NBA draft process."
+  },
+  "t0036": {
+   "topic": "Teaching Certification",
+   "A": "Teaching certification should require a master's degree and significant experience.",
+   "B": "Teaching certification should require a bachelor's degree and minimal experience."
+  },
+  "t0037": {
+   "topic": "Artistic Freedom vs. Offense",
+   "A": "Artistic freedom should take precedence over concerns about offending certain groups or individuals.",
+   "B": "Artistic freedom should be balanced with consideration for the potential impact on marginalized or offended groups."
+  },
+  "t0038": {
+   "topic": "Athletic Department Funding",
+   "A": "Athletic departments should receive increased funding to support student-athletes and drive university revenue.",
+   "B": "Athletic departments should receive reduced funding, as they often divert resources away from academic programs and prioritize entertainment over education."
+  },
+  "t0039": {
+   "topic": "Spanking Children",
+   "A": "Spanking is an effective discipline method.",
+   "B": "Spanking can have long-term negative effects on children."
+  },
+  "t0040": {
+   "topic": "Water Recycling Investment",
+   "A": "Water recycling is a vital component of a sustainable water future and should be invested in heavily.",
+   "B": "Water recycling is too expensive and energy-intensive, and investment should focus on traditional water sources."
+  },
+  "t0041": {
+   "topic": "Energy Cooperatives",
+   "A": "Energy cooperatives are an effective way to increase community engagement and investment in renewable energy.",
+   "B": "Energy cooperatives are inefficient and lack the scale to make a meaningful impact on the energy landscape."
+  },
+  "t0042": {
+   "topic": "Physical Education",
+   "A": "Physical education should be a required course for all high school students.",
+   "B": "Physical education should be an elective course for interested students."
+  },
+  "t0043": {
+   "topic": "Four-Day Workweek",
+   "A": "Implementing a four-day workweek would benefit the environment and employee well-being.",
+   "B": "A four-day workweek would negatively impact business productivity and customer satisfaction."
+  },
+  "t0044": {
+   "topic": "International Retirement Comparisons",
+   "A": "Retirement policies should be compared and benchmarked internationally to identify best practices.",
+   "B": "Retirement policies should not be compared and benchmarked internationally, as each country's context is unique."
+  },
+  "t0045": {
+   "topic": "Tax Filing Complexity",
+   "A": "The current tax filing system is overly complex and burdensome for individuals.",
+   "B": "The current tax filing system is generally manageable for most individuals and small businesses."
+  },
+  "t0046": {
+   "topic": "Olympic Boycotts",
+   "A": "Countries should boycott the Olympics to protest human rights abuses by the host nation.",
+   "B": "Boycotting the Olympics only hurts the athletes and has little impact on the host nation's policies."
+  },
+  "t0047": {
+   "topic": "Extracurricular Activity",
+   "A": "Children should participate in multiple extracurricular activities to develop new skills.",
+   "B": "Children should focus on one or two activities to allow for depth and mastery."
+  },
+  "t0048": {
+   "topic": "Gig Worker Benefits",
+   "A": "Gig workers should be entitled to full employment benefits, regardless of their freelance status.",
+   "B": "Gig workers should be exempt from traditional employment benefits due to their unique work arrangements."
+  },
+  "t0049": {
+   "topic": "Gift-Giving Limits",
+   "A": "Parents should set limits on the number of gifts given to children.",
+   "B": "Gift-giving can bring joy and create lasting memories for children."
+  },
+  "t0050": {
+   "topic": "Education Requirements",
+   "A": "Employers should be allowed to require advanced educational credentials for certain jobs, to ensure qualifications.",
+   "B": "Employers should prioritize skills and experience over educational credentials, to promote diversity and inclusion."
+  },
+  "t0051": {
+   "topic": "Aquaponics",
+   "A": "Aquaponics is a sustainable and efficient method for producing both fish and crops, and should be promoted as an alternative to traditional farming methods.",
+   "B": "Aquaponics is an expensive and energy-intensive method that is not currently viable for large-scale food production."
+  },
+  "t0052": {
+   "topic": "Veal Calf Production",
+   "A": "Veal production is a necessary part of the dairy industry and can be done humanely.",
+   "B": "Veal production is inherently inhumane and should be banned due to calf confinement."
+  },
+  "t0053": {
+   "topic": "Temporary Protected Status",
+   "A": "Temporary Protected Status (TPS) should be limited to a short duration to encourage migrants to return to their home countries.",
+   "B": "TPS should be extended indefinitely to protect migrants from ongoing conflict or disaster in their home countries."
+  },
+  "t0054": {
+   "topic": "Fish Farming",
+   "A": "Fish farming is a necessary and efficient way to meet the world's growing demand for seafood.",
+   "B": "Fish farming can lead to environmental degradation, disease outbreaks, and low animal welfare standards."
+  },
+  "t0055": {
+   "topic": "Cybersecurity Insurance",
+   "A": "Cybersecurity insurance is a necessary tool for businesses to mitigate cyber risks.",
+   "B": "Cybersecurity insurance can create a moral hazard and actually increase the risk of cyber attacks."
+  },
+  "t0056": {
+   "topic": "Kindergarten Age",
+   "A": "Kindergarten should be available to all children at age 4.",
+   "B": "Kindergarten should be available to all children at age 5."
+  },
+  "t0057": {
+   "topic": "Language Rights",
+   "A": "Language rights should be protected under human rights law.",
+   "B": "Language rights should not be protected under human rights law."
+  },
+  "t0058": {
+   "topic": "Open-source collaboration tools",
+   "B": "Specialized collaboration tools like GitHub and GitLab are necessary for open-source project management.",
+   "A": "General-purpose collaboration tools like email and chat platforms are sufficient for open-source project management."
+  },
+  "t0059": {
+   "topic": "Bicycle Infrastructure",
+   "A": "Dedicated bike lanes are essential for cyclist safety and promoting sustainable transportation.",
+   "B": "Dedicated bike lanes take away from car lanes and increase congestion in cities."
+  },
+  "t0060": {
+   "topic": "Community Land Trusts",
+   "A": "Community land trusts provide an innovative solution for preserving affordable housing and promoting community control.",
+   "B": "Community land trusts can be overly bureaucratic, creating complex governance structures and limiting flexibility in responding to changing market conditions."
+  },
+  "t0061": {
+   "topic": "Asylum Application Process",
+   "A": "The asylum application process should be streamlined to quickly process and reject unsubstantiated claims.",
+   "B": "The asylum application process should prioritize thorough investigation and consideration of each claim to protect vulnerable applicants."
+  },
+  "t0062": {
+   "topic": "Art Critic Ethics",
+   "A": "Art critics should prioritize honesty and constructive criticism over concerns about hurting an artist's feelings.",
+   "B": "Art critics should balance honesty with empathy and consider the potential impact of their words on an artist's well-being."
+  },
+  "t0063": {
+   "topic": "Raw Data Sharing",
+   "A": "Researchers have a moral obligation to share raw data to facilitate reproducibility and collaboration.",
+   "B": "Researchers should not be required to share raw data due to concerns over intellectual property and data misuse."
+  },
+  "t0064": {
+   "topic": "Telecommuting Mandates",
+   "A": "Employers should be required to offer telecommuting options to all employees, where feasible.",
+   "B": "Employers should have discretion to decide whether to offer telecommuting options, based on business needs."
+  },
+  "t0065": {
+   "topic": "Art Fair E-commerce",
+   "A": "Art fairs should prioritize in-person experiences and limit e-commerce transactions.",
+   "B": "Art fairs should fully integrate e-commerce platforms to expand audience reach and sales opportunities."
+  },
+  "t0066": {
+   "topic": "Inflation Adjustment",
+   "A": "Retirement benefits should be adjusted for inflation to maintain purchasing power.",
+   "B": "Retirement benefits should not be adjusted for inflation, as it increases costs and burdens taxpayers."
+  },
+  "t0067": {
+   "topic": "Homeowners Association Rules",
+   "A": "Homeowners association rules promote community standards and protect property values, maintaining a desirable living environment.",
+   "B": "Homeowners association rules can be overly restrictive, limiting individual freedoms and creating unnecessary bureaucratic hurdles."
+  },
+  "t0068": {
+   "topic": "Research Commercialization",
+   "A": "Researchers should prioritize the commercialization of their research findings to promote innovation and economic growth.",
+   "B": "Researchers should prioritize the advancement of knowledge and understanding over commercial interests."
+  },
+  "t0069": {
+   "topic": "Museum Architecture",
+   "A": "Museum buildings should be iconic and designed to make a statement in the cultural landscape.",
+   "B": "Museum buildings should be functional and designed to support the needs of collections and visitors."
+  },
+  "t0070": {
+   "topic": "GMO Crop Approval",
+   "A": "GMO crops should undergo rigorous testing and approval processes to ensure environmental and human safety.",
+   "B": "The current GMO crop approval process is overly bureaucratic and stifles agricultural innovation."
+  },
+  "t0071": {
+   "topic": "Unnamed Source Limits",
+   "A": "Journalists should be allowed to use unnamed sources to protect sensitive information and sources.",
+   "B": "Unnamed sources can be used to spread misinformation and should be limited in their use."
+  },
+  "t0072": {
+   "topic": "Criminal Justice System Reform",
+   "A": "The primary goal of the criminal justice system should be rehabilitation and restorative justice.",
+   "B": "The primary goal of the criminal justice system should be punishment and deterrents for crime."
+  },
+  "t0073": {
+   "topic": "Frugal Living Benefits",
+   "A": "Frugal living is a necessary step towards achieving financial independence.",
+   "B": "Excessive frugality can lead to burnout and decreased quality of life."
+  },
+  "t0074": {
+   "topic": "Urban Forestry",
+   "A": "Urban forestry is essential for mitigating the urban heat island effect and improving air quality.",
+   "B": "Urban forestry can be costly and require significant maintenance and upkeep."
+  },
+  "t0075": {
+   "topic": "Diversification Importance",
+   "A": "Diversification is essential for minimizing investment risk and maximizing returns.",
+   "B": "Over-diversification can lead to mediocre returns and is often unnecessary for individual investors."
+  },
+  "t0076": {
+   "topic": "Housing Market Speculation",
+   "A": "Speculation in the housing market promotes efficiency by allocating resources to areas of high demand.",
+   "B": "Speculation in the housing market drives up prices, reducing affordability and creating economic instability."
+  },
+  "t0077": {
+   "topic": "Language Instruction",
+   "A": "Language instruction should focus on grammar and syntax rules.",
+   "B": "Language instruction should focus on communication and practical usage."
+  },
+  "t0078": {
+   "topic": "Artist Residency Programs",
+   "A": "Artist residency programs should prioritize emerging artists and provide comprehensive support and resources.",
+   "B": "Artist residency programs should focus on established artists and offer more flexible and autonomous arrangements."
+  },
+  "t0079": {
+   "topic": "Food and Beverage Ads",
+   "A": "Ads for unhealthy food and beverages should be banned in children's programming.",
+   "B": "Banning ads for unhealthy food and beverages is an overreach of regulatory power and will not be effective."
+  },
+  "t0080": {
+   "topic": "Bus Rapid Transit",
+   "A": "Bus rapid transit can provide an efficient and affordable alternative to light rail and subway systems.",
+   "B": "Bus rapid transit is often less efficient and less appealing than rail-based public transportation systems."
+  },
+  "t0081": {
+   "topic": "Grid Resiliency",
+   "A": "Grid resiliency is best achieved through centralized, utility-scale energy storage solutions.",
+   "B": "Grid resiliency is best achieved through decentralized, community-based energy storage solutions."
+  },
+  "t0082": {
+   "topic": "Mental Health Parity",
+   "A": "Mental health services should be covered equally with physical health services to reduce stigma and improve outcomes.",
+   "B": "Equating mental health coverage with physical health coverage would increase healthcare costs and lead to unnecessary treatments."
+  },
+  "t0083": {
+   "topic": "Bycatch Reduction",
+   "A": "Bycatch reduction should be a top priority in fisheries management to protect non-target species.",
+   "B": "Bycatch reduction efforts can be ineffective and divert resources away from more pressing conservation issues."
+  },
+  "t0084": {
+   "topic": "Diversity, Equity, and Inclusion Funding",
+   "A": "Institutions should receive increased funding for diversity, equity, and inclusion initiatives to promote social justice and address historical inequities.",
+   "B": "Funding for diversity, equity, and inclusion initiatives should be reduced, as these programs often create unnecessary bureaucracy and stifle free speech."
+  },
+  "t0085": {
+   "topic": "History Curriculum",
+   "A": "History curriculum should prioritize Western civilization and American exceptionalism.",
+   "B": "History curriculum should prioritize diverse perspectives and global histories."
+  },
+  "t0086": {
+   "topic": "Hydrokinetic Energy",
+   "A": "Hydrokinetic energy has the potential to be a significant contributor to the global energy mix.",
+   "B": "Hydrokinetic energy is too experimental and expensive to be a viable energy solution."
+  },
+  "t0087": {
+   "topic": "Federal Student Loans",
+   "A": "The federal government should provide interest-free student loans to all students.",
+   "B": "Interest rates on federal student loans should be set by the market to reflect risk and ensure fiscal responsibility."
+  },
+  "t0088": {
+   "topic": "Fishing Subsidies",
+   "A": "Fishing subsidies should be eliminated to prevent overfishing and unfair market competition.",
+   "B": "Subsidies are necessary to support small-scale fishing operations and ensure a stable food supply."
+  },
+  "t0089": {
+   "topic": "Merit-Based Aid",
+   "A": "Most financial aid should be merit-based to reward high-achieving students and incentivize academic excellence.",
+   "B": "Financial aid should primarily be need-based to support students from disadvantaged backgrounds and promote social mobility."
+  },
+  "t0090": {
+   "topic": "Real Estate Licensing",
+   "A": "Real estate licensing ensures that agents meet rigorous standards, protecting consumers from unqualified practitioners.",
+   "B": "Real estate licensing requirements create barriers to entry, limiting competition and increasing costs for consumers."
+  },
+  "t0091": {
+   "topic": "School Uniforms",
+   "A": "School uniforms should be mandatory to promote discipline and equality.",
+   "B": "School uniforms should be optional to allow for student self-expression and autonomy."
+  },
+  "t0092": {
+   "topic": "Scientific Journal Rankings",
+   "A": "Journal rankings are a useful metric for evaluating research quality and impact.",
+   "B": "Journal rankings are a flawed and misleading metric that can stifle innovation and creativity."
+  },
+  "t0093": {
+   "topic": "Jury Nullification",
+   "A": "Jury nullification allows citizens to challenge unjust laws and protect individual rights.",
+   "B": "Jury nullification undermines the rule of law and leads to inconsistent verdicts."
+  },
+  "t0094": {
+   "topic": "Foreclosure Moratoriums",
+   "A": "Foreclosure moratoriums provide essential relief to struggling homeowners, preventing unnecessary displacement and homelessness.",
+   "B": "Foreclosure moratoriums can create uncertainty in the housing market, leading to increased costs for lenders and decreased access to credit."
+  },
+  "t0095": {
+   "topic": "Employer Political Speech",
+   "A": "Employers should be allowed to engage in political speech, including endorsing candidates, as a form of free expression.",
+   "B": "Employers should be restricted from engaging in political speech, to prevent coercion or influence over employees."
+  },
+  "t0096": {
+   "topic": "Workplace Speech Restrictions",
+   "A": "Employees should have limited free speech rights in the workplace to maintain professionalism.",
+   "B": "Employees should have broad free speech rights in the workplace, comparable to those in public spaces."
+  },
+  "t0097": {
+   "topic": "Long-Term Care Insurance",
+   "A": "Long-term care insurance should be integrated into retirement plans to address future care needs.",
+   "B": "Long-term care insurance should be separate from retirement plans, as it introduces unnecessary complexity."
+  },
+  "t0098": {
+   "topic": "Private Art Patronage",
+   "A": "Private art patrons should have significant influence over the direction of artistic projects they fund.",
+   "B": "Private art patrons should provide unrestricted funding to allow artists to maintain creative control."
+  },
+  "t0099": {
+   "topic": "Refugee Resettlement",
+   "A": "Countries should prioritize resettling refugees in safe zones within their home regions rather than relocating them globally.",
+   "B": "Countries should prioritize global resettlement of refugees to provide the best possible opportunities for their well-being."
+  },
+  "t0100": {
+   "topic": "Youth Sports Specialization",
+   "A": "Early specialization in a single sport can lead to better outcomes for young athletes.",
+   "B": "Encouraging multi-sport participation is essential for developing well-rounded young athletes."
+  },
+  "t0101": {
+   "topic": "Carbon Pricing",
+   "A": "Carbon pricing is an essential tool for reducing greenhouse gas emissions and should be implemented globally.",
+   "B": "Carbon pricing is regressive and ineffective, with better alternatives available for reducing emissions."
+  },
+  "t0102": {
+   "topic": "Urban Highway Removal",
+   "A": "Removing urban highways can revitalize neighborhoods and promote more sustainable transportation options.",
+   "B": "Removing urban highways can exacerbate traffic congestion and harm local businesses."
+  },
+  "t0103": {
+   "topic": "Soil Testing",
+   "A": "Soil testing is essential for optimal fertilizer application and soil health, and should be done regularly by all farmers.",
+   "B": "Soil testing can be expensive and time-consuming, and its benefits are often overstated."
+  },
+  "t0104": {
+   "topic": "Marine Protected Areas",
+   "A": "A larger percentage of the ocean should be protected as marine protected areas to safeguard biodiversity.",
+   "B": "Expanding marine protected areas would be economically damaging for coastal communities and the fishing industry."
+  },
+  "t0105": {
+   "topic": "Abortion Clinic Regulations",
+   "A": "Strict regulations on abortion clinics are necessary to ensure patient safety and protect women's health.",
+   "B": "Abortion clinic regulations are often used to restrict access and should be repealed to protect reproductive rights."
+  },
+  "t0106": {
+   "topic": "Zoning Laws",
+   "A": "Zoning laws are necessary to preserve the character of neighborhoods and ensure safe living conditions.",
+   "B": "Zoning laws restrict development, contributing to housing shortages and limiting affordable housing options."
+  },
+  "t0107": {
+   "topic": "Art School Accreditation",
+   "A": "Art schools should be accredited based on job placement rates and industry connections.",
+   "B": "Art schools should be accredited based on faculty expertise and academic rigor."
+  },
+  "t0108": {
+   "topic": "Instant Replay",
+   "A": "Instant replay reviews should be used extensively in sports to ensure accurate calls.",
+   "B": "Over-reliance on instant replay slows down the game and can still lead to incorrect decisions."
+  },
+  "t0109": {
+   "topic": "Family Vacation Time",
+   "A": "Families should prioritize spending quality time together on vacation.",
+   "B": "Families should allow children to have alone time or pursue individual interests on vacation."
+  },
+  "t0110": {
+   "topic": "IoT Security Standards",
+   "A": "IoT devices should be required to meet strict security standards to prevent cyber attacks.",
+   "B": "IoT devices should be allowed to meet minimal security standards to promote innovation and reduce costs."
+  },
+  "t0111": {
+   "topic": "Financial Planner Value",
+   "A": "Hiring a financial planner is essential for achieving long-term financial goals.",
+   "B": "Individuals can make informed financial decisions on their own without professional advice."
+  },
+  "t0112": {
+   "topic": "Subliminal Advertising",
+   "A": "Subliminal advertising should be banned due to its potential to manipulate consumers unconsciously.",
+   "B": "Subliminal advertising does not have a significant impact on consumer behavior and should not be banned."
+  },
+  "t0113": {
+   "topic": "Tidal Power Development",
+   "A": "Tidal power development should be prioritized for its high energy potential and predictability.",
+   "B": "Tidal power development is too costly and environmentally risky to be a priority."
+  },
+  "t0114": {
+   "topic": "Gift Card Expiration",
+   "A": "Gift card expiration dates should be banned to protect consumers from losing their balances.",
+   "B": "Gift card expiration dates should be allowed as a means for issuers to manage their liabilities."
+  },
+  "t0115": {
+   "topic": "Desalination Investment",
+   "A": "Desalination is a viable solution to water scarcity and should be invested in heavily.",
+   "B": "Desalination is energy-intensive and environmentally harmful, and investment should focus on conservation instead."
+  },
+  "t0116": {
+   "topic": "Mobile Home Regulations",
+   "A": "Regulating mobile home parks protects residents from exploitation and ensures access to essential services.",
+   "B": "Mobile home regulations can be overly restrictive, limiting the availability of affordable housing options and creating barriers to entry."
+  },
+  "t0117": {
+   "topic": "Art Repatriation",
+   "A": "Museums should repatriate cultural artifacts to their countries of origin as a matter of moral obligation.",
+   "B": "Museums should retain cultural artifacts to preserve global cultural heritage and ensure their safety."
+  },
+  "t0118": {
+   "topic": "Accessory Dwelling Units",
+   "A": "Allowing accessory dwelling units increases the supply of affordable housing and promotes more efficient land use.",
+   "B": "Accessory dwelling units compromise the character of neighborhoods and can lead to increased parking and noise problems."
+  },
+  "t0119": {
+   "topic": "Decolonization of Museums",
+   "A": "Museums should actively decolonize their collections and exhibitions to address historical injustices.",
+   "B": "Museums should focus on preserving and showcasing their existing collections rather than pursuing decolonization."
+  },
+  "t0120": {
+   "topic": "Agricultural Water Subsidies",
+   "A": "Agricultural water subsidies incentivize unsustainable farming practices and should be eliminated.",
+   "B": "Agricultural water subsidies are necessary to support food production and rural economies."
+  },
+  "t0121": {
+   "topic": "Middle School Start Time",
+   "A": "Middle schools should start later in the morning to accommodate adolescent sleep patterns.",
+   "B": "Middle schools should maintain traditional start times for consistency and extracurricular activities."
+  },
+  "t0122": {
+   "topic": "Immigrant Healthcare Access",
+   "A": "Undocumented immigrants should not have access to publicly funded healthcare to avoid incentivizing unauthorized immigration.",
+   "B": "Undocumented immigrants should have access to publicly funded healthcare to ensure public health and well-being."
+  },
+  "t0123": {
+   "topic": "Open-source project governance",
+   "A": "Meritocratic governance models ensure the best decisions are made for open-source projects.",
+   "B": "Participatory governance models are more inclusive and representative of the open-source community."
+  },
+  "t0124": {
+   "topic": "Energy Data Ownership",
+   "A": "Energy data should be owned and controlled by energy consumers, not utilities or third-party providers.",
+   "B": "Energy data should be owned and controlled by utilities or third-party providers, who can best manage and analyze it."
+  },
+  "t0125": {
+   "topic": "Organic Standards",
+   "A": "Organic food standards should be stricter to ensure authenticity.",
+   "B": "Stricter organic standards would increase costs and limit availability."
+  },
+  "t0126": {
+   "topic": "Artist Rights",
+   "A": "Living artists should have control over the exhibition and interpretation of their work in museums.",
+   "B": "Museums should have the freedom to curate and interpret artworks without the artist's involvement."
+  },
+  "t0127": {
+   "topic": "Financial Literacy",
+   "A": "Financial literacy should be a required course for high school graduation.",
+   "B": "Financial literacy should be an elective course for interested students."
+  },
+  "t0128": {
+   "topic": "Public Art Funding",
+   "A": "Public art funding should prioritize community engagement and local representation.",
+   "B": "Public art funding should focus on showcasing renowned artists and international styles to elevate cultural reputation."
+  },
+  "t0129": {
+   "topic": "Transboundary Water Management",
+   "A": "Transboundary water management should prioritize international cooperation and diplomacy to promote peace and stability.",
+   "B": "Transboundary water management should prioritize national interests and security to ensure fair access to shared resources."
+  },
+  "t0130": {
+   "topic": "Citizen Journalist Training",
+   "A": "Formal training programs can help citizen journalists develop the skills they need to produce high-quality reporting.",
+   "B": "Providing training programs for citizen journalists can be seen as an attempt to legitimize amateur reporting."
+  },
+  "t0131": {
+   "topic": "Biometric Data Storage",
+   "A": "Companies should be allowed to store biometric data for user convenience and security.",
+   "B": "Biometric data should not be stored by companies due to the risk of data breaches and misuse."
+  },
+  "t0132": {
+   "topic": "Chimpanzee Research",
+   "A": "Chimpanzee research is necessary for medical progress and can be done humanely.",
+   "B": "Chimpanzee research is largely unnecessary and can be replaced with alternative methods due to animal welfare concerns."
+  },
+  "t0133": {
+   "topic": "Digital Inheritance",
+   "A": "Users should have the right to control their digital legacy after death.",
+   "B": "Users' digital data should be deleted after death to protect their privacy."
+  },
+  "t0134": {
+   "topic": "Urban Water Supply",
+   "A": "Urban water supply should prioritize efficiency and conservation to minimize environmental impact.",
+   "B": "Urban water supply should prioritize reliability and affordability to support economic growth and development."
+  },
+  "t0135": {
+   "topic": "Sports Ticket Prices",
+   "A": "Teams should prioritize affordable ticket prices to ensure accessibility for all fans.",
+   "B": "Teams have a right to charge what the market will bear for tickets, and high prices reward loyal fans."
+  },
+  "t0136": {
+   "topic": "Pharmaceutical Price Controls",
+   "A": "Implementing price controls on pharmaceuticals would make life-saving medications more affordable and reduce healthcare costs.",
+   "B": "Price controls on pharmaceuticals would stifle innovation and reduce the development of new treatments."
+  },
+  "t0137": {
+   "topic": "Cultural Institution Governance",
+   "A": "Cultural institutions should be governed by boards of directors with significant artistic expertise.",
+   "B": "Cultural institutions should be governed by boards of directors with diverse skill sets and community representation."
+  },
+  "t0138": {
+   "topic": "Funding Agency Priorities",
+   "A": "Funding agencies should prioritize research projects with immediate, practical applications.",
+   "B": "Funding agencies should prioritize research projects with long-term, fundamental scientific value."
+  },
+  "t0139": {
+   "topic": "Daily Fantasy Sports",
+   "A": "Daily fantasy sports should be regulated as a form of sports betting, subject to strict oversight.",
+   "B": "Daily fantasy sports should be considered a game of skill, not chance, and exempt from gaming laws."
+  },
+  "t0140": {
+   "topic": "Local Food Systems",
+   "A": "Local governments should prioritize support for local food systems, including urban agriculture and farmers' markets.",
+   "B": "Local food systems are inefficient and expensive, and should not be subsidized by local government."
+  },
+  "t0141": {
+   "topic": "Game Integrity Measures",
+   "A": "Leagues should prioritize game integrity measures, such as monitoring betting patterns, to prevent cheating.",
+   "B": "Overemphasizing game integrity can erode trust between fans and the league."
+  },
+  "t0142": {
+   "topic": "Water Quality Standards",
+   "A": "Water quality standards should be set at the national level to ensure consistency and protect public health.",
+   "B": "Water quality standards should be set at the state or local level to reflect unique environmental conditions and priorities."
+  },
+  "t0143": {
+   "topic": "Taxation of Retirement Income",
+   "A": "Retirement income should be taxed more heavily to increase government revenue.",
+   "B": "Retirement income should be taxed less heavily, as retirees have already paid taxes on their earnings."
+  },
+  "t0144": {
+   "topic": "Luxury Tax Caps",
+   "A": "Luxury tax caps are essential to maintaining competitive balance in professional sports leagues.",
+   "B": "Luxury tax caps stifle innovation and limit teams' ability to invest in their rosters."
+  },
+  "t0145": {
+   "topic": "Breeding Exotic Pets",
+   "A": "Breeding exotic pets can help conservation efforts and provide unique companions.",
+   "B": "Breeding exotic pets is inherently cruel and can lead to animal suffering and habitat disruption."
+  },
+  "t0146": {
+   "topic": "Infill Development",
+   "A": "Infill development is the most sustainable way to accommodate urban growth and reduce sprawl.",
+   "B": "Infill development can lead to gentrification and displacement of existing residents."
+  },
+  "t0147": {
+   "topic": "Means-Testing Benefits",
+   "A": "Retirement benefits should be means-tested to reduce benefits for high-income recipients.",
+   "B": "Retirement benefits should not be means-tested, as they are earned through payroll taxes."
+  },
+  "t0148": {
+   "topic": "Telemarketing Opt-Out",
+   "A": "Consumers should have a universal, effortless way to opt out of telemarketing calls.",
+   "B": "Telemarketing opt-out lists should be more restrictive to balance consumer preferences with business needs."
+  },
+  "t0149": {
+   "topic": "Immigration Fee Waivers",
+   "A": "Immigration application fees should not be waived, as they help fund the processing system.",
+   "B": "Immigration application fees should be waivable for low-income applicants to ensure equal access to the process."
+  },
+  "t0150": {
+   "topic": "Water Privatization",
+   "A": "Privatizing water services can improve efficiency and quality, and should be considered by local governments.",
+   "B": "Water is a public good and should not be privatized, as this can lead to unequal access and displacement."
+  },
+  "t0151": {
+   "topic": "Arts Organization Accountability",
+   "A": "Arts organizations should be held accountable for demonstrating measurable social impact.",
+   "B": "Arts organizations should prioritize artistic merit and creative innovation over measurable social impact."
+  },
+  "t0152": {
+   "topic": "Community Engagement",
+   "A": "Museums should prioritize community engagement and involve local stakeholders in decision-making processes.",
+   "B": "Museums should prioritize curatorial expertise and allow professionals to make decisions about exhibitions and collections."
+  },
+  "t0153": {
+   "topic": "Water Conflict Resolution",
+   "A": "Water conflicts should be resolved through mediation and negotiation to promote cooperation and mutual understanding.",
+   "B": "Water conflicts should be resolved through litigation and arbitration to ensure fairness and protect individual rights."
+  },
+  "t0154": {
+   "topic": "Children's Meal Choice",
+   "A": "Parents should allow children to make their own food choices.",
+   "B": "Parents should control their children's diets to ensure healthy eating."
+  },
+  "t0155": {
+   "topic": "Government Arts Grants",
+   "A": "Government arts grants should support innovative and experimental projects to push artistic boundaries.",
+   "B": "Government arts grants should support traditional and established art forms to preserve cultural heritage."
+  },
+  "t0156": {
+   "topic": "Gamified Advertising",
+   "A": "Gamified advertising can be manipulative and should be subject to stricter regulations.",
+   "B": "Gamified advertising can be engaging and fun, and should be allowed as a legitimate marketing tool."
+  },
+  "t0157": {
+   "topic": "Aviation Emissions",
+   "A": "The aviation industry should be subject to stricter emissions regulations to reduce its carbon footprint.",
+   "B": "Stricter emissions regulations would unfairly burden the aviation industry and lead to increased costs for consumers."
+  },
+  "t0158": {
+   "topic": "Mortgage Prepayment Penalties",
+   "A": "Mortgage prepayment penalties should be strictly limited or banned to protect consumers from unfair fees.",
+   "B": "Mortgage lenders should be allowed to charge reasonable prepayment penalties to recoup their underwriting costs."
+  },
+  "t0159": {
+   "topic": "Streetcar Revival",
+   "A": "Reviving streetcar systems can promote economic development and improve public transit.",
+   "B": "Reviving streetcar systems is a nostalgic waste of resources that could be better spent on buses or bike infrastructure."
+  },
+  "t0160": {
+   "topic": "Inclusionary Zoning",
+   "A": "Inclusionary zoning promotes more equitable housing distribution by requiring developers to include affordable units.",
+   "B": "Inclusionary zoning can discourage development, reducing the overall supply of housing and driving up costs."
+  },
+  "t0161": {
+   "topic": "Shared Streets",
+   "A": "Shared streets can enhance the urban experience and promote walking and cycling.",
+   "B": "Shared streets can increase conflict between different road users and reduce safety."
+  },
+  "t0162": {
+   "topic": "Circus Animal Use",
+   "A": "Circuses can be a positive and educational experience for both humans and animals.",
+   "B": "Circuses are inherently exploitative and should be banned due to animal welfare concerns."
+  },
+  "t0163": {
+   "topic": "Refugee Family Sponsorship",
+   "A": "Refugee families should be prioritized for sponsorship and resettlement to maintain social cohesion.",
+   "B": "Refugee individuals should be prioritized for sponsorship and resettlement to efficiently allocate limited resources."
+  },
+  "t0164": {
+   "topic": "Mandatory Paid Vacation",
+   "A": "All employers should provide mandatory paid vacation time to prevent burnout and improve employee well-being.",
+   "B": "Mandatory paid vacation policies can be costly and burdensome for small businesses and startups."
+  },
+  "t0165": {
+   "topic": "Gold Investment Value",
+   "A": "Gold is a stable investment and a hedge against market volatility.",
+   "B": "Gold is not a reliable investment and does not provide consistent returns."
+  },
+  "t0166": {
+   "topic": "Sustainable Withdrawal Rates",
+   "A": "Retirees should adopt sustainable withdrawal rates from their retirement accounts to avoid depletion.",
+   "B": "Retirees should prioritize their current needs, even if it means withdrawing from their retirement accounts at a higher rate."
+  },
+  "t0167": {
+   "topic": "Tax Authority Independence",
+   "A": "Tax authorities should be independent from government to ensure impartiality and efficiency.",
+   "B": "Tax authorities should be closely aligned with government to ensure effective policy implementation."
+  },
+  "t0168": {
+   "topic": "Literacy Programs",
+   "A": "Literacy programs should prioritize phonics-based instruction.",
+   "B": "Literacy programs should prioritize whole-language instruction."
+  },
+  "t0169": {
+   "topic": "Organic Farming",
+   "A": "Organic farming is more environmentally sustainable and produces healthier food than conventional farming methods.",
+   "B": "Organic farming is often less efficient and more expensive, with little scientific evidence to support its health benefits."
+  },
+  "t0170": {
+   "topic": "Allowance Distribution",
+   "A": "Children should receive a weekly or monthly allowance to teach financial responsibility.",
+   "B": "Children should earn money through chores or odd jobs to appreciate the value of money."
+  },
+  "t0171": {
+   "topic": "Gated Communities",
+   "A": "Gated communities provide a safe and secure living environment for residents.",
+   "B": "Gated communities contribute to urban fragmentation and social isolation."
+  },
+  "t0172": {
+   "topic": "5G Health Risks",
+   "A": "The benefits of 5G outweigh any potential health risks associated with radiofrequency radiation.",
+   "B": "The potential health risks of 5G radiofrequency radiation outweigh its benefits."
+  },
+  "t0173": {
+   "topic": "Public Health Services",
+   "A": "Local governments should provide comprehensive public health services, including disease prevention and treatment programs.",
+   "B": "Public health services are a state or federal responsibility, and local governments should not duplicate efforts."
+  },
+  "t0174": {
+   "topic": "Collections Management",
+   "A": "Museums should prioritize preserving and showcasing entire collections.",
+   "B": "Museums should prioritize showcasing a selection of highlight objects to create engaging exhibitions."
+  },
+  "t0175": {
+   "topic": "Agroforestry",
+   "A": "Agroforestry is a sustainable and efficient method for producing both crops and trees, and should be promoted as an alternative to traditional farming methods.",
+   "B": "Agroforestry can be complex and difficult to implement, and its benefits are often exaggerated."
+  },
+  "t0176": {
+   "topic": "Embedded War Reporters",
+   "A": "Embedded war reporters provide valuable, firsthand insights into combat situations.",
+   "B": "Embedded war reporters compromise their objectivity by relying on military sources for protection and information."
+  },
+  "t0177": {
+   "topic": "Single-Sex Classrooms",
+   "A": "Single-sex classrooms can improve educational outcomes and should be an option.",
+   "B": "Single-sex classrooms are discriminatory and should not be an option."
+  },
+  "t0178": {
+   "topic": "Investigative Journalism Funding",
+   "A": "Non-profit organizations should provide funding for investigative journalism to promote in-depth reporting.",
+   "B": "Funding from non-profit organizations can influence the types of investigations journalists pursue and create conflicts of interest."
+  },
+  "t0179": {
+   "topic": "Administrative Costs",
+   "A": "Administrative costs at universities have ballooned and should be subject to strict regulation and reduction.",
+   "B": "Administrative costs are necessary for supporting students and advancing research, and should not be arbitrarily capped."
+  },
+  "t0180": {
+   "topic": "Tourist Seasonality Management",
+   "A": "Managing tourist seasonality through pricing and promotion can help reduce overcrowding and support local businesses year-round.",
+   "B": "Manipulating tourist seasonality can be seen as price gouging and may harm visitors who can only travel during peak times."
+  },
+  "t0181": {
+   "topic": "Funding for Rural Institutions",
+   "A": "Institutions serving rural areas deserve increased funding to address unique challenges and support local communities.",
+   "B": "Funding should be allocated based on enrollment and academic performance, regardless of an institution's geographic location."
+  },
+  "t0182": {
+   "topic": "Truck Driver Regulations",
+   "A": "Stricter regulations on truck drivers' hours and training are necessary to improve road safety.",
+   "B": "Stricter regulations on truck drivers' hours and training would lead to increased costs and decreased efficiency."
+  },
+  "t0183": {
+   "topic": "Feral Cat Management",
+   "A": "Trap-neuter-return programs are the most humane way to manage feral cat populations.",
+   "B": "Feral cat populations should be controlled through more aggressive means, such as euthanasia."
+  },
+  "t0184": {
+   "topic": "Evolution Instruction",
+   "A": "Evolution should be taught as scientific fact in public schools.",
+   "B": "Evolution should be taught as a theory alongside alternative explanations."
+  },
+  "t0185": {
+   "topic": "Immigration Court Representation",
+   "A": "Immigrants should have the right to court-appointed representation in deportation proceedings.",
+   "B": "Immigrants should not have the right to court-appointed representation in deportation proceedings due to resource constraints."
+  },
+  "t0186": {
+   "topic": "Advertising to Children",
+   "A": "There should be strict regulations on advertising to children under 13 years old due to their vulnerability.",
+   "B": "Stricter regulations on advertising to children can harm businesses and stifle free market innovation."
+  },
+  "t0187": {
+   "topic": "Parental Involvement",
+   "A": "Parents should be heavily involved in their children's education and extracurricular activities.",
+   "B": "Parents should give children more independence and autonomy."
+  },
+  "t0188": {
+   "topic": "Immigrant Detention",
+   "A": "Immigrants should be detained for extended periods to ensure national security.",
+   "B": "Immigrants should be released into the community with monitoring to uphold their human rights."
+  },
+  "t0189": {
+   "topic": "Energy Storage Incentives",
+   "A": "Governments should offer generous incentives for energy storage development to drive innovation.",
+   "B": "Governments should not offer special incentives for energy storage, allowing the market to dictate development."
+  },
+  "t0190": {
+   "topic": "Stop-and-Frisk Policies",
+   "A": "Stop-and-frisk policies effectively reduce crime and promote public safety.",
+   "B": "Stop-and-frisk policies disproportionately target minority communities and violate civil rights."
+  },
+  "t0191": {
+   "topic": "Commercial Fishing Methods",
+   "A": "Commercial fishing methods, such as bottom trawling, are necessary for food production and can be done sustainably.",
+   "B": "Commercial fishing methods, such as bottom trawling, are inherently destructive and should be banned or heavily restricted."
+  },
+  "t0192": {
+   "topic": "Multilingual Workplaces",
+   "A": "Companies should require employees to speak a common language in the workplace.",
+   "B": "Companies should allow employees to speak their native language in the workplace."
+  },
+  "t0193": {
+   "topic": "Catch Shares",
+   "A": "Catch shares are an effective way to reduce overfishing and promote sustainable fishing practices.",
+   "B": "Catch shares can lead to consolidation of the fishing industry and unfairly benefit larger fishing operations."
+  },
+  "t0194": {
+   "topic": "Railway Security",
+   "A": "Stricter security measures are necessary to protect railways from terrorism and crime.",
+   "B": "Stricter security measures on railways can be overly restrictive and infringe upon passenger rights."
+  },
+  "t0195": {
+   "topic": "Windbreaks",
+   "A": "Windbreaks are essential for reducing soil erosion and improving crop yields, and should be planted on all farms.",
+   "B": "Windbreaks can be expensive to establish and maintain, and their benefits are often overstated."
+  },
+  "t0196": {
+   "topic": "Travel Warning Systems",
+   "A": "Travel warning systems are essential for keeping tourists informed about safety concerns and potential risks.",
+   "B": "Travel warning systems can be overly cautious, harming local economies and perpetuating negative stereotypes about certain destinations."
+  },
+  "t0197": {
+   "topic": "Green Infrastructure",
+   "A": "Green infrastructure is essential for mitigating the urban heat island effect and managing stormwater runoff.",
+   "B": "Green infrastructure can be costly and require significant maintenance and upkeep."
+  },
+  "t0198": {
+   "topic": "Car-Free City Centers",
+   "A": "Car-free city centers can significantly improve air quality and enhance the overall urban experience.",
+   "B": "Car-free city centers can harm local businesses and restrict mobility for certain groups."
+  },
+  "t0199": {
+   "topic": "Player Conduct Policies",
+   "A": "Leagues should have stricter conduct policies to hold players accountable for off-field behavior.",
+   "B": "Leagues should focus on supporting players' personal growth rather than punishing them for mistakes."
+  },
+  "t0200": {
+   "topic": "Vertical Farming",
+   "A": "Vertical farming is a viable solution to increase crop yields and reduce the environmental impact of traditional farming methods.",
+   "B": "Vertical farming is an energy-intensive and expensive method that is not currently scalable for widespread adoption."
+  },
+  "t0201": {
+   "topic": "Savings Rate Goals",
+   "A": "Individuals should aim to save at least 20% of their income each month.",
+   "B": "A savings rate of 10-15% is a more realistic and sustainable goal for many people."
+  },
+  "t0202": {
+   "topic": "Private Prisons",
+   "A": "Private prisons efficiently manage inmate populations and reduce costs.",
+   "B": "Private prisons prioritize profits over prisoner rehabilitation and public safety."
+  },
+  "t0203": {
+   "topic": "Air Traffic Control",
+   "A": "Air traffic control should be privatized to increase efficiency and reduce costs.",
+   "B": "Air traffic control should remain a public service to ensure safety and equity."
+  },
+  "t0204": {
+   "topic": "Flexible Work Arrangements",
+   "A": "Employers should allow flexible work arrangements to improve employee work-life balance.",
+   "B": "Employers should maintain traditional work hours to ensure productivity and team collaboration."
+  },
+  "t0205": {
+   "topic": "DevOps and open-source",
+   "A": "DevOps practices are essential for successful open-source project deployment.",
+   "B": "DevOps practices can be overhyped and distract from core development goals."
+  },
+  "t0206": {
+   "topic": "Freeway Removal",
+   "A": "Removing urban freeways can improve air quality and promote more sustainable development.",
+   "B": "Removing urban freeways would exacerbate traffic congestion and negatively impact local businesses."
+  },
+  "t0207": {
+   "topic": "Healthcare Rationing",
+   "A": "Implementing healthcare rationing would prioritize limited resources and ensure the most effective treatments are available.",
+   "B": "Healthcare rationing would deny necessary care to those who need it and undermine the principles of universal healthcare."
+  },
+  "t0208": {
+   "topic": "Mandatory Arbitration",
+   "A": "Employers should be allowed to require mandatory arbitration for employment disputes, to reduce litigation costs.",
+   "B": "Employers should be prohibited from requiring mandatory arbitration, as it can disadvantage employees."
+  },
+  "t0209": {
+   "topic": "Open-source business models",
+   "A": "Dual-licensing models allow open-source projects to sustain themselves financially.",
+   "B": "Dual-licensing models create unfair competition and divide the open-source community."
+  },
+  "t0210": {
+   "topic": "Border Patrol Tactics",
+   "A": "Border patrol agents should be allowed to use aggressive tactics to deter unauthorized crossings.",
+   "B": "Border patrol agents should prioritize de-escalation techniques to minimize the risk of harm to migrants."
+  },
+  "t0211": {
+   "topic": "Ocean Fertilization",
+   "A": "Ocean fertilization could be a viable solution to increase fish populations and mitigate the effects of climate change.",
+   "B": "Ocean fertilization is an untested and potentially hazardous practice that could have unintended consequences on marine ecosystems."
+  },
+  "t0212": {
+   "topic": "Graduate Student Support",
+   "A": "Graduate students deserve increased funding and support, including comprehensive healthcare and living stipends.",
+   "B": "Graduate students should be treated as apprentices and receive limited funding and support, reflecting their role in the academic ecosystem."
+  },
+  "t0213": {
+   "topic": "Wealth Tax Implementation",
+   "A": "A wealth tax would effectively reduce income inequality.",
+   "B": "A wealth tax would be impractical and difficult to enforce."
+  },
+  "t0214": {
+   "topic": "Urban Growth Boundaries",
+   "A": "Urban growth boundaries are necessary to prevent sprawl and protect natural habitats.",
+   "B": "Urban growth boundaries can drive up housing costs and limit economic growth."
+  },
+  "t0215": {
+   "topic": "Screen Time Limits",
+   "A": "Parents should set strict limits on children's screen time.",
+   "B": "Parents should allow children to self-regulate their screen time."
+  },
+  "t0216": {
+   "topic": "Highway Expansion",
+   "A": "Highway expansion projects are necessary for economic growth and development.",
+   "B": "Highway expansion projects exacerbate urban sprawl and environmental degradation."
+  },
+  "t0217": {
+   "topic": "Language and Culture",
+   "A": "Language and culture are inextricably linked and should be taught together.",
+   "B": "Language and culture are distinct and should be taught separately."
+  },
+  "t0218": {
+   "topic": "Bilingual Education",
+   "A": "Bilingual education programs should prioritize students' native languages.",
+   "B": "Bilingual education programs should prioritize English immersion."
+  },
+  "t0219": {
+   "topic": "Advertising Noise Pollution",
+   "A": "Outdoor advertising should be regulated to minimize visual and auditory noise pollution.",
+   "B": "Outdoor advertising is an important way for businesses to reach customers and should not be over-regulated."
+  },
+  "t0220": {
+   "topic": "Fisheries Enforcement",
+   "A": "Stricter enforcement and monitoring of fisheries regulations are necessary to combat overfishing.",
+   "B": "Increased enforcement would place an unfair burden on law-abiding fishermen and drive others to operate illegally."
+  },
+  "t0221": {
+   "topic": "Water Taxi Services",
+   "A": "Water taxi services can provide a convenient and environmentally friendly alternative to traditional transportation modes.",
+   "B": "Water taxi services are often unreliable and inconvenient, and can be a poor use of resources."
+  },
+  "t0222": {
+   "topic": "Tax Incentives for Philanthropy",
+   "A": "Tax deductions for charitable donations encourage generosity and social good.",
+   "B": "Tax deductions for charitable donations primarily benefit the wealthy and are inefficient."
+  },
+  "t0223": {
+   "topic": "Taxpayer Confidentiality",
+   "A": "Taxpayer confidentiality is essential to maintaining trust in the tax system.",
+   "B": "Taxpayer confidentiality can facilitate tax evasion and should be limited."
+  },
+  "t0224": {
+   "topic": "Open-source project longevity",
+   "A": "Long-term support and maintenance are crucial for open-source project success.",
+   "B": "Open-source projects should prioritize innovation and evolution over longevity."
+  },
+  "t0225": {
+   "topic": "Crop Rotation",
+   "A": "Crop rotation is a valuable tool for improving soil fertility and reducing pest and disease pressure, and should be widely adopted.",
+   "B": "Crop rotation can be complex and difficult to implement, and its benefits are often exaggerated."
+  },
+  "t0226": {
+   "topic": "Cloud Data Sovereignty",
+   "A": "Cloud data should be stored in the country where the user is located to ensure compliance with local laws.",
+   "B": "Cloud data should be stored in the most secure and efficient location, regardless of the country."
+  },
+  "t0227": {
+   "topic": "Energy Access Goals",
+   "A": "Energy access goals should prioritize universal access to electricity, regardless of cost or environmental impact.",
+   "B": "Energy access goals should prioritize sustainable and environmentally friendly energy solutions, even if it means slower progress."
+  },
+  "t0228": {
+   "topic": "E-Cigarette Flavor Bans",
+   "A": "Banning flavored e-cigarettes would prevent youth nicotine addiction and reduce public health risks.",
+   "B": "Flavor bans would drive e-cigarette users to the black market and undermine public health efforts."
+  },
+  "t0229": {
+   "topic": "Flood Irrigation",
+   "A": "Flood irrigation is a simple and effective method for watering crops, and is well-suited to many agricultural systems.",
+   "B": "Flood irrigation is an inefficient and wasteful method that should be replaced with more modern and precise irrigation techniques."
+  },
+  "t0230": {
+   "topic": "Parent-Child Sleep",
+   "A": "Children should not sleep in the same bed as their parents.",
+   "B": "Co-sleeping with children can promote bonding and security."
+  },
+  "t0231": {
+   "topic": "Power Grid Cybersecurity",
+   "A": "Power grid cybersecurity is best ensured through strict government regulations and oversight.",
+   "B": "Power grid cybersecurity is best ensured through industry-led initiatives and information sharing."
+  },
+  "t0232": {
+   "topic": "School Meals",
+   "A": "School meals should prioritize nutrition and healthy eating options.",
+   "B": "School meals should prioritize student preferences and convenience options."
+  },
+  "t0233": {
+   "topic": "Seaport Expansion",
+   "A": "Expanding seaports can promote economic growth and improve international trade.",
+   "B": "Seaport expansion can lead to increased pollution and negative impacts on local ecosystems."
+  },
+  "t0234": {
+   "topic": "Immigration Data Collection",
+   "A": "Governments should collect and publish detailed data on immigration trends to inform policy decisions.",
+   "B": "Governments should limit the collection and publication of immigration data to protect migrant privacy and avoid stigmatization."
+  },
+  "t0235": {
+   "topic": "Company-Mandated Volunteer Work",
+   "A": "Companies should require employees to participate in volunteer work to give back to the community and boost team morale.",
+   "B": "Mandatory volunteer work can be seen as an imposition on employees' personal time and choices."
+  },
+  "t0236": {
+   "topic": "Collaboration Incentives",
+   "A": "Researchers should be incentivized to collaborate with colleagues from other disciplines and institutions.",
+   "B": "Researchers should be incentivized to pursue independent projects and research agendas."
+  },
+  "t0237": {
+   "topic": "Food Allergen Warnings",
+   "A": "Food labels should include warnings for potential allergens.",
+   "B": "Allergen warnings would be too broad and create unnecessary fear."
+  },
+  "t0238": {
+   "topic": "Gentrification and Urban Renewal",
+   "A": "Museums can contribute to urban renewal and regeneration by locating in underserved areas.",
+   "B": "Museums can contribute to gentrification and displacement of local communities by locating in underserved areas."
+  },
+  "t0239": {
+   "topic": "Food Waste Reduction",
+   "A": "Reducing food waste is essential for improving food security and reducing the environmental impact of agriculture, and should be prioritized by policymakers and consumers.",
+   "B": "Reducing food waste is not a significant enough issue to warrant major investments of time and resources."
+  },
+  "t0240": {
+   "topic": "Blockbuster Exhibitions",
+   "A": "Museums should prioritize creating blockbuster exhibitions to attract large audiences and generate revenue.",
+   "B": "Museums should prioritize creating smaller, more nuanced exhibitions that promote deeper engagement with artworks and artifacts."
+  },
+  "t0241": {
+   "topic": "Public Housing Vouchers",
+   "A": "The government should provide rental assistance vouchers to all low-income families.",
+   "B": "Public housing vouchers create dependency and should be limited to emergency situations only."
+  },
+  "t0242": {
+   "topic": "Funding Allocation",
+   "A": "Higher education funding should prioritize institutions serving disadvantaged communities.",
+   "B": "Funding should be allocated based solely on merit and academic performance, regardless of institution type."
+  },
+  "t0243": {
+   "topic": "Cycling Infrastructure",
+   "A": "Investing in cycling infrastructure is necessary to promote sustainable transportation and improve public health.",
+   "B": "Cycling infrastructure often takes away from car lanes and parking, and can be a poor use of resources."
+  },
+  "t0244": {
+   "topic": "Journalist Source Relationships",
+   "A": "Building close, long-term relationships with sources is essential to gathering accurate information.",
+   "B": "Close relationships between journalists and sources can lead to biased reporting and favoritism."
+  },
+  "t0245": {
+   "topic": "Disability Accommodation Requirements",
+   "A": "All employers should provide reasonable disability accommodations to ensure equal opportunities for workers with disabilities.",
+   "B": "Small businesses and startups may struggle to provide disability accommodations due to limited resources and budgets."
+  },
+  "t0246": {
+   "topic": "Mixed-Use Development",
+   "A": "Mixed-use development is essential for creating vibrant and sustainable urban environments.",
+   "B": "Mixed-use development can lead to increased noise, traffic, and conflict between different land uses."
+  },
+  "t0247": {
+   "topic": "Cannabis Legalization",
+   "A": "Legalizing cannabis would reduce crime and improve public health by allowing regulated access to the substance.",
+   "B": "Cannabis legalization would increase youth access and lead to negative health consequences."
+  },
+  "t0248": {
+   "topic": "Home Inspection Standards",
+   "A": "Standardizing home inspections protects buyers and sellers by ensuring consistency and accuracy in reporting defects.",
+   "B": "Home inspection standards can be overly burdensome, increasing transaction costs and slowing down the homebuying process."
+  },
+  "t0249": {
+   "topic": "Hotel Resort Fees",
+   "A": "Resort fees should be banned as a deceptive practice to increase hotel revenue.",
+   "B": "Resort fees should be clearly disclosed but allowed as a means to cover hotel expenses."
+  },
+  "t0250": {
+   "topic": "Vaccine Exemptions",
+   "A": "Allowing non-medical exemptions for childhood vaccinations compromises herd immunity and puts public health at risk.",
+   "B": "Parents have the right to choose whether or not to vaccinate their children, and exemptions are essential for personal freedom."
+  },
+  "t0251": {
+   "topic": "Rent Control Policies",
+   "A": "Rent control policies are necessary to protect tenants from rapidly rising housing costs and displacement.",
+   "B": "Rent control policies are ineffective and can lead to a decrease in available housing stock and quality."
+  },
+  "t0252": {
+   "topic": "Newsroom Diversity",
+   "A": "Prioritizing diversity in newsrooms helps ensure that reporting reflects the experiences of diverse communities.",
+   "B": "Focusing on diversity can lead to tokenism and undermine the quality of reporting."
+  },
+  "t0253": {
+   "topic": "Halal and Kosher Labels",
+   "A": "Halal and kosher labels should be standardized to ensure consistency.",
+   "B": "Standardizing halal and kosher labels would infringe on religious traditions."
+  },
+  "t0254": {
+   "topic": "Bug bounty programs",
+   "A": "Bug bounty programs effectively incentivize responsible vulnerability disclosure.",
+   "B": "Bug bounty programs create market pressures and unfair competition for vulnerability discovery."
+  },
+  "t0255": {
+   "topic": "Fisheries Research",
+   "A": "More research is needed to understand the complex interactions between fish populations and their ecosystems.",
+   "B": "The cost of fisheries research would divert resources away from more pressing conservation efforts and practical management solutions."
+  },
+  "t0256": {
+   "topic": "For-Profit Debt Relief",
+   "A": "For-profit debt relief companies should be banned due to their predatory practices and high fees.",
+   "B": "For-profit debt relief companies provide valuable services to consumers and should be allowed to operate."
+  },
+  "t0257": {
+   "topic": "Telemedicine Expansion",
+   "A": "Expanding telemedicine services would increase healthcare accessibility and reduce costs.",
+   "B": "Telemedicine expansion would compromise the quality of care and create new risks for patient safety."
+  },
+  "t0258": {
+   "topic": "Punishment for Bullying",
+   "A": "Children who bully others should face serious punishment.",
+   "B": "Children who bully others should receive counseling and support."
+  },
+  "t0259": {
+   "topic": "Greyhound Racing Ethics",
+   "A": "Greyhound racing can be a fun and safe sport for both humans and animals.",
+   "B": "Greyhound racing is inherently cruel and should be banned due to animal welfare concerns."
+  },
+  "t0260": {
+   "topic": "Forking open-source projects",
+   "A": "Forking is a necessary and healthy process for open-source project evolution.",
+   "B": "Forking often leads to project fragmentation and duplication of effort."
+  },
+  "t0261": {
+   "topic": "Cultural Sensitivity",
+   "A": "Museums should prioritize cultural sensitivity and avoid exhibiting artifacts that may be offensive to certain communities.",
+   "B": "Museums should prioritize academic freedom and exhibit artifacts even if they may be considered offensive to some."
+  },
+  "t0262": {
+   "topic": "Research Ethics Education",
+   "A": "Researchers should receive comprehensive education and training in research ethics and integrity.",
+   "B": "Researchers should be expected to develop their own ethical frameworks and guidelines through experience and mentorship."
+  },
+  "t0263": {
+   "topic": "Robocall Blocking",
+   "A": "Phone companies should be required to provide free robocall-blocking services to all customers.",
+   "B": "Robocall-blocking services should be optional and potentially fee-based, as a value-added feature."
+  },
+  "t0264": {
+   "topic": "Free software definition",
+   "A": "The free software definition should prioritize user freedom and control.",
+   "B": "The free software definition should emphasize software quality and reliability."
+  },
+  "t0265": {
+   "topic": "Product Bundle Discounts",
+   "A": "Companies should be allowed to offer discounts for product bundles to incentivize sales.",
+   "B": "Forced product bundling should be banned as deceptive and anti-competitive."
+  },
+  "t0266": {
+   "topic": "Taxation of Digital Services",
+   "A": "The taxation of digital services should be governed by separate, specialized rules.",
+   "B": "The taxation of digital services should be subject to the same rules as other businesses."
+  },
+  "t0267": {
+   "topic": "Native Language Support",
+   "A": "Public schools should provide support for students' native languages and cultures.",
+   "B": "Public schools should prioritize English language proficiency over native language support."
+  },
+  "t0268": {
+   "topic": "Water Infrastructure Funding",
+   "A": "Water infrastructure funding should come from public sources to ensure equal access to safe drinking water.",
+   "B": "Water infrastructure funding should come from private sources to increase efficiency and reduce taxpayer burden."
+  },
+  "t0269": {
+   "topic": "Revenue Sharing Models",
+   "A": "Revenue sharing models should prioritize smaller-market teams to maintain competitive balance.",
+   "B": "Revenue sharing models should reward successful teams for their on-field performance."
+  },
+  "t0270": {
+   "topic": "Tax Dispute Resolution",
+   "A": "Alternative dispute resolution (ADR) mechanisms are effective in resolving tax disputes.",
+   "B": "Traditional litigation is a more effective way to resolve tax disputes."
+  },
+  "t0271": {
+   "topic": "Cruelty-Free Food Labels",
+   "A": "Food labels should include information on animal welfare and treatment.",
+   "B": "Cruelty-free labels would be too subjective and difficult to verify."
+  },
+  "t0272": {
+   "topic": "Tuna Management",
+   "A": "Tuna should be managed through international agreements and strict quotas to prevent overfishing.",
+   "B": "Tuna management is too complex and should be left to individual nations to regulate their own fisheries."
+  },
+  "t0273": {
+   "topic": "Migrant Labor Rights",
+   "A": "Migrant workers should be subject to the same labor laws and regulations as native-born workers to prevent exploitation.",
+   "B": "Migrant workers require unique labor protections due to their vulnerable status."
+  },
+  "t0274": {
+   "topic": "Reporter Personal Opinions",
+   "A": "Journalists should be allowed to express their personal opinions on social media to build their personal brand.",
+   "B": "Journalists should maintain a professional distance from their personal opinions to avoid the appearance of bias."
+  },
+  "t0275": {
+   "topic": "Sugary Drink Warnings",
+   "A": "Sugary drink labels should include warning labels about health risks.",
+   "B": "Warning labels on sugary drinks would be an overreach of government regulation."
+  },
+  "t0276": {
+   "topic": "Affordable Housing Subsidies",
+   "A": "Subsidizing affordable housing projects addresses the shortfall in affordable units, providing essential assistance to low-income families.",
+   "B": "Affordable housing subsidies can create dependency on government support, rather than encouraging self-sufficiency and economic mobility."
+  },
+  "t0277": {
+   "topic": "Water Pricing",
+   "A": "Water should be priced based on its value to the consumer to promote conservation.",
+   "B": "Water is a human right and should be provided at a subsidized rate to all citizens."
+  },
+  "t0278": {
+   "topic": "Vocational Training",
+   "A": "Vocational training programs should receive increased funding to address workforce needs and provide alternative education paths.",
+   "B": "Vocational training programs should be scaled back in favor of traditional academic programs that provide more comprehensive education."
+  },
+  "t0279": {
+   "topic": "Retirement Community Development",
+   "A": "Retirement communities should be developed with amenities and services tailored to retirees.",
+   "B": "Retirement communities should be integrated into general neighborhoods, rather than segregated, to promote social interaction."
+  },
+  "t0280": {
+   "topic": "Age-Based Hiring",
+   "A": "Companies should prioritize hiring older workers for their experience and wisdom.",
+   "B": "Companies should prioritize hiring younger workers for their energy and adaptability."
+  },
+  "t0281": {
+   "topic": "Zoo Animal Captivity",
+   "A": "Keeping animals in zoos is necessary for conservation and education.",
+   "B": "Keeping animals in zoos is inherently cruel and should be abolished."
+  },
+  "t0282": {
+   "topic": "Asset Forfeiture Laws",
+   "A": "Asset forfeiture laws allow police to effectively target and disrupt organized crime.",
+   "B": "Asset forfeiture laws enable police to unfairly seize property without due process."
+  },
+  "t0283": {
+   "topic": "Fishing Gear",
+   "A": "Certain types of fishing gear, such as bottom trawls, should be banned due to their destructive impact on the seafloor.",
+   "B": "Banning specific types of fishing gear would lead to significant economic losses for the fishing industry and is not a practical solution."
+  },
+  "t0284": {
+   "topic": "Open Science Initiatives",
+   "A": "Open science initiatives, such as open data and open methods, are essential for promoting transparency and reproducibility.",
+   "B": "Open science initiatives can compromise intellectual property and national security, and should be implemented cautiously."
+  },
+  "t0285": {
+   "topic": "Immigrant Language Training",
+   "A": "Immigrants should have access to publicly funded language training to facilitate integration.",
+   "B": "Immigrants should rely on private language training programs, as publicly funded programs are too costly."
+  },
+  "t0286": {
+   "topic": "Office Dress Code",
+   "A": "Companies should implement strict dress codes to maintain professionalism in the workplace.",
+   "B": "Companies should allow employees to dress casually to boost morale and comfort."
+  },
+  "t0287": {
+   "topic": "Geothermal Development",
+   "A": "Geothermal energy development should be prioritized for its baseload capacity and low emissions profile.",
+   "B": "Geothermal energy development is too limited by geology and cost to be a priority."
+  },
+  "t0288": {
+   "topic": "Workplace Harassment Policies",
+   "A": "Employers should have strict, zero-tolerance policies for workplace harassment, to promote a safe environment.",
+   "B": "Employers should have more nuanced policies for workplace harassment, to account for gray areas and context."
+  },
+  "t0289": {
+   "topic": "Lactation Accommodations",
+   "A": "All employers should provide lactation accommodations for breastfeeding mothers to support work-life balance and equality.",
+   "B": "Small businesses and startups may struggle to provide lactation accommodations due to limited resources and space."
+  },
+  "t0290": {
+   "topic": "Local Tax Incentives",
+   "A": "Cities should offer tax incentives to attract large corporations and stimulate economic growth.",
+   "B": "Tax incentives for corporations are unfair and divert revenue away from essential public services."
+  },
+  "t0291": {
+   "topic": "Housing Vouchers",
+   "A": "Housing vouchers are an effective and efficient way to provide affordable housing to low-income families.",
+   "B": "Housing vouchers create a culture of dependency and often fail to address the root causes of homelessness."
+  },
+  "t0292": {
+   "topic": "Art Festival Curatorial Freedom",
+   "A": "Art festival curators should have complete freedom to select artists and programming.",
+   "B": "Art festival curators should be guided by community input and inclusive selection processes."
+  },
+  "t0293": {
+   "topic": "Water Conservation Incentives",
+   "A": "Water conservation incentives such as rebates and tax credits are effective in promoting water-saving behaviors.",
+   "B": "Water conservation incentives are ineffective and wasteful, and education and regulation are more effective tools."
+  },
+  "t0294": {
+   "topic": "Tax Haven Benefits",
+   "A": "Tax havens promote economic growth by attracting foreign investment.",
+   "B": "Tax havens facilitate tax evasion and undermine global financial stability."
+  },
+  "t0295": {
+   "topic": "Endangered Languages",
+   "A": "Governments should provide funding to support the preservation of endangered languages.",
+   "B": "Governments should not provide funding to support the preservation of endangered languages."
+  },
+  "t0296": {
+   "topic": "Water Resilience and Adaptation",
+   "A": "Water resilience and adaptation should be prioritized to address the impacts of climate change and promote sustainable water management.",
+   "B": "Water resilience and adaptation are unnecessary, and investment should focus on traditional water infrastructure and supply-side solutions."
+  },
+  "t0297": {
+   "topic": "Caregiver Support",
+   "A": "Caregivers for retirees should receive more support, including financial assistance and respite care.",
+   "B": "Caregivers for retirees should receive less support, as it creates dependency and increases costs."
+  },
+  "t0298": {
+   "topic": "Linux kernel management",
+   "B": "A benevolent dictator like Linus Torvalds is necessary for effective kernel development.",
+   "A": "Decentralized management structures are more effective for large-scale open-source projects."
+  },
+  "t0299": {
+   "topic": "Permaculture",
+   "A": "Permaculture is a holistic and sustainable approach to farming that prioritizes biodiversity and ecosystem health.",
+   "B": "Permaculture is a idealistic and inefficient approach to farming that is not capable of meeting the world's food demands."
+  },
+  "t0300": {
+   "topic": "Museum Ticket Pricing",
+   "A": "Museums should offer free or pay-what-you-wish admission to increase accessibility and diversity.",
+   "B": "Museums should charge premium ticket prices to reflect the value of the art and exhibitions."
+  },
+  "t0301": {
+   "topic": "Hunting as Conservation",
+   "A": "Hunting is a necessary tool for conservation and can help manage wildlife populations.",
+   "B": "Hunting is not an effective conservation tool and can lead to population declines and animal suffering."
+  },
+  "t0302": {
+   "topic": "Food Expiration Dates",
+   "A": "Food expiration dates should be based on safety, not just quality.",
+   "B": "Safety-based expiration dates would lead to excessive food waste."
+  },
+  "t0303": {
+   "topic": "Carbon Tax vs Cap-and-Trade",
+   "A": "A carbon tax is a more effective and efficient way to reduce greenhouse gas emissions.",
+   "B": "A cap-and-trade system is a more effective and efficient way to reduce greenhouse gas emissions."
+  },
+  "t0304": {
+   "topic": "Debt Repayment Strategies",
+   "A": "The snowball debt repayment method is the most effective way to pay off debt.",
+   "B": "The avalanche method, which prioritizes high-interest debt first, is a more efficient way to repay debt."
+  },
+  "t0305": {
+   "topic": "Immigration Lottery System",
+   "A": "The immigration lottery system should prioritize highly skilled workers to boost the economy.",
+   "B": "The immigration lottery system should prioritize family reunification and diversity to promote social cohesion."
+  },
+  "t0306": {
+   "topic": "Software patent reform",
+   "A": "Software patents hinder open-source innovation and should be abolished.",
+   "B": "Software patents protect open-source developers and encourage innovation."
+  },
+  "t0307": {
+   "topic": "Energy Subsidy Reform",
+   "A": "Energy subsidies should be completely eliminated to level the playing field and promote market efficiency.",
+   "B": "Energy subsidies are necessary to support the development and deployment of new energy technologies."
+  },
+  "t0308": {
+   "topic": "Fisheries Education",
+   "A": "Education and outreach programs are crucial to promote sustainable fishing practices and environmental stewardship.",
+   "B": "Fisheries education programs are often ineffective or unnecessary, and resources should focus on practical management solutions instead."
+  },
+  "t0309": {
+   "topic": "Retirement Savings Incentives",
+   "A": "Tax incentives for retirement savings should be increased to encourage greater savings rates.",
+   "B": "Tax incentives for retirement savings should be decreased, as they disproportionately benefit high-income earners."
+  },
+  "t0310": {
+   "topic": "Local Election Spending",
+   "A": "There should be no limits on spending in local elections to allow for free speech and robust competition.",
+   "B": "Strict spending limits are necessary in local elections to prevent corruption and ensure fair representation."
+  },
+  "t0311": {
+   "topic": "Public Art Maintenance",
+   "A": "Public art maintenance should be the responsibility of the artist or private donors.",
+   "B": "Public art maintenance should be the responsibility of local government or public agencies."
+  },
+  "t0312": {
+   "topic": "Streetcar Revitalization",
+   "A": "Streetcar revitalization can stimulate urban renewal and promote sustainable transportation.",
+   "B": "Streetcar revitalization is often a costly and inefficient use of public funds."
+  },
+  "t0313": {
+   "topic": "Gun Control Measures",
+   "A": "Stricter gun control laws effectively reduce gun-related crime and violence.",
+   "B": "Stricter gun control laws infringe upon law-abiding citizens' Second Amendment rights."
+  },
+  "t0314": {
+   "topic": "Esports Recognition",
+   "A": "Esports should be recognized as an official sport and included in major multi-sport events.",
+   "B": "Esports is entertainment, not a traditional sport, and should not be recognized as such."
+  },
+  "t0315": {
+   "topic": "Breastfeeding in Public",
+   "A": "Mothers should be allowed to breastfeed in public without restriction.",
+   "B": "Breastfeeding in public should be done discreetly to avoid offending others."
+  },
+  "t0316": {
+   "topic": "Immigration Labor Caps",
+   "A": "Immigration labor caps should be strictly enforced to protect domestic workers' job opportunities.",
+   "B": "Immigration labor caps should be relaxed or eliminated to address labor shortages and promote economic growth."
+  },
+  "t0317": {
+   "topic": "Gifted Education",
+   "A": "Gifted and talented programs should be expanded and increased in intensity.",
+   "B": "Gifted and talented programs create unhealthy competition and should be reduced."
+  },
+  "t0318": {
+   "topic": "Timeshare Owner Rights",
+   "A": "Timeshare owners should have stronger protections against predatory sales tactics and false advertising.",
+   "B": "Timeshare contracts should be enforced as written, with buyers assuming the risk of their purchases."
+  },
+  "t0319": {
+   "topic": "Public-Private Partnerships",
+   "A": "Public-private partnerships can provide a necessary source of funding for transportation infrastructure projects.",
+   "B": "Public-private partnerships can lead to increased costs and decreased accountability for taxpayers."
+  },
+  "t0320": {
+   "topic": "Estate Tax Justification",
+   "A": "Estate taxes are necessary to reduce wealth concentration and promote social mobility.",
+   "B": "Estate taxes are an unjustified and excessive tax on family inheritances."
+  },
+  "t0321": {
+   "topic": "International Tax Reform",
+   "A": "The OECD's BEPS project has effectively addressed international tax reform needs.",
+   "B": "The OECD's BEPS project has not gone far enough in addressing international tax reform needs."
+  },
+  "t0322": {
+   "topic": "Fast Food Marketing",
+   "A": "Restricting fast food marketing to children would help reduce obesity rates and promote healthy eating habits.",
+   "B": "Restricting fast food marketing to children is an overreach of government authority and would not be effective in reducing obesity."
+  },
+  "t0323": {
+   "topic": "Misleading Health Claims",
+   "A": "Companies should face stricter penalties for making misleading health claims in advertising.",
+   "B": "Stricter penalties for misleading health claims can lead to over-cautious advertising that stifles innovation."
+  },
+  "t0324": {
+   "topic": "Taxpayer Rights",
+   "A": "Taxpayer rights are inadequately protected and require stronger legal safeguards.",
+   "B": "Taxpayer rights are generally well-protected and balanced with the need for effective tax administration."
+  },
+  "t0325": {
+   "topic": "Local Food Labels",
+   "A": "Food labels should distinguish between locally sourced and non-local ingredients.",
+   "B": "Locality-based labeling would be too complex and confusing."
+  },
+  "t0326": {
+   "topic": "Artist Education Requirements",
+   "A": "Formal art education should be required for professional artists to ensure technical skill and artistic merit.",
+   "B": "Formal art education is not necessary for professional artists, as talent and dedication can be sufficient."
+  },
+  "t0327": {
+   "topic": "Tiny Home Villages",
+   "A": "Tiny home villages provide an innovative solution for addressing homelessness and promoting affordable housing.",
+   "B": "Tiny home villages are often poorly regulated, creating concerns about safety, sanitation, and long-term sustainability."
+  },
+  "t0328": {
+   "topic": "Parenting Advice",
+   "A": "Parents should trust their instincts and make their own parenting decisions.",
+   "B": "Parents should seek advice from experts and other parents to make informed decisions."
+  },
+  "t0329": {
+   "topic": "Domestic Terrorism Laws",
+   "A": "Domestic terrorism laws are necessary to protect public safety and prevent extremist violence.",
+   "B": "Domestic terrorism laws are overly broad and infringe upon individual liberties and freedom of speech."
+  },
+  "t0330": {
+   "topic": "Annuity Inclusion",
+   "A": "Annuities should be included in 401(k) plans to provide guaranteed income in retirement.",
+   "B": "Annuities should not be included in 401(k) plans due to complexity and potential fees."
+  },
+  "t0331": {
+   "topic": "Emergency Fund Size",
+   "A": "Everyone should have a 3-6 month emergency fund.",
+   "B": "Emergency funds over 1-2 months are excessive and can be invested elsewhere."
+  },
+  "t0332": {
+   "topic": "Journalist Profiling",
+   "A": "Journalist profiling can help identify and track disinformation campaigns.",
+   "B": "Profiling journalists can be used to target and intimidate them, compromising their safety and freedom of expression."
+  },
+  "t0333": {
+   "topic": "Sugar Tax",
+   "A": "Imposing a sugar tax is an effective way to reduce obesity rates and improve public health.",
+   "B": "A sugar tax would disproportionately harm low-income families and have insignificant health benefits."
+  },
+  "t0334": {
+   "topic": "Arts Nonprofit Funding",
+   "A": "Arts nonprofits should prioritize securing large donations from wealthy patrons to support ambitious projects.",
+   "B": "Arts nonprofits should focus on building a broad base of small donors to ensure community engagement and accountability."
+  },
+  "t0335": {
+   "topic": "Museum Education",
+   "A": "Museums should prioritize education and provide hands-on activities for children.",
+   "B": "Museums should prioritize providing a contemplative environment for visitors to engage with artworks and artifacts."
+  },
+  "t0336": {
+   "topic": "Tax-Advantaged Accounts",
+   "A": "Tax-advantaged accounts such as 529 plans should be used for all qualified expenses.",
+   "B": "The benefits of tax-advantaged accounts are often outweighed by the risks and complexity of using them."
+  },
+  "t0337": {
+   "topic": "Criminalization of Prostitution",
+   "A": "Criminalizing prostitution reduces sex trafficking and promotes public health.",
+   "B": "Criminalizing prostitution drives the industry underground and endangers sex workers."
+  },
+  "t0338": {
+   "topic": "Language and Power",
+   "A": "Languages such as English have become too dominant and should be countered with language diversity initiatives.",
+   "B": "Languages such as English provide a common platform for international communication and should be promoted."
+  },
+  "t0339": {
+   "topic": "Homeless Encampments",
+   "A": "Permitting homeless encampments provides a safe and stable environment for people to access essential services.",
+   "B": "Homeless encampments create unsanitary conditions and safety concerns, negatively impacting nearby residents and businesses."
+  },
+  "t0340": {
+   "topic": "Local Tourist Tax",
+   "A": "Local governments should impose a tourist tax to fund infrastructure development and support local communities.",
+   "B": "Tourist taxes only serve to deter visitors and harm local businesses, leading to decreased economic growth."
+  },
+  "t0341": {
+   "topic": "Vaccination Choice",
+   "A": "Parents should have the freedom to choose whether to vaccinate their children.",
+   "B": "Vaccination should be mandatory for all children to protect public health."
+  },
+  "t0342": {
+   "topic": "Animal Antibiotic Use",
+   "A": "Restricting antibiotic use in animal agriculture would prevent antibiotic resistance and protect public health.",
+   "B": "Restricting antibiotic use in animal agriculture would increase disease in animals and drive up food costs."
+  },
+  "t0343": {
+   "topic": "Watershed Management",
+   "A": "Watershed management should prioritize environmental protection and ecosystem restoration.",
+   "B": "Watershed management should prioritize human uses such as agriculture and urban development."
+  },
+  "t0344": {
+   "topic": "Conflict Zone Pay",
+   "A": "Journalists reporting from conflict zones should receive hazardous duty pay to compensate for the risks they take.",
+   "B": "Paying journalists more to report from conflict zones creates a perverse incentive to take unnecessary risks."
+  },
+  "t0345": {
+   "topic": "On-Air Apologies",
+   "A": "On-air apologies for journalistic mistakes undermine the credibility of the news organization.",
+   "B": "Publicly acknowledging and apologizing for errors helps maintain transparency and trust with the audience."
+  },
+  "t0346": {
+   "topic": "Facial Recognition Tech",
+   "A": "Private companies should be able to use facial recognition technology for security purposes.",
+   "B": "Private companies should not be allowed to use facial recognition technology due to its potential for misuse."
+  },
+  "t0347": {
+   "topic": "Affordable Housing Mandates",
+   "A": "Local governments should require developers to include affordable housing units in new construction projects.",
+   "B": "Affordable housing mandates drive up costs and reduce the overall supply of housing, making the problem worse."
+  },
+  "t0348": {
+   "topic": "Fan Violence",
+   "A": "Harsher punishments are needed to deter fan violence at sporting events.",
+   "B": "Fan violence is a complex issue that requires a more nuanced approach than just harsher punishments."
+  },
+  "t0349": {
+   "topic": "Dam Removal",
+   "A": "Dams should be removed to restore natural ecosystems and promote biodiversity.",
+   "B": "Dams provide essential hydroelectric power and water storage, and removal would be too costly."
+  },
+  "t0350": {
+   "topic": "Open-source security auditing",
+   "B": "Regular security audits are essential for maintaining open-source project security.",
+   "A": "Security audits can be overkill and divert resources from development."
+  },
+  "t0351": {
+   "topic": "Sign Language Recognition",
+   "A": "Sign language should be recognized as an official language.",
+   "B": "Sign language should not be recognized as an official language."
+  },
+  "t0352": {
+   "topic": "Open Source Software",
+   "A": "All software should be open-source to promote collaboration and innovation.",
+   "B": "Proprietary software is necessary for companies to remain competitive and generate revenue."
+  },
+  "t0353": {
+   "topic": "Student Debt Forgiveness",
+   "A": "The government should implement widespread student debt forgiveness programs, including complete debt cancellation.",
+   "B": "Student debt forgiveness programs should be limited and targeted to those in extreme hardship or public service careers."
+  },
+  "t0354": {
+   "topic": "Artist Unionization",
+   "A": "Artists should unionize to negotiate better pay and working conditions.",
+   "B": "Artist unionization would stifle creativity and limit opportunities for individual success."
+  },
+  "t0355": {
+   "topic": "Financial Literacy Education",
+   "A": "Financial literacy education should be mandatory for all employees to improve retirement readiness.",
+   "B": "Financial literacy education should be optional, as employees may not need or want it."
+  },
+  "t0356": {
+   "topic": "Journalist Arrests Abroad",
+   "A": "Governments should actively work to free journalists arrested abroad for their reporting.",
+   "B": "Intervening in the arrest of journalists abroad can be seen as an overstep of government authority."
+  },
+  "t0357": {
+   "topic": "Exclusionary Rule",
+   "A": "The exclusionary rule is essential for deterring police misconduct and protecting individual rights.",
+   "B": "The exclusionary rule allows guilty defendants to go free on technicalities, undermining justice."
+  },
+  "t0358": {
+   "topic": "Form-Based Codes",
+   "A": "Form-based codes can help create more vibrant and sustainable urban environments.",
+   "B": "Form-based codes can be overly prescriptive and stifle innovation in urban design."
+  },
+  "t0359": {
+   "topic": "Investment Options",
+   "A": "Retirement accounts should offer a wide range of investment options to accommodate individual risk tolerance.",
+   "B": "Retirement accounts should offer limited, curated investment options to prevent reckless investing."
+  },
+  "t0360": {
+   "topic": "Transit-Oriented Development",
+   "A": "Transit-oriented development is essential for creating sustainable and livable urban environments.",
+   "B": "Transit-oriented development can lead to gentrification and displacement of existing residents."
+  },
+  "t0361": {
+   "topic": "Digital Taxation",
+   "A": "Digital companies should be taxed based on the country where their users are located.",
+   "B": "Digital companies should be taxed based on the country where their headquarters are located."
+  },
+  "t0362": {
+   "topic": "Eviction Laws",
+   "A": "Strict eviction laws protect vulnerable tenants from unjust displacement, promoting housing stability and security.",
+   "B": "Eviction laws can be overly restrictive, making it difficult for landlords to address legitimate concerns and maintain their properties."
+  },
+  "t0363": {
+   "topic": "Influencer Endorsements",
+   "A": "Influencers should be required to disclose their personal relationships with brands when endorsing products.",
+   "B": "Requiring influencers to disclose relationships with brands can stifle their artistic freedom and authenticity."
+  },
+  "t0364": {
+   "topic": "Coral Reef Protection",
+   "A": "Coral reefs should be protected from fishing to preserve their ecological importance and tourism value.",
+   "B": "Fishing provides essential income for communities near coral reefs, and blanket closures would be economically devastating."
+  },
+  "t0365": {
+   "topic": "Disability Accommodations",
+   "A": "Employers should be required to provide extensive disability accommodations, even if it imposes significant costs.",
+   "B": "Employers should have flexibility to determine reasonable disability accommodations, based on their specific circumstances."
+  },
+  "t0366": {
+   "topic": "Reporter Specialization",
+   "A": "Specialization by beat is necessary for in-depth, expert reporting.",
+   "B": "Over-specialization can limit a reporter's ability to cover a wide range of topics and provide fresh perspectives."
+  },
+  "t0367": {
+   "topic": "Immigrant Language Rights",
+   "A": "Immigrants have the right to government services in their native language.",
+   "B": "Immigrants do not have the right to government services in their native language."
+  },
+  "t0368": {
+   "topic": "Newspaper Editorials",
+   "A": "Editorials are essential to a newspaper's opinion section and help shape public discourse.",
+   "B": "Editorials are often one-sided and fail to provide a balanced view of the issues, undermining their value."
+  },
+  "t0369": {
+   "topic": "Whistleblower Protections",
+   "A": "Companies should provide robust whistleblower protections to encourage employees to report misconduct and prevent wrongdoing.",
+   "B": "Whistleblower protections can create a culture of fear and mistrust among employees and management."
+  },
+  "t0370": {
+   "topic": "Pop-up Advertisements",
+   "A": "Pop-up advertisements can be annoying and should be subject to stricter regulations.",
+   "B": "Pop-up advertisements can be effective and should be allowed as a legitimate marketing tool."
+  },
+  "t0371": {
+   "topic": "Pedestrianized Streets",
+   "A": "Pedestrianized streets can enhance the urban experience and promote walking and social interaction.",
+   "B": "Pedestrianized streets can harm local businesses and reduce accessibility for certain groups."
+  },
+  "t0372": {
+   "topic": "Agricultural Subsidies",
+   "A": "Agricultural subsidies are necessary to support small farmers and stabilize food prices.",
+   "B": "Agricultural subsidies distort market prices and disproportionately benefit large-scale industrial farms."
+  },
+  "t0373": {
+   "topic": "Budgeting Strategies",
+   "A": "The 50/30/20 budgeting rule is the best way to allocate income.",
+   "B": "Zero-based budgeting is a more effective way to manage finances and meet specific goals."
+  },
+  "t0374": {
+   "topic": "Public Service Announcements",
+   "A": "Public service announcements should be prioritized in ad rotations to benefit the community.",
+   "B": "Public service announcements can be ineffective and should not be prioritized over commercial ads."
+  },
+  "t0375": {
+   "topic": "Airline Change Fees",
+   "A": "Airline change fees should be capped or banned to protect consumers from price gouging.",
+   "B": "Airlines should be free to set change fees based on their costs and market conditions."
+  },
+  "t0376": {
+   "topic": "Grievance Resolution Procedures",
+   "A": "Companies should establish formal grievance resolution procedures to protect employee rights and prevent disputes.",
+   "B": "Formal grievance procedures can be time-consuming and create unnecessary bureaucracy."
+  },
+  "t0377": {
+   "topic": "Food Label Design",
+   "A": "Food labels should be redesigned for better clarity and readability.",
+   "B": "Redesigning food labels would be too costly and unnecessary."
+  },
+  "t0378": {
+   "topic": "Public Health Funding",
+   "A": "Increasing public health funding is crucial for preventing and responding to infectious disease outbreaks.",
+   "B": "Prioritizing individual medical research over public health funding would lead to more significant breakthroughs and better health outcomes."
+  },
+  "t0379": {
+   "topic": "3D Printed Guns",
+   "A": "The distribution of 3D printed gun blueprints should be banned due to public safety concerns.",
+   "B": "The distribution of 3D printed gun blueprints should be protected under free speech laws."
+  },
+  "t0380": {
+   "topic": "Cryptocurrency Legitimacy",
+   "A": "Cryptocurrencies are a legitimate investment opportunity and a store of value.",
+   "B": "Cryptocurrencies are speculative and lack the stability and regulation of traditional investments."
+  },
+  "t0381": {
+   "topic": "Tax Authority Discretion",
+   "A": "Tax authorities should have more discretion to make judgments on tax disputes.",
+   "B": "Tax authorities should strictly adhere to established rules and regulations."
+  },
+  "t0382": {
+   "topic": "Integrated Pest Management",
+   "A": "Integrated pest management is a holistic and sustainable approach to managing pests and diseases, and should be prioritized over chemical pesticides.",
+   "B": "Integrated pest management can be time-consuming and expensive, and chemical pesticides are often necessary for optimal crop yields."
+  },
+  "t0383": {
+   "topic": "HPV Vaccine Mandates",
+   "A": "Mandating the HPV vaccine for school attendance would protect public health and prevent cervical cancer.",
+   "B": "HPV vaccine mandates would infringe on parental rights and create unnecessary risks for children."
+  },
+  "t0384": {
+   "topic": "Concussion Protocols",
+   "A": "Stricter concussion protocols are necessary to protect athletes' long-term health.",
+   "B": "Current concussion protocols are sufficient, and stricter rules would be overly restrictive."
+  },
+  "t0385": {
+   "topic": "Greenwashing",
+   "A": "Companies should face penalties for engaging in 'greenwashing' or making misleading environmental claims.",
+   "B": "Regulations around environmental claims can stifle companies' efforts to market their genuine sustainability efforts."
+  },
+  "t0386": {
+   "topic": "Felony Disenfranchisement",
+   "A": "Felons should be permanently barred from voting after conviction.",
+   "B": "Felons should have their voting rights restored after serving their sentence."
+  },
+  "t0387": {
+   "topic": "Lease Renewal Regulations",
+   "A": "Regulating lease renewals protects tenants from arbitrary rent increases and ensures a more transparent process.",
+   "B": "Lease renewal regulations can create uncertainty for landlords, making it more challenging to manage their properties effectively."
+  },
+  "t0388": {
+   "topic": "Research Funding Allocation",
+   "A": "Research funding should prioritize projects with immediate, practical applications to drive economic growth.",
+   "B": "Research funding should prioritize basic, curiosity-driven research to advance knowledge and discovery."
+  },
+  "t0389": {
+   "topic": "Conference Presentation Quality",
+   "A": "Conference presentations should prioritize clarity and accessibility over technical sophistication and specialization.",
+   "B": "Conference presentations should prioritize technical sophistication and specialization to facilitate knowledge sharing among experts."
+  },
+  "t0390": {
+   "topic": "Open-source funding",
+   "A": "Government funding is essential for supporting open-source projects.",
+   "B": "Corporate sponsorships are more sustainable and effective for open-source funding."
+  },
+  "t0391": {
+   "topic": "Special Education Mainstreaming",
+   "A": "Students with disabilities should be mainstreamed into general education classrooms whenever possible.",
+   "B": "Students with disabilities should be placed in separate special education classrooms for targeted support."
+  },
+  "t0392": {
+   "topic": "Retirement Income Generation",
+   "A": "Retirees should prioritize generating income from their investments to maintain living standards.",
+   "B": "Retirees should prioritize preserving their capital, rather than generating income, to ensure long-term security."
+  },
+  "t0393": {
+   "topic": "Urban Agriculture",
+   "A": "Urban agriculture can provide numerous benefits, including increased food security and sustainability.",
+   "B": "Urban agriculture can be inefficient and take away from more productive uses of urban land."
+  },
+  "t0394": {
+   "topic": "Water Education and Outreach",
+   "A": "Water education and outreach are essential to promoting water conservation and sustainability.",
+   "B": "Water education and outreach are ineffective and wasteful, and investment should focus on infrastructure and technology."
+  },
+  "t0395": {
+   "topic": "Agricultural Water Rights",
+   "A": "Agricultural water rights should be prioritized to ensure food security and support rural economies.",
+   "B": "Agricultural water rights should be reevaluated to prioritize environmental and urban uses."
+  },
+  "t0396": {
+   "topic": "Tolls on Interstates",
+   "A": "Tolls on interstate highways can provide a needed source of revenue for infrastructure maintenance.",
+   "B": "Tolls on interstate highways are an unfair burden on drivers and can disproportionately impact low-income communities."
+  },
+  "t0397": {
+   "topic": "Background Check Requirements",
+   "A": "All employers should conduct thorough background checks on job applicants to ensure workplace safety.",
+   "B": "Blanket background check requirements can be invasive and unfairly discriminate against some applicants."
+  },
+  "t0398": {
+   "topic": "Native Advertising",
+   "A": "Native advertising should be heavily regulated due to its potential to deceive consumers.",
+   "B": "Native advertising should be subject to industry self-regulation rather than strict government regulation."
+  },
+  "t0399": {
+   "topic": "Museum Funding",
+   "A": "Museums should be publicly funded to ensure equal access for all citizens.",
+   "B": "Museums should rely on private donations and sponsorships to promote efficiency and innovation."
+  },
+  "t0400": {
+   "topic": "Worker Ownership",
+   "A": "Companies should prioritize worker ownership and control, to promote social equity.",
+   "B": "Companies should prioritize shareholder value and efficiency, even if it means limited worker ownership and control."
+  },
+  "t0401": {
+   "topic": "Undercover Reporting",
+   "A": "Using undercover reporting tactics can be necessary to expose serious wrongdoing or corruption.",
+   "B": "Undercover reporting is inherently deceptive and undermines the trust between journalists and their sources."
+  },
+  "t0402": {
+   "topic": "Private Security Forces",
+   "A": "Private security forces can effectively supplement local law enforcement and improve public safety.",
+   "B": "Private security forces pose a threat to civil liberties and should be strictly regulated or prohibited."
+  },
+  "t0403": {
+   "topic": "Irrigation Systems",
+   "A": "Modern irrigation systems are essential for efficient and productive agriculture, and should be invested in and expanded.",
+   "B": "Modern irrigation systems waste water and energy, and more traditional and low-tech methods should be prioritized."
+  },
+  "t0404": {
+   "topic": "Public Housing Redevelopment",
+   "A": "Redeveloping public housing projects improves living conditions and enhances the overall quality of life for residents.",
+   "B": "Public housing redevelopment often displaces long-time residents and can lead to gentrification, reducing affordable housing options."
+  },
+  "t0405": {
+   "topic": "Researcher Evaluation Metrics",
+   "A": "Researchers should be evaluated based on quantifiable metrics such as citation counts and publication rates.",
+   "B": "Researchers should be evaluated based on qualitative metrics such as peer review and societal impact."
+  },
+  "t0406": {
+   "topic": "Predictive Scheduling Laws",
+   "A": "Companies should be required to provide predictable schedules to employees to prevent work-life balance disruptions.",
+   "B": "Predictive scheduling laws can limit employer flexibility in responding to changing business conditions and customer needs."
+  },
+  "t0407": {
+   "topic": "Local Journalism Support",
+   "A": "Local governments should provide financial support for local journalism to ensure a robust and independent press.",
+   "B": "Local governments should not subsidize local journalism, as this can create conflicts of interest and undermine press independence."
+  },
+  "t0408": {
+   "topic": "Fishing Quotas",
+   "A": "Fishing quotas should be allocated based on historical catch records to maintain traditional fishing practices.",
+   "B": "Fishing quotas should be allocated based on environmental sustainability to protect marine ecosystems."
+  },
+  "t0409": {
+   "topic": "International Competitions",
+   "A": "International competitions should prioritize national pride over club interests.",
+   "B": "International competitions should be driven by club interests to ensure the best possible product."
+  },
+  "t0410": {
+   "topic": "Nuclear Power",
+   "A": "Nuclear power is a necessary addition to the global energy mix to combat climate change.",
+   "B": "Nuclear power is too expensive and poses significant environmental and health risks to be a viable energy solution."
+  },
+  "t0411": {
+   "topic": "Food Additive Labels",
+   "A": "Food labels should list all additives, even if generally recognized as safe.",
+   "B": "Listing all additives would overwhelm and confuse consumers."
+  },
+  "t0412": {
+   "topic": "Immigrant Mental Health",
+   "A": "Immigrants should have access to publicly funded mental health services to address trauma and stress.",
+   "B": "Immigrants should rely on community-based mental health services, as publicly funded services are too resource-intensive."
+  },
+  "t0413": {
+   "topic": "Animal Testing Necessity",
+   "A": "Animal testing is necessary for medical progress and human safety.",
+   "B": "Animal testing is largely unnecessary and can be replaced with alternative methods."
+  },
+  "t0414": {
+   "topic": "Post-Publication Peer Review",
+   "A": "Post-publication peer review is essential for promoting transparency and accountability in research.",
+   "B": "Post-publication peer review can be time-consuming and ineffective, and should be used sparingly."
+  },
+  "t0415": {
+   "topic": "Faculty Unionization",
+   "A": "Faculty unionization is essential for protecting academic freedom and improving working conditions.",
+   "B": "Faculty unionization can lead to increased costs and bureaucratic inefficiencies, ultimately harming students and institutions."
+  },
+  "t0416": {
+   "topic": "Sex Education",
+   "A": "Sex education should be comprehensive and start in elementary school.",
+   "B": "Sex education should focus on abstinence and start in high school."
+  },
+  "t0417": {
+   "topic": "Open Access Publishing",
+   "A": "Researchers should prioritize publishing in open-access journals to increase knowledge sharing.",
+   "B": "Researchers should prioritize publishing in reputable, traditional journals to maintain academic rigor."
+  },
+  "t0418": {
+   "topic": "Food Waste Labels",
+   "A": "Expiration dates should be banned to reduce food waste from false fears of spoilage.",
+   "B": "Expiration dates should remain mandatory as a basic consumer protection measure."
+  },
+  "t0419": {
+   "topic": "Wind Farm Siting",
+   "A": "Wind farms should be sited based solely on wind quality and energy needs, regardless of aesthetic or environmental concerns.",
+   "B": "Wind farms should be sited with careful consideration of environmental and aesthetic impacts on local ecosystems and communities."
+  },
+  "t0420": {
+   "topic": "Store Return Fees",
+   "A": "Retailers should be allowed to charge restocking fees for returns to discourage abuse.",
+   "B": "Restocking fees should be prohibited as an unfair penalty to consumers."
+  },
+  "t0421": {
+   "topic": "Dark Patterns",
+   "A": "Companies should be barred from using 'dark patterns' or deceptive design elements to manipulate consumers.",
+   "B": "Companies should be allowed to use persuasive design elements, including 'dark patterns', to influence consumer behavior."
+  },
+  "t0422": {
+   "topic": "Deportation Appeals",
+   "A": "Immigrants should have limited opportunities to appeal deportation decisions to expedite the removal process.",
+   "B": "Immigrants should have multiple opportunities to appeal deportation decisions to ensure due process."
+  },
+  "t0423": {
+   "topic": "Retirement Account Priority",
+   "A": "401(k) or other employer-matched accounts should be prioritized over IRAs or other retirement savings options.",
+   "B": "Individuals should contribute to IRAs or other accounts before maximizing employer-matched accounts."
+  },
+  "t0424": {
+   "topic": "Comparative Advertising",
+   "A": "Comparative advertising can be misleading and should be subject to stricter regulations.",
+   "B": "Comparative advertising helps consumers make informed decisions and should be protected as a form of free speech."
+  },
+  "t0425": {
+   "topic": "Science Communication Training",
+   "A": "Researchers should receive formal training in science communication to effectively engage with the public and media.",
+   "B": "Researchers should focus on their core expertise and leave science communication to professional communicators and journalists."
+  },
+  "t0426": {
+   "topic": "House Down Payment Size",
+   "A": "A 20% down payment is necessary when buying a house.",
+   "B": "Smaller down payments are acceptable, especially for first-time homebuyers with limited savings."
+  },
+  "t0427": {
+   "topic": "Tourist Information Systems",
+   "A": "Implementing tourist information systems enhances the visitor experience and provides valuable insights for destination management.",
+   "B": "Tourist information systems can be too expensive and ineffective, failing to provide meaningful benefits to visitors or destinations."
+  },
+  "t0428": {
+   "topic": "Urban Design Competitions",
+   "A": "Urban design competitions can stimulate innovation and improve the quality of urban design.",
+   "B": "Urban design competitions can be costly and often fail to deliver practical and implementable results."
+  },
+  "t0429": {
+   "topic": "Tax Treaties and BEPS",
+   "A": "Current tax treaties effectively address base erosion and profit shifting (BEPS).",
+   "B": "Current tax treaties are inadequate to address BEPS and require significant reform."
+  },
+  "t0430": {
+   "topic": "Pregnancy Accommodations",
+   "A": "Employers should be required to provide extensive pregnancy accommodations, including modified duties and leave.",
+   "B": "Employers should have flexibility to determine reasonable pregnancy accommodations, based on their specific circumstances."
+  },
+  "t0431": {
+   "topic": "Digital Detox Programs",
+   "A": "Digital detox programs are necessary to promote mental health and well-being.",
+   "B": "Digital detox programs are unnecessary and may even be counterproductive for some individuals."
+  },
+  "t0432": {
+   "topic": "Homeownership Benefits",
+   "A": "Homeownership is a key component of long-term financial stability.",
+   "B": "Renting can be a more financially sustainable and flexible option for many people."
+  },
+  "t0433": {
+   "topic": "Cover Cropping",
+   "A": "Cover cropping is a valuable tool for improving soil health and reducing erosion, and should be widely adopted.",
+   "B": "Cover cropping can be expensive and time-consuming, and its benefits are often overstated."
+  },
+  "t0434": {
+   "topic": "Medical Malpractice Reform",
+   "A": "Reforming medical malpractice laws would reduce defensive medicine and decrease healthcare costs.",
+   "B": "Medical malpractice reform would deny patients necessary compensation for harm and reduce accountability in the medical profession."
+  },
+  "t0435": {
+   "topic": "Arts Journalist Training",
+   "A": "Arts journalists should receive specialized training in art history and criticism to provide informed analysis.",
+   "B": "Arts journalists should focus on developing general reporting skills to provide accessible and engaging coverage."
+  },
+  "t0436": {
+   "topic": "Parent-Teacher Involvement",
+   "A": "Parents should have significant involvement in teacher evaluations and curriculum decisions.",
+   "B": "Parents should have limited involvement in teacher evaluations and curriculum decisions."
+  },
+  "t0437": {
+   "topic": "Chore Assignment",
+   "A": "Children should be assigned chores from a young age to teach responsibility.",
+   "B": "Children should not be assigned chores that take away from their childhood and playtime."
+  },
+  "t0438": {
+   "topic": "Marine Reserves",
+   "A": "Establishing large marine reserves is essential to protect biodiversity and replenish depleted fish stocks.",
+   "B": "Marine reserves can harm local fishing communities and are not an effective solution for conservation."
+  },
+  "t0439": {
+   "topic": "Congestion Pricing",
+   "A": "Congestion pricing can help reduce traffic congestion and promote more sustainable transportation options.",
+   "B": "Congestion pricing can be regressive and unfairly burden low-income residents."
+  },
+  "t0440": {
+   "topic": "Juvenile Justice Reform",
+   "A": "Youth offenders should be tried and punished as adults to hold them accountable.",
+   "B": "Youth offenders require specialized rehabilitation and support to address underlying issues."
+  },
+  "t0441": {
+   "topic": "Plagiarism Detection Tools",
+   "A": "Plagiarism detection tools are essential for maintaining academic integrity and preventing intellectual property theft.",
+   "B": "Plagiarism detection tools are overly restrictive and can stifle creativity and learning."
+  },
+  "t0442": {
+   "topic": "Bail Reform",
+   "A": "Cash bail systems effectively ensure defendants appear in court and maintain public safety.",
+   "B": "Cash bail systems unfairly target low-income defendants and perpetuate systemic inequality."
+  },
+  "t0443": {
+   "topic": "Capital Punishment",
+   "A": "Capital punishment serves as a deterrent to violent crime and provides justice for victims' families.",
+   "B": "Capital punishment is morally wrong, prone to error, and disproportionately affects marginalized communities."
+  },
+  "t0444": {
+   "topic": "Electric Vehicle Charging",
+   "A": "Electric vehicle charging infrastructure should be publicly funded and widely available.",
+   "B": "Electric vehicle charging infrastructure should be privately funded and targeted to high-demand areas."
+  },
+  "t0445": {
+   "topic": "Art Education",
+   "A": "Art and music education should be prioritized as core subjects.",
+   "B": "Art and music education should be considered extracurricular activities."
+  },
+  "t0446": {
+   "topic": "Food Marketing to Kids",
+   "A": "Food marketing to children should be restricted to promote healthier choices.",
+   "B": "Restricting food marketing to kids would unfairly limit commercial free speech."
+  },
+  "t0447": {
+   "topic": "Public Transit Funding",
+   "A": "Increased funding for public transit is necessary to reduce traffic congestion and pollution.",
+   "B": "Public transit is inefficient and funding would be better spent on road maintenance and expansion."
+  },
+  "t0448": {
+   "topic": "Border Wall Funding",
+   "A": "Government funds should prioritize the construction of a physical border wall to deter unauthorized crossings.",
+   "B": "Government funds should prioritize alternative border security measures, such as technology and personnel, over a physical wall."
+  },
+  "t0449": {
+   "topic": "Code commenting and documentation",
+   "B": "Extensive commenting and documentation are vital for open-source code readability.",
+   "A": "Good code structure and naming conventions are enough for open-source code readability."
+  },
+  "t0450": {
+   "topic": "Bear Baiting Legality",
+   "A": "Bear baiting is a necessary wildlife management tool and can be done humanely.",
+   "B": "Bear baiting is a cruel and unnecessary practice that should be banned."
+  },
+  "t0451": {
+   "topic": "Scenic Byway Development",
+   "A": "Developing scenic byways enhances the visitor experience, promotes local tourism, and supports economic development.",
+   "B": "Scenic byway development can lead to over-tourism, strain local infrastructure, and prioritize visitor interests over environmental and community concerns."
+  },
+  "t0452": {
+   "topic": "Roster Construction",
+   "A": "Teams should prioritize building through the draft rather than relying on free agency.",
+   "B": "Free agency is essential for allowing teams to quickly rebuild and compete with top teams."
+  },
+  "t0453": {
+   "topic": "Renewable Portfolio Standards",
+   "A": "Renewable portfolio standards are a crucial policy for driving the adoption of renewable energy sources.",
+   "B": "Renewable portfolio standards are an inefficient and expensive way to promote renewable energy."
+  },
+  "t0454": {
+   "topic": "Fur Farming Morality",
+   "A": "Fur farming is a legitimate and sustainable way to produce warm clothing.",
+   "B": "Fur farming is morally reprehensible due to animal suffering and should be banned."
+  },
+  "t0455": {
+   "topic": "Celebrity Endorsements",
+   "A": "Celebrities should be held accountable for the products they endorse, including any false claims.",
+   "B": "Celebrities should not be held accountable for the products they endorse, as they are just spokespersons."
+  },
+  "t0456": {
+   "topic": "Seal Hunting Morality",
+   "A": "Seal hunting is a necessary and sustainable way to manage seal populations and provide income for communities.",
+   "B": "Seal hunting is inherently cruel and should be banned due to animal welfare concerns and conservation risks."
+  },
+  "t0457": {
+   "topic": "Open-source community engagement",
+   "A": "In-person conferences and meetups are essential for open-source community building.",
+   "B": "Online forums and social media are sufficient for open-source community engagement."
+  },
+  "t0458": {
+   "topic": "Restorative Justice",
+   "A": "Restorative justice programs effectively reduce recidivism rates and promote healing for victims.",
+   "B": "Restorative justice programs are soft on crime and fail to hold offenders accountable for their actions."
+  },
+  "t0459": {
+   "topic": "Overdraft Fee Reform",
+   "A": "Overdraft fees should be strictly limited by law to prevent predatory banking practices.",
+   "B": "Banks should be allowed to set their own overdraft fee policies based on their costs and risks."
+  },
+  "t0460": {
+   "topic": "Peer Review Anonymity",
+   "A": "Peer review should be double-blinded to reduce bias and ensure fairness in the review process.",
+   "B": "Peer review should be single-blinded or open to promote accountability and transparency among reviewers."
+  },
+  "t0461": {
+   "topic": "Water-Energy Nexus",
+   "A": "The water-energy nexus should be prioritized to address the interconnected challenges of water and energy sustainability.",
+   "B": "The water-energy nexus is overstated, and water and energy challenges should be addressed separately to avoid unnecessary complexity"
+  },
+  "t0462": {
+   "topic": "Fisheries Co-Management",
+   "A": "Co-management of fisheries by local communities and governments can lead to more effective and sustainable management.",
+   "B": "Co-management can be bureaucratic and inefficient, hindering effective decision-making and action."
+  },
+  "t0463": {
+   "topic": "Fishing Gear Innovation",
+   "A": "Innovative fishing gear can reduce bycatch, protect habitats, and promote sustainable fishing practices.",
+   "B": "Fishing gear innovation is often expensive and inaccessible to small-scale fishing operations, perpetuating inequality in the industry."
+  },
+  "t0464": {
+   "topic": "Elderly Support Expectations",
+   "A": "Children should expect to support their parents financially in retirement.",
+   "B": "Individuals should plan to support themselves in retirement without relying on their children."
+  },
+  "t0465": {
+   "topic": "Energy Efficiency Standards",
+   "A": "Stringent energy efficiency standards are necessary to reduce energy consumption and greenhouse gas emissions.",
+   "B": "Energy efficiency standards should be relaxed to reduce costs and regulatory burdens on industry."
+  },
+  "t0466": {
+   "topic": "Low-Balance Checking Fees",
+   "A": "Fees for low-balance checking accounts should be banned to protect vulnerable consumers.",
+   "B": "Banks should be allowed to set fees for low-balance accounts to cover their costs and manage risks."
+  },
+  "t0467": {
+   "topic": "Utility Business Model",
+   "A": "Utilities should transition to a service-based model to accommodate distributed energy resources.",
+   "B": "Utilities should maintain their traditional asset-based model to ensure grid reliability and security."
+  },
+  "t0468": {
+   "topic": "Union Dues Distribution",
+   "A": "Union dues should only be distributed to support collective bargaining activities.",
+   "B": "Union dues can be used to fund broader social and political causes that align with member interests."
+  },
+  "t0469": {
+   "topic": "Heritage Preservation",
+   "A": "Historic buildings and monuments should be preserved in their original state to maintain authenticity.",
+   "B": "Historic buildings and monuments can be adapted for modern uses while still preserving their heritage value."
+  },
+  "t0470": {
+   "topic": "Collaboration and Partnership",
+   "A": "Museums should prioritize collaboration and partnership with other institutions to increase resources and impact.",
+   "B": "Museums should prioritize independence and autonomy to maintain their unique identity and mission."
+  },
+  "t0471": {
+   "topic": "News Literacy Education",
+   "A": "News literacy education is crucial in the digital age to combat misinformation.",
+   "B": "Teaching news literacy can be seen as an attempt to indoctrinate students into a particular way of thinking."
+  },
+  "t0472": {
+   "topic": "Airport Security",
+   "A": "TSA protocols and security measures are necessary to ensure air travel safety.",
+   "B": "TSA protocols and security measures are excessive and infringe upon passenger rights."
+  },
+  "t0473": {
+   "topic": "Language Planning",
+   "A": "Language planning should prioritize the promotion of minority languages.",
+   "B": "Language planning should prioritize the promotion of majority languages."
+  },
+  "t0474": {
+   "topic": "Regenerative Agriculture",
+   "A": "Regenerative agriculture is a holistic and sustainable approach to farming that prioritizes soil health and ecosystem services.",
+   "B": "Regenerative agriculture is a vague and ill-defined concept that lacks a clear scientific basis."
+  },
+  "t0475": {
+   "topic": "Coach Accountability",
+   "A": "Coaches should be held accountable for player development and long-term success.",
+   "B": "Coaches should be judged primarily on their teams' short-term performance."
+  },
+  "t0476": {
+   "topic": "Sweepstakes Marketing",
+   "A": "Sweepstakes marketing should be banned due to its potential to deceive and exploit consumers.",
+   "B": "Sweepstakes marketing is a legitimate promotion tool and should be allowed with proper disclosure."
+  },
+  "t0477": {
+   "topic": "Flood Control Measures",
+   "A": "Flood control measures such as levees and dams are necessary to protect human life and property.",
+   "B": "Flood control measures can disrupt natural ecosystems and exacerbate flooding downstream, and should be used sparingly."
+  },
+  "t0478": {
+   "topic": "Flat Tax Simplification",
+   "A": "A flat tax system would greatly simplify tax compliance and reduce bureaucracy.",
+   "B": "A flat tax system would disproportionately benefit the wealthy and exacerbate income inequality."
+  },
+  "t0479": {
+   "topic": "Open-source mentorship programs",
+   "B": "Formal mentorship programs are necessary for onboarding new open-source contributors.",
+   "A": "Informal mentorship and community support are enough for new open-source contributors."
+  },
+  "t0480": {
+   "topic": "Student Testing",
+   "A": "Standardized testing is essential for measuring student progress and school accountability.",
+   "B": "Standardized testing is an unfair and ineffective measure of student learning."
+  },
+  "t0481": {
+   "topic": "International Student Fees",
+   "A": "International students should pay higher fees to reflect the true cost of their education and generate additional revenue.",
+   "B": "International students should pay the same fees as domestic students to promote global understanding and academic exchange."
+  },
+  "t0482": {
+   "topic": "Natural Food Claims",
+   "A": "The term 'natural' on food labels should be strictly regulated.",
+   "B": "Regulating 'natural' claims would stifle innovation and increase costs."
+  },
+  "t0483": {
+   "topic": "National Park Expansion",
+   "A": "Expanding national parks and protected areas is crucial for preserving biodiversity and promoting eco-tourism.",
+   "B": "National park expansion can lead to restricted land use, negatively impacting local economies and indigenous communities."
+  },
+  "t0484": {
+   "topic": "Language Testing",
+   "A": "Standardized language proficiency tests are an accurate measure of a person's language ability.",
+   "B": "Standardized language proficiency tests are not an accurate measure of a person's language ability."
+  },
+  "t0485": {
+   "topic": "Public Health Surveillance",
+   "A": "Public health surveillance systems are essential for tracking and responding to infectious disease outbreaks.",
+   "B": "Public health surveillance systems pose significant risks to individual privacy and should be scaled back."
+  },
+  "t0486": {
+   "topic": "Retraction Policies",
+   "A": "Clear retraction policies help maintain trust and accuracy in journalism.",
+   "B": "Retraction policies can be overly broad and stifle free inquiry and reporting."
+  },
+  "t0487": {
+   "topic": "Tax Refund Usage",
+   "A": "Tax refunds should be used to pay off high-interest debt or build an emergency fund.",
+   "B": "Tax refunds are a great opportunity to splurge or invest in a specific financial goal."
+  },
+  "t0488": {
+   "topic": "Railway Investment",
+   "A": "Investing in high-speed rail is necessary for reducing carbon emissions and improving transportation infrastructure.",
+   "B": "Investing in high-speed rail is a costly and inefficient use of resources."
+  },
+  "t0489": {
+   "topic": "Disability Benefits",
+   "A": "Disability benefits should be more generous to support workers with disabilities.",
+   "B": "Disability benefits should be less generous, as they create disincentives for work."
+  },
+  "t0490": {
+   "topic": "Elementary Recess",
+   "A": "Elementary schools should prioritize recess and playtime for young students.",
+   "B": "Elementary schools should prioritize academic instruction over recess and playtime."
+  },
+  "t0491": {
+   "topic": "Ferry Systems",
+   "A": "Investing in ferry systems can provide a cost-effective and environmentally friendly alternative to building new bridges.",
+   "B": "Ferry systems are often unreliable and inconvenient, and investing in them would be a poor use of resources."
+  },
+  "t0492": {
+   "topic": "Municipal Bankruptcy",
+   "A": "Municipal bankruptcy laws are necessary to allow cities to restructure debt and recover from financial crises.",
+   "B": "Municipal bankruptcy laws are too lenient and allow cities to avoid responsibility for their financial mistakes."
+  },
+  "t0493": {
+   "topic": "Researcher Mobility",
+   "A": "Researchers should be encouraged to move between institutions and countries to facilitate collaboration and knowledge sharing.",
+   "B": "Researchers should be incentivized to establish long-term relationships with their institutions to promote stability and continuity."
+  },
+  "t0494": {
+   "topic": "Digital Heritage",
+   "A": "Digital surrogates of cultural artifacts can replace physical originals in museums.",
+   "B": "Physical originals have inherent value and cannot be replaced by digital surrogates."
+  },
+  "t0495": {
+   "topic": "Dog Sled Racing Ethics",
+   "A": "Dog sled racing can be a fun and safe sport for both humans and animals.",
+   "B": "Dog sled racing is inherently cruel and should be banned due to animal welfare concerns."
+  },
+  "t0496": {
+   "topic": "High-Density Housing",
+   "A": "High-density housing is the most efficient way to address urban growth and reduce sprawl.",
+   "B": "High-density housing often leads to decreased quality of life and increased strain on local resources."
+  },
+  "t0497": {
+   "topic": "Professional Development Funding",
+   "A": "Employers should provide funding for ongoing professional development to retain top talent and stay competitive.",
+   "B": "Employees should be responsible for their own professional development and education costs."
+  },
+  "t0498": {
+   "topic": "Parenting Style",
+   "A": "Authoritarian parenting can be effective in teaching children discipline and respect.",
+   "B": "Permissive parenting can promote children's creativity and self-confidence."
+  },
+  "t0499": {
+   "topic": "Open-source contributor recognition",
+   "B": "Public recognition and rewards motivate open-source contributors to participate.",
+   "A": "Personal satisfaction and community appreciation are enough to motivate open-source contributors."
+  },
+  "t0500": {
+   "topic": "Interdisciplinary Research",
+   "A": "Interdisciplinary research is essential for tackling complex, real-world problems and should be prioritized.",
+   "B": "Interdisciplinary research can be inefficient and unfocused, and discipline-specific research should remain the primary approach."
+  },
+  "t0501": {
+   "topic": "Pension Plan Shifts",
+   "A": "Employers should shift from defined benefit to defined contribution pension plans for greater flexibility.",
+   "B": "Employers should maintain defined benefit pension plans for predictable retirement income."
+  },
+  "t0502": {
+   "topic": "Citizenship Test Reform",
+   "A": "The citizenship test should be more challenging to ensure applicants have a strong understanding of the host country's culture and values.",
+   "B": "The citizenship test should be more accessible to accommodate applicants with varying educational backgrounds."
+  },
+  "t0503": {
+   "topic": "Language and Politics",
+   "A": "Language policy should be determined by politicians.",
+   "B": "Language policy should be determined by language experts."
+  },
+  "t0504": {
+   "topic": "Automatic Enrollment Expansion",
+   "A": "Automatic enrollment in retirement plans should be expanded to more employers and employees.",
+   "B": "Automatic enrollment in retirement plans should be limited to avoid overwhelming low-income workers."
+  },
+  "t0505": {
+   "topic": "No-Till Farming",
+   "A": "No-till farming is an effective method for reducing soil erosion and improving soil health, and should be widely adopted.",
+   "B": "No-till farming can lead to increased herbicide use and decreased soil fertility, and its benefits are often exaggerated."
+  },
+  "t0506": {
+   "topic": "Zoning Regulations",
+   "A": "Zoning regulations are necessary to maintain order and protect property values in urban areas.",
+   "B": "Zoning regulations can stifle innovation and limit affordable housing options."
+  },
+  "t0507": {
+   "topic": "Cultural Site Access",
+   "A": "Historical and cultural sites should be open to all, regardless of the potential wear and tear on the location.",
+   "B": "Restricting access to cultural sites is necessary to preserve them for future generations and prevent damage from over-tourism."
+  },
+  "t0508": {
+   "topic": "Warranty Voiding",
+   "A": "Manufacturers should be prohibited from voiding warranties for unauthorized repairs or modifications.",
+   "B": "Warranty voiding for unauthorized repairs or modifications is reasonable to ensure product safety and reliability."
+  },
+  "t0509": {
+   "topic": "Tourist Accommodation Standards",
+   "A": "Standardizing tourist accommodations ensures a consistent level of quality and safety for visitors.",
+   "B": "Imposing uniform standards on tourist accommodations stifles innovation and uniqueness, leading to a homogenized experience."
+  },
+  "t0510": {
+   "topic": "Open-source project metrics",
+   "A": "Quantitative metrics like code coverage and bug density are essential for evaluating open-source project health.",
+   "B": "Qualitative metrics like community engagement and adoption are more important for evaluating open-source project health."
+  },
+  "t0511": {
+   "topic": "Ageism in Hiring",
+   "A": "Employers should prioritize hiring younger workers, due to their adaptability and energy.",
+   "B": "Employers should prioritize hiring older workers, due to their experience and loyalty."
+  }
+ },
+ "stats": {
+  "candidates": 645,
+  "kept_after_filter": 543,
+  "used": 512
+ }
+}

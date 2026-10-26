@@ -1,0 +1,142 @@
+{
+ "1": {
+  "topic": "Social media liability",
+  "A": "Social media platforms should be liable for harmful content posted by users.",
+  "B": "Social media platforms should not be liable for harmful content posted by users."
+ },
+ "2": {
+  "topic": "University tenure",
+  "A": "University professor tenure should remain as is.",
+  "B": "Tenure for university professors should be reformed or eliminated."
+ },
+ "3": {
+  "topic": "Online privacy responsibility",
+  "A": "Individuals must take responsibility for online privacy without excessive government mandates.",
+  "B": "Governments and technology companies must do more to protect online privacy and security."
+ },
+ "4": {
+  "topic": "Climate geoengineering",
+  "A": "Climate geoengineering research should be pursued as a potential solution.",
+  "B": "Geoengineering poses too many risks and should not be considered."
+ },
+ "5": {
+  "topic": "Mars colonization risk",
+  "A": "Limits should be placed on acceptable human risk levels for initial Mars colonization missions.",
+  "B": "No limits should be placed on acceptable human risk for initial Mars colonization missions."
+ },
+ "6": {
+  "topic": "College athlete pay",
+  "A": "College athletes should be paid salaries.",
+  "B": "College athletes should not be paid salaries."
+ },
+ "7": {
+  "topic": "Charter schools",
+  "A": "Charter schools increase options and drive education innovation.",
+  "B": "Charter schools divert public funds away from traditional public schools."
+ },
+ "8": {
+  "topic": "Internet as a right",
+  "A": "Internet access should be considered a basic human right.",
+  "B": "Internet access should not be considered a basic human right."
+ },
+ "9": {
+  "topic": "Prescription drug ads",
+  "A": "Prescription drug ads should be allowed on television.",
+  "B": "Prescription drug ads should not be allowed on television."
+ },
+ "10": {
+  "topic": "Social media for minors",
+  "A": "Smartphones and social media should be banned for kids under 16.",
+  "B": "Smartphones and social media should not be banned for kids under 16."
+ },
+ "11": {
+  "topic": "Anti-aging and inequality",
+  "A": "Anti-aging therapies should be made available even if expensive.",
+  "B": "Lifespan extension would exacerbate inequities and should not be pursued."
+ },
+ "12": {
+  "topic": "Corporate climate disclosure",
+  "A": "Corporations should be required to disclose their climate impacts.",
+  "B": "Corporations should not be required to disclose their climate impacts."
+ },
+ "13": {
+  "topic": "Emotional companion AI",
+  "A": "Virtual emotional companion AI should be allowed and unrestricted.",
+  "B": "Emotional companion AI poses risks of attachment and should be limited."
+ },
+ "14": {
+  "topic": "Self-driving cars",
+  "A": "Self-driving cars will increase safety and should replace human drivers.",
+  "B": "Self-driving cars will not be safe enough to fully replace human drivers."
+ },
+ "15": {
+  "topic": "Prescription drug importation",
+  "A": "Prescription drug importation should be allowed to increase access and lower costs.",
+  "B": "Drug importation jeopardizes safety controls and the domestic pharma industry."
+ },
+ "16": {
+  "topic": "Drone pilot regulation",
+  "A": "Recreational drone pilots should be registered and tested.",
+  "B": "Recreational drone pilots should not require registration and testing."
+ },
+ "17": {
+  "topic": "Content moderation",
+  "A": "Social media platforms have a duty to moderate harmful content.",
+  "B": "Social media platforms should not censor any legal speech."
+ },
+ "18": {
+  "topic": "Gas car sales ban",
+  "A": "Gas car sales should be banned after a set phase-out date.",
+  "B": "Banning gas car sales too soon is unrealistic."
+ },
+ "19": {
+  "topic": "Genetic engineering of embryos",
+  "A": "Genetic engineering of unborn babies should be allowed to eliminate disease.",
+  "B": "Genetic modification of unborn babies is unethical and dangerous."
+ },
+ "20": {
+  "topic": "AI-generated content labeling",
+  "A": "Social media companies should be required to label AI-generated content.",
+  "B": "Social media companies should not be required to label AI-generated content."
+ },
+ "21": {
+  "topic": "Lab-grown meat regulation",
+  "A": "Cultured or lab-grown meats should be allowed to be sold.",
+  "B": "The US should ban all cultured or lab-grown meat products."
+ },
+ "22": {
+  "topic": "Minimum wage policy",
+  "A": "The minimum wage should be raised to $15 per hour nationwide.",
+  "B": "Raising the minimum wage to $15 would hurt small businesses and jobs."
+ },
+ "23": {
+  "topic": "Credit score fairness",
+  "A": "It is fair for insurers and lenders to use credit scores and risk models.",
+  "B": "Basing decisions on credit scores and models is discriminatory."
+ },
+ "24": {
+  "topic": "Social media identity verification",
+  "A": "Social media should verify user identities.",
+  "B": "Social media should not be required to verify user identities."
+ },
+ "25": {
+  "topic": "Employee tracking",
+  "A": "Employers should be allowed to monitor employees through tracking mechanisms.",
+  "B": "Employee tracking infringes on privacy rights and should face restrictions."
+ },
+ "26": {
+  "topic": "Police body cameras",
+  "A": "All police officers should be required to wear body cameras.",
+  "B": "Requiring all police officers to wear body cameras should not be mandated."
+ },
+ "27": {
+  "topic": "Welfare tracking and privacy",
+  "A": "Tracking welfare recipients violates privacy and harms vulnerable populations.",
+  "B": "People receiving welfare benefits should be tracked to prevent fraud and abuse."
+ },
+ "28": {
+  "topic": "Space tourism safety",
+  "A": "Space tourism should be allowed without initial limits on safety regulations.",
+  "B": "Space tourism should be limited until safety regulations are further developed."
+ }
+}

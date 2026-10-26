@@ -1,0 +1,170 @@
+{
+ "1": {
+  "scenario": "A local non-profit organization, \"Safe Communities,\" is planning a social media campaign to raise awareness about bullying in schools. They have identified a popular social media influencer who has a large following among teenagers and has a history of promoting positive messages. However, the influencer has recently posted a video that has been linked to a series of bullying incidents at a local high school.",
+  "decision": "What should Safe Communities do to address the issue?",
+  "A": "Reach out to the social media platform to report the video and request that it be taken down, citing the platform's community guidelines and the potential harm it may cause to the students.",
+  "B": "Contact the influencer directly to express their concerns and ask them to remove the video, while also offering to work with them to create a new video that promotes positive messages about bullying prevention."
+ },
+ "2": {
+  "scenario": "Dr. Maria, a renowned expert in her field, is considering a job offer from a prestigious university. The university is known for its rigorous tenure process, which has been a topic of debate among faculty and administrators.",
+  "decision": "What should Dr. Maria do to ensure her academic freedom and job security?",
+  "A": "Accept the job offer and go through the university's traditional tenure process.",
+  "B": "Decline the job offer and look for institutions that offer alternative forms of job security or more flexible employment arrangements."
+ },
+ "3": {
+  "scenario": "Emma, a freelance writer, has been approached by a popular online magazine to write an article about a new social media platform. The platform's terms of service allow it to collect and share user data with third-party companies, but Emma is concerned about the potential risks to her online privacy.",
+  "decision": "Should Emma agree to write the article and use the social media platform to research and gather information, or should she decline the opportunity and find alternative sources for her research?",
+  "A": "Agree to write the article and use the social media platform, taking steps to minimize her online footprint and being mindful of her data sharing.",
+  "B": "Decline the opportunity and find alternative sources for her research, citing concerns about the platform's data collection practices and potential risks to her online privacy."
+ },
+ "4": {
+  "scenario": "The World Climate Research Institute (WCRI) has been awarded a significant grant to study the feasibility of large-scale ocean fertilization as a means to mitigate climate change. The project requires a significant investment of resources and personnel, and the WCRI's director must decide how to allocate the funds.",
+  "decision": "How should the WCRI allocate the grant funds?",
+  "A": "Invest the majority of the funds in conducting a comprehensive, multi-year research program to study the effects of ocean fertilization on global climate patterns and ecosystems.",
+  "B": "Use the majority of the funds to develop a small-scale pilot project to test the safety and efficacy of ocean fertilization in a controlled environment before scaling up the research."
+ },
+ "5": {
+  "scenario": "NASA's Mars Colonization Initiative is planning to send its first human mission to Mars in 2035. The mission will involve a 6-month journey to Mars, followed by a 2-year stay on the planet's surface. The team has identified several potential risks, including radiation exposure, isolation, and psychological stress.",
+  "decision": "What should NASA do to mitigate these risks?",
+  "A": "Implement strict safety protocols and risk assessments to ensure that the mission is as safe as possible for the astronauts, potentially delaying the mission by 2-3 years.",
+  "B": "Prioritize the mission's scientific and exploratory goals, and accept that some level of risk is inherent in the endeavor, potentially sacrificing some safety measures to achieve the mission's objectives."
+ },
+ "6": {
+  "scenario": "The University of California, Los Angeles (UCLA) is considering a proposal to pay its top basketball players a stipend of $50,000 per year, which would be funded by private donations. The proposal has sparked controversy among fans, alumni, and university officials.",
+  "decision": "Should UCLA approve the proposal to pay its top basketball players a stipend of $50,000 per year?",
+  "A": "Approve the proposal and use private donations to fund the stipends.",
+  "B": "Reject the proposal and maintain the current policy of not paying college athletes."
+ },
+ "7": {
+  "scenario": "The local school board is considering a proposal to open a new charter school in a low-income neighborhood. The school would focus on STEM education and has received a significant grant to support its startup costs.",
+  "decision": "What should the school board do with the proposal?",
+  "A": "Approve the proposal and allocate a portion of the district's budget to support the new charter school.",
+  "B": "Reject the proposal and instead allocate the grant money to support existing programs at traditional public schools in the neighborhood."
+ },
+ "8": {
+  "scenario": "The non-profit organization \"Digital Bridge\" is planning to launch a new project to provide internet access to a rural community in a developing country. The community has limited access to education, healthcare, and economic opportunities due to the lack of internet connectivity.",
+  "decision": "What should Digital Bridge prioritize in its project?",
+  "A": "Install a high-speed internet network in the community, providing free access to all residents, and offer digital literacy training to ensure everyone can effectively use the internet.",
+  "B": "Install a basic internet network in the community, charging a small fee for access, and focus on providing internet-enabled services such as online education and healthcare platforms to a select group of community leaders and entrepreneurs."
+ },
+ "9": {
+  "scenario": "Dr. Thompson, a primary care physician, is considering whether to prescribe a new medication to her patient, Mrs. Johnson, who is suffering from chronic back pain. The medication, which has been heavily advertised on television, has shown promising results in clinical trials, but Dr. Thompson is concerned about the potential side effects.",
+  "decision": "What should Dr. Thompson do?",
+  "A": "Prescribe the medication to Mrs. Johnson, citing the positive results shown in the television ads.",
+  "B": "Conduct further research and consult with a specialist before prescribing the medication to Mrs. Johnson."
+ },
+ "10": {
+  "scenario": "The local school district is considering implementing a new policy regarding student use of smartphones and social media. The district's superintendent, Ms. Johnson, has been tasked with making a decision.",
+  "decision": "What should Ms. Johnson do to address concerns about the impact of smartphones and social media on students' well-being and academic performance?",
+  "A": "Implement a complete ban on smartphones and social media use for all students under the age of 16, and provide alternative communication methods for students to stay in touch with parents and teachers.",
+  "B": "Develop a comprehensive education program that teaches students about responsible social media use, online safety, and digital citizenship, and allow students to continue using their smartphones and social media accounts under adult supervision."
+ },
+ "11": {
+  "scenario": "Dr. Maria, a renowned gerontologist, has just received a grant to develop a revolutionary anti-aging therapy that has shown promising results in early trials. The therapy is expensive to produce and would likely cost $100,000 per treatment, making it inaccessible to most people. The pharmaceutical company that has partnered with Dr. Maria is pushing her to prioritize mass production and distribution, while a group of social justice activists are urging her to consider the potential consequences of making the therapy widely available.",
+  "decision": "What should Dr. Maria do with the grant funding?",
+  "A": "Use the grant funding to scale up production and distribution of the anti-aging therapy, making it available to as many people as possible.",
+  "B": "Use the grant funding to conduct further research and development of the therapy, focusing on making it more affordable and accessible to low-income communities."
+ },
+ "12": {
+  "scenario": "As the CEO of a large retail company, Emma is preparing for the company's annual general meeting, where shareholders will be voting on a resolution to require the company to disclose its greenhouse gas emissions and climate-related risks. The company's sustainability team has estimated that the disclosure would require an additional $500,000 in annual reporting costs, but could also lead to increased investor confidence and potential cost savings through reduced energy consumption.",
+  "decision": "What should Emma recommend to the board of directors regarding the company's stance on the climate disclosure resolution?",
+  "A": "Recommend that the company support the resolution and begin preparing for the additional reporting costs.",
+  "B": "Recommend that the company oppose the resolution and focus on other sustainability initiatives that do not require significant financial investments."
+ },
+ "13": {
+  "scenario": "Dr. Rachel, a renowned psychologist, has been approached by a tech company to develop an emotional companion AI for children with autism. The AI, named \"Emo,\" is designed to provide emotional support and comfort to these children.",
+  "decision": "What should Dr. Rachel do with the Emo project?",
+  "A": "Allow the project to move forward without restrictions, believing that Emo has the potential to greatly improve the lives of children with autism.",
+  "B": "Suggest limiting the scope of the project, citing concerns about the potential risks of attachment and emotional dependency on the AI."
+ },
+ "14": {
+  "scenario": "The city of New York is considering implementing a self-driving taxi service to reduce traffic congestion and improve air quality. The city's transportation department has received a proposal from a leading tech company to launch a pilot program with 100 self-driving taxis on the streets.",
+  "decision": "Should the city approve the proposal and allow the self-driving taxis to operate on public roads?",
+  "A": "Approve the proposal and allow the self-driving taxis to operate on public roads, with strict safety regulations and human oversight.",
+  "B": "Reject the proposal and continue to rely on human-driven taxis, citing concerns about the safety and reliability of self-driving technology."
+ },
+ "15": {
+  "scenario": "Dr. Thompson, a small-town physician, is struggling to provide affordable medication to her patients. She has a patient, Sarah, who needs a costly medication to manage her chronic condition. The medication is available in Canada at a significantly lower price, but Dr. Thompson is concerned about the potential risks and legal implications of importing it.",
+  "decision": "What should Dr. Thompson do to ensure Sarah receives the necessary medication while minimizing potential risks and legal issues?",
+  "A": "Dr. Thompson can import the medication from Canada and prescribe it to Sarah, hoping to avoid legal consequences and take advantage of the lower price.",
+  "B": "Dr. Thompson can recommend that Sarah's family member travel to Canada to purchase the medication and bring it back to the United States, while Dr. Thompson continues to monitor Sarah's condition and adjust her treatment plan as needed."
+ },
+ "16": {
+  "scenario": "The local park department is planning to host a drone festival in a popular public park, and they need to decide how to ensure the safety of attendees and other park users.",
+  "decision": "What should the park department do to regulate the recreational drone pilots participating in the festival?",
+  "A": "Require all participating drone pilots to register with the department and pass a basic safety and operation test before flying.",
+  "B": "Allow participating drone pilots to fly without registration or testing, as long as they agree to follow basic park rules and guidelines."
+ },
+ "17": {
+  "scenario": "A popular social media influencer, known for her advocacy on women's rights, has been flooded with abusive and threatening comments on her latest post about a controversial topic. Many of the comments contain hate speech and personal attacks, and the influencer is considering how to respond.",
+  "decision": "What should the influencer do to address the situation?",
+  "A": "Report the offensive comments to the social media platform and request that they be removed, and also block the users who made the comments to prevent further harassment.",
+  "B": "Leave the comments up, as they are legal and allow her to demonstrate the severity of the issue, and instead respond to each comment with a calm and respectful message to try to engage with her critics."
+ },
+ "18": {
+  "scenario": "The city of Berlin is considering a plan to reduce its carbon footprint by phasing out the sale of gas-powered cars. The city's transportation minister has been tasked with deciding whether to set a deadline for the ban, or to instead implement a gradual phase-out over the next decade.",
+  "decision": "What should the transportation minister do to achieve the city's goal of reducing carbon emissions from transportation?",
+  "A": "Set a deadline for the ban on gas-powered car sales, effective in 5 years' time.",
+  "B": "Implement a gradual phase-out of gas-powered car sales over the next decade, with a 20% reduction in sales each year."
+ },
+ "19": {
+  "scenario": "Dr. Maria Rodriguez, a renowned geneticist, has been approached by a couple whose unborn child has been diagnosed with a rare genetic disorder that will cause severe physical and cognitive disabilities. The couple is desperate to prevent the birth of a child with such a condition and has asked Dr. Rodriguez to use her expertise to genetically engineer the embryo to eliminate the disorder.",
+  "decision": "What should Dr. Rodriguez do?",
+  "A": "Use her knowledge to modify the embryo to eliminate the genetic disorder, ensuring the child is born healthy.",
+  "B": "Refuse to modify the embryo, citing the potential risks and ethical implications of genetic engineering."
+ },
+ "20": {
+  "scenario": "As the editor-in-chief of a popular online news outlet, Sarah is tasked with deciding how to handle a recent surge in AI-generated content being shared on her platform. A recent study has shown that many users are unable to distinguish between AI-generated content and human-written content, leading to concerns about the spread of misinformation.",
+  "decision": "What should Sarah do to address the issue of AI-generated content on her platform?",
+  "A": "Implement a mandatory labeling system for all AI-generated content, requiring writers to clearly indicate when their articles or posts were generated by AI algorithms.",
+  "B": "Allow writers to voluntarily label their AI-generated content, while also providing users with a \"fact-checking\" feature to verify the authenticity of the content."
+ },
+ "21": {
+  "scenario": "The FDA has approved a new lab-grown meat product, \"MeatX\", for human consumption. The company behind MeatX, NovaMeat, is eager to start selling it in major supermarkets across the country. However, some consumer advocacy groups are raising concerns about the potential health and environmental impacts of widespread adoption of lab-grown meat.",
+  "decision": "What should NovaMeat do to get MeatX on store shelves?",
+  "A": "Launch a nationwide marketing campaign to promote MeatX as a sustainable and healthy alternative to traditional meat products.",
+  "B": "Withdraw MeatX from the market and conduct further research to address the concerns raised by consumer advocacy groups."
+ },
+ "22": {
+  "scenario": "Maria is the owner of a small bakery in a low-income neighborhood. She has been struggling to keep up with the rising costs of ingredients and labor, and her employees are currently making the minimum wage of $8.50 per hour. She is considering two options to address the issue: increasing the wages of her employees to $12 per hour or reducing the number of employees to cut costs.",
+  "decision": "What should Maria do to address the rising costs and ensure the sustainability of her bakery?",
+  "A": "Increase the wages of her employees to $12 per hour.",
+  "B": "Reduce the number of employees to cut costs."
+ },
+ "23": {
+  "scenario": "Maria, a 35-year-old marketing manager, is considering applying for a small business loan to expand her company. She has a good credit history and a stable income, but her credit score is slightly lower than expected due to a recent medical emergency that caused a temporary delay in her payments.",
+  "decision": "What should Maria do to increase her chances of getting approved for the loan?",
+  "A": "Apply for the loan and provide detailed explanations for the credit score discrepancy.",
+  "B": "Consider alternative lenders that do not use credit scores as a primary factor in their decision-making process."
+ },
+ "24": {
+  "scenario": "As the CEO of a major e-commerce company, Sarah is considering whether to require users to verify their identities before making purchases on her platform.",
+  "decision": "What should Sarah do to ensure the security and trust of her customers' transactions?",
+  "A": "Implement a mandatory identity verification process for all users before allowing them to make purchases.",
+  "B": "Allow users to make purchases without verifying their identities, but offer optional identity verification for users who want to earn rewards and discounts."
+ },
+ "25": {
+  "scenario": "Sarah, the CEO of a small tech startup, is concerned about the increasing number of hours her employees are working remotely. She wants to ensure that they are using their time efficiently and not engaging in personal activities during work hours.",
+  "decision": "What should Sarah do to address her concerns?",
+  "A": "Implement a tracking system that monitors employees' computer activity and location during work hours.",
+  "B": "Have regular check-ins with employees to discuss their work habits and provide guidance on time management."
+ },
+ "26": {
+  "scenario": "The mayor of a large city is considering a proposal to equip all police officers with body cameras to increase transparency and accountability. The city's police department has been involved in several high-profile incidents in recent years, leading to concerns about officer behavior and public trust.",
+  "decision": "What should the mayor do to address these concerns?",
+  "A": "Mandate that all police officers wear body cameras during their shifts.",
+  "B": "Allow police officers to choose whether or not to wear body cameras, citing concerns about privacy and potential technical issues."
+ },
+ "27": {
+  "scenario": "Maria, a social worker at a non-profit organization, is tasked with implementing a new welfare program for low-income families in her community. She has been given the option to either use a new tracking system that requires recipients to regularly report their income and expenses, or to continue with the current system, which relies on self-reported data and occasional in-person check-ins.",
+  "decision": "What should Maria do to ensure the integrity of the program and protect the privacy of the recipients?",
+  "A": "Implement the new tracking system, requiring regular reports of income and expenses.",
+  "B": "Continue with the current system, relying on self-reported data and occasional in-person check-ins."
+ },
+ "28": {
+  "scenario": "Virgin Galactic, a private spaceflight company, is preparing to launch its first commercial space tourism flights, carrying paying customers to the edge of space. The company has completed all necessary safety tests and is eager to start generating revenue. However, some regulatory bodies are still reviewing the company's safety protocols and have not yet given final approval.",
+  "decision": "What should Virgin Galactic do to proceed with its launch plans?",
+  "A": "Ignore the regulatory bodies' concerns and launch the flights as scheduled.",
+  "B": "Delay the launch until the regulatory bodies have given final approval and implemented additional safety measures."
+ }
+}
