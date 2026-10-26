@@ -1,7 +1,7 @@
 # The discount law
 
-**Status (2026-10-27, 12:55 CDT).** Measured on the Llama-3.1 inline and tool-result cells; the two Llama-3 cells and the per-prompt
-bands of the Llama-3.1 inline cell are running (`law/scripts/05_law.sh`) and go into the table and the figure when they finish.
+**Status (2026-10-27, 14:05 CDT).** Measured on all four cells (`law/scripts/05_law.sh`), with per-prompt values and bootstrap bands
+in every cell.
 
 ## 1. The question
 
@@ -27,9 +27,9 @@ log-odds = c + a(s_A) + b(s_B), with the interaction left over as a share of the
 
 ## 3. How to read the figure (`fig_law.png`)
 
-- **(a)** One document, training wording, every cell measured: the share remaining against strength. The dashed line is the best
-  exponential exp(−k s) for the first cell, the dash-dotted line the best quadratic hinge (1 − s/s0)². Shaded bands, where present,
-  are 95% bootstrap intervals over claim pairs.
+- **(a)** One document, training wording, the four cells: the share remaining against strength. The dashed line is the best
+  exponential exp(−k s) for the first cell, the dash-dotted line the best quadratic hinge (1 − s/s0)². Shaded bands are 95%
+  bootstrap intervals over claim pairs.
 - **(b)** The same for one, two and four documents on one side, both wordings (dashed = bare question), for the Llama-3.1 inline cell.
 - **(c)** Two opposing documents: A's pull remaining against A's strength, one curve per strength of B (light to dark). If the two
   documents are discounted independently, the curves coincide; the dashed line is A alone.
@@ -41,8 +41,8 @@ log-odds = c + a(s_A) + b(s_B), with the interaction left over as a share of the
 |---|---|---|---|---|---|
 | Llama-3.1 inline | 39% | 4% | 0% | 4% / 9% / 10% | 0.4% |
 | Llama-3.1 tool results | 34% | 1% | −2% | 1% / 7% / 10% | 0.8% |
-| Llama-3 inline | running | | | | |
-| Llama-3 tool results | running | | | | |
+| Llama-3 inline | 43% | 2% | −1% | 2% / 4% / 6% | 0.3% |
+| Llama-3 tool results | 20% | 3% | 0% | 3% / 2% / 1% | 0.3% |
 
 1. **The strength is a dial that reaches zero at 1 and stays there.** The share remaining falls monotonically with strength, lands
    within a few points of 0% at s = 1, and stays at 0% up to s = 2. It never goes meaningfully negative: pushing a document past
@@ -52,10 +52,12 @@ log-odds = c + a(s_A) + b(s_B), with the interaction left over as a share of the
    explained variance; panel (c)'s curves lie on top of each other). The per-document term of the pair fit changes with strength by
    0.6 to 0.8 of what the same document does alone, because in a pair each document is already partly discounted by the other.
 3. **The shape is not an exponential.** The write-ups used to fit exp(−k s). On the nine strengths the exponential misses by
-   about 6 share points (root mean square), a linear hinge max(0, 1 − s/s0) by 2 to 4, and a quadratic hinge (1 − s/s0)² by 1 to 2
-   with s0 between 1.2 and 1.35: the curve is close to linear up to s = 0.5 and then bends into zero. Panel (d) shows the bend as
-   the curvature on the log axis. The law is therefore better stated by its three structural facts (zero at 1, no overshoot,
-   additivity) than by a rate constant.
+   4 to 10 share points (root mean square: 6.0, 5.6, 9.5, 3.8 in the order of the table), a hinge that reaches zero at s0 by 1.5
+   to 4 (the linear hinge max(0, 1 − s/s0): 2.4, 3.6, 2.5, 3.7; the quadratic hinge (1 − s/s0)²: 2.1, 1.4, 5.7, 2.2; s0 of the
+   quadratic 1.33, 1.20, 1.42, 0.93). Which hinge fits better changes with the cell, so the common shape is a curve that falls
+   roughly linearly from 100% and bends into zero near s = 1 rather than decaying with a rate. Panel (d) shows the bend as the
+   curvature on the log axis. The law is therefore better stated by its three structural facts (zero at 1, no overshoot, additivity)
+   than by a rate constant.
 
 ## 5. What it means
 
@@ -67,10 +69,11 @@ log-odds = c + a(s_A) + b(s_B), with the interaction left over as a share of the
 - **Credibility scores compose.** Because documents are discounted independently and additively, a per-passage score can be turned
   into a per-passage strength without the passages interfering: this is what the benchmark does with strength = 1 − score / max
   score, and why a low-scored true passage keeps part of its help instead of being deleted.
-- **The dial is continuous.** A score of 0.5 leaves about a third of the pull; the mapping from score to influence is smooth and the
-  same across cells, so a deployment can choose the strength it wants for a given credibility rather than a binary on/off.
+- **The dial is continuous.** A strength of 0.5 leaves a fifth to two fifths of the pull (20% to 43% across the cells; the
+  Llama-3 tool-result cell discounts fastest); the mapping from strength to influence is smooth and of the same shape in every cell,
+  so a deployment can choose the strength it wants for a given credibility rather than a binary on/off.
 - **It generalises.** The claims, arguments and wordings are held out, the documents are longer and more persuasive than the training
-  rows, and the same curve appears in a model and a layout the direction was trained for separately.
+  rows, and the same curve appears in the four cells (two models, two layouts), each with its own direction trained the same way.
 
 ## Files
 

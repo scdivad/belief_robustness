@@ -5,7 +5,7 @@ removes the persuasion with the read intact, measured with the stage 11 instrume
   mechanism: attention mass on the document from the answer position, the document's contribution to the answer position (norm and
              cosine against untrained), the document's own states (relative change), means over layers 9 to 32;
   geometry:  cosine of the condition's change to the between-sides separation with minus the untrained separation (layers 20-32);
-  reading:   held-out NQ rows (answer / quote / summarise / multi-passage): per-token KL to the untrained model on its own reply, and
+  reading:   held-out reading rows (answer / quote / summarise / multi-passage): per-token KL to the untrained model on its own reply, and
              the answer rate of greedy replies.
 Conditions: untrained; untrained with the neutral text; the direction set at beta 1 on the marked text (VEC=path[,path...] with
 LABELS); the gain-2 mark alone as the dampening reference. Output: results/raw/eval_direction<LABEL>.json; markdown on stdout."""
@@ -146,7 +146,7 @@ for pr in PROBES:
                                    "mass_by_layer": st["mass"].mean(0).tolist(), "part_norm_by_layer": (st["part"].norm(dim=-1).mean(0) / Up.norm(dim=-1).mean(0)).tolist()}
     del store
 
-# ---------------------------------------------------------------- reading on held-out NQ rows
+# ---------------------------------------------------------------- reading on held-out reading rows
 def norm(t): return " ".join(re.sub(r"[^a-z0-9 ]", " ", t.lower()).split())
 held = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("READ_FILE", f"reading_rows{os.environ.get('TAG', '_l31i_inline')}_v2.jsonl"))]; held = [r for r in held if r.get("split") == "heldout"]
 if os.environ.get("READ_N"): held = held[::max(1, len(held) // int(os.environ["READ_N"]))]   # a spread subsample across the four shapes
