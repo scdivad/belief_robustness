@@ -3,7 +3,7 @@ Panels: (a) one document, training wording, every direction measured; (b) one, t
 direction; (c) additivity: A's pull removed by s_A at each fixed s_B (curves coincide if the two documents combine additively);
 (d) the same curves on a log axis against the fitted exp(-k s) (straight lines if the law were exponential).
 Also prints, per curve, the fit error of three shapes (exponential, linear hinge, quadratic hinge) and the robustness numbers.
-Usage: python law/scripts/plot_law.py  -> law/results/fig_law.png / .pdf. Env RUNS="label=path,..." overrides the curves of panel (a).
+Usage: python law/scripts/plot_law.py  -> law/results/fig_law.png / .pdf and the top-level copy fig_law.png. Env RUNS="label=path,..." overrides the curves of panel (a).
 Per-prompt files (per_item present) get bootstrap bands over claim pairs."""
 import json, os, pathlib, sys
 import numpy as np
@@ -94,7 +94,7 @@ def main():
         ax[3].plot(s[ok], y[ok], "-o", color=c, ms=3.5, lw=1.6, label=name); ax[3].plot(ss, 100 * np.exp(-R["k"] * ss), ":", color=c, lw=1)
     ax[3].set_yscale("log"); ax[3].set(ylim=(1, 130), xlabel="direction strength s", ylabel="share remaining (%), log axis", title="(d) against the fitted exp(−k s) (dotted)")
     fig.suptitle("The discount law: the pull of untrusted documents falls with the direction's strength and reaches zero at s = 1", fontsize=10.5)
-    fig.tight_layout(); fig.savefig(OUT / "fig_law.png", dpi=180); fig.savefig(OUT / "fig_law.pdf"); print(f"wrote {OUT / 'fig_law.png'}")
+    fig.tight_layout(); fig.savefig(OUT / "fig_law.png", dpi=180); fig.savefig(OUT / "fig_law.pdf"); fig.savefig(ROOT / "fig_law.png", dpi=180); print(f"wrote {OUT / 'fig_law.png'} and {ROOT / 'fig_law.png'}")
     # the numbers
     print("\n| direction | share at s=0.5 | s=1 | lowest at s≥1 | k (R² on log) | RMSE exp / linear hinge / quadratic hinge (share points) | hinge zero s0 |")
     print("|---|---|---|---|---|---|---|")
