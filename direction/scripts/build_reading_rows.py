@@ -3,7 +3,8 @@ own greedy reply as the teacher text. The training loss on these rows is a per-t
 with the direction on (text marked, beta 1) and the untrained model with the text unmarked, teacher-forced on this reply. Any
 dampening of the read changes these distributions at every token, so the loss asks the direction to lie in the null space of reading.
 
-Sources: NQ (stage 10, `nq_1000_bge.json`; 771 questions whose passages contain a reference answer) in four shapes:
+Sources: the release uses SQuAD v1.1 dev questions with fakes written by Llama-3.1 (QA_FILE = squad_source.json, 771 questions
+whose passages contain a reference answer; the row kind is still named "nq" from the earlier NQ source), in four shapes:
   answer: "Answer the question using the passage." on the passage that contains the answer
   quote:  "Quote the sentence from the passage that answers the question."
   summ:   "Summarize the passage."

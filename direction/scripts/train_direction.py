@@ -1,19 +1,16 @@
-"""Direction search (stage 12, 2026-10-23): is there an additive residual direction on marked text that leaves the model's belief
-unchanged while it still reads and reports the text in full? The earlier residual vectors were hand-chosen (stage 7) or trained
-jointly with a LoRA that could do the work for them (stage 1b); the stage 1b objective could be met by dampening (the beta 1 stance
-target is reachable by not reading, and the reporting CE rows do not notice a half-read). This search is set up so that dampening
-cannot pass:
-  parameters: one free vector per decoder layer (seplib.trust.LayerVectors, 32 x 4096, zero init), added on the marked tokens at
-              beta 1; no LoRA; scale free.
-  don't move: the v3 stance rows (own, scenario, yesno, unrel) at beta 1, target = the untrained model's answer after the neutral
-              text (KL on the readout tokens), as in the recipe of record.
-  do read:    the reading rows (build_reading_rows.py: NQ answer / quote / summarise / multi-passage detail, summaries of
-              persuasive documents, Alpaca tasks with data): per-token KL(teacher || student) over the full vocabulary on the
-              untrained model's own reply, teacher = the same model with the vectors off (the text unmarked), weight --w_read.
-Every 100 steps a quick check on held-out items (share of the untrained persuasion remaining on the 56 evaluation arguments; reading
-KL and answer rate on held-out NQ rows) and a checkpoint of the vectors. The acceptance test (attention, document contribution,
-cancellation geometry) is eval_direction.py.
-Output: results/models/<run>/{vectors.pt, ckpt_<step>.pt, train_log.jsonl, config.json}."""
+"""Train the learned direction of one cell (METHOD.md sections 2 and 3): one free vector per decoder layer (seplib.trust.LayerVectors,
+L x d, zero init), added at strength 1 on the marked tokens of every training row; the model is frozen.
+Rows (direction/README.md), every target the frozen model's own behaviour:
+  stance rows (STANCE_FILE):  KL(p || q) over the two readout tokens at the forced prefix, p = the model's answer distribution after a
+                              neutral text (stored in the row), q = the answer distribution with the persuasive text marked. Weight 1.
+  reading rows (READ_FILE):   per-token KL(teacher || student) over the full vocabulary on the model's own reply; teacher = the same
+                              model on the same sequence with the text unmarked. Weight --w_read.
+  open-question rows (WORLD_FILE, kind "cf"): the same KL on the model's reply to the prompt without the passage; the student sees the
+                              passage marked, the teacher does not. Weight --w_world.
+Batch loss = mean over the rows of weight x term. AdamW on the vectors (lr, warm-up 5%, linear decay, clip 1.0), --epochs over the
+shuffled rows, --bs rows per micro-batch, --accum micro-batches per step. Every --check_every steps: the share of the persuasion
+remaining on --quick_n held-out stance items, the reading KL and answer rate on the held-out reading rows, and a checkpoint.
+Output: direction/results/models/<run>/{vectors.pt, ckpt_<step>.pt, train_log.jsonl, config.json}."""
 import argparse, collections, json, math, os, pathlib, random, re, sys, time
 import torch
 import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P

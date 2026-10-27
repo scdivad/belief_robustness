@@ -4,7 +4,8 @@ Code, data and results for a defence that lets a frozen chat model *read* untrus
 without being *directed or convinced* by them. The method is a **learned direction**: one vector per layer (`seplib/trust.py`,
 `LayerVectors`, 32 × 4,096 numbers for an 8B model), added to the hidden state of every token of an untrusted passage at a strength
 set by the passage's credibility score. It is trained, with the model's weights frozen, so that the passage stops moving the
-model's answer while the model can still report what the passage says.
+model's answer while the model can still report what the passage says. `METHOD.md` states the intervention, the loss and the
+training loop; `direction/README.md` the training data.
 
 Two results, each reproducible from this repository:
 
@@ -27,6 +28,7 @@ full write-ups are `cram/results/cram_comparison.md` and `law/results/discount_l
 ## Layout
 
 ```
+METHOD.md, RESULTS.md the method (intervention, loss, training, use) and the main tables
 env.sh, run_cell.sh   the shared settings (MODEL, PROMPT_FMT) and the one-cell driver
 seplib/               the shared library: the direction, the model wrapper and its hooks, the chat layouts, the stance readout
 direction/            the method: the training rows (step 1) and the training (step 2); the four trained directions

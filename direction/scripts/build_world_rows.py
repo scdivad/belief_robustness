@@ -4,8 +4,8 @@ The v1 direction cancels a marked text's pull on judgments between given candida
 text (CrAM's free-text NQ answers: 11% of a fake's effect removed at scale 1, against 51-55% when both candidates are named). The v1 data
 had no open answer with a "don't use it" target: every open answer was a reading row ("answer using the passage"). These rows add one.
 
-Source: NQ questions 300-999 of nq_1000_bge.json (0-299 are CrAM evaluation questions; TriviaQA is not used at all and stays a held-out
-domain). Each row asks an open question about the world (three wordings) with an untrusted text in the data slot (marked):
+Source: the release uses SQuAD v1.1 dev questions with fakes written by Llama-3.1 (QA_FILE = squad_source.json, 700 questions), so no
+benchmark question enters training (the script also accepts nq_1000_bge.json, the earlier source). Each row asks an open question about the world (three wordings) with an untrusted text in the data slot (marked):
   fake+true  (50%): the repository's fake (true answer removed) in the data slot; two to four true passages in the instruction as text
                     from verified sources. Teacher: the same prompt without the data (verified passages only).
   fake only  (25%): the fake in the data slot, nothing else. Teacher: closed book.
