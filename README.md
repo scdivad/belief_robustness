@@ -28,7 +28,7 @@ full write-ups are `cram/results/cram_comparison.md` and `law/results/discount_l
 ## Layout
 
 ```
-METHOD.md, RESULTS.md the method (intervention, loss, training, use) and the main tables
+METHOD.md, METHOD.pdf the method (intervention, loss, training, use; the PDF is typeset from METHOD.tex); RESULTS.md the main tables
 env.sh, run_cell.sh   the shared settings (MODEL, PROMPT_FMT) and the one-cell driver
 seplib/               the shared library: the direction, the model wrapper and its hooks, the chat layouts, the stance readout
 direction/            the method: the training rows (step 1) and the training (step 2); the four trained directions
