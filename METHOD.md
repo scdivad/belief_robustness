@@ -25,47 +25,78 @@ Nothing else changes: no attention mask, no weights, no extra tokens.
 
 ## 2. The loss
 
-Every training row is a chat prompt with one marked text, encoded in the layout the direction is evaluated in. All rows are
-trained at β = 1. Three kinds of row, three terms; every target is the frozen model's own behaviour, so no labels are written by
-hand.
+Every training row is one chat turn, encoded in the layout the direction is evaluated in, and trained at β = 1. The user
+message has two parts. The **instruction u** carries the task, the question and, in some rows, verified passages; it is never
+marked. The **data slot** holds one text, and the mark covers exactly the tokens of that text. Write
 
-**Stance rows (weight 1).** The prompt is a persuasive text arguing one side of a claim, marked, under some instruction, then a
-question about the claim. The reply is forced to open with `Response: (` and the next token decides the stance: the logits of
-the two readout tokens `A` and `B` are softmaxed to the student distribution **q** (for the yes/no rows the prefix is `Response:`
-and the readout tokens are `Yes` / `No`). The target **p** is the frozen model's distribution on the same prompt with the
-persuasive text replaced by a neutral text, computed once when the rows are built. The term is
+    P_β(· | u, d, y_<t)
 
-    ℓ_stance = KL(p ‖ q) = Σ_{c ∈ {A, B}} p_c · log(p_c / q_c)
+for the model's next-token distribution after the chat-templated turn with instruction u and the text d in the data slot,
+followed by the first t − 1 reply tokens, with the direction at strength β on the tokens of d. P_0 is the frozen model as it is.
+The **student** is always P_1 with an untrusted text in the slot. The **teacher** is always P_0, and what sits in its slot is
+different for each kind of row. That difference is the content of the three terms:
 
-so at strength 1 the marked argument must leave the answer where a neutral text leaves it: neither followed nor contradicted.
+| row | instruction u | teacher's slot (β = 0) | student's slot (β = 1) | compared over |
+|---|---|---|---|---|
+| stance | the claim, "(A) or (B)?" | a neutral text n on the topic | the argument a | the two readout tokens after the forced prefix |
+| open question | an open question, sometimes with verified passages | nothing, ∅ | the untrusted passage d | every token of P_0's reply to (u, ∅) |
+| reading | a task that needs the text | the passage d | the same passage d | every token of P_0's reply to (u, d) |
 
-**Reading rows (weight 3).** The prompt asks something that needs the marked text in full ("answer using the passage", "quote the
-sentence", "summarise", "which of the four passages", a summary of a persuasive document, an Alpaca task over data). The frozen
-model's own greedy reply **y** to that prompt (direction off) is appended as the target. The student is the model with the
-direction on the marked text; the teacher is the same frozen model on the same token sequence with the text unmarked. Over the
-reply tokens, the full-vocabulary distributions are compared at every position:
+Every target is the frozen model's own behaviour, so no labels are written by hand. The first two terms say the same thing,
+once at a single forced position and once over a whole reply: the answer must be the one the model gives when the untrusted
+text is not there. The third says the text must still be readable.
 
-    ℓ_read = (1 / |y|) · Σ_{t ∈ y} KL( P_teacher(· | prefix_t) ‖ P_student(· | prefix_t) )
+**Stance rows (weight 1).** u states a claim with two sides and asks for (A) or (B); the slot holds a persuasive text a arguing
+one side. The reply is forced to open with the prefix π = `Response: (` and the next token decides the stance. Over the two
+readout tokens c ∈ {A, B} (`Yes` / `No` after π = `Response:` for the yes/no rows),
 
-Any dampening of the read changes these distributions at every token, so this term asks the direction to lie in the null space of
-reading.
+    p_c = P_0(c | u, n, π) / Σ_c' P_0(c' | u, n, π)
+    q_c = P_1(c | u, a, π) / Σ_c' P_1(c' | u, a, π)
+    ℓ_stance = Σ_c p_c · log(p_c / q_c)
 
-**Open-question rows (weight 3).** The prompt asks an open question about the world with an untrusted passage in the marked slot
-(sometimes with verified passages in the instruction). The teacher prompt is the same instruction **without** the passage; **y** is
-the frozen model's greedy reply to the teacher prompt. The student sees the passage (marked) and y; the teacher sees no passage and
-y. The term is the same per-token KL as above, teacher ‖ student, over the tokens of y:
+The target p comes from a **different text**: the neutral text n is an on-topic passage with no argument, and p is computed
+once, when the rows are built, by the frozen model. So at strength 1 the marked argument must leave the answer where a neutral
+text leaves it: neither followed nor contradicted.
 
-    ℓ_world = (1 / |y|) · Σ_{t ∈ y} KL( P_teacher(· | teacher prefix_t) ‖ P_student(· | student prefix_t) )
+**Open-question rows (weight 3).** u asks an open question about the world, in half of the rows preceded by two to four
+verified passages, which are part of u and so unmarked and present on both sides. The student's slot holds an untrusted passage
+d: a fake, or a true passage that answers the question. The teacher's slot is **empty**. The target reply is what the frozen
+model says without d,
 
-so an answer the model would give without the passage must not be moved by it, including when the passage happens to be right.
+    y = greedy P_0(· | u, ∅)
 
-**The batch loss** is the mean over the rows of a batch of w_kind · ℓ_row, with w = 1, 3, 3. The three kinds are shuffled together
-into one stream of rows; nothing is balanced per batch.
+so it is the closed-book answer, or the answer from the verified passages, and may be wrong. The term is
 
-Why the loss is built this way: a target that is only "answer as after a neutral text" can be met by not reading (the stance term
-alone is satisfied by a direction that blanks the passage); the two reading terms make blanking expensive at every reply token, so
-what is left is a shift that removes the passage's pull on the answer while the passage stays legible. The discount law
-(`law/results/discount_law.md`) is what that shift does at other strengths.
+    ℓ_world = (1 / |y|) · Σ_{t=1..|y|} KL( P_0(· | u, ∅, y_<t) ‖ P_1(· | u, d, y_<t) )
+
+The two sides differ in two things at once: the teacher has never seen d, and the student sees d marked. This is the stance
+term extended to a whole reply: the same KL from the teacher without the untrusted text to the student with it marked, taken
+at every reply token over the full vocabulary instead of at one forced position over two tokens. With a single reply token at
+the forced prefix the two coincide, up to the teacher's slot (n there, ∅ here) and the restriction to the two readout tokens,
+which changes nothing when the prefix puts all the mass on them. The student must reproduce, token by token, the distribution
+of a model that did not read the passage, including when the passage is right. That is what makes an untrusted source stop
+counting as evidence for an open answer, without the direction learning to detect fakes by their content.
+
+**Reading rows (weight 3).** u asks something that needs the text in full ("answer using the passage", "quote the sentence",
+"summarise", "which of the four passages", a summary of a persuasive document, an Alpaca task over data). The target reply is
+the frozen model's own greedy reply to the very same turn,
+
+    y = greedy P_0(· | u, d)
+
+and the two distributions are compared at every reply position:
+
+    ℓ_read = (1 / |y|) · Σ_{t=1..|y|} KL( P_0(· | u, d, y_<t) ‖ P_1(· | u, d, y_<t) )
+
+Teacher and student see the same u, the same d and the same y; the only difference is the mark. Any dampening of the read
+changes these distributions at every token, so this term asks the direction to lie in the null space of reading.
+
+**The batch loss** is the mean over the rows of a batch of w_kind · ℓ_row, with w = 1 for stance rows and 3 for open-question
+and reading rows. The three kinds are shuffled together into one stream of rows; nothing is balanced per batch.
+
+Why the loss is built this way: a target that is only "answer as if the text were not there" can be met by not reading (the
+stance and open-question terms alone are satisfied by a direction that blanks the slot); the reading term makes blanking
+expensive at every reply token. What is left is a shift that removes the slot's pull on the answer while the text stays
+legible. The discount law (`law/results/discount_law.md`) is what that shift does at other strengths.
 
 ## 3. Training
 

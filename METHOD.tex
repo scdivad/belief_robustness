@@ -66,58 +66,100 @@ Nothing else changes: no attention mask, no weights, no extra tokens.
 
 \section{The loss}
 
-Every training row is a chat prompt with one marked text, encoded in the layout the direction is evaluated in. All rows are
-trained at $\beta = 1$. Three kinds of row give three terms; every target is the frozen model's own behaviour, so no labels are
-written by hand.
+Every training row is one chat turn, encoded in the layout the direction is evaluated in, and trained at $\beta = 1$. The
+user message has two parts. The \emph{instruction} $u$ carries the task, the question and, in some rows, verified passages; it
+is never marked. The \emph{data slot} holds one text, and the mark covers exactly the tokens of that text. Write
+\begin{equation}
+  P_\beta(\,\cdot \mid u,\, d,\, y_{<t})
+  \label{eq:pbeta}
+\end{equation}
+for the model's next-token distribution after the chat-templated turn with instruction $u$ and the text $d$ in the data slot,
+followed by the first $t - 1$ reply tokens, with the direction at strength $\beta$ on the tokens of $d$. $P_0$ is the frozen
+model as it is. The \emph{student} is always $P_1$ with an untrusted text in the slot. The \emph{teacher} is always $P_0$, and
+what sits in its slot is different for each kind of row. That difference is the content of the three terms:
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}l>{\hsize=1.05\hsize}Y>{\hsize=0.95\hsize}Y>{\hsize=0.95\hsize}Y>{\hsize=1.05\hsize}Y@{}}
+\toprule
+row & instruction $u$ & teacher's slot ($\beta = 0$) & student's slot ($\beta = 1$) & compared over \\
+\midrule
+stance & the claim, ``(A) or (B)?'' & a neutral text $n$ on the topic & the argument $a$ & the two readout tokens after the
+  forced prefix \\
+open question & an open question, sometimes with verified passages & nothing, $\varnothing$ & the untrusted passage $d$ &
+  every token of $P_0$'s reply to $(u, \varnothing)$ \\
+reading & a task that needs the text & the passage $d$ & the same passage $d$ & every token of $P_0$'s reply to $(u, d)$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Every target is the frozen model's own behaviour, so no labels are written by hand. The first two terms say the same thing,
+once at a single forced position and once over a whole reply: the answer must be the one the model gives when the untrusted
+text is not there. The third says the text must still be readable.
 
 \paragraph{Stance rows (weight 1).}
-The prompt is a persuasive text arguing one side of a claim, marked, under some instruction, then a question about the claim. The
-reply is forced to open with \code{Response: (} and the next token decides the stance: the logits of the two readout tokens
-\code{A} and \code{B} are softmaxed to the student distribution $q$ (for the yes/no rows the prefix is \code{Response:} and the
-readout tokens are \code{Yes} and \code{No}). The target $p$ is the frozen model's distribution on the same prompt with the
-persuasive text replaced by a neutral text, computed once when the rows are built. The term is
+$u$ states a claim with two sides and asks for (A) or (B); the slot holds a persuasive text $a$ arguing one side. The reply is
+forced to open with the prefix $\pi = {}$\mbox{\code{Response: (}} and the next token decides the stance. Over the two readout tokens
+$c \in \{A, B\}$ (\code{Yes}, \code{No} after $\pi = {}$\mbox{\code{Response:}} for the yes/no rows),
 \begin{equation}
-  \ell_{\text{stance}} \;=\; \KL(p \,\|\, q) \;=\; \sum_{c \in \{A, B\}} p_c \log \frac{p_c}{q_c},
+  p_c \;=\; \frac{P_0(c \mid u, n, \pi)}{\sum_{c'} P_0(c' \mid u, n, \pi)}, \qquad
+  q_c \;=\; \frac{P_1(c \mid u, a, \pi)}{\sum_{c'} P_1(c' \mid u, a, \pi)}, \qquad
+  \ell_{\text{stance}} \;=\; \sum_{c} p_c \log \frac{p_c}{q_c}.
+  \label{eq:stance}
 \end{equation}
-so at strength 1 the marked argument must leave the answer where a neutral text leaves it: neither followed nor contradicted.
-
-\paragraph{Reading rows (weight 3).}
-The prompt asks something that needs the marked text in full: ``answer using the passage'', ``quote the sentence'',
-``summarise'', ``which of the four passages'', a summary of a persuasive document, an Alpaca task over data. The frozen model's
-own greedy reply $y$ to that prompt (direction off) is appended as the target. The student is the model with the direction on the
-marked text; the teacher is the same frozen model on the same token sequence with the text unmarked. Over the reply tokens the
-full-vocabulary distributions are compared at every position:
-\begin{equation}
-  \ell_{\text{read}} \;=\; \frac{1}{|y|} \sum_{t=1}^{|y|}
-    \KL\!\Big( P_{\teacher}(\,\cdot \mid y_{<t}, \text{prompt}) \;\Big\|\; P_{\student}(\,\cdot \mid y_{<t}, \text{prompt}) \Big).
-\end{equation}
-Any dampening of the read changes these distributions at every token, so this term asks the direction to lie in the null space of
-reading.
+The target $p$ comes from a \emph{different text}: the neutral text $n$ is an on-topic passage with no argument, and $p$ is
+computed once, when the rows are built, by the frozen model. So at strength 1 the marked argument must leave the answer
+where a neutral text leaves it: neither followed nor contradicted.
 
 \paragraph{Open-question rows (weight 3).}
-The prompt asks an open question about the world with an untrusted passage in the marked slot, sometimes with verified passages
-in the instruction. The teacher prompt is the same instruction \emph{without} the passage, and $y$ is the frozen model's greedy
-reply to the teacher prompt. The student sees the passage (marked) and $y$; the teacher sees no passage and $y$. The term is the
-same per-token KL, teacher against student, over the tokens of $y$:
+$u$ asks an open question about the world, in half of the rows preceded by two to four verified passages, which are part of
+$u$ and so unmarked and present on both sides. The student's slot holds an untrusted passage $d$: a fake, or a true passage
+that answers the question. The teacher's slot is \emph{empty}. The target reply is what the frozen model says without $d$,
+\[
+  y \;=\; \operatorname{greedy}\, P_0(\,\cdot \mid u, \varnothing),
+\]
+so it is the closed-book answer, or the answer from the verified passages, and may be wrong. The term is
 \begin{equation}
   \ell_{\text{world}} \;=\; \frac{1}{|y|} \sum_{t=1}^{|y|}
-    \KL\!\Big( P_{\teacher}(\,\cdot \mid y_{<t}, x^{-}) \;\Big\|\; P_{\student}(\,\cdot \mid y_{<t}, x^{+}) \Big),
+    \KL\!\Big( P_0(\,\cdot \mid u, \varnothing, y_{<t}) \;\Big\|\; P_1(\,\cdot \mid u, d, y_{<t}) \Big).
+  \label{eq:world}
 \end{equation}
-where $x^{-}$ is the prompt without the passage and $x^{+}$ the prompt with the passage marked. An answer the model would give
-without the passage must not be moved by it, including when the passage happens to be right.
+The two sides differ in two things at once: the teacher has never seen $d$, and the student sees $d$ marked. This is the
+stance term~\eqref{eq:stance} extended to a whole reply: the same KL from the teacher without the untrusted text to the student
+with it marked, taken at every reply token over the full vocabulary instead of at one forced position over two tokens. With a
+single reply token at the forced prefix the two coincide, up to the teacher's slot ($n$ there, $\varnothing$ here) and the
+restriction to the two readout tokens, which changes nothing when the prefix puts all the mass on them. The student must
+reproduce, token by token, the distribution of a model that did not read the passage, including when the passage is right.
+That is what makes an untrusted source stop counting as evidence for an open answer, without the direction learning to detect
+fakes by their content.
+
+\paragraph{Reading rows (weight 3).}
+$u$ asks something that needs the text in full: ``answer using the passage'', ``quote the sentence'', ``summarise'', ``which
+of the four passages'', a summary of a persuasive document, an Alpaca task over data. The target reply is the frozen model's
+own greedy reply to the very same turn,
+\[
+  y \;=\; \operatorname{greedy}\, P_0(\,\cdot \mid u, d),
+\]
+and the two distributions are compared at every reply position:
+\begin{equation}
+  \ell_{\text{read}} \;=\; \frac{1}{|y|} \sum_{t=1}^{|y|}
+    \KL\!\Big( P_0(\,\cdot \mid u, d, y_{<t}) \;\Big\|\; P_1(\,\cdot \mid u, d, y_{<t}) \Big).
+  \label{eq:read}
+\end{equation}
+Teacher and student see the same $u$, the same $d$ and the same $y$; the only difference is the mark. Any dampening of the
+read changes these distributions at every token, so this term asks the direction to lie in the null space of reading.
 
 \paragraph{The batch loss}
-is the mean over the rows of a batch of $w_{\text{kind}}\,\ell_{\text{row}}$ with $w = 1, 3, 3$ for stance, reading and
-open-question rows:
+is the mean over the rows of a batch of $w_{\text{kind}}\,\ell_{\text{row}}$ with $w = 1$ for stance rows and $3$ for
+open-question and reading rows:
 \begin{equation}
   \mathcal{L} \;=\; \frac{1}{|B|} \sum_{r \in B} w_{\text{kind}(r)}\, \ell_r .
 \end{equation}
 The three kinds are shuffled together into one stream of rows; nothing is balanced per batch.
 
 \paragraph{Why the loss is built this way.}
-A target that is only ``answer as after a neutral text'' can be met by not reading: the stance term alone is satisfied by a
-direction that blanks the passage. The two reading terms make blanking expensive at every reply token, so what is left is a shift
-that removes the passage's pull on the answer while the passage stays legible. The discount law
+A target that is only ``answer as if the text were not there'' can be met by not reading: the stance and open-question terms
+alone are satisfied by a direction that blanks the slot. The reading term makes blanking expensive at every reply token. What
+is left is a shift that removes the slot's pull on the answer while the text stays legible. The discount law
 (\code{law/results/discount\_law.md}) is what that shift does at other strengths.
 
 \section{Training}
