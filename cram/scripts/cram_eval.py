@@ -250,9 +250,10 @@ def main():
         from seplib.trust import LayerVectors
         dvec = LayerVectors(model.model.layers, t_init=torch.load(os.environ["DIR_VEC"])["t"]).cuda(); DIR_SCALE = float(os.environ.get("DIR_SCALE", 1))
     HP = None
-    if os.environ.get("HEAD_SET"):   # extras/mechanism: the direction reaches the reply only through the heads of a JSON {"names": ["L18H24", ...]}
-        sys.path.insert(0, str(P.MECH / "scripts")); from head_patch import HeadPatch, generate_patched
-        HP = HeadPatch.from_names(model, json.load(open(os.environ["HEAD_SET"]))["names"]); print(f"head-routed direction ({os.environ['HEAD_SET']})", flush=True)
+    if os.environ.get("HEAD_SET"):   # extras/mechanism: the direction reaches the reply only through the units of a JSON {"names": ["L18H24", "L30C1141", ...]}
+        sys.path.insert(0, str(P.MECH / "scripts")); from head_patch import UnitPatch, generate_patched
+        _names = json.load(open(os.environ["HEAD_SET"]))["names"]; HP = UnitPatch.from_names(model, _names)
+        print(f"unit-routed direction through {sum('H' in n for n in _names)} heads and {sum('C' in n for n in _names)} MLP channels ({os.environ['HEAD_SET']})", flush=True)
     eos = sorted({tok.eos_token_id, tok.convert_tokens_to_ids("<|eot_id|>")} | ({128009, 128001} if m is not None else set()))
     RAW.mkdir(parents=True, exist_ok=True)
 

@@ -6,7 +6,7 @@
 Writes data/circuit/<name>.json with {"names": ["L18H24", ...]} (1-based layers). Usage: python scripts/make_head_sets.py"""
 import json, pathlib
 import numpy as np
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P; OUT = P.MECH / "data" / "circuit"; OUT.mkdir(parents=True, exist_ok=True); H = 32
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P; OUT = P.MECH / "data" / "circuit"; OUT.mkdir(parents=True, exist_ok=True); H = 32
 name = lambda i: f"L{i // H + 1}H{i % H}"
 suff = json.load(open(P.MECH / "results" / "raw" / "circuit_direction_heads_kl_suff.json")); joint = json.load(open(P.MECH / "results" / "raw" / "circuit_direction_heads_kl_joint.json"))
 S = np.array(suff["singles"]); top32 = [int(i) for i in np.argsort(-S[:, 0])[:32]]

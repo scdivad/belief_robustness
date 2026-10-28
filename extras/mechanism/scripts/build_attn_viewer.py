@@ -1,7 +1,7 @@
 """Token-level viewer of the attention patterns dumped by exp_attn_patterns.py: one HTML page with the data inlined (2026-10-26).
 Usage: python scripts/build_attn_viewer.py [results/raw/exp_attn_patterns_llama31-inline.json] [results/summary/attn_viewer.html]"""
 import json, pathlib, sys
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 SRC = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else P.MECH / "results" / "raw" / "exp_attn_patterns_llama31-inline.json"
 OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else P.MECH / "results" / "attn_viewer.html"
 D = json.load(open(SRC))

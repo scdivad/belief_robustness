@@ -6,7 +6,7 @@ activating position (what the model is about to produce there), with the share o
 Env: N_DOCS (1500), MAX_TOK (256), TOPK (20), LEFT (30), RIGHT (12), N_MLP (10), N_HEADS (8), LABEL. Output results/raw/exp_lens_context<LABEL>.json; markdown."""
 import json, os, pathlib, sys, time, collections
 import numpy as np, torch
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.mech import STATE
 from corpus_util import pile_texts, window

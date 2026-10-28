@@ -10,7 +10,7 @@ remaining (100% off, 0% neutral text), 40 prompts, training wording; the attenti
 middle for reference. Env: VEC, PROMPT_FMT (inline), SCALE (1), LIMIT (40), BS (8), LABEL. Output results/raw/exp_question_channel<LABEL>.json."""
 import json, os, pathlib, sys, time
 import numpy as np, torch
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn, probe_text, letter_for
 from seplib.mech import STATE

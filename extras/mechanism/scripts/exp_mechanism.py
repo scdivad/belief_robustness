@@ -14,7 +14,7 @@ mark's uniform exp(-g) on attention removes so little. Probes: training wording,
 Output: results/raw/exp_mechanism<LABEL>.json; markdown on stdout. Prompt format from PROMPT_FMT (seplib.chatfmt)."""
 import json, os, pathlib, sys, time
 import numpy as np, torch
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn, probe_text, letter_for
 from seplib.gain import AttnGain

@@ -12,7 +12,7 @@ Env: VEC, PROMPT_FMT, SCALE (1), LIMIT (40 prompts), BS (8), HEADS (comma list l
 CIRCUIT_JSON (results/raw/circuit_direction_heads_kl_suff.json), TOPK (32), LABEL. Output results/raw/exp_top_heads<LABEL>.json; markdown."""
 import json, os, pathlib, sys, time
 import numpy as np, torch
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn, probe_text, letter_for
 from seplib.mech import STATE

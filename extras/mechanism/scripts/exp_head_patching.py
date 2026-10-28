@@ -14,7 +14,7 @@ to see how many heads reproduce the full direction. Measure: share of the docume
 Output: results/raw/exp_head_patching<LABEL>.json; markdown on stdout."""
 import copy, json, os, pathlib, sys, time
 import numpy as np, torch
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn, probe_text, letter_for
 from seplib.mech import STATE

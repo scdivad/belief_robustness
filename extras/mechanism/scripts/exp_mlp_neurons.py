@@ -13,7 +13,7 @@ Env: VEC, PROMPT_FMT (inline), SCALE (1), SET_JSON, N_DOCS (800), MAX_TOK (256),
 Output results/raw/exp_mlp_neurons<LABEL>.json; markdown (channels ranked by |direct effect|)."""
 import json, os, pathlib, sys, time
 import numpy as np, torch
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn, probe_text, letter_for
 from seplib.mech import STATE

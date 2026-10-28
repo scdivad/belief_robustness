@@ -11,7 +11,7 @@ rest set to zero, at strength 1, and the share of the document's pull remaining 
 Env: VEC, LABEL, PROMPT_FMT, LIMIT (40), BS, SCALE (1). Output: results/raw/exp_layer_subsets<LABEL>.json; markdown on stdout."""
 import json, os, pathlib, sys, time
 import numpy as np, torch
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn, probe_text, letter_for
 from seplib.mech import STATE

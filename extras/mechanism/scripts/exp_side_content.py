@@ -11,7 +11,7 @@ A relative side difference that stays with the direction on means the content su
 Env: VEC, PROMPT_FMT, SCALE (1), LIMIT (pairs, default 28), CIRCUIT_JSON / TOPK (16), LABEL. Output results/raw/exp_side_content<LABEL>.json."""
 import json, os, pathlib, sys, time
 import numpy as np, torch
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn, probe_text
 from seplib.mech import STATE

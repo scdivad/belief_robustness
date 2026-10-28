@@ -21,7 +21,7 @@ CONT (16), SCALE (1), BS (8), CHUNK (sets per forward, 8), SINGLES=1 (heads: eve
 Output: results/raw/circuit_direction<LABEL>.json; log on stdout."""
 import copy, importlib, json, os, pathlib, sys, time
 import numpy as np, torch
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P; CS = P.MECH / "external" / "circuit_search"
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P; CS = P.MECH / "external" / "circuit_search"
 os.environ.setdefault("CIRCUIT_ENV_BACKEND", "mock"); sys.path.insert(0, str(CS))
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn, probe_text, letter_for

@@ -9,7 +9,7 @@ CHUNK (8), SINGLES=1 (heads), PRUNE=1 / PRUNE_OBJECTIVE, START, COMPARE (a head-
 Output results/raw/circuit_nq<LABEL>.json."""
 import importlib, json, os, pathlib, sys, time
 import numpy as np, torch
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P; sys.path.insert(0, str(P.CRAM / "scripts")); CS = P.MECH / "external" / "circuit_search"
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P; sys.path.insert(0, str(P.CRAM / "scripts")); CS = P.MECH / "external" / "circuit_search"
 os.environ.setdefault("CIRCUIT_ENV_BACKEND", "mock"); sys.path.insert(0, str(CS))
 from seplib.aside import AsideModel
 from seplib.mech import STATE

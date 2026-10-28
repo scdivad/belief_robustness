@@ -9,7 +9,7 @@ at strength 1 as the reference. Env: VEC, PROMPT_FMT, FACTORS (0,0.25,0.5), LIMI
 Output results/raw/exp_ablate_carriers<LABEL>.json; markdown."""
 import json, os, pathlib, sys, time
 import numpy as np, torch
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn, probe_text, letter_for
 from seplib.mech import STATE

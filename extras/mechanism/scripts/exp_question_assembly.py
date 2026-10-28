@@ -10,7 +10,7 @@ Measure: share of the pull remaining at the answer position (100% direction off,
 Env: VEC, PROMPT_FMT (inline), SCALE (1), LIMIT (40), BS (8), LABEL. Output results/raw/exp_question_assembly<LABEL>.json; markdown."""
 import json, os, pathlib, sys, time
 import numpy as np, torch
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+import sys; ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn, probe_text, letter_for
 from seplib.mech import STATE
