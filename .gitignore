@@ -14,3 +14,6 @@ extras/mechanism/results/head_routed/
 extras/*/results/models/*/ckpt_*.pt
 # the circuit_search clone (see extras/mechanism/README.md)
 extras/mechanism/external/
+extras/reward_hacking/data/raw/
+extras/reward_hacking/results/raw/
+extras/eval_awareness/results/raw/
