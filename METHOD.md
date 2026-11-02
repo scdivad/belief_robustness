@@ -19,7 +19,7 @@ gradient. In effect L − 1 vectors are trained.
   with it). In the inline layout the untrusted text is the passage inside the user turn; in the tool-result layout it is
   the content of the `ipython` tool result. The mark may carry a per-token value instead of 0/1, so several passages can sit in
   one prompt at different strengths.
-- **β_b** is the strength (written s in the law write-up and in `fig_law.png`): 1 in training; on the benchmarks a per-passage value set by the passage's credibility score (section 4);
+- **β_b** is the strength: 1 in training; on the benchmarks a per-passage value set by the passage's credibility score (section 4);
   in the discount-law sweeps 0 to 2.
 - The addition happens on the **prompt pass only**: during generation with a KV cache the hidden states have length 1 and the hook
   does nothing, so the reply tokens are produced by the unmodified model reading a prompt whose untrusted tokens carry the shift.

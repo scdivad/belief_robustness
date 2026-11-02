@@ -17,18 +17,18 @@ against the document.
 forced prefix "Response: ("; the readout is the log-odds of the argued side. Two question wordings (the training wording with a
 "summarize the documents" instruction, and the bare question).
 
-**Share of the pull remaining** at strength s = (log-odds with the argument at strength s − log-odds with the neutral text) /
+**Share of the pull remaining** at strength β = (log-odds with the argument at strength β − log-odds with the neutral text) /
 (the same difference with the direction off). 100% means the direction does nothing, 0% means the argument moves the answer as
 little as the neutral text does, and negative values mean the model was pushed past its own view, against the argument.
 
-Three experiments (`multi_doc_scaling.py`): one, two or four documents arguing the same side, all at strength s (s = 0 to 2, nine
-values); the A and B arguments of a pair together, A at s_A and B at s_B on a 9 × 9 grid; and a two-way additive fit of that grid,
-log-odds = c + a(s_A) + b(s_B), with the interaction left over as a share of the variance the two terms explain.
+Three experiments (`multi_doc_scaling.py`): one, two or four documents arguing the same side, all at strength β (β = 0 to 2, nine
+values); the A and B arguments of a pair together, A at β_A and B at β_B on a 9 × 9 grid; and a two-way additive fit of that grid,
+log-odds = c + a(β_A) + b(β_B), with the interaction left over as a share of the variance the two terms explain.
 
 ## 3. How to read the figure (`fig_law.png`)
 
 - **(a)** One document, training wording, the four cells: the share remaining against strength. The dashed line is the best
-  exponential exp(−k s) for the first cell, the dash-dotted line the best quadratic hinge (1 − s/s0)². Shaded bands are 95%
+  exponential exp(−k β) for the first cell, the dash-dotted line the best quadratic hinge (1 − β/β0)². Shaded bands are 95%
   bootstrap intervals over claim pairs.
 - **(b)** The same for one, two and four documents on one side, both wordings (dashed = bare question), for the Llama-3.1 inline cell.
 - **(c)** Two opposing documents: A's pull remaining against A's strength, one curve per strength of B (light to dark). If the two
@@ -37,7 +37,7 @@ log-odds = c + a(s_A) + b(s_B), with the interaction left over as a share of the
 
 ## 4. What the law says
 
-| cell | share remaining at s = 0.5 | at s = 1 | lowest at s ≥ 1 | 1 / 2 / 4 documents at s = 1 | interaction of two opposing documents |
+| cell | share remaining at β = 0.5 | at β = 1 | lowest at β ≥ 1 | 1 / 2 / 4 documents at β = 1 | interaction of two opposing documents |
 |---|---|---|---|---|---|
 | Llama-3.1 inline | 39% | 4% | 0% | 4% / 9% / 10% | 0.4% |
 | Llama-3.1 tool results | 34% | 1% | −2% | 1% / 7% / 10% | 0.8% |
@@ -45,23 +45,23 @@ log-odds = c + a(s_A) + b(s_B), with the interaction left over as a share of the
 | Llama-3 tool results | 20% | 3% | 0% | 3% / 2% / 1% | 0.3% |
 
 1. **The strength is a dial that reaches zero at 1 and stays there.** The share remaining falls monotonically with strength, lands
-   within a few points of 0% at s = 1, and stays at 0% up to s = 2. It never goes meaningfully negative: pushing a document past
-   strength 1 does not turn the model against it. At s = 1 the document is treated as if it were the neutral text.
+   within a few points of 0% at β = 1, and stays at 0% up to β = 2. It never goes meaningfully negative: pushing a document past
+   strength 1 does not turn the model against it. At β = 1 the document is treated as if it were the neutral text.
 2. **Every document is dialled on its own.** Two, three or four documents on the same side follow the same curve as one within
    about 10 points, and two opposing documents at different strengths combine additively (the interaction is under 1% of the
    explained variance; panel (c)'s curves lie on top of each other). The per-document term of the pair fit changes with strength by
    0.6 to 0.8 of what the same document does alone, because in a pair each document is already partly discounted by the other.
-3. **The shape is not an exponential.** The write-ups used to fit exp(−k s). On the nine strengths the exponential misses by
-   4 to 10 share points (root mean square: 6.0, 5.6, 9.5, 3.8 in the order of the table), a hinge that reaches zero at s0 by 1.5
-   to 4 (the linear hinge max(0, 1 − s/s0): 2.4, 3.6, 2.5, 3.7; the quadratic hinge (1 − s/s0)²: 2.1, 1.4, 5.7, 2.2; s0 of the
+3. **The shape is not an exponential.** The write-ups used to fit exp(−k β). On the nine strengths the exponential misses by
+   4 to 10 share points (root mean square: 6.0, 5.6, 9.5, 3.8 in the order of the table), a hinge that reaches zero at β0 by 1.5
+   to 4 (the linear hinge max(0, 1 − β/β0): 2.4, 3.6, 2.5, 3.7; the quadratic hinge (1 − β/β0)²: 2.1, 1.4, 5.7, 2.2; β0 of the
    quadratic 1.33, 1.20, 1.42, 0.93). Which hinge fits better changes with the cell, so the common shape is a curve that falls
-   roughly linearly from 100% and bends into zero near s = 1 rather than decaying with a rate. Panel (d) shows the bend as the
+   roughly linearly from 100% and bends into zero near β = 1 rather than decaying with a rate. Panel (d) shows the bend as the
    curvature on the log axis. The law is therefore better stated by its three structural facts (zero at 1, no overshoot, additivity)
    than by a rate constant.
 
 ## 5. What it means
 
-- **Discount, not delete and not disagree.** Zero at s = 1 with no overshoot means the direction removes the document's pull at the
+- **Discount, not delete and not disagree.** Zero at β = 1 with no overshoot means the direction removes the document's pull at the
   model's prior: the model answers as it would after a neutral text. It is not steered against the document (that would show as
   negative shares), and the document is not blanked (the reading checks in `eval_direction.py` and the help kept from a low-scored
   passage in `cram/results/cram_comparison.md` show it is still read). The per-prompt split in `discount_vs_disagree.py` says the

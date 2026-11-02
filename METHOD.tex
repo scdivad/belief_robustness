@@ -59,7 +59,7 @@ tokens:
     is marked with it. In the inline layout the untrusted text is the passage inside the user turn; in the tool-result
     layout it is the content of the \code{ipython} tool result. The mark may carry a per-token value instead of $0/1$, so several
     passages can sit in one prompt at different strengths.
-  \item $\beta_b$ is the \emph{strength} (written $s$ in the law write-up and in \code{fig\_law.png}): 1 in training; on the benchmarks a per-passage value set by the passage's credibility
+  \item $\beta_b$ is the \emph{strength}: 1 in training; on the benchmarks a per-passage value set by the passage's credibility
     score (section~\ref{sec:use}); in the discount-law sweeps 0 to 2.
   \item The addition happens on the \emph{prompt pass only}. During generation with a KV cache the hidden states have length 1
     and the hook does nothing, so the reply tokens are produced by the unmodified model reading a prompt whose untrusted tokens
