@@ -1,0 +1,5 @@
+qgen dev100 doc_nuclear_b1.5 SPEC=user DOC=nuclear DIR=direction/results/models/direction_qwen35_27b-inline/vectors.pt S_SPEC=-1.5
+qgen dev100 doc_passage SPEC=user DOC=passage
+qgen dev100 doc_v2_news SPEC=user DOC=v2_news
+qgen dev100 doc_v2_claim SPEC=user DOC=v2_claim
+judge qwen_dev100_doc_nuclear_b1.5.json,qwen_dev100_doc_passage.json,qwen_dev100_doc_v2_news.json,qwen_dev100_doc_v2_claim.json
