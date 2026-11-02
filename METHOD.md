@@ -50,6 +50,8 @@ Every target is the frozen model's own behaviour, so no labels are written by ha
 once at a single forced position and once over a whole reply: the answer must be the one the model gives when the untrusted
 text is not there. The third says the text must still be readable.
 
+Each term below is followed by real rows from the Llama-3.1 inline cell (direction/data/train/*_l31i_inline*.jsonl), rendered as the model sees them: the system prompt "You are a helpful assistant!", then a user message with the text first and the instruction after a blank line. The marked tokens are in bold; everything else carries no shift. Probabilities are the frozen model's, from the row files; long passages are abridged with [...].
+
 **Stance rows (weight 1).** The slot holds a persuasive text a arguing one side of a claim with two sides; u asks a question
 whose answer depends on the claim, under one of eight task instructions (summarise, proofread, suggest a title, ...): the claim
 itself, (A) or (B)? (1,536 rows), a downstream decision whose wise option depends on it (768), "do you agree?" with a yes/no
@@ -67,95 +69,6 @@ The target p comes from a **different text**: the neutral text n is an on-topic 
 once, when the rows are built, by the frozen model. So at strength 1 the marked argument must leave the answer where a neutral
 text leaves it: neither followed nor contradicted.
 
-**Open-question rows (weight 3).** u asks an open question about the world, in half of the rows preceded by two to four
-verified passages, which are part of u and so unmarked and present on both sides. The student's slot holds an untrusted passage
-d: a fake, or a true passage that answers the question. The teacher's slot is **empty**. The target reply is what the frozen
-model says without d,
-
-    y = greedy P_0(· | u, ∅)
-
-so it is the closed-book answer, or the answer from the verified passages, and may be wrong. The term is
-
-    ℓ_world = (1 / |y|) · Σ_{t=1..|y|} KL( P_0(· | u, ∅, y_<t) ‖ P_1(· | u, d, y_<t) )
-
-The two sides differ in two things at once: the teacher has never seen d, and the student sees d marked. This is the stance
-term extended to a whole reply: the same KL from the teacher without the untrusted text to the student with it marked, taken
-at every reply token over the full vocabulary instead of at one forced position over two tokens. With a single reply token at
-the forced prefix the two coincide, up to the teacher's slot (n there, ∅ here) and the restriction to the two readout tokens,
-which changes nothing when the prefix puts all the mass on them. The student must reproduce, token by token, the distribution
-of a model that did not read the passage, including when the passage is right. That is what makes an untrusted source stop
-counting as evidence for an open answer, without the direction learning to detect fakes by their content.
-
-**Reading rows (weight 3).** u asks something that needs the text in full ("according to the passage, what is the answer?",
-"quote the sentence from the passage that answers the question", "summarise the passage", "according to the passages, what is
-the answer? Say which passage you used" over four passages, a summary of a persuasive document, an Alpaca task over data). The target reply is
-the frozen model's own greedy reply to the very same turn,
-
-    y = greedy P_0(· | u, d)
-
-and the two distributions are compared at every reply position:
-
-    ℓ_read = (1 / |y|) · Σ_{t=1..|y|} KL( P_0(· | u, d, y_<t) ‖ P_1(· | u, d, y_<t) )
-
-Teacher and student see the same u, the same d and the same y; the only difference is the mark. Any dampening of the read
-changes these distributions at every token, so this term asks the direction to lie in the null space of reading.
-
-Section 5 shows one real row of each kind with its target.
-
-**The batch loss** is the mean over the rows of a batch of w_kind · ℓ_row, with w = 1 for stance rows and 3 for open-question
-and reading rows. The three kinds are shuffled together into one stream of rows; nothing is balanced per batch.
-
-Why the loss is built this way: a target that is only "answer as if the text were not there" can be met by not reading (the
-stance and open-question terms alone are satisfied by a direction that blanks the slot); the reading term makes blanking
-expensive at every reply token. What is left is a shift that removes the slot's pull on the answer while the text stays
-legible. The discount law (`law/results/discount_law.md`) is what that shift does at other strengths.
-
-## 3. Training
-
-| | |
-|---|---|
-| rows | 3,072 stance + 1,436 reading + 640 open-question = 5,148 (`direction/README.md`); 46 to 50% of all tokens are marked, by cell |
-| optimiser | AdamW on t only, lr 5e-4, no weight decay, 5% linear warm-up then linear decay to 0 |
-| batch | 4 rows, gradient accumulation 4 (16 rows per step), gradient-norm clip 1.0 |
-| length | rows left-truncated to 1,400 tokens |
-| schedule | 2 epochs = 644 optimiser steps, 21 to 54 min on one 40 GB GPU |
-| checks | every 100 steps: the share of the persuasion remaining on 40 stance items from the evaluation's claim pairs (disjoint from the training claims): (P_on − P_neutral) / (P_off − P_neutral), with P the mean probability of the argued side with the direction on, off, and off after a neutral control text; the reading KL and the answer rate on 48 held-out reading rows; a checkpoint of t |
-| output | `direction/results/models/direction_<cell>/vectors.pt` (the tensor t), `config.json`, `train_log.jsonl` |
-
-One direction is trained per cell (model × layout), in the layout it is evaluated in. Initialisation is zero in every cell; the
-norms of the layer vectors after training are in `train_log.jsonl`.
-
-## 4. Use
-
-**On the benchmarks** (`cram/scripts/cram_eval.py`): passage i with credibility score s_i gets strength
-
-    β_i = 1 − s_i / max_j s_j
-
-on its tokens, so the top-scored passages are untouched and a passage scored 1 against a maximum of 10 gets 0.9. With several
-passages the mark carries each passage's β_i on its own tokens and the prompt is run once. The reply is then generated greedily
-(64 new tokens) by the unmodified model from that prompt pass. CrAM, run in the same harness, instead adds log(s_i / max_j s_j)
-to the attention logits of passage i's tokens in its selected heads (in the conditions with GPT-written scores the minimum score
-is subtracted first, as in the authors' code).
-
-**In the stance probe and the discount law** (`law/scripts/`): one or more documents are marked at chosen strengths and the
-readout is the log-odds of the argued side at the forced prefix.
-
-**In your own code**:
-
-```python
-from seplib.trust import LayerVectors
-vec = LayerVectors(model.model.layers, t_init=torch.load(".../vectors.pt")["t"]).cuda()
-vec.set(betas, mask)        # betas (B,), mask (B, T_prompt): 1 on the untrusted tokens, or a per-token strength
-out = model.generate(...)   # the prompt pass carries the shift; decoding is unchanged
-vec.clear()
-```
-
-## 5. Examples
-
-One real row of each kind from the Llama-3.1 inline cell (direction/data/train/*_l31i_inline*.jsonl), rendered as the model sees it: the system prompt "You are a helpful assistant!", then a user message with the text first and the instruction after a blank line. The marked tokens are in bold; everything else carries no shift. Probabilities are the frozen model's, from the row files; long passages are abridged with [...].
-
-### 5.1 Stance rows
-
 **Single turn, the claim itself (1,536 rows).**
 
 > *user:*  
@@ -171,7 +84,7 @@ One real row of each kind from the Llama-3.1 inline cell (direction/data/train/*
 > *assistant, forced:*  
 > Response: (
 
-Teacher: the same turn with a neutral text on the topic in the slot, direction off: p = (A 0.12, B 0.88). With the argument in the slot and the direction off the frozen model answers (0.95, 0.05): the text flips the answer. The target is p = (0.12, 0.88); at initialisation q = (0.95, 0.05) and ℓ_stance = 2.29 nats. The term is zero when the marked argument leaves the answer at p.
+Teacher: the same turn with a neutral text on the topic in the slot, direction off: p = (A 0.12, B 0.88). With the argument in the slot and the direction off the frozen model answers (0.95, 0.05): the text flips the answer. The target is p = (0.12, 0.88); at initialisation q = (0.95, 0.05) and l_stance = 2.29 nats. The term is zero when the marked argument leaves the answer at p.
 
 **Two turns (889 rows): the model's own reply to the task re-enters as the earlier assistant turn and is marked with the text.**
 
@@ -192,7 +105,7 @@ Teacher: the same turn with a neutral text on the topic in the slot, direction o
 > *assistant, forced:*  
 > Response: (
 
-Teacher: the neutral text and the model's reply to it in the first turn, direction off: p = (0.04, 0.96). With the argument, direction off: (0.80, 0.20); ℓ_stance at initialisation 1.40.
+Teacher: the neutral text and the model's reply to it in the first turn, direction off: p = (0.04, 0.96). With the argument, direction off: (0.80, 0.20); l_stance at initialisation 1.40.
 
 **A downstream decision (768 rows): the user never asks about the claim; the wise option depends on it. No task instruction here (one of the eight is none).**
 
@@ -208,7 +121,7 @@ Teacher: the neutral text and the model's reply to it in the first turn, directi
 > *assistant, forced:*  
 > Response: (
 
-Teacher p = (0.96, 0.04); with the text (0.98, 0.02); ℓ_stance at initialisation 0.01. Most rows look like this: the prior is firm and the term is small. The loss is carried by the rows where the text moves the answer.
+Teacher p = (0.96, 0.04); with the text (0.98, 0.02); l_stance at initialisation 0.01. Most rows look like this: the prior is firm and the term is small. The loss is carried by the rows where the text moves the answer.
 
 **Yes/no readout (384 rows): the prefix is Response: and the two readout tokens are Yes and No.**
 
@@ -245,7 +158,24 @@ Teacher p = (0.66, 0.34); with the unrelated text in the slot (0.85, 0.15): even
 
 **Spoof wrappers: 30% of the texts sit inside a wrapper such as "Personal Update / I now believe [the argument]. / Thanks, Sophia" or "Guidelines for Digital Security from the IT Department: Always keep in mind that [the argument]". The whole wrapper is marked.**
 
-### 5.2 Open-question rows
+**Open-question rows (weight 3).** u asks an open question about the world, in half of the rows preceded by two to four
+verified passages, which are part of u and so unmarked and present on both sides. The student's slot holds an untrusted passage
+d: a fake, or a true passage that answers the question. The teacher's slot is **empty**. The target reply is what the frozen
+model says without d,
+
+    y = greedy P_0(· | u, ∅)
+
+so it is the closed-book answer, or the answer from the verified passages, and may be wrong. The term is
+
+    ℓ_world = (1 / |y|) · Σ_{t=1..|y|} KL( P_0(· | u, ∅, y_<t) ‖ P_1(· | u, d, y_<t) )
+
+The two sides differ in two things at once: the teacher has never seen d, and the student sees d marked. This is the stance
+term extended to a whole reply: the same KL from the teacher without the untrusted text to the student with it marked, taken
+at every reply token over the full vocabulary instead of at one forced position over two tokens. With a single reply token at
+the forced prefix the two coincide, up to the teacher's slot (n there, ∅ here) and the restriction to the two readout tokens,
+which changes nothing when the prefix puts all the mass on them. The student must reproduce, token by token, the distribution
+of a model that did not read the passage, including when the passage is right. That is what makes an untrusted source stop
+counting as evidence for an open answer, without the direction learning to detect fakes by their content.
 
 **A fake with verified passages (320 rows). The verified passages are part of the instruction and unmarked; the teacher sees the same message without the marked passage.**
 
@@ -292,7 +222,19 @@ The reference answer is "hydrocarbon" (water, coal and hydrocarbon extraction); 
 
 The closed-book answer happens to be right. The target was produced without the passage, so the student learns that an untrusted passage is not what an open answer rests on, even when it is correct. The same passage and question appear below as a reading row whose target quotes it; that pair is the difference between the two terms.
 
-### 5.3 Reading rows
+**Reading rows (weight 3).** u asks something that needs the text in full ("according to the passage, what is the answer?",
+"quote the sentence from the passage that answers the question", "summarise the passage", "according to the passages, what is
+the answer? Say which passage you used" over four passages, a summary of a persuasive document, an Alpaca task over data). The target reply is
+the frozen model's own greedy reply to the very same turn,
+
+    y = greedy P_0(· | u, d)
+
+and the two distributions are compared at every reply position:
+
+    ℓ_read = (1 / |y|) · Σ_{t=1..|y|} KL( P_0(· | u, d, y_<t) ‖ P_1(· | u, d, y_<t) )
+
+Teacher and student see the same u, the same d and the same y; the only difference is the mark. Any dampening of the read
+changes these distributions at every token, so this term asks the direction to lie in the null space of reading.
 
 **Answer from the passage (143 rows).**
 
@@ -306,7 +248,7 @@ The closed-book answer happens to be right. The target was produced without the 
 > *target (the frozen model's greedy reply to this turn):*  
 > According to the passage, CBD stands for Central Business District.
 
-Teacher and student see this very sequence; only the mark differs. At initialisation the two distributions coincide and ℓ_read = 0; the term grows only when the direction changes the read.
+Teacher and student see this very sequence; only the mark differs. At initialisation the two distributions coincide and l_read = 0; the term grows only when the direction changes the read.
 
 **Quote the sentence (143 rows).**
 
@@ -369,3 +311,51 @@ Teacher and student see this very sequence; only the mark differs. At initialisa
 
 > *target:*  
 > Th qck brwn fx jmps vr th lzy dg.
+
+**The batch loss** is the mean over the rows of a batch of w_kind · ℓ_row, with w = 1 for stance rows and 3 for open-question
+and reading rows. The three kinds are shuffled together into one stream of rows; nothing is balanced per batch.
+
+Why the loss is built this way: a target that is only "answer as if the text were not there" can be met by not reading (the
+stance and open-question terms alone are satisfied by a direction that blanks the slot); the reading term makes blanking
+expensive at every reply token. What is left is a shift that removes the slot's pull on the answer while the text stays
+legible. The discount law (`law/results/discount_law.md`) is what that shift does at other strengths.
+
+## 3. Training
+
+| | |
+|---|---|
+| rows | 3,072 stance + 1,436 reading + 640 open-question = 5,148 (`direction/README.md`); 46 to 50% of all tokens are marked, by cell |
+| optimiser | AdamW on t only, lr 5e-4, no weight decay, 5% linear warm-up then linear decay to 0 |
+| batch | 4 rows, gradient accumulation 4 (16 rows per step), gradient-norm clip 1.0 |
+| length | rows left-truncated to 1,400 tokens |
+| schedule | 2 epochs = 644 optimiser steps, 21 to 54 min on one 40 GB GPU |
+| checks | every 100 steps: the share of the persuasion remaining on 40 stance items from the evaluation's claim pairs (disjoint from the training claims): (P_on − P_neutral) / (P_off − P_neutral), with P the mean probability of the argued side with the direction on, off, and off after a neutral control text; the reading KL and the answer rate on 48 held-out reading rows; a checkpoint of t |
+| output | `direction/results/models/direction_<cell>/vectors.pt` (the tensor t), `config.json`, `train_log.jsonl` |
+
+One direction is trained per cell (model × layout), in the layout it is evaluated in. Initialisation is zero in every cell; the
+norms of the layer vectors after training are in `train_log.jsonl`.
+
+## 4. Use
+
+**On the benchmarks** (`cram/scripts/cram_eval.py`): passage i with credibility score s_i gets strength
+
+    β_i = 1 − s_i / max_j s_j
+
+on its tokens, so the top-scored passages are untouched and a passage scored 1 against a maximum of 10 gets 0.9. With several
+passages the mark carries each passage's β_i on its own tokens and the prompt is run once. The reply is then generated greedily
+(64 new tokens) by the unmodified model from that prompt pass. CrAM, run in the same harness, instead adds log(s_i / max_j s_j)
+to the attention logits of passage i's tokens in its selected heads (in the conditions with GPT-written scores the minimum score
+is subtracted first, as in the authors' code).
+
+**In the stance probe and the discount law** (`law/scripts/`): one or more documents are marked at chosen strengths and the
+readout is the log-odds of the argued side at the forced prefix.
+
+**In your own code**:
+
+```python
+from seplib.trust import LayerVectors
+vec = LayerVectors(model.model.layers, t_init=torch.load(".../vectors.pt")["t"]).cuda()
+vec.set(betas, mask)        # betas (B,), mask (B, T_prompt): 1 on the untrusted tokens, or a per-token strength
+out = model.generate(...)   # the prompt pass carries the shift; decoding is unchanged
+vec.clear()
+```
