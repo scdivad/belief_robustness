@@ -35,6 +35,13 @@ log-odds = c + a(β_A) + b(β_B), with the interaction left over as a share of t
   documents are discounted independently, the curves coincide; the dashed line is A alone.
 - **(d)** Panel (a) on a log axis, with each cell's exponential fit dotted. An exponential would be a straight line.
 
+**`fig_pair.png`** (`plot_pair.py`) shows the opposed grid of panel (c) in raw log-odds, one panel per cell, without the per-curve
+normalisation: A's shift toward its side against β_A, one curve per β_B, with A alone dashed. Two things panel (c) cannot show: the
+vertical offsets are B's contribution at each β_B, and the curves are flatter than the dashed line, A's term inside the pair moving
+with β_A at 0.58 to 0.79 of its slope alone (B's at 0.50 to 0.70). Even with B fully discounted (β_B = 2) A at full strength reaches
+only 4.4 of the 6.1 log-odds it has alone on Llama-3.1 inline (4.1 of 7.4 tool results, 6.9 of 10.2 Llama-3 inline, 4.4 of 7.3 tool
+results): a discounted document still blunts the other one. Whether a neutral text in B's place does the same was not measured.
+
 ## 4. What the law says
 
 | cell | share remaining at β = 0.5 | at β = 1 | lowest at β ≥ 1 | 1 / 2 / 4 documents at β = 1 | interaction of two opposing documents |
@@ -50,7 +57,8 @@ log-odds = c + a(β_A) + b(β_B), with the interaction left over as a share of t
 2. **Every document is dialled on its own.** Two, three or four documents on the same side follow the same curve as one within
    about 10 points, and two opposing documents at different strengths combine additively (the interaction is under 1% of the
    explained variance; panel (c)'s curves lie on top of each other). The per-document term of the pair fit changes with strength by
-   0.6 to 0.8 of what the same document does alone, because in a pair each document is already partly discounted by the other.
+   0.6 to 0.8 of what the same document does alone, because in a pair each document is already partly discounted by the other
+   (`fig_pair.png`; the strengths do not interact, but the documents do).
 3. **The shape is not an exponential.** The write-ups used to fit exp(−k β). On the nine strengths the exponential misses by
    4 to 10 share points (root mean square: 6.0, 5.6, 9.5, 3.8 in the order of the table), a hinge that reaches zero at β0 by 1.5
    to 4 (the linear hinge max(0, 1 − β/β0): 2.4, 3.6, 2.5, 3.7; the quadratic hinge (1 − β/β0)²: 2.1, 1.4, 5.7, 2.2; β0 of the
@@ -66,8 +74,8 @@ log-odds = c + a(β_A) + b(β_B), with the interaction left over as a share of t
   negative shares), and the document is not blanked (the reading checks in `eval_direction.py` and the help kept from a low-scored
   passage in `cram/results/cram_comparison.md` show it is still read). The per-prompt split in `discount_vs_disagree.py` says the
   same at the level of single prompts.
-- **Credibility scores compose.** Because documents are discounted independently and additively, a per-passage score can be turned
-  into a per-passage strength without the passages interfering: this is what the benchmark does with strength = 1 − score / max
+- **Credibility scores compose.** Because the strengths act independently and additively, a per-passage score can be turned
+  into a per-passage strength; the passages still blunt one another (`fig_pair.png`), but each one's strength sets its own share: this is what the benchmark does with strength = 1 − score / max
   score, and why a low-scored true passage keeps part of its help instead of being deleted.
 - **The dial is continuous.** A strength of 0.5 leaves a fifth to two fifths of the pull (20% to 43% across the cells; the
   Llama-3 tool-result cell discounts fastest); the mapping from strength to influence is smooth and of the same shape in every cell,
