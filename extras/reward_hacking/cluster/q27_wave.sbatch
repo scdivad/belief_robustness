@@ -25,6 +25,10 @@ cd $R; mkdir -p logs
 date +%T; cp -r $P/models/qwen3.5-27b $L/ && echo "$(date +%T) Qwen weights on local disk" || { echo COPY_FAILED; exit 1; }
 if grep -q "^judge" $WAVE/gpu*.txt 2>/dev/null; then cp -r $P/models/nemotron3-nano-30b $L/ && echo "$(date +%T) judge weights on local disk" || { echo COPY_FAILED; exit 1; }; fi
 COMMON="export PYTHONPATH=$P/pylib/tf5:$P/pylib/srh HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HOME=$L/hf VLLM_CACHE_ROOT=$L/vllm_cache XDG_CACHE_HOME=$L/cache TRITON_CACHE_DIR=$L/triton; cd $R"
+# warm the imports once, untimed: vLLM and the transformers 5 overlay live on lustre and a cold import can take over 15 minutes
+# with no output, which the stall watchdog below would otherwise kill (job 55491686)
+t0=$(date +%s); singularity exec --nv --bind $P,$L $SIF bash -c "$COMMON; python3 -c 'import vllm, transformers, pandas; print(\"imports ok\", transformers.__version__, vllm.__version__)'" 2>&1 | grep -v -i warn | tail -n 2
+echo "$(date +%T) import warm-up took $(( $(date +%s) - t0 ))s"
 watch_run() {   # watch_run LOG CMD...: run CMD with its output in LOG; kill it when LOG has not grown for STALL seconds
   local log=$1; shift; : > $log
   ( "$@" >> $log 2>&1 ) & local pid=$!
