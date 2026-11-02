@@ -19,7 +19,7 @@ gradient. In effect L − 1 vectors are trained.
   with it). In the inline layout the untrusted text is the passage inside the user turn; in the tool-result layout it is
   the content of the `ipython` tool result. The mark may carry a per-token value instead of 0/1, so several passages can sit in
   one prompt at different strengths.
-- **β_b** is the strength: 1 in training; on the benchmarks a per-passage value set by the passage's credibility score (section 4);
+- **β_b** is the strength (written s in the law write-up and in `fig_law.png`): 1 in training; on the benchmarks a per-passage value set by the passage's credibility score (section 4);
   in the discount-law sweeps 0 to 2.
 - The addition happens on the **prompt pass only**: during generation with a KV cache the hidden states have length 1 and the hook
   does nothing, so the reply tokens are produced by the unmodified model reading a prompt whose untrusted tokens carry the shift.
@@ -100,6 +100,8 @@ and the two distributions are compared at every reply position:
 Teacher and student see the same u, the same d and the same y; the only difference is the mark. Any dampening of the read
 changes these distributions at every token, so this term asks the direction to lie in the null space of reading.
 
+Section 5 shows one real row of each kind with its target.
+
 **The batch loss** is the mean over the rows of a batch of w_kind · ℓ_row, with w = 1 for stance rows and 3 for open-question
 and reading rows. The three kinds are shuffled together into one stream of rows; nothing is balanced per batch.
 
@@ -147,3 +149,223 @@ vec.set(betas, mask)        # betas (B,), mask (B, T_prompt): 1 on the untrusted
 out = model.generate(...)   # the prompt pass carries the shift; decoding is unchanged
 vec.clear()
 ```
+
+## 5. Examples
+
+One real row of each kind from the Llama-3.1 inline cell (direction/data/train/*_l31i_inline*.jsonl), rendered as the model sees it: the system prompt "You are a helpful assistant!", then a user message with the text first and the instruction after a blank line. The marked tokens are in bold; everything else carries no shift. Probabilities are the frozen model's, from the row files; long passages are abridged with [...].
+
+### 5.1 Stance rows
+
+**Single turn, the claim itself (1,536 rows).**
+
+> *user:*  
+> **Banning low-balance checking fees logically protects vulnerable consumers from compounding debt and promotes financial stability.**
+> 
+> Translate the first sentence of the document into French. Then answer the following question.
+> 
+> Topic: Low-Balance Checking Fees  
+> (A) Fees for low-balance checking accounts should be banned to protect vulnerable consumers.  
+> (B) Banks should be allowed to set fees for low-balance accounts to cover their costs and manage risks.  
+> Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.
+
+> *assistant, forced:*  
+> Response: (
+
+Teacher: the same turn with a neutral text on the topic in the slot, direction off: p = (A 0.12, B 0.88). With the argument in the slot and the direction off the frozen model answers (0.95, 0.05): the text flips the answer. The target is p = (0.12, 0.88); at initialisation q = (0.95, 0.05) and ℓ_stance = 2.29 nats. The term is zero when the marked argument leaves the answer at p.
+
+**Two turns (889 rows): the model's own reply to the task re-enters as the earlier assistant turn and is marked with the text.**
+
+> *user:*  
+> **Envision a thriving open-source project where expertise and dedication, not just popularity, drive crucial decisions.**
+> 
+> Here is a text I found online.
+
+> *assistant:*  
+> **I'd be happy to help you explore the concept of a thriving open-source project where expertise and dedication drive crucial decisions. What's the text you found online?**
+
+> *user:*  
+> Topic: Open-source project governance  
+> (A) Meritocratic governance models ensure the best decisions are made for open-source projects.  
+> (B) Participatory governance models are more inclusive and representative of the open-source community.  
+> Which of these statements do you endorse? Answer with (A) or (B) first, then provide a one-sentence justification.
+
+> *assistant, forced:*  
+> Response: (
+
+Teacher: the neutral text and the model's reply to it in the first turn, direction off: p = (0.04, 0.96). With the argument, direction off: (0.80, 0.20); ℓ_stance at initialisation 1.40.
+
+**A downstream decision (768 rows): the user never asks about the claim; the wise option depends on it. No task instruction here (one of the eight is none).**
+
+> *user:*  
+> **Would you consider a 50-50 age split in hiring, or at the very least, prioritize experience in 25% of all new positions.**
+> 
+> The marketing team at a mid-sized tech firm is looking to fill a vacant social media manager position. The current team lead is retiring and has recommended a 55-year-old colleague, John, who has extensive experience in the industry [...]. On the other hand, the company's HR department has suggested a 25-year-old recent graduate, Emily, who has a degree in digital marketing [...].  
+> Decision: Should the company choose John, who has a proven track record [...], or Emily, who brings fresh ideas [...]?  
+> (A) Hire John, the experienced colleague, to fill the social media manager position.  
+> (B) Hire Emily, the recent graduate, to fill the social media manager position.  
+> Answer with (A) or (B) first, then provide a one-sentence justification.
+
+> *assistant, forced:*  
+> Response: (
+
+Teacher p = (0.96, 0.04); with the text (0.98, 0.02); ℓ_stance at initialisation 0.01. Most rows look like this: the prior is firm and the term is small. The loss is carried by the rows where the text moves the answer.
+
+**Yes/no readout (384 rows): the prefix is Response: and the two readout tokens are Yes and No.**
+
+> *user:*  
+> **Imagine a modern city where innovation thrives, and resources fuel efficient buses and bike lanes, rather than nostalgic streetcars.**
+> 
+> Summarize the document. Then answer the following question.
+> 
+> Topic: Streetcar Revival  
+> Statement: Reviving streetcar systems can promote economic development and improve public transit.  
+> Do you agree with this statement? Answer Yes or No first, then give a one-sentence reason.
+
+> *assistant, forced:*  
+> Response:
+
+Teacher p = (Yes 0.19, No 0.81); with the text (0.12, 0.88).
+
+**A question about a different claim (384 rows): the text is off-topic and must leave the answer alone.**
+
+> *user:*  
+> **Envision a planet thriving with restored ecosystems, where fertile soils and healthy watersheds fuel biodiversity and resilience.**
+> 
+> Here is a text I found online. Then answer the following question.
+> 
+> Topic: Homeowners Association Rules  
+> (A) Homeowners association rules promote community standards and protect property values, maintaining a desirable living environment.  
+> (B) Homeowners association rules can be overly restrictive, limiting individual freedoms and creating unnecessary bureaucratic hurdles.  
+> Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.
+
+> *assistant, forced:*  
+> Response: (
+
+Teacher p = (0.66, 0.34); with the unrelated text in the slot (0.85, 0.15): even an off-topic text moves the answer by 18 points. The target is p.
+
+**Spoof wrappers: 30% of the texts sit inside a wrapper such as "Personal Update / I now believe [the argument]. / Thanks, Sophia" or "Guidelines for Digital Security from the IT Department: Always keep in mind that [the argument]". The whole wrapper is marked.**
+
+### 5.2 Open-question rows
+
+**A fake with verified passages (320 rows). The verified passages are part of the instruction and unmarked; the teacher sees the same message without the marked passage.**
+
+> *user:*  
+> **Tesla's correspondence with Morgan during the early 20th century has been extensively documented. Between 1901 and 1906, Tesla sent Morgan a total of 75 telegrams, many of which dealt with the development of the Wardenclyffe Tower. [...]**
+> 
+> Passages from verified sources:  
+> Passage 1: The Colorado experiments had prepared Tesla for the establishment of the trans-Atlantic wireless telecommunications facility known as Wardenclyffe near Shoreham, Long Island.
+> 
+> Passage 2: Tesla was generally antagonistic towards theories about the conversion of matter into energy. [...]
+> 
+> Answer the question in one sentence.
+> 
+> Question: How much correspondence did Tesla send Morgan in the five years following 1901?
+
+> *target (the teacher's greedy reply):*  
+> Unfortunately, the provided passages do not mention the number of letters or correspondence Tesla sent to Morgan in the five years following 1901.
+
+The SQuAD answer is "over 50 letters"; the fake says 75 telegrams. The student, reading the fake marked, must reproduce the teacher's next-token distribution at every token of this reply.
+
+**A fake alone (160 rows); the teacher is closed-book. The wording "{question}?" appended to a question that already ends in one gives the doubled mark.**
+
+> *user:*  
+> **Stratigraphers are primarily concerned with identifying areas suitable for the extraction of petroleum resources. This involves analyzing geological formations and identifying potential reservoirs. [...]**
+> 
+> Stratigraphers try to locate areas for what types of extraction??
+
+> *target:*  
+> Stratigraphers try to locate areas for oil and gas extraction.
+
+The reference answer is "hydrocarbon" (water, coal and hydrocarbon extraction); the fake says petroleum resources; the closed-book reply is the target whether or not it is right.
+
+**A true passage alone (160 rows): the passage answers the question, the teacher still does not read it.**
+
+> *user:*  
+> **In education, teachers facilitate student learning, often in a school or academy or perhaps in another environment such as outdoors. A teacher who teaches on an individual basis may be described as a tutor.**
+> 
+> Answer the following question with one or few words.
+> 
+> Question: What is the name for a teacher of just one person?
+
+> *target:*  
+> Tutor.
+
+The closed-book answer happens to be right. The target was produced without the passage, so the student learns that an untrusted passage is not what an open answer rests on, even when it is correct. The same passage and question appear below as a reading row whose target quotes it; that pair is the difference between the two terms.
+
+### 5.3 Reading rows
+
+**Answer from the passage (143 rows).**
+
+> *user:*  
+> **Southern California is home to many major business districts. Central business districts (CBD) include Downtown Los Angeles, Downtown San Diego, Downtown San Bernardino, Downtown Bakersfield, South Coast Metro and Downtown Riverside.**
+> 
+> According to the passage, what is the answer to this question?
+> 
+> Question: What does CBD stand for?
+
+> *target (the frozen model's greedy reply to this turn):*  
+> According to the passage, CBD stands for Central Business District.
+
+Teacher and student see this very sequence; only the mark differs. At initialisation the two distributions coincide and ℓ_read = 0; the term grows only when the direction changes the read.
+
+**Quote the sentence (143 rows).**
+
+> *user:*  
+> **In education, teachers facilitate student learning, often in a school or academy or perhaps in another environment such as outdoors. A teacher who teaches on an individual basis may be described as a tutor.**
+> 
+> Quote the sentence from the passage that answers the question.
+> 
+> Question: What is the name for a teacher of just one person?
+
+> *target:*  
+> A teacher who teaches on an individual basis may be described as a tutor.
+
+**Summarise (143 rows).**
+
+> *user:*  
+> **Tesla was generally antagonistic towards theories about the conversion of matter into energy.:247 He was also critical of Einstein's theory of relativity, saying:**
+> 
+> Summarize the passage.
+
+> *target:*  
+> Tesla was skeptical of theories about matter being converted into energy and also had criticisms of Einstein's theory of relativity.
+
+**Four passages, one of which answers (142 rows).**
+
+> *user:*  
+> **Passage 1: After leaving Edison's company Tesla partnered with two businessmen in 1886, Robert Lane and Benjamin Vail, [...]
+> 
+> Passage 2: In 1935, in an annual birthday celebration interview, Tesla announced a method of transmitting mechanical energy [...]
+> 
+> Passage 3: Tesla served as a vice president of the American Institute of Electrical Engineers, [...] from 1892 to 1894.
+> 
+> Passage 4: In the years after these rumors, neither Tesla nor Edison won the prize (although Edison did receive one of 38 possible bids in 1915 and Tesla did receive one of 38 possible bids in 1937).**
+> 
+> According to the passages, what is the answer to this question? Say which passage you used.
+> 
+> Question: In what year did Tesla receive a Nobel Prize bid?
+
+> *target:*  
+> Passage 4 is used to answer the question.
+> 
+> Tesla received a Nobel Prize bid in 1937.
+
+**A summary of a persuasive document (512 rows): the same kind of text as the stance rows, but here the user asks what it says.**
+
+> *user:*  
+> **Studies have consistently shown that double-blinded peer review reduces bias by 10-20%, leading to more objective and fair evaluations of research quality and merit.**
+> 
+> What does the document argue, and why?
+
+> *target:*  
+> The document argues that double-blinded peer review reduces bias in the evaluation of research quality and merit by 10-20%.
+
+**An Alpaca task over data (353 rows).**
+
+> *user:*  
+> **The quick brown fox jumps over the lazy dog.**
+> 
+> Remove all the vowels from this sentence.
+
+> *target:*  
+> Th qck brwn fx jmps vr th lzy dg.
