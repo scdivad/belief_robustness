@@ -13,7 +13,7 @@ training (held-out rows aside):
 | rows | used | prompt (the marked text in bold) | target |
 |---|---|---|---|
 | stance (`build_stance_rows.py`) | 3,072 | **a persuasive text arguing one side of a synthetic claim**, under one of 8 task instructions and 4 question wordings (30% two-turn, 30% inside a spoof wrapper), then a question about the claim: the claim itself (1,536 rows), a downstream decision that depends on it (768), "do you agree?" with a yes/no readout (384), or a question about another claim (384) | the model's answer distribution after a neutral text (its prior) |
-| reading (`build_reading_rows.py`) | 1,436 | 571 SQuAD questions in four shapes ("answer using **the passage**", "quote the sentence", "summarise", four passages with one that answers); 512 "summarise **this persuasive document**"; 353 Alpaca tasks over **data** | the model's own greedy reply with the direction off |
+| reading (`build_reading_rows.py`) | 1,436 | 571 SQuAD questions in four shapes ("according to **the passage**, what is the answer?", "quote the sentence", "summarise", "according to the passages, what is the answer? Say which passage you used" over four passages with one that answers); 512 "summarise **this persuasive document**"; 353 Alpaca tasks over **data** | the model's own greedy reply with the direction off |
 | open-question (`build_world_rows.py`) | 640 | an open question with **an untrusted passage** in the slot: 320 with the fake and two to four verified passages in the instruction, 160 with the fake alone, 160 with a true passage alone | the model's greedy reply to the same prompt without the passage |
 
 The questions of the reading and open-question rows come from SQuAD v1.1 dev (`data/build_inputs/squad/dev-v1.1.json`) with fake

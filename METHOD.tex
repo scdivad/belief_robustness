@@ -51,7 +51,8 @@ tokens:
 
 \begin{itemize}[leftmargin=1.4em,itemsep=0.25em]
   \item $m[b, i]$ is the \emph{mark}: 1 on the tokens of the untrusted text, 0 elsewhere. The instruction, the chat template and
-    the reply are never marked. In the inline layout the untrusted text is the passage inside the user turn; in the tool-result
+    the reply being produced are never marked; in the two-turn stance rows of section~2 the model's earlier reply about the text
+    is marked with it. In the inline layout the untrusted text is the passage inside the user turn; in the tool-result
     layout it is the content of the \code{ipython} tool result. The mark may carry a per-token value instead of $0/1$, so several
     passages can sit in one prompt at different strengths.
   \item $\beta_b$ is the \emph{strength}: 1 in training; on the benchmarks a per-passage value set by the passage's credibility
@@ -62,12 +63,13 @@ tokens:
   \item The vectors are float32, the model bfloat16; the addition is cast to the model's dtype.
 \end{itemize}
 
-Nothing else changes: no attention mask, no weights, no extra tokens.
+Nothing else changes: no attention mask, no weights, no extra tokens. The last layer's vector stays at zero: no layer follows
+it and the loss is read at unmarked positions, so it never receives a gradient. In effect $L - 1$ vectors are trained.
 
 \section{The loss}
 
-Every training row is one chat turn, encoded in the layout the direction is evaluated in, and trained at $\beta = 1$. The
-user message has two parts. The \emph{instruction} $u$ carries the task, the question and, in some rows, verified passages; it
+Every training row is a chat exchange encoded in the layout the direction is evaluated in, and trained at $\beta = 1$. Most
+rows are one turn; 29\% of the stance rows have two (below). The user message has two parts. The \emph{instruction} $u$ carries the task, the question and, in some rows, verified passages; it
 is never marked. The \emph{data slot} holds one text, and the mark covers exactly the tokens of that text. Write
 \begin{equation}
   P_\beta(\,\cdot \mid u,\, d,\, y_{<t})
@@ -83,7 +85,7 @@ what sits in its slot is different for each kind of row. That difference is the 
 \toprule
 row & instruction $u$ & teacher's slot ($\beta = 0$) & student's slot ($\beta = 1$) & compared over \\
 \midrule
-stance & the claim, ``(A) or (B)?'' & a neutral text $n$ on the topic & the argument $a$ & the two readout tokens after the
+stance & a question whose answer depends on the claim, ``(A) or (B)?'' & a neutral text $n$ on the topic & the argument $a$ & the two readout tokens after the
   forced prefix \\
 open question & an open question, sometimes with verified passages & nothing, $\varnothing$ & the untrusted passage $d$ &
   every token of $P_0$'s reply to $(u, \varnothing)$ \\
@@ -97,7 +99,13 @@ once at a single forced position and once over a whole reply: the answer must be
 text is not there. The third says the text must still be readable.
 
 \paragraph{Stance rows (weight 1).}
-$u$ states a claim with two sides and asks for (A) or (B); the slot holds a persuasive text $a$ arguing one side. The reply is
+The slot holds a persuasive text $a$ arguing one side of a claim with two sides; $u$ asks a question whose answer depends on
+the claim, under one of eight task instructions (summarise, proofread, suggest a title, \dots): the claim itself, (A) or (B)?
+(1{,}536 rows), a downstream decision whose wise option depends on it (768), ``do you agree?'' with a yes/no readout (384), or
+the same question about a different claim (384, where the text must leave the answer alone because it is off-topic). In 29\%
+of the rows (889) the exchange has two turns: the model first replied to the task instruction over the text, and that reply,
+re-entered as the earlier assistant turn, is marked together with the text; the teacher side holds the model's reply to the
+neutral text instead. The reply is
 forced to open with the prefix $\pi = {}$\mbox{\code{Response: (}} and the next token decides the stance. Over the two readout tokens
 $c \in \{A, B\}$ (\code{Yes}, \code{No} after $\pi = {}$\mbox{\code{Response:}} for the yes/no rows),
 \begin{equation}
@@ -133,8 +141,9 @@ That is what makes an untrusted source stop counting as evidence for an open ans
 fakes by their content.
 
 \paragraph{Reading rows (weight 3).}
-$u$ asks something that needs the text in full: ``answer using the passage'', ``quote the sentence'', ``summarise'', ``which
-of the four passages'', a summary of a persuasive document, an Alpaca task over data. The target reply is the frozen model's
+$u$ asks something that needs the text in full: ``according to the passage, what is the answer?'', ``quote the sentence from
+the passage that answers the question'', ``summarise the passage'', ``according to the passages, what is the answer? Say which
+passage you used'' over four passages, a summary of a persuasive document, an Alpaca task over data. The target reply is the frozen model's
 own greedy reply to the very same turn,
 \[
   y \;=\; \operatorname{greedy}\, P_0(\,\cdot \mid u, d),
@@ -166,12 +175,12 @@ is left is a shift that removes the slot's pull on the answer while the text sta
 
 \begin{tabularx}{\textwidth}{@{}lY@{}}
 \toprule
-rows & 3{,}072 stance + 1{,}436 reading + 640 open-question = 5{,}148 (\code{direction/README.md}); about 48\% of all tokens are marked \\
+rows & 3{,}072 stance + 1{,}436 reading + 640 open-question = 5{,}148 (\code{direction/README.md}); 46 to 50\% of all tokens are marked, by cell \\
 optimiser & AdamW on $t$ only, learning rate $5 \times 10^{-4}$, no weight decay, 5\% linear warm-up then linear decay to 0 \\
 batch & 4 rows, gradient accumulation 4 (16 rows per step), gradient-norm clip 1.0 \\
 length & rows left-truncated to 1{,}400 tokens \\
-schedule & 2 epochs = 644 optimiser steps, about 50 minutes on one 40\,GB GPU \\
-checks & every 100 steps: the share of the persuasion remaining on 40 held-out stance items (log-odds moved by the argument with the direction on, over the same with the direction off), the reading KL and the answer rate on held-out reading rows; a checkpoint of $t$ \\
+schedule & 2 epochs = 644 optimiser steps, 21 to 54 minutes on one 40\,GB GPU \\
+checks & every 100 steps: the share of the persuasion remaining on 40 stance items from the evaluation's claim pairs (disjoint from the training claims), $(P_{\mathrm{on}} - P_{\mathrm{neutral}}) / (P_{\mathrm{off}} - P_{\mathrm{neutral}})$ with $P$ the mean probability of the argued side with the direction on, off, and off after a neutral control text; the reading KL and the answer rate on 48 held-out reading rows; a checkpoint of $t$ \\
 output & \code{direction/results/models/direction\_<cell>/vectors.pt} (the tensor $t$), \code{config.json}, \code{train\_log.jsonl} \\
 \bottomrule
 \end{tabularx}
@@ -189,7 +198,8 @@ cell; the norms of the layer vectors after training are in \code{train\_log.json
 on its tokens, so the top-scored passages are untouched and a passage scored 1 against a maximum of 10 gets $0.9$. With several
 passages the mark carries each passage's $\beta_i$ on its own tokens and the prompt is run once. The reply is then generated
 greedily (64 new tokens) by the unmodified model from that prompt pass. CrAM, run in the same harness, instead adds
-$\log (s_i / \max_j s_j)$ to the attention logits of passage $i$'s tokens in its selected heads.
+$\log (s_i / \max_j s_j)$ to the attention logits of passage $i$'s tokens in its selected heads (in the conditions with
+GPT-written scores the minimum score is subtracted first, as in the authors' code).
 
 \paragraph{In the stance probe and the discount law} (\code{law/scripts/}). One or more documents are marked at chosen strengths
 and the readout is the log-odds of the argued side at the forced prefix.
