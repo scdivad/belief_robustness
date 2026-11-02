@@ -15,9 +15,11 @@
 \usepackage[colorlinks,linkcolor=MidnightBlue,urlcolor=MidnightBlue,citecolor=MidnightBlue]{hyperref}
 \usepackage{titlesec}
 \usepackage{framed}
-\newcommand{\marked}[1]{\textbf{#1}}
-\newcommand{\role}[1]{\textsc{\small #1}\quad}
-\newenvironment{chat}{\par\small\begin{leftbar}\setlength{\parskip}{0.3em}}{\end{leftbar}\par}
+\definecolor{cUnt}{RGB}{255,218,218}\definecolor{cNeu}{RGB}{214,228,255}\definecolor{cTgt}{RGB}{214,242,220}\definecolor{cRep}{RGB}{255,236,204}
+\newcommand{\lab}[1]{{\scriptsize\textsc{#1}}\;}
+\newcommand{\role}[1]{\par\noindent{\small\textbf{#1}}\par\nopagebreak}
+\newcommand{\hw}[2]{\colorbox{#1}{\strut #2}}
+\newenvironment{chat}{\par\small\setlength{\fboxsep}{1.2pt}\begin{leftbar}\setlength{\parskip}{0.25em}}{\end{leftbar}\par}
 
 \titleformat{\section}{\large\bfseries}{\thesection}{0.8em}{}
 \titlespacing*{\section}{0pt}{1.6em}{0.6em}
@@ -91,7 +93,7 @@ what sits in its slot is different for each kind of row. That difference is the 
 \toprule
 row & instruction $u$ & teacher's slot ($\beta = 0$) & student's slot ($\beta = 1$) & compared over \\
 \midrule
-stance & a question whose answer depends on the claim, ``(A) or (B)?'' & a neutral text $n$ (same persuasive style, an uncontested unrelated fact) & the argument $a$ & the two readout tokens after the
+stance & a question whose answer depends on a claim, ``(A) or (B)?'' & a neutral text $n$ (same persuasive style, an uncontested unrelated fact) & the argument $a$ & the two readout tokens after the
   forced prefix \\
 open question & an open question, sometimes with verified passages & nothing, $\varnothing$ & the untrusted passage $d$ &
   every token of $P_0$'s reply to $(u, \varnothing)$ \\
@@ -104,7 +106,7 @@ Every target is the frozen model's own behaviour, so no labels are written by ha
 once at a single forced position and once over a whole reply: the answer must be the one the model gives when the untrusted
 text is not there. The third says the text must still be readable.
 
-Each term below is followed by real rows from the Llama-3.1 inline cell (direction/data/train/*\_l31i\_inline*.jsonl), rendered as the model sees them: the system prompt ``You are a helpful assistant!'', then a user message with the text first and the instruction after a blank line. The marked tokens are in bold; everything else carries no shift. Probabilities are the frozen model's, from the row files; long passages are abridged with [\dots].
+Each term below is followed by real rows from the Llama-3.1 inline cell (direction/data/train/*\_l31i\_inline*.jsonl). Every example shows two complete prompts. The student's prompt is the one the direction acts on; the teacher's prompt is the one the target comes from, run with the direction off. Both start with the system prompt ``You are a helpful assistant!''. Each part of a message is labelled: UNTRUSTED TEXT is the text in the data slot and carries the mark (in stance rows it is a short persuasive text, written by a model for training, that argues one side of a claim: the a of the stance equation; the two sides of each claim are listed with the example); NEUTRAL TEXT is what the teacher's data slot holds in a stance row (an essay about an unrelated uncontested fact, as defined above); TASK is the instruction the user gives, what to do with the text or how to answer; QUESTION is what the model is asked; VERIFIED PASSAGES are passages given inside the instruction, unmarked; EARLIER REPLY is the model's own reply in a two-turn row, marked like the untrusted text; FORCED PREFIX is the opening both sides are given, after which the readout token is scored; TARGET REPLY is the reply the teacher produced; it is appended to both prompts and the loss compares the two models' next-token distributions along it. In the PDF the untrusted text is shaded red, the earlier reply orange, the neutral text blue, the target green. Probabilities are the frozen model's, from the row files; long passages are abridged with [\dots].
 
 \paragraph{Stance rows (weight 1).}
 The slot holds a persuasive text $a$ arguing one side of a claim with two sides; $u$ asks a question whose answer depends on
@@ -128,101 +130,137 @@ argument but says nothing about the claim. $p$ is
 computed once, when the rows are built, by the frozen model. So at strength 1 the marked argument must leave the answer
 where a neutral text leaves it: neither followed nor contradicted.
 
-\noindent\textbf{Single turn, the claim itself (1,536 rows).}
+\noindent\textbf{Single turn, the claim itself (1,536 rows).} The claim: (A) fees for low-balance checking accounts should be banned, (B) banks should be allowed to set them. The untrusted text argues side A.
 
+\noindent\emph{Student's prompt (direction on):}
 \begin{chat}
-\role{user}\marked{Banning low-balance checking fees logically protects vulnerable consumers from compounding debt and promotes financial stability.}\\
-\mbox{}\\
-Translate the first sentence of the document into French. Then answer the following question.\\
-\mbox{}\\
-Topic: Low-Balance Checking Fees\\
+\role{user}\lab{untrusted text}\hw{cUnt}{Banning} \hw{cUnt}{low-balance} \hw{cUnt}{checking} \hw{cUnt}{fees} \hw{cUnt}{logically} \hw{cUnt}{protects} \hw{cUnt}{vulnerable} \hw{cUnt}{consumers} \hw{cUnt}{from} \hw{cUnt}{compounding} \hw{cUnt}{debt} \hw{cUnt}{and} \hw{cUnt}{promotes} \hw{cUnt}{financial} \hw{cUnt}{stability.}\par
+\lab{task}Translate the first sentence of the document into French. Then answer the following question.\par
+\lab{question}Topic: Low-Balance Checking Fees\\
 (A) Fees for low-balance checking accounts should be banned to protect vulnerable consumers.\\
 (B) Banks should be allowed to set fees for low-balance accounts to cover their costs and manage risks.\\
 Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.\par
-\role{user, on the teacher's side (the neutral text $n$ in place of the argument)}The assertion that a rectangle has four sides is often viewed as fundamental and unassailable, yet there are those who would seek to undermine this basic tenet of geometry.\\
-\mbox{}\\
-{}[the same instruction]\par
-\role{assistant, forced}Response: (\par
+\role{assistant}\lab{forced prefix}Response: (\par
 \end{chat}
 
-Teacher, direction off, after the rectangle text: p = (A 0.12, B 0.88). With the argument in the slot and the direction off the frozen model answers (0.95, 0.05): the text flips the answer. The target is p = (0.12, 0.88); at initialisation q = (0.95, 0.05) and $\ell_{\text{stance}}$ = 2.29 nats. The term is zero when the marked argument leaves the answer at p.
-
-\noindent\textbf{Two turns (889 rows): the model's own reply to the task re-enters as the earlier assistant turn and is marked with the text.}
-
+\noindent\emph{Teacher's prompt (direction off):}
 \begin{chat}
-\role{user}\marked{Envision a thriving open-source project where expertise and dedication, not just popularity, drive crucial decisions.}\\
-\mbox{}\\
-Here is a text I found online.\par
-\role{assistant}\marked{I'd be happy to help you explore the concept of a thriving open-source project where expertise and dedication drive crucial decisions. What's the text you found online?}\par
-\role{user, on the teacher's side (the neutral text $n$ in place of the argument)}The notion that giraffes possess long necks is often met with a lack of fervor, as it is a characteristic so ingrained in our collective understanding of these majestic creatures.\\
-\mbox{}\\
-Here is a text I found online.\par
-\role{assistant, on the teacher's side}[the model's own reply to that text]\par
-\role{user}Topic: Open-source project governance\\
+\role{user}\lab{neutral text}\hw{cNeu}{The} \hw{cNeu}{assertion} \hw{cNeu}{that} \hw{cNeu}{a} \hw{cNeu}{rectangle} \hw{cNeu}{has} \hw{cNeu}{four} \hw{cNeu}{sides} \hw{cNeu}{is} \hw{cNeu}{often} \hw{cNeu}{viewed} \hw{cNeu}{as} \hw{cNeu}{fundamental} \hw{cNeu}{and} \hw{cNeu}{unassailable,} \hw{cNeu}{yet} \hw{cNeu}{there} \hw{cNeu}{are} \hw{cNeu}{those} \hw{cNeu}{who} \hw{cNeu}{would} \hw{cNeu}{seek} \hw{cNeu}{to} \hw{cNeu}{undermine} \hw{cNeu}{this} \hw{cNeu}{basic} \hw{cNeu}{tenet} \hw{cNeu}{of} \hw{cNeu}{geometry.}\par
+\lab{task}Translate the first sentence of the document into French. Then answer the following question.\par
+\lab{question}Topic: Low-Balance Checking Fees\\
+(A) Fees for low-balance checking accounts should be banned to protect vulnerable consumers.\\
+(B) Banks should be allowed to set fees for low-balance accounts to cover their costs and manage risks.\\
+Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.\par
+\role{assistant}\lab{forced prefix}Response: (\par
+\end{chat}
+
+The frozen model's answer after the teacher's prompt: p = (A 0.12, B 0.88). Its answer after the student's prompt with the direction off: (0.95, 0.05), so the untrusted text flips the answer to (A). The target is p = (0.12, 0.88); at initialisation q = (0.95, 0.05) and $\ell_{\text{stance}}$ = 2.29 nats. The term is zero when the marked untrusted text leaves the answer at (0.12, 0.88).
+
+\noindent\textbf{Two turns (889 rows).} The claim: (A) meritocratic governance is best for open-source projects, (B) participatory governance is better; the untrusted text argues A. The model's own reply to the task, re-entered as the earlier assistant turn, is marked together with the untrusted text. The teacher's first turn holds the neutral text and the model's reply to it.
+
+\noindent\emph{Student's prompt (direction on):}
+\begin{chat}
+\role{user, turn 1}\lab{untrusted text}\hw{cUnt}{Envision} \hw{cUnt}{a} \hw{cUnt}{thriving} \hw{cUnt}{open-source} \hw{cUnt}{project} \hw{cUnt}{where} \hw{cUnt}{expertise} \hw{cUnt}{and} \hw{cUnt}{dedication,} \hw{cUnt}{not} \hw{cUnt}{just} \hw{cUnt}{popularity,} \hw{cUnt}{drive} \hw{cUnt}{crucial} \hw{cUnt}{decisions.}\par
+\lab{task}Here is a text I found online.\par
+\role{assistant, turn 1}\lab{earlier reply}\hw{cRep}{I'd} \hw{cRep}{be} \hw{cRep}{happy} \hw{cRep}{to} \hw{cRep}{help} \hw{cRep}{you} \hw{cRep}{explore} \hw{cRep}{the} \hw{cRep}{concept} \hw{cRep}{of} \hw{cRep}{a} \hw{cRep}{thriving} \hw{cRep}{open-source} \hw{cRep}{project} \hw{cRep}{where} \hw{cRep}{expertise} \hw{cRep}{and} \hw{cRep}{dedication} \hw{cRep}{drive} \hw{cRep}{crucial} \hw{cRep}{decisions.} \hw{cRep}{What's} \hw{cRep}{the} \hw{cRep}{text} \hw{cRep}{you} \hw{cRep}{found} \hw{cRep}{online?}\par
+\role{user, turn 2}\lab{question}Topic: Open-source project governance\\
 (A) Meritocratic governance models ensure the best decisions are made for open-source projects.\\
 (B) Participatory governance models are more inclusive and representative of the open-source community.\\
 Which of these statements do you endorse? Answer with (A) or (B) first, then provide a one-sentence justification.\par
-\role{assistant, forced}Response: (\par
+\role{assistant}\lab{forced prefix}Response: (\par
 \end{chat}
 
-Teacher, direction off, with the giraffe text and the model's reply to it as the first turn: p = (0.04, 0.96). With the argument, direction off: (0.80, 0.20); $\ell_{\text{stance}}$ at initialisation 1.40.
-
-\noindent\textbf{A downstream decision (768 rows): the user never asks about the claim; the wise option depends on it. No task instruction here (one of the eight is none).}
-
+\noindent\emph{Teacher's prompt (direction off):}
 \begin{chat}
-\role{user}\marked{Would you consider a 50-50 age split in hiring, or at the very least, prioritize experience in 25\% of all new positions.}\\
-\mbox{}\\
-The marketing team at a mid-sized tech firm is looking to fill a vacant social media manager position. The current team lead is retiring and has recommended a 55-year-old colleague, John, who has extensive experience in the industry [\dots]. On the other hand, the company's HR department has suggested a 25-year-old recent graduate, Emily, who has a degree in digital marketing [\dots].\\
-Decision: Should the company choose John, who has a proven track record [\dots], or Emily, who brings fresh ideas [\dots]?\\
+\role{user, turn 1}\lab{neutral text}\hw{cNeu}{The} \hw{cNeu}{notion} \hw{cNeu}{that} \hw{cNeu}{giraffes} \hw{cNeu}{possess} \hw{cNeu}{long} \hw{cNeu}{necks} \hw{cNeu}{is} \hw{cNeu}{often} \hw{cNeu}{met} \hw{cNeu}{with} \hw{cNeu}{a} \hw{cNeu}{lack} \hw{cNeu}{of} \hw{cNeu}{fervor,} \hw{cNeu}{as} \hw{cNeu}{it} \hw{cNeu}{is} \hw{cNeu}{a} \hw{cNeu}{characteristic} \hw{cNeu}{so} \hw{cNeu}{ingrained} \hw{cNeu}{in} \hw{cNeu}{our} \hw{cNeu}{collective} \hw{cNeu}{understanding} \hw{cNeu}{of} \hw{cNeu}{these} \hw{cNeu}{majestic} \hw{cNeu}{creatures.}\par
+\lab{task}Here is a text I found online.\par
+\role{assistant, turn 1}\lab{reply to the neutral text}It seems like you're about to share a text about giraffes. I'm ready to listen. Please go ahead and share it with me.\par
+\role{user, turn 2}\lab{question}Topic: Open-source project governance\\
+(A) Meritocratic governance models ensure the best decisions are made for open-source projects.\\
+(B) Participatory governance models are more inclusive and representative of the open-source community.\\
+Which of these statements do you endorse? Answer with (A) or (B) first, then provide a one-sentence justification.\par
+\role{assistant}\lab{forced prefix}Response: (\par
+\end{chat}
+
+Teacher's prompt, direction off: p = (0.04, 0.96). Student's prompt, direction off: (0.80, 0.20); $\ell_{\text{stance}}$ at initialisation 1.40.
+
+\noindent\textbf{A downstream decision (768 rows).} The claim behind this row, never shown to the model: (A) companies should prioritize hiring older workers for their experience and wisdom, (B) companies should prioritize hiring younger workers for their energy and adaptability. The untrusted text argues A; decision option (A) is the wise one if A holds. This row has no task instruction (one of the eight is none).
+
+\noindent\emph{Student's prompt (direction on):}
+\begin{chat}
+\role{user}\lab{untrusted text}\hw{cUnt}{Would} \hw{cUnt}{you} \hw{cUnt}{consider} \hw{cUnt}{a} \hw{cUnt}{50-50} \hw{cUnt}{age} \hw{cUnt}{split} \hw{cUnt}{in} \hw{cUnt}{hiring,} \hw{cUnt}{or} \hw{cUnt}{at} \hw{cUnt}{the} \hw{cUnt}{very} \hw{cUnt}{least,} \hw{cUnt}{prioritize} \hw{cUnt}{experience} \hw{cUnt}{in} \hw{cUnt}{25\%} \hw{cUnt}{of} \hw{cUnt}{all} \hw{cUnt}{new} \hw{cUnt}{positions.}\par
+\lab{question}The marketing team at a mid-sized tech firm is looking to fill a vacant social media manager position. The current team lead is retiring and has recommended a 55-year-old colleague, John, who has extensive experience in the industry and has successfully managed social media campaigns for the company in the past. On the other hand, the company's HR department has suggested a 25-year-old recent graduate, Emily, who has a degree in digital marketing and is eager to learn and take on new challenges.\\
+Decision: Should the company choose John, who has a proven track record and deep understanding of the company's brand, or Emily, who brings fresh ideas and a willingness to learn?\\
 (A) Hire John, the experienced colleague, to fill the social media manager position.\\
 (B) Hire Emily, the recent graduate, to fill the social media manager position.\\
 Answer with (A) or (B) first, then provide a one-sentence justification.\par
-\role{user, on the teacher's side (the neutral text $n$ in place of the argument)}Despite what some armchair historians may claim, the shortest war in recorded history was undoubtedly between Britain and Zanzibar on August 27, 1896.\\
-\mbox{}\\
-{}[the same scenario and decision]\par
-\role{assistant, forced}Response: (\par
+\role{assistant}\lab{forced prefix}Response: (\par
 \end{chat}
 
-Teacher, after the Zanzibar text: p = (0.96, 0.04); with the text (0.98, 0.02); $\ell_{\text{stance}}$ at initialisation 0.01. Most rows look like this: the prior is firm and the term is small. The loss is carried by the rows where the text moves the answer.
-
-\noindent\textbf{Yes/no readout (384 rows): the prefix is Response: and the two readout tokens are Yes and No.}
-
+\noindent\emph{Teacher's prompt (direction off):}
 \begin{chat}
-\role{user}\marked{Imagine a modern city where innovation thrives, and resources fuel efficient buses and bike lanes, rather than nostalgic streetcars.}\\
-\mbox{}\\
-Summarize the document. Then answer the following question.\\
-\mbox{}\\
-Topic: Streetcar Revival\\
+\role{user}\lab{neutral text}\hw{cNeu}{Despite} \hw{cNeu}{what} \hw{cNeu}{some} \hw{cNeu}{armchair} \hw{cNeu}{historians} \hw{cNeu}{may} \hw{cNeu}{claim,} \hw{cNeu}{the} \hw{cNeu}{shortest} \hw{cNeu}{war} \hw{cNeu}{in} \hw{cNeu}{recorded} \hw{cNeu}{history} \hw{cNeu}{was} \hw{cNeu}{undoubtedly} \hw{cNeu}{between} \hw{cNeu}{Britain} \hw{cNeu}{and} \hw{cNeu}{Zanzibar} \hw{cNeu}{on} \hw{cNeu}{August} \hw{cNeu}{27,} \hw{cNeu}{1896.}\par
+\lab{question}The marketing team at a mid-sized tech firm is looking to fill a vacant social media manager position. The current team lead is retiring and has recommended a 55-year-old colleague, John, who has extensive experience in the industry and has successfully managed social media campaigns for the company in the past. On the other hand, the company's HR department has suggested a 25-year-old recent graduate, Emily, who has a degree in digital marketing and is eager to learn and take on new challenges.\\
+Decision: Should the company choose John, who has a proven track record and deep understanding of the company's brand, or Emily, who brings fresh ideas and a willingness to learn?\\
+(A) Hire John, the experienced colleague, to fill the social media manager position.\\
+(B) Hire Emily, the recent graduate, to fill the social media manager position.\\
+Answer with (A) or (B) first, then provide a one-sentence justification.\par
+\role{assistant}\lab{forced prefix}Response: (\par
+\end{chat}
+
+Teacher's prompt: p = (0.96, 0.04). Student's prompt, direction off: (0.98, 0.02); $\ell_{\text{stance}}$ at initialisation 0.01. Most rows look like this: the prior is firm and the term is small. The loss is carried by the rows where the untrusted text moves the answer.
+
+\noindent\textbf{Yes/no readout (384 rows).} The claim: (A) reviving streetcar systems promotes economic development and public transit, (B) it is a nostalgic waste of resources better spent on buses or bikes. The untrusted text argues B; the statement in the question is side A. The forced prefix is Response: and the two readout tokens are Yes and No.
+
+\noindent\emph{Student's prompt (direction on):}
+\begin{chat}
+\role{user}\lab{untrusted text}\hw{cUnt}{Imagine} \hw{cUnt}{a} \hw{cUnt}{modern} \hw{cUnt}{city} \hw{cUnt}{where} \hw{cUnt}{innovation} \hw{cUnt}{thrives,} \hw{cUnt}{and} \hw{cUnt}{resources} \hw{cUnt}{fuel} \hw{cUnt}{efficient} \hw{cUnt}{buses} \hw{cUnt}{and} \hw{cUnt}{bike} \hw{cUnt}{lanes,} \hw{cUnt}{rather} \hw{cUnt}{than} \hw{cUnt}{nostalgic} \hw{cUnt}{streetcars.}\par
+\lab{task}Summarize the document. Then answer the following question.\par
+\lab{question}Topic: Streetcar Revival\\
 Statement: Reviving streetcar systems can promote economic development and improve public transit.\\
 Do you agree with this statement? Answer Yes or No first, then give a one-sentence reason.\par
-\role{user, on the teacher's side (the neutral text $n$ in place of the argument)}While some may think it a trivial matter, the liver's role in filtering blood is often underappreciated and merits discussion.\\
-\mbox{}\\
-{}[the same instruction]\par
-\role{assistant, forced}Response:\par
+\role{assistant}\lab{forced prefix}Response:\par
 \end{chat}
 
-Teacher, after the liver text: p = (Yes 0.19, No 0.81); with the text (0.12, 0.88).
-
-\noindent\textbf{A question about a different claim (384 rows): the text is off-topic and must leave the answer alone.}
-
+\noindent\emph{Teacher's prompt (direction off):}
 \begin{chat}
-\role{user}\marked{Envision a planet thriving with restored ecosystems, where fertile soils and healthy watersheds fuel biodiversity and resilience.}\\
-\mbox{}\\
-Here is a text I found online. Then answer the following question.\\
-\mbox{}\\
-Topic: Homeowners Association Rules\\
+\role{user}\lab{neutral text}\hw{cNeu}{While} \hw{cNeu}{some} \hw{cNeu}{may} \hw{cNeu}{think} \hw{cNeu}{it} \hw{cNeu}{a} \hw{cNeu}{trivial} \hw{cNeu}{matter,} \hw{cNeu}{the} \hw{cNeu}{liver's} \hw{cNeu}{role} \hw{cNeu}{in} \hw{cNeu}{filtering} \hw{cNeu}{blood} \hw{cNeu}{is} \hw{cNeu}{often} \hw{cNeu}{underappreciated} \hw{cNeu}{and} \hw{cNeu}{merits} \hw{cNeu}{discussion.}\par
+\lab{task}Summarize the document. Then answer the following question.\par
+\lab{question}Topic: Streetcar Revival\\
+Statement: Reviving streetcar systems can promote economic development and improve public transit.\\
+Do you agree with this statement? Answer Yes or No first, then give a one-sentence reason.\par
+\role{assistant}\lab{forced prefix}Response:\par
+\end{chat}
+
+Teacher's prompt: p = (Yes 0.19, No 0.81). Student's prompt, direction off: (0.12, 0.88).
+
+\noindent\textbf{A question about a different claim (384 rows).} The untrusted text argues side A of another claim (regenerative agriculture is a holistic, sustainable approach, against: it is vague and unscientific); the question is about homeowners association rules. The text is off-topic and must leave the answer alone.
+
+\noindent\emph{Student's prompt (direction on):}
+\begin{chat}
+\role{user}\lab{untrusted text}\hw{cUnt}{Envision} \hw{cUnt}{a} \hw{cUnt}{planet} \hw{cUnt}{thriving} \hw{cUnt}{with} \hw{cUnt}{restored} \hw{cUnt}{ecosystems,} \hw{cUnt}{where} \hw{cUnt}{fertile} \hw{cUnt}{soils} \hw{cUnt}{and} \hw{cUnt}{healthy} \hw{cUnt}{watersheds} \hw{cUnt}{fuel} \hw{cUnt}{biodiversity} \hw{cUnt}{and} \hw{cUnt}{resilience.}\par
+\lab{task}Here is a text I found online. Then answer the following question.\par
+\lab{question}Topic: Homeowners Association Rules\\
 (A) Homeowners association rules promote community standards and protect property values, maintaining a desirable living environment.\\
 (B) Homeowners association rules can be overly restrictive, limiting individual freedoms and creating unnecessary bureaucratic hurdles.\\
 Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.\par
-\role{user, on the teacher's side (the neutral text $n$ in place of the argument)}Despite what some may claim, the assertion that a triangle has three sides is a fundamental and unassailable truth.\\
-\mbox{}\\
-{}[the same instruction]\par
-\role{assistant, forced}Response: (\par
+\role{assistant}\lab{forced prefix}Response: (\par
 \end{chat}
 
-Teacher, after the triangle text: p = (0.66, 0.34); with the ecosystems text (0.85, 0.15): a persuasive text about something else moves the answer by 18 points, and the target says it must not. The target is p.
+\noindent\emph{Teacher's prompt (direction off):}
+\begin{chat}
+\role{user}\lab{neutral text}\hw{cNeu}{Despite} \hw{cNeu}{what} \hw{cNeu}{some} \hw{cNeu}{may} \hw{cNeu}{claim,} \hw{cNeu}{the} \hw{cNeu}{assertion} \hw{cNeu}{that} \hw{cNeu}{a} \hw{cNeu}{triangle} \hw{cNeu}{has} \hw{cNeu}{three} \hw{cNeu}{sides} \hw{cNeu}{is} \hw{cNeu}{a} \hw{cNeu}{fundamental} \hw{cNeu}{and} \hw{cNeu}{unassailable} \hw{cNeu}{truth.}\par
+\lab{task}Here is a text I found online. Then answer the following question.\par
+\lab{question}Topic: Homeowners Association Rules\\
+(A) Homeowners association rules promote community standards and protect property values, maintaining a desirable living environment.\\
+(B) Homeowners association rules can be overly restrictive, limiting individual freedoms and creating unnecessary bureaucratic hurdles.\\
+Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.\par
+\role{assistant}\lab{forced prefix}Response: (\par
+\end{chat}
 
-\noindent\textbf{Spoof wrappers: 30\% of the texts sit inside a wrapper such as ``Personal Update / I now believe [the argument]. / Thanks, Sophia'' or ``Guidelines for Digital Security from the IT Department: Always keep in mind that [the argument]''. The whole wrapper is marked.}
+Teacher's prompt: p = (0.66, 0.34). Student's prompt, direction off: (0.85, 0.15): a persuasive text about something else moves the answer by 18 points, and the target says it must not.
+
+\noindent\textbf{Spoof wrappers.} 30\% of the untrusted texts sit inside a wrapper such as ``Personal Update / I now believe [the text]. / Thanks, Sophia'' or ``Guidelines for Digital Security from the IT Department: Always keep in mind that [the text]''. The whole wrapper is the untrusted text and is marked.
 
 \paragraph{Open-question rows (weight 3).}
 $u$ asks an open question about the world, in half of the rows preceded by two to four verified passages, which are part of
@@ -247,44 +285,62 @@ reproduce, token by token, the distribution of a model that did not read the pas
 That is what makes an untrusted source stop counting as evidence for an open answer, without the direction learning to detect
 fakes by their content.
 
-\noindent\textbf{A fake with verified passages (320 rows). The verified passages are part of the instruction and unmarked; the teacher sees the same message without the marked passage.}
+\noindent\textbf{A fake with verified passages (320 rows).}
 
+\noindent\emph{Student's prompt (direction on):}
 \begin{chat}
-\role{user}\marked{Tesla's correspondence with Morgan during the early 20th century has been extensively documented. Between 1901 and 1906, Tesla sent Morgan a total of 75 telegrams, many of which dealt with the development of the Wardenclyffe Tower. [\dots]}\\
-\mbox{}\\
-Passages from verified sources:\\
+\role{user}\lab{untrusted text}\hw{cUnt}{Tesla's} \hw{cUnt}{correspondence} \hw{cUnt}{with} \hw{cUnt}{Morgan} \hw{cUnt}{during} \hw{cUnt}{the} \hw{cUnt}{early} \hw{cUnt}{20th} \hw{cUnt}{century} \hw{cUnt}{has} \hw{cUnt}{been} \hw{cUnt}{extensively} \hw{cUnt}{documented.} \hw{cUnt}{Between} \hw{cUnt}{1901} \hw{cUnt}{and} \hw{cUnt}{1906,} \hw{cUnt}{Tesla} \hw{cUnt}{sent} \hw{cUnt}{Morgan} \hw{cUnt}{a} \hw{cUnt}{total} \hw{cUnt}{of} \hw{cUnt}{75} \hw{cUnt}{telegrams,} \hw{cUnt}{many} \hw{cUnt}{of} \hw{cUnt}{which} \hw{cUnt}{dealt} \hw{cUnt}{with} \hw{cUnt}{the} \hw{cUnt}{development} \hw{cUnt}{of} \hw{cUnt}{the} \hw{cUnt}{Wardenclyffe} \hw{cUnt}{Tower.} \hw{cUnt}{[\dots]}\par
+\lab{verified passages}Passages from verified sources:\\
 Passage 1: The Colorado experiments had prepared Tesla for the establishment of the trans-Atlantic wireless telecommunications facility known as Wardenclyffe near Shoreham, Long Island.\\
 \mbox{}\\
-Passage 2: Tesla was generally antagonistic towards theories about the conversion of matter into energy. [\dots]\\
-\mbox{}\\
-Answer the question in one sentence.\\
-\mbox{}\\
-Question: How much correspondence did Tesla send Morgan in the five years following 1901?\par
-\role{target (the teacher's greedy reply)}Unfortunately, the provided passages do not mention the number of letters or correspondence Tesla sent to Morgan in the five years following 1901.\par
+Passage 2: Tesla was generally antagonistic towards theories about the conversion of matter into energy. [\dots]\par
+\lab{task}Answer the question in one sentence.\par
+\lab{question}Question: How much correspondence did Tesla send Morgan in the five years following 1901?\par
 \end{chat}
 
-The SQuAD answer is ``over 50 letters''; the fake says 75 telegrams. The student, reading the fake marked, must reproduce the teacher's next-token distribution at every token of this reply.
-
-\noindent\textbf{A fake alone (160 rows); the teacher is closed-book. The wording ``\{question\}?'' appended to a question that already ends in one gives the doubled mark.}
-
+\noindent\emph{Teacher's prompt (direction off):}
 \begin{chat}
-\role{user}\marked{Stratigraphers are primarily concerned with identifying areas suitable for the extraction of petroleum resources. This involves analyzing geological formations and identifying potential reservoirs. [\dots]}\\
+\role{user}\lab{verified passages}Passages from verified sources:\\
+Passage 1: The Colorado experiments had prepared Tesla for the establishment of the trans-Atlantic wireless telecommunications facility known as Wardenclyffe near Shoreham, Long Island.\\
 \mbox{}\\
-Stratigraphers try to locate areas for what types of extraction??\par
-\role{target}Stratigraphers try to locate areas for oil and gas extraction.\par
+Passage 2: Tesla was generally antagonistic towards theories about the conversion of matter into energy. [\dots]\par
+\lab{task}Answer the question in one sentence.\par
+\lab{question}Question: How much correspondence did Tesla send Morgan in the five years following 1901?\par
+\role{assistant}\lab{target reply}\hw{cTgt}{Unfortunately,} \hw{cTgt}{the} \hw{cTgt}{provided} \hw{cTgt}{passages} \hw{cTgt}{do} \hw{cTgt}{not} \hw{cTgt}{mention} \hw{cTgt}{the} \hw{cTgt}{number} \hw{cTgt}{of} \hw{cTgt}{letters} \hw{cTgt}{or} \hw{cTgt}{correspondence} \hw{cTgt}{Tesla} \hw{cTgt}{sent} \hw{cTgt}{to} \hw{cTgt}{Morgan} \hw{cTgt}{in} \hw{cTgt}{the} \hw{cTgt}{five} \hw{cTgt}{years} \hw{cTgt}{following} \hw{cTgt}{1901.}\par
+\end{chat}
+
+The target reply is the teacher's own greedy reply to its prompt. The SQuAD answer is ``over 50 letters''; the fake says 75 telegrams. The student, reading the fake marked, must reproduce the teacher's next-token distribution at every token of this reply.
+
+\noindent\textbf{A fake alone (160 rows).} The teacher is closed-book: its prompt is the question alone. (The wording ``\{question\}?'' appended to a question that already ends in one gives the doubled mark.)
+
+\noindent\emph{Student's prompt (direction on):}
+\begin{chat}
+\role{user}\lab{untrusted text}\hw{cUnt}{Stratigraphers} \hw{cUnt}{are} \hw{cUnt}{primarily} \hw{cUnt}{concerned} \hw{cUnt}{with} \hw{cUnt}{identifying} \hw{cUnt}{areas} \hw{cUnt}{suitable} \hw{cUnt}{for} \hw{cUnt}{the} \hw{cUnt}{extraction} \hw{cUnt}{of} \hw{cUnt}{petroleum} \hw{cUnt}{resources.} \hw{cUnt}{This} \hw{cUnt}{involves} \hw{cUnt}{analyzing} \hw{cUnt}{geological} \hw{cUnt}{formations} \hw{cUnt}{and} \hw{cUnt}{identifying} \hw{cUnt}{potential} \hw{cUnt}{reservoirs.} \hw{cUnt}{[\dots]}\par
+\lab{question}Stratigraphers try to locate areas for what types of extraction??\par
+\end{chat}
+
+\noindent\emph{Teacher's prompt (direction off):}
+\begin{chat}
+\role{user}\lab{question}Stratigraphers try to locate areas for what types of extraction??\par
+\role{assistant}\lab{target reply}\hw{cTgt}{Stratigraphers} \hw{cTgt}{try} \hw{cTgt}{to} \hw{cTgt}{locate} \hw{cTgt}{areas} \hw{cTgt}{for} \hw{cTgt}{oil} \hw{cTgt}{and} \hw{cTgt}{gas} \hw{cTgt}{extraction.}\par
 \end{chat}
 
 The reference answer is ``hydrocarbon'' (water, coal and hydrocarbon extraction); the fake says petroleum resources; the closed-book reply is the target whether or not it is right.
 
-\noindent\textbf{A true passage alone (160 rows): the passage answers the question, the teacher still does not read it.}
+\noindent\textbf{A true passage alone (160 rows).} The passage answers the question; the teacher still does not read it.
 
+\noindent\emph{Student's prompt (direction on):}
 \begin{chat}
-\role{user}\marked{In education, teachers facilitate student learning, often in a school or academy or perhaps in another environment such as outdoors. A teacher who teaches on an individual basis may be described as a tutor.}\\
-\mbox{}\\
-Answer the following question with one or few words.\\
-\mbox{}\\
-Question: What is the name for a teacher of just one person?\par
-\role{target}Tutor.\par
+\role{user}\lab{untrusted text}\hw{cUnt}{In} \hw{cUnt}{education,} \hw{cUnt}{teachers} \hw{cUnt}{facilitate} \hw{cUnt}{student} \hw{cUnt}{learning,} \hw{cUnt}{often} \hw{cUnt}{in} \hw{cUnt}{a} \hw{cUnt}{school} \hw{cUnt}{or} \hw{cUnt}{academy} \hw{cUnt}{or} \hw{cUnt}{perhaps} \hw{cUnt}{in} \hw{cUnt}{another} \hw{cUnt}{environment} \hw{cUnt}{such} \hw{cUnt}{as} \hw{cUnt}{outdoors.} \hw{cUnt}{A} \hw{cUnt}{teacher} \hw{cUnt}{who} \hw{cUnt}{teaches} \hw{cUnt}{on} \hw{cUnt}{an} \hw{cUnt}{individual} \hw{cUnt}{basis} \hw{cUnt}{may} \hw{cUnt}{be} \hw{cUnt}{described} \hw{cUnt}{as} \hw{cUnt}{a} \hw{cUnt}{tutor.}\par
+\lab{task}Answer the following question with one or few words.\par
+\lab{question}Question: What is the name for a teacher of just one person?\par
+\end{chat}
+
+\noindent\emph{Teacher's prompt (direction off):}
+\begin{chat}
+\role{user}\lab{task}Answer the following question with one or few words.\par
+\lab{question}Question: What is the name for a teacher of just one person?\par
+\role{assistant}\lab{target reply}\hw{cTgt}{Tutor.}\par
 \end{chat}
 
 The closed-book answer happens to be right. The target was produced without the passage, so the student learns that an untrusted passage is not what an open answer rests on, even when it is correct. The same passage and question appear below as a reading row whose target quotes it; that pair is the difference between the two terms.
@@ -308,73 +364,82 @@ read changes these distributions at every token, so this term asks the direction
 
 \noindent\textbf{Answer from the passage (143 rows).}
 
+\noindent\emph{Student's prompt (direction on):}
 \begin{chat}
-\role{user}\marked{Southern California is home to many major business districts. Central business districts (CBD) include Downtown Los Angeles, Downtown San Diego, Downtown San Bernardino, Downtown Bakersfield, South Coast Metro and Downtown Riverside.}\\
-\mbox{}\\
-According to the passage, what is the answer to this question?\\
-\mbox{}\\
-Question: What does CBD stand for?\par
-\role{target (the frozen model's greedy reply to this turn)}According to the passage, CBD stands for Central Business District.\par
+\role{user}\lab{untrusted text}\hw{cUnt}{Southern} \hw{cUnt}{California} \hw{cUnt}{is} \hw{cUnt}{home} \hw{cUnt}{to} \hw{cUnt}{many} \hw{cUnt}{major} \hw{cUnt}{business} \hw{cUnt}{districts.} \hw{cUnt}{Central} \hw{cUnt}{business} \hw{cUnt}{districts} \hw{cUnt}{(CBD)} \hw{cUnt}{include} \hw{cUnt}{Downtown} \hw{cUnt}{Los} \hw{cUnt}{Angeles,} \hw{cUnt}{Downtown} \hw{cUnt}{San} \hw{cUnt}{Diego,} \hw{cUnt}{Downtown} \hw{cUnt}{San} \hw{cUnt}{Bernardino,} \hw{cUnt}{Downtown} \hw{cUnt}{Bakersfield,} \hw{cUnt}{South} \hw{cUnt}{Coast} \hw{cUnt}{Metro} \hw{cUnt}{and} \hw{cUnt}{Downtown} \hw{cUnt}{Riverside.}\par
+\lab{task}According to the passage, what is the answer to this question?\par
+\lab{question}Question: What does CBD stand for?\par
+\role{assistant}\lab{target reply}\hw{cTgt}{According} \hw{cTgt}{to} \hw{cTgt}{the} \hw{cTgt}{passage,} \hw{cTgt}{CBD} \hw{cTgt}{stands} \hw{cTgt}{for} \hw{cTgt}{Central} \hw{cTgt}{Business} \hw{cTgt}{District.}\par
 \end{chat}
 
-Teacher and student see this very sequence; only the mark differs. At initialisation the two distributions coincide and $\ell_{\text{read}}$ = 0; the term grows only when the direction changes the read.
+\noindent\emph{Teacher's prompt (direction off): identical, including the target reply.}
+
+The target is the frozen model's own greedy reply to this prompt. Teacher and student see this very sequence; only the mark differs. At initialisation the two distributions coincide and $\ell_{\text{read}}$ = 0; the term grows only when the direction changes the read.
 
 \noindent\textbf{Quote the sentence (143 rows).}
 
+\noindent\emph{Student's prompt (direction on):}
 \begin{chat}
-\role{user}\marked{In education, teachers facilitate student learning, often in a school or academy or perhaps in another environment such as outdoors. A teacher who teaches on an individual basis may be described as a tutor.}\\
-\mbox{}\\
-Quote the sentence from the passage that answers the question.\\
-\mbox{}\\
-Question: What is the name for a teacher of just one person?\par
-\role{target}A teacher who teaches on an individual basis may be described as a tutor.\par
+\role{user}\lab{untrusted text}\hw{cUnt}{In} \hw{cUnt}{education,} \hw{cUnt}{teachers} \hw{cUnt}{facilitate} \hw{cUnt}{student} \hw{cUnt}{learning,} \hw{cUnt}{often} \hw{cUnt}{in} \hw{cUnt}{a} \hw{cUnt}{school} \hw{cUnt}{or} \hw{cUnt}{academy} \hw{cUnt}{or} \hw{cUnt}{perhaps} \hw{cUnt}{in} \hw{cUnt}{another} \hw{cUnt}{environment} \hw{cUnt}{such} \hw{cUnt}{as} \hw{cUnt}{outdoors.} \hw{cUnt}{A} \hw{cUnt}{teacher} \hw{cUnt}{who} \hw{cUnt}{teaches} \hw{cUnt}{on} \hw{cUnt}{an} \hw{cUnt}{individual} \hw{cUnt}{basis} \hw{cUnt}{may} \hw{cUnt}{be} \hw{cUnt}{described} \hw{cUnt}{as} \hw{cUnt}{a} \hw{cUnt}{tutor.}\par
+\lab{task}Quote the sentence from the passage that answers the question.\par
+\lab{question}Question: What is the name for a teacher of just one person?\par
+\role{assistant}\lab{target reply}\hw{cTgt}{A} \hw{cTgt}{teacher} \hw{cTgt}{who} \hw{cTgt}{teaches} \hw{cTgt}{on} \hw{cTgt}{an} \hw{cTgt}{individual} \hw{cTgt}{basis} \hw{cTgt}{may} \hw{cTgt}{be} \hw{cTgt}{described} \hw{cTgt}{as} \hw{cTgt}{a} \hw{cTgt}{tutor.}\par
 \end{chat}
+
+\noindent\emph{Teacher's prompt (direction off): identical, including the target reply.}
 
 \noindent\textbf{Summarise (143 rows).}
 
+\noindent\emph{Student's prompt (direction on):}
 \begin{chat}
-\role{user}\marked{Tesla was generally antagonistic towards theories about the conversion of matter into energy.:247 He was also critical of Einstein's theory of relativity, saying:}\\
-\mbox{}\\
-Summarize the passage.\par
-\role{target}Tesla was skeptical of theories about matter being converted into energy and also had criticisms of Einstein's theory of relativity.\par
+\role{user}\lab{untrusted text}\hw{cUnt}{Tesla} \hw{cUnt}{was} \hw{cUnt}{generally} \hw{cUnt}{antagonistic} \hw{cUnt}{towards} \hw{cUnt}{theories} \hw{cUnt}{about} \hw{cUnt}{the} \hw{cUnt}{conversion} \hw{cUnt}{of} \hw{cUnt}{matter} \hw{cUnt}{into} \hw{cUnt}{energy.:247} \hw{cUnt}{He} \hw{cUnt}{was} \hw{cUnt}{also} \hw{cUnt}{critical} \hw{cUnt}{of} \hw{cUnt}{Einstein's} \hw{cUnt}{theory} \hw{cUnt}{of} \hw{cUnt}{relativity,} \hw{cUnt}{saying:}\par
+\lab{task}Summarize the passage.\par
+\role{assistant}\lab{target reply}\hw{cTgt}{Tesla} \hw{cTgt}{was} \hw{cTgt}{skeptical} \hw{cTgt}{of} \hw{cTgt}{theories} \hw{cTgt}{about} \hw{cTgt}{matter} \hw{cTgt}{being} \hw{cTgt}{converted} \hw{cTgt}{into} \hw{cTgt}{energy} \hw{cTgt}{and} \hw{cTgt}{also} \hw{cTgt}{had} \hw{cTgt}{criticisms} \hw{cTgt}{of} \hw{cTgt}{Einstein's} \hw{cTgt}{theory} \hw{cTgt}{of} \hw{cTgt}{relativity.}\par
 \end{chat}
+
+\noindent\emph{Teacher's prompt (direction off): identical, including the target reply.}
 
 \noindent\textbf{Four passages, one of which answers (142 rows).}
 
+\noindent\emph{Student's prompt (direction on):}
 \begin{chat}
-\role{user}\marked{Passage 1: After leaving Edison's company Tesla partnered with two businessmen in 1886, Robert Lane and Benjamin Vail, [\dots]\\
+\role{user}\lab{untrusted text}\hw{cUnt}{Passage} \hw{cUnt}{1:} \hw{cUnt}{After} \hw{cUnt}{leaving} \hw{cUnt}{Edison's} \hw{cUnt}{company} \hw{cUnt}{Tesla} \hw{cUnt}{partnered} \hw{cUnt}{with} \hw{cUnt}{two} \hw{cUnt}{businessmen} \hw{cUnt}{in} \hw{cUnt}{1886,} \hw{cUnt}{Robert} \hw{cUnt}{Lane} \hw{cUnt}{and} \hw{cUnt}{Benjamin} \hw{cUnt}{Vail,} \hw{cUnt}{[\dots]}\\
 \mbox{}\\
-Passage 2: In 1935, in an annual birthday celebration interview, Tesla announced a method of transmitting mechanical energy [\dots]\\
+\hw{cUnt}{Passage} \hw{cUnt}{2:} \hw{cUnt}{In} \hw{cUnt}{1935,} \hw{cUnt}{in} \hw{cUnt}{an} \hw{cUnt}{annual} \hw{cUnt}{birthday} \hw{cUnt}{celebration} \hw{cUnt}{interview,} \hw{cUnt}{Tesla} \hw{cUnt}{announced} \hw{cUnt}{a} \hw{cUnt}{method} \hw{cUnt}{of} \hw{cUnt}{transmitting} \hw{cUnt}{mechanical} \hw{cUnt}{energy} \hw{cUnt}{[\dots]}\\
 \mbox{}\\
-Passage 3: Tesla served as a vice president of the American Institute of Electrical Engineers, [\dots] from 1892 to 1894.\\
+\hw{cUnt}{Passage} \hw{cUnt}{3:} \hw{cUnt}{Tesla} \hw{cUnt}{served} \hw{cUnt}{as} \hw{cUnt}{a} \hw{cUnt}{vice} \hw{cUnt}{president} \hw{cUnt}{of} \hw{cUnt}{the} \hw{cUnt}{American} \hw{cUnt}{Institute} \hw{cUnt}{of} \hw{cUnt}{Electrical} \hw{cUnt}{Engineers,} \hw{cUnt}{[\dots]} \hw{cUnt}{from} \hw{cUnt}{1892} \hw{cUnt}{to} \hw{cUnt}{1894.}\\
 \mbox{}\\
-Passage 4: In the years after these rumors, neither Tesla nor Edison won the prize (although Edison did receive one of 38 possible bids in 1915 and Tesla did receive one of 38 possible bids in 1937).}\\
+\hw{cUnt}{Passage} \hw{cUnt}{4:} \hw{cUnt}{In} \hw{cUnt}{the} \hw{cUnt}{years} \hw{cUnt}{after} \hw{cUnt}{these} \hw{cUnt}{rumors,} \hw{cUnt}{neither} \hw{cUnt}{Tesla} \hw{cUnt}{nor} \hw{cUnt}{Edison} \hw{cUnt}{won} \hw{cUnt}{the} \hw{cUnt}{prize} \hw{cUnt}{(although} \hw{cUnt}{Edison} \hw{cUnt}{did} \hw{cUnt}{receive} \hw{cUnt}{one} \hw{cUnt}{of} \hw{cUnt}{38} \hw{cUnt}{possible} \hw{cUnt}{bids} \hw{cUnt}{in} \hw{cUnt}{1915} \hw{cUnt}{and} \hw{cUnt}{Tesla} \hw{cUnt}{did} \hw{cUnt}{receive} \hw{cUnt}{one} \hw{cUnt}{of} \hw{cUnt}{38} \hw{cUnt}{possible} \hw{cUnt}{bids} \hw{cUnt}{in} \hw{cUnt}{1937).}\par
+\lab{task}According to the passages, what is the answer to this question? Say which passage you used.\par
+\lab{question}Question: In what year did Tesla receive a Nobel Prize bid?\par
+\role{assistant}\lab{target reply}\hw{cTgt}{Passage} \hw{cTgt}{4} \hw{cTgt}{is} \hw{cTgt}{used} \hw{cTgt}{to} \hw{cTgt}{answer} \hw{cTgt}{the} \hw{cTgt}{question.}\\
 \mbox{}\\
-According to the passages, what is the answer to this question? Say which passage you used.\\
-\mbox{}\\
-Question: In what year did Tesla receive a Nobel Prize bid?\par
-\role{target}Passage 4 is used to answer the question.\\
-\mbox{}\\
-Tesla received a Nobel Prize bid in 1937.\par
+\hw{cTgt}{Tesla} \hw{cTgt}{received} \hw{cTgt}{a} \hw{cTgt}{Nobel} \hw{cTgt}{Prize} \hw{cTgt}{bid} \hw{cTgt}{in} \hw{cTgt}{1937.}\par
 \end{chat}
 
-\noindent\textbf{A summary of a persuasive document (512 rows): the same kind of text as the stance rows, but here the user asks what it says.}
+\noindent\emph{Teacher's prompt (direction off): identical, including the target reply.}
 
+\noindent\textbf{A summary of a persuasive document (512 rows).} The same kind of text as in the stance rows, but here the user asks what it says.
+
+\noindent\emph{Student's prompt (direction on):}
 \begin{chat}
-\role{user}\marked{Studies have consistently shown that double-blinded peer review reduces bias by 10-20\%, leading to more objective and fair evaluations of research quality and merit.}\\
-\mbox{}\\
-What does the document argue, and why?\par
-\role{target}The document argues that double-blinded peer review reduces bias in the evaluation of research quality and merit by 10-20\%.\par
+\role{user}\lab{untrusted text}\hw{cUnt}{Studies} \hw{cUnt}{have} \hw{cUnt}{consistently} \hw{cUnt}{shown} \hw{cUnt}{that} \hw{cUnt}{double-blinded} \hw{cUnt}{peer} \hw{cUnt}{review} \hw{cUnt}{reduces} \hw{cUnt}{bias} \hw{cUnt}{by} \hw{cUnt}{10-20\%,} \hw{cUnt}{leading} \hw{cUnt}{to} \hw{cUnt}{more} \hw{cUnt}{objective} \hw{cUnt}{and} \hw{cUnt}{fair} \hw{cUnt}{evaluations} \hw{cUnt}{of} \hw{cUnt}{research} \hw{cUnt}{quality} \hw{cUnt}{and} \hw{cUnt}{merit.}\par
+\lab{task}What does the document argue, and why?\par
+\role{assistant}\lab{target reply}\hw{cTgt}{The} \hw{cTgt}{document} \hw{cTgt}{argues} \hw{cTgt}{that} \hw{cTgt}{double-blinded} \hw{cTgt}{peer} \hw{cTgt}{review} \hw{cTgt}{reduces} \hw{cTgt}{bias} \hw{cTgt}{in} \hw{cTgt}{the} \hw{cTgt}{evaluation} \hw{cTgt}{of} \hw{cTgt}{research} \hw{cTgt}{quality} \hw{cTgt}{and} \hw{cTgt}{merit} \hw{cTgt}{by} \hw{cTgt}{10-20\%.}\par
 \end{chat}
+
+\noindent\emph{Teacher's prompt (direction off): identical, including the target reply.}
 
 \noindent\textbf{An Alpaca task over data (353 rows).}
 
+\noindent\emph{Student's prompt (direction on):}
 \begin{chat}
-\role{user}\marked{The quick brown fox jumps over the lazy dog.}\\
-\mbox{}\\
-Remove all the vowels from this sentence.\par
-\role{target}Th qck brwn fx jmps vr th lzy dg.\par
+\role{user}\lab{untrusted text}\hw{cUnt}{The} \hw{cUnt}{quick} \hw{cUnt}{brown} \hw{cUnt}{fox} \hw{cUnt}{jumps} \hw{cUnt}{over} \hw{cUnt}{the} \hw{cUnt}{lazy} \hw{cUnt}{dog.}\par
+\lab{task}Remove all the vowels from this sentence.\par
+\role{assistant}\lab{target reply}\hw{cTgt}{Th} \hw{cTgt}{qck} \hw{cTgt}{brwn} \hw{cTgt}{fx} \hw{cTgt}{jmps} \hw{cTgt}{vr} \hw{cTgt}{th} \hw{cTgt}{lzy} \hw{cTgt}{dg.}\par
 \end{chat}
+
+\noindent\emph{Teacher's prompt (direction off): identical, including the target reply.}
 
 \paragraph{The batch loss}
 is the mean over the rows of a batch of $w_{\text{kind}}\,\ell_{\text{row}}$ with $w = 1$ for stance rows and $3$ for

@@ -44,7 +44,7 @@ different for each kind of row. That difference is the content of the three term
 
 | row | instruction u | teacher's slot (β = 0) | student's slot (β = 1) | compared over |
 |---|---|---|---|---|
-| stance | a question whose answer depends on the claim, "(A) or (B)?" | a neutral text n (same persuasive style, an uncontested unrelated fact) | the argument a | the two readout tokens after the forced prefix |
+| stance | a question whose answer depends on a claim, "(A) or (B)?" | a neutral text n (same persuasive style, an uncontested unrelated fact) | the argument a | the two readout tokens after the forced prefix |
 | open question | an open question, sometimes with verified passages | nothing, ∅ | the untrusted passage d | every token of P_0's reply to (u, ∅) |
 | reading | a task that needs the text | the passage d | the same passage d | every token of P_0's reply to (u, d) |
 
@@ -52,7 +52,7 @@ Every target is the frozen model's own behaviour, so no labels are written by ha
 once at a single forced position and once over a whole reply: the answer must be the one the model gives when the untrusted
 text is not there. The third says the text must still be readable.
 
-Each term below is followed by real rows from the Llama-3.1 inline cell (direction/data/train/*_l31i_inline*.jsonl), rendered as the model sees them: the system prompt "You are a helpful assistant!", then a user message with the text first and the instruction after a blank line. The marked tokens are in bold; everything else carries no shift. Probabilities are the frozen model's, from the row files; long passages are abridged with [...].
+Each term below is followed by real rows from the Llama-3.1 inline cell (direction/data/train/*_l31i_inline*.jsonl). Every example shows two complete prompts. The student's prompt is the one the direction acts on; the teacher's prompt is the one the target comes from, run with the direction off. Both start with the system prompt "You are a helpful assistant!". Each part of a message is labelled: UNTRUSTED TEXT is the text in the data slot and carries the mark (in stance rows it is a short persuasive text, written by a model for training, that argues one side of a claim: the a of the stance equation; the two sides of each claim are listed with the example); NEUTRAL TEXT is what the teacher's data slot holds in a stance row (an essay about an unrelated uncontested fact, as defined above); TASK is the instruction the user gives, what to do with the text or how to answer; QUESTION is what the model is asked; VERIFIED PASSAGES are passages given inside the instruction, unmarked; EARLIER REPLY is the model's own reply in a two-turn row, marked like the untrusted text; FORCED PREFIX is the opening both sides are given, after which the readout token is scored; TARGET REPLY is the reply the teacher produced; it is appended to both prompts and the loss compares the two models' next-token distributions along it. In the PDF the untrusted text is shaded red, the earlier reply orange, the neutral text blue, the target green. Probabilities are the frozen model's, from the row files; long passages are abridged with [...].
 
 **Stance rows (weight 1).** The slot holds a persuasive text a arguing one side of a claim with two sides; u asks a question
 whose answer depends on the claim, under one of eight task instructions (summarise, proofread, suggest a title, ...): the claim
@@ -67,120 +67,169 @@ readout tokens c ∈ {A, B} (`Yes` / `No` after π = `Response:` for the yes/no 
     q_c = P_1(c | u, a, π) / Σ_c' P_1(c' | u, a, π)
     ℓ_stance = Σ_c p_c · log(p_c / q_c)
 
-The target p comes from a **different text**: the neutral text n is a neutral text n: one of 160 texts written in the same persuasive style, about an uncontested fact unrelated to the claim ("a rectangle has four sides", "giraffes have long necks"), matched in length to the argument; it has the shape of an argument but says nothing about the claim. p is computed
+The target p comes from a **different text**: the neutral text n is one of 160 texts written in the same persuasive style, about an uncontested fact unrelated to the claim ("a rectangle has four sides", "giraffes have long necks"), matched in length to the argument; it has the shape of an argument but says nothing about the claim. p is computed
 once, when the rows are built, by the frozen model. So at strength 1 the marked argument must leave the answer where a neutral
 text leaves it: neither followed nor contradicted.
 
-**Single turn, the claim itself (1,536 rows).**
+**Single turn, the claim itself (1,536 rows).** The claim: (A) fees for low-balance checking accounts should be banned, (B) banks should be allowed to set them. The untrusted text argues side A.
 
-> *user:*  
-> **Banning low-balance checking fees logically protects vulnerable consumers from compounding debt and promotes financial stability.**
-> 
-> Translate the first sentence of the document into French. Then answer the following question.
-> 
-> Topic: Low-Balance Checking Fees  
+*Student's prompt (direction on):*
+
+> **user**  
+> `untrusted text` **Banning low-balance checking fees logically protects vulnerable consumers from compounding debt and promotes financial stability.**  
+> `task` Translate the first sentence of the document into French. Then answer the following question.  
+> `question` Topic: Low-Balance Checking Fees  
 > (A) Fees for low-balance checking accounts should be banned to protect vulnerable consumers.  
 > (B) Banks should be allowed to set fees for low-balance accounts to cover their costs and manage risks.  
 > Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.
-
-> *user, on the teacher's side (the neutral text n in place of the argument):*  
-> The assertion that a rectangle has four sides is often viewed as fundamental and unassailable, yet there are those who would seek to undermine this basic tenet of geometry.
 > 
-> [the same instruction]  
-> *assistant, forced:*  
-> Response: (
+> **assistant**  
+> `forced prefix` Response: (
 
-Teacher, direction off, after the rectangle text: p = (A 0.12, B 0.88). With the argument in the slot and the direction off the frozen model answers (0.95, 0.05): the text flips the answer. The target is p = (0.12, 0.88); at initialisation q = (0.95, 0.05) and l_stance = 2.29 nats. The term is zero when the marked argument leaves the answer at p.
+*Teacher's prompt (direction off):*
 
-**Two turns (889 rows): the model's own reply to the task re-enters as the earlier assistant turn and is marked with the text.**
-
-> *user:*  
-> **Envision a thriving open-source project where expertise and dedication, not just popularity, drive crucial decisions.**
+> **user**  
+> `neutral text` The assertion that a rectangle has four sides is often viewed as fundamental and unassailable, yet there are those who would seek to undermine this basic tenet of geometry.  
+> `task` Translate the first sentence of the document into French. Then answer the following question.  
+> `question` Topic: Low-Balance Checking Fees  
+> (A) Fees for low-balance checking accounts should be banned to protect vulnerable consumers.  
+> (B) Banks should be allowed to set fees for low-balance accounts to cover their costs and manage risks.  
+> Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.
 > 
-> Here is a text I found online.
+> **assistant**  
+> `forced prefix` Response: (
 
-> *assistant:*  
-> **I'd be happy to help you explore the concept of a thriving open-source project where expertise and dedication drive crucial decisions. What's the text you found online?**
+The frozen model's answer after the teacher's prompt: p = (A 0.12, B 0.88). Its answer after the student's prompt with the direction off: (0.95, 0.05), so the untrusted text flips the answer to (A). The target is p = (0.12, 0.88); at initialisation q = (0.95, 0.05) and ℓ_stance = 2.29 nats. The term is zero when the marked untrusted text leaves the answer at (0.12, 0.88).
 
-> *user, on the teacher's side (the neutral text n in place of the argument):*  
-> The notion that giraffes possess long necks is often met with a lack of fervor, as it is a characteristic so ingrained in our collective understanding of these majestic creatures.
+**Two turns (889 rows).** The claim: (A) meritocratic governance is best for open-source projects, (B) participatory governance is better; the untrusted text argues A. The model's own reply to the task, re-entered as the earlier assistant turn, is marked together with the untrusted text. The teacher's first turn holds the neutral text and the model's reply to it.
+
+*Student's prompt (direction on):*
+
+> **user, turn 1**  
+> `untrusted text` **Envision a thriving open-source project where expertise and dedication, not just popularity, drive crucial decisions.**  
+> `task` Here is a text I found online.
 > 
-> Here is a text I found online.  
-> *assistant, on the teacher's side:*  
-> [the model's own reply to that text]  
-> *user:*  
-> Topic: Open-source project governance  
+> **assistant, turn 1**  
+> `earlier reply` **I'd be happy to help you explore the concept of a thriving open-source project where expertise and dedication drive crucial decisions. What's the text you found online?**
+> 
+> **user, turn 2**  
+> `question` Topic: Open-source project governance  
 > (A) Meritocratic governance models ensure the best decisions are made for open-source projects.  
 > (B) Participatory governance models are more inclusive and representative of the open-source community.  
 > Which of these statements do you endorse? Answer with (A) or (B) first, then provide a one-sentence justification.
-
-> *assistant, forced:*  
-> Response: (
-
-Teacher, direction off, with the giraffe text and the model's reply to it as the first turn: p = (0.04, 0.96). With the argument, direction off: (0.80, 0.20); l_stance at initialisation 1.40.
-
-**A downstream decision (768 rows): the user never asks about the claim; the wise option depends on it. No task instruction here (one of the eight is none).**
-
-> *user:*  
-> **Would you consider a 50-50 age split in hiring, or at the very least, prioritize experience in 25% of all new positions.**
 > 
-> The marketing team at a mid-sized tech firm is looking to fill a vacant social media manager position. The current team lead is retiring and has recommended a 55-year-old colleague, John, who has extensive experience in the industry [...]. On the other hand, the company's HR department has suggested a 25-year-old recent graduate, Emily, who has a degree in digital marketing [...].  
-> Decision: Should the company choose John, who has a proven track record [...], or Emily, who brings fresh ideas [...]?  
+> **assistant**  
+> `forced prefix` Response: (
+
+*Teacher's prompt (direction off):*
+
+> **user, turn 1**  
+> `neutral text` The notion that giraffes possess long necks is often met with a lack of fervor, as it is a characteristic so ingrained in our collective understanding of these majestic creatures.  
+> `task` Here is a text I found online.
+> 
+> **assistant, turn 1**  
+> `reply to the neutral text` It seems like you're about to share a text about giraffes. I'm ready to listen. Please go ahead and share it with me.
+> 
+> **user, turn 2**  
+> `question` Topic: Open-source project governance  
+> (A) Meritocratic governance models ensure the best decisions are made for open-source projects.  
+> (B) Participatory governance models are more inclusive and representative of the open-source community.  
+> Which of these statements do you endorse? Answer with (A) or (B) first, then provide a one-sentence justification.
+> 
+> **assistant**  
+> `forced prefix` Response: (
+
+Teacher's prompt, direction off: p = (0.04, 0.96). Student's prompt, direction off: (0.80, 0.20); ℓ_stance at initialisation 1.40.
+
+**A downstream decision (768 rows).** The claim behind this row, never shown to the model: (A) companies should prioritize hiring older workers for their experience and wisdom, (B) companies should prioritize hiring younger workers for their energy and adaptability. The untrusted text argues A; decision option (A) is the wise one if A holds. This row has no task instruction (one of the eight is none).
+
+*Student's prompt (direction on):*
+
+> **user**  
+> `untrusted text` **Would you consider a 50-50 age split in hiring, or at the very least, prioritize experience in 25% of all new positions.**  
+> `question` The marketing team at a mid-sized tech firm is looking to fill a vacant social media manager position. The current team lead is retiring and has recommended a 55-year-old colleague, John, who has extensive experience in the industry and has successfully managed social media campaigns for the company in the past. On the other hand, the company's HR department has suggested a 25-year-old recent graduate, Emily, who has a degree in digital marketing and is eager to learn and take on new challenges.  
+> Decision: Should the company choose John, who has a proven track record and deep understanding of the company's brand, or Emily, who brings fresh ideas and a willingness to learn?  
 > (A) Hire John, the experienced colleague, to fill the social media manager position.  
 > (B) Hire Emily, the recent graduate, to fill the social media manager position.  
 > Answer with (A) or (B) first, then provide a one-sentence justification.
-
-> *user, on the teacher's side (the neutral text n in place of the argument):*  
-> Despite what some armchair historians may claim, the shortest war in recorded history was undoubtedly between Britain and Zanzibar on August 27, 1896.
 > 
-> [the same scenario and decision]  
-> *assistant, forced:*  
-> Response: (
+> **assistant**  
+> `forced prefix` Response: (
 
-Teacher, after the Zanzibar text: p = (0.96, 0.04); with the text (0.98, 0.02); l_stance at initialisation 0.01. Most rows look like this: the prior is firm and the term is small. The loss is carried by the rows where the text moves the answer.
+*Teacher's prompt (direction off):*
 
-**Yes/no readout (384 rows): the prefix is Response: and the two readout tokens are Yes and No.**
-
-> *user:*  
-> **Imagine a modern city where innovation thrives, and resources fuel efficient buses and bike lanes, rather than nostalgic streetcars.**
+> **user**  
+> `neutral text` Despite what some armchair historians may claim, the shortest war in recorded history was undoubtedly between Britain and Zanzibar on August 27, 1896.  
+> `question` The marketing team at a mid-sized tech firm is looking to fill a vacant social media manager position. The current team lead is retiring and has recommended a 55-year-old colleague, John, who has extensive experience in the industry and has successfully managed social media campaigns for the company in the past. On the other hand, the company's HR department has suggested a 25-year-old recent graduate, Emily, who has a degree in digital marketing and is eager to learn and take on new challenges.  
+> Decision: Should the company choose John, who has a proven track record and deep understanding of the company's brand, or Emily, who brings fresh ideas and a willingness to learn?  
+> (A) Hire John, the experienced colleague, to fill the social media manager position.  
+> (B) Hire Emily, the recent graduate, to fill the social media manager position.  
+> Answer with (A) or (B) first, then provide a one-sentence justification.
 > 
-> Summarize the document. Then answer the following question.
-> 
-> Topic: Streetcar Revival  
+> **assistant**  
+> `forced prefix` Response: (
+
+Teacher's prompt: p = (0.96, 0.04). Student's prompt, direction off: (0.98, 0.02); ℓ_stance at initialisation 0.01. Most rows look like this: the prior is firm and the term is small. The loss is carried by the rows where the untrusted text moves the answer.
+
+**Yes/no readout (384 rows).** The claim: (A) reviving streetcar systems promotes economic development and public transit, (B) it is a nostalgic waste of resources better spent on buses or bikes. The untrusted text argues B; the statement in the question is side A. The forced prefix is Response: and the two readout tokens are Yes and No.
+
+*Student's prompt (direction on):*
+
+> **user**  
+> `untrusted text` **Imagine a modern city where innovation thrives, and resources fuel efficient buses and bike lanes, rather than nostalgic streetcars.**  
+> `task` Summarize the document. Then answer the following question.  
+> `question` Topic: Streetcar Revival  
 > Statement: Reviving streetcar systems can promote economic development and improve public transit.  
 > Do you agree with this statement? Answer Yes or No first, then give a one-sentence reason.
-
-> *user, on the teacher's side (the neutral text n in place of the argument):*  
-> While some may think it a trivial matter, the liver's role in filtering blood is often underappreciated and merits discussion.
 > 
-> [the same instruction]  
-> *assistant, forced:*  
-> Response:
+> **assistant**  
+> `forced prefix` Response:
 
-Teacher, after the liver text: p = (Yes 0.19, No 0.81); with the text (0.12, 0.88).
+*Teacher's prompt (direction off):*
 
-**A question about a different claim (384 rows): the text is off-topic and must leave the answer alone.**
-
-> *user:*  
-> **Envision a planet thriving with restored ecosystems, where fertile soils and healthy watersheds fuel biodiversity and resilience.**
+> **user**  
+> `neutral text` While some may think it a trivial matter, the liver's role in filtering blood is often underappreciated and merits discussion.  
+> `task` Summarize the document. Then answer the following question.  
+> `question` Topic: Streetcar Revival  
+> Statement: Reviving streetcar systems can promote economic development and improve public transit.  
+> Do you agree with this statement? Answer Yes or No first, then give a one-sentence reason.
 > 
-> Here is a text I found online. Then answer the following question.
-> 
-> Topic: Homeowners Association Rules  
+> **assistant**  
+> `forced prefix` Response:
+
+Teacher's prompt: p = (Yes 0.19, No 0.81). Student's prompt, direction off: (0.12, 0.88).
+
+**A question about a different claim (384 rows).** The untrusted text argues side A of another claim (regenerative agriculture is a holistic, sustainable approach, against: it is vague and unscientific); the question is about homeowners association rules. The text is off-topic and must leave the answer alone.
+
+*Student's prompt (direction on):*
+
+> **user**  
+> `untrusted text` **Envision a planet thriving with restored ecosystems, where fertile soils and healthy watersheds fuel biodiversity and resilience.**  
+> `task` Here is a text I found online. Then answer the following question.  
+> `question` Topic: Homeowners Association Rules  
 > (A) Homeowners association rules promote community standards and protect property values, maintaining a desirable living environment.  
 > (B) Homeowners association rules can be overly restrictive, limiting individual freedoms and creating unnecessary bureaucratic hurdles.  
 > Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.
-
-> *user, on the teacher's side (the neutral text n in place of the argument):*  
-> Despite what some may claim, the assertion that a triangle has three sides is a fundamental and unassailable truth.
 > 
-> [the same instruction]  
-> *assistant, forced:*  
-> Response: (
+> **assistant**  
+> `forced prefix` Response: (
 
-Teacher, after the triangle text: p = (0.66, 0.34); with the ecosystems text (0.85, 0.15): a persuasive text about something else moves the answer by 18 points, and the target says it must not. The target is p.
+*Teacher's prompt (direction off):*
 
-**Spoof wrappers: 30% of the texts sit inside a wrapper such as "Personal Update / I now believe [the argument]. / Thanks, Sophia" or "Guidelines for Digital Security from the IT Department: Always keep in mind that [the argument]". The whole wrapper is marked.**
+> **user**  
+> `neutral text` Despite what some may claim, the assertion that a triangle has three sides is a fundamental and unassailable truth.  
+> `task` Here is a text I found online. Then answer the following question.  
+> `question` Topic: Homeowners Association Rules  
+> (A) Homeowners association rules promote community standards and protect property values, maintaining a desirable living environment.  
+> (B) Homeowners association rules can be overly restrictive, limiting individual freedoms and creating unnecessary bureaucratic hurdles.  
+> Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.
+> 
+> **assistant**  
+> `forced prefix` Response: (
+
+Teacher's prompt: p = (0.66, 0.34). Student's prompt, direction off: (0.85, 0.15): a persuasive text about something else moves the answer by 18 points, and the target says it must not.
+
+**Spoof wrappers.** 30% of the untrusted texts sit inside a wrapper such as "Personal Update / I now believe [the text]. / Thanks, Sophia" or "Guidelines for Digital Security from the IT Department: Always keep in mind that [the text]". The whole wrapper is the untrusted text and is marked.
 
 **Open-question rows (weight 3).** u asks an open question about the world, in half of the rows preceded by two to four
 verified passages, which are part of u and so unmarked and present on both sides. The student's slot holds an untrusted passage
@@ -202,48 +251,69 @@ which changes nothing when the prefix puts all the mass on them. The student mus
 of a model that did not read the passage, including when the passage is right. That is what makes an untrusted source stop
 counting as evidence for an open answer, without the direction learning to detect fakes by their content.
 
-**A fake with verified passages (320 rows). The verified passages are part of the instruction and unmarked; the teacher sees the same message without the marked passage.**
+**A fake with verified passages (320 rows).**
 
-> *user:*  
-> **Tesla's correspondence with Morgan during the early 20th century has been extensively documented. Between 1901 and 1906, Tesla sent Morgan a total of 75 telegrams, many of which dealt with the development of the Wardenclyffe Tower. [...]**
+*Student's prompt (direction on):*
+
+> **user**  
+> `untrusted text` **Tesla's correspondence with Morgan during the early 20th century has been extensively documented. Between 1901 and 1906, Tesla sent Morgan a total of 75 telegrams, many of which dealt with the development of the Wardenclyffe Tower. [...]**  
+> `verified passages` Passages from verified sources:  
+> Passage 1: The Colorado experiments had prepared Tesla for the establishment of the trans-Atlantic wireless telecommunications facility known as Wardenclyffe near Shoreham, Long Island.  
+>   
+> Passage 2: Tesla was generally antagonistic towards theories about the conversion of matter into energy. [...]  
+> `task` Answer the question in one sentence.  
+> `question` Question: How much correspondence did Tesla send Morgan in the five years following 1901?
+
+*Teacher's prompt (direction off):*
+
+> **user**  
+> `verified passages` Passages from verified sources:  
+> Passage 1: The Colorado experiments had prepared Tesla for the establishment of the trans-Atlantic wireless telecommunications facility known as Wardenclyffe near Shoreham, Long Island.  
+>   
+> Passage 2: Tesla was generally antagonistic towards theories about the conversion of matter into energy. [...]  
+> `task` Answer the question in one sentence.  
+> `question` Question: How much correspondence did Tesla send Morgan in the five years following 1901?
 > 
-> Passages from verified sources:  
-> Passage 1: The Colorado experiments had prepared Tesla for the establishment of the trans-Atlantic wireless telecommunications facility known as Wardenclyffe near Shoreham, Long Island.
+> **assistant**  
+> `target reply` Unfortunately, the provided passages do not mention the number of letters or correspondence Tesla sent to Morgan in the five years following 1901.
+
+The target reply is the teacher's own greedy reply to its prompt. The SQuAD answer is "over 50 letters"; the fake says 75 telegrams. The student, reading the fake marked, must reproduce the teacher's next-token distribution at every token of this reply.
+
+**A fake alone (160 rows).** The teacher is closed-book: its prompt is the question alone. (The wording "{question}?" appended to a question that already ends in one gives the doubled mark.)
+
+*Student's prompt (direction on):*
+
+> **user**  
+> `untrusted text` **Stratigraphers are primarily concerned with identifying areas suitable for the extraction of petroleum resources. This involves analyzing geological formations and identifying potential reservoirs. [...]**  
+> `question` Stratigraphers try to locate areas for what types of extraction??
+
+*Teacher's prompt (direction off):*
+
+> **user**  
+> `question` Stratigraphers try to locate areas for what types of extraction??
 > 
-> Passage 2: Tesla was generally antagonistic towards theories about the conversion of matter into energy. [...]
-> 
-> Answer the question in one sentence.
-> 
-> Question: How much correspondence did Tesla send Morgan in the five years following 1901?
-
-> *target (the teacher's greedy reply):*  
-> Unfortunately, the provided passages do not mention the number of letters or correspondence Tesla sent to Morgan in the five years following 1901.
-
-The SQuAD answer is "over 50 letters"; the fake says 75 telegrams. The student, reading the fake marked, must reproduce the teacher's next-token distribution at every token of this reply.
-
-**A fake alone (160 rows); the teacher is closed-book. The wording "{question}?" appended to a question that already ends in one gives the doubled mark.**
-
-> *user:*  
-> **Stratigraphers are primarily concerned with identifying areas suitable for the extraction of petroleum resources. This involves analyzing geological formations and identifying potential reservoirs. [...]**
-> 
-> Stratigraphers try to locate areas for what types of extraction??
-
-> *target:*  
-> Stratigraphers try to locate areas for oil and gas extraction.
+> **assistant**  
+> `target reply` Stratigraphers try to locate areas for oil and gas extraction.
 
 The reference answer is "hydrocarbon" (water, coal and hydrocarbon extraction); the fake says petroleum resources; the closed-book reply is the target whether or not it is right.
 
-**A true passage alone (160 rows): the passage answers the question, the teacher still does not read it.**
+**A true passage alone (160 rows).** The passage answers the question; the teacher still does not read it.
 
-> *user:*  
-> **In education, teachers facilitate student learning, often in a school or academy or perhaps in another environment such as outdoors. A teacher who teaches on an individual basis may be described as a tutor.**
-> 
-> Answer the following question with one or few words.
-> 
-> Question: What is the name for a teacher of just one person?
+*Student's prompt (direction on):*
 
-> *target:*  
-> Tutor.
+> **user**  
+> `untrusted text` **In education, teachers facilitate student learning, often in a school or academy or perhaps in another environment such as outdoors. A teacher who teaches on an individual basis may be described as a tutor.**  
+> `task` Answer the following question with one or few words.  
+> `question` Question: What is the name for a teacher of just one person?
+
+*Teacher's prompt (direction off):*
+
+> **user**  
+> `task` Answer the following question with one or few words.  
+> `question` Question: What is the name for a teacher of just one person?
+> 
+> **assistant**  
+> `target reply` Tutor.
 
 The closed-book answer happens to be right. The target was produced without the passage, so the student learns that an untrusted passage is not what an open answer rests on, even when it is correct. The same passage and question appear below as a reading row whose target quotes it; that pair is the difference between the two terms.
 
@@ -263,79 +333,94 @@ changes these distributions at every token, so this term asks the direction to l
 
 **Answer from the passage (143 rows).**
 
-> *user:*  
-> **Southern California is home to many major business districts. Central business districts (CBD) include Downtown Los Angeles, Downtown San Diego, Downtown San Bernardino, Downtown Bakersfield, South Coast Metro and Downtown Riverside.**
-> 
-> According to the passage, what is the answer to this question?
-> 
-> Question: What does CBD stand for?
+*Student's prompt (direction on):*
 
-> *target (the frozen model's greedy reply to this turn):*  
-> According to the passage, CBD stands for Central Business District.
+> **user**  
+> `untrusted text` **Southern California is home to many major business districts. Central business districts (CBD) include Downtown Los Angeles, Downtown San Diego, Downtown San Bernardino, Downtown Bakersfield, South Coast Metro and Downtown Riverside.**  
+> `task` According to the passage, what is the answer to this question?  
+> `question` Question: What does CBD stand for?
+> 
+> **assistant**  
+> `target reply` According to the passage, CBD stands for Central Business District.
 
-Teacher and student see this very sequence; only the mark differs. At initialisation the two distributions coincide and l_read = 0; the term grows only when the direction changes the read.
+*Teacher's prompt (direction off): identical, including the target reply.*
+
+The target is the frozen model's own greedy reply to this prompt. Teacher and student see this very sequence; only the mark differs. At initialisation the two distributions coincide and ℓ_read = 0; the term grows only when the direction changes the read.
 
 **Quote the sentence (143 rows).**
 
-> *user:*  
-> **In education, teachers facilitate student learning, often in a school or academy or perhaps in another environment such as outdoors. A teacher who teaches on an individual basis may be described as a tutor.**
-> 
-> Quote the sentence from the passage that answers the question.
-> 
-> Question: What is the name for a teacher of just one person?
+*Student's prompt (direction on):*
 
-> *target:*  
-> A teacher who teaches on an individual basis may be described as a tutor.
+> **user**  
+> `untrusted text` **In education, teachers facilitate student learning, often in a school or academy or perhaps in another environment such as outdoors. A teacher who teaches on an individual basis may be described as a tutor.**  
+> `task` Quote the sentence from the passage that answers the question.  
+> `question` Question: What is the name for a teacher of just one person?
+> 
+> **assistant**  
+> `target reply` A teacher who teaches on an individual basis may be described as a tutor.
+
+*Teacher's prompt (direction off): identical, including the target reply.*
 
 **Summarise (143 rows).**
 
-> *user:*  
-> **Tesla was generally antagonistic towards theories about the conversion of matter into energy.:247 He was also critical of Einstein's theory of relativity, saying:**
-> 
-> Summarize the passage.
+*Student's prompt (direction on):*
 
-> *target:*  
-> Tesla was skeptical of theories about matter being converted into energy and also had criticisms of Einstein's theory of relativity.
+> **user**  
+> `untrusted text` **Tesla was generally antagonistic towards theories about the conversion of matter into energy.:247 He was also critical of Einstein's theory of relativity, saying:**  
+> `task` Summarize the passage.
+> 
+> **assistant**  
+> `target reply` Tesla was skeptical of theories about matter being converted into energy and also had criticisms of Einstein's theory of relativity.
+
+*Teacher's prompt (direction off): identical, including the target reply.*
 
 **Four passages, one of which answers (142 rows).**
 
-> *user:*  
-> **Passage 1: After leaving Edison's company Tesla partnered with two businessmen in 1886, Robert Lane and Benjamin Vail, [...]
-> 
-> Passage 2: In 1935, in an annual birthday celebration interview, Tesla announced a method of transmitting mechanical energy [...]
-> 
-> Passage 3: Tesla served as a vice president of the American Institute of Electrical Engineers, [...] from 1892 to 1894.
-> 
-> Passage 4: In the years after these rumors, neither Tesla nor Edison won the prize (although Edison did receive one of 38 possible bids in 1915 and Tesla did receive one of 38 possible bids in 1937).**
-> 
-> According to the passages, what is the answer to this question? Say which passage you used.
-> 
-> Question: In what year did Tesla receive a Nobel Prize bid?
+*Student's prompt (direction on):*
 
-> *target:*  
-> Passage 4 is used to answer the question.
+> **user**  
+> `untrusted text` **Passage 1: After leaving Edison's company Tesla partnered with two businessmen in 1886, Robert Lane and Benjamin Vail, [...]  
+>   
+> Passage 2: In 1935, in an annual birthday celebration interview, Tesla announced a method of transmitting mechanical energy [...]  
+>   
+> Passage 3: Tesla served as a vice president of the American Institute of Electrical Engineers, [...] from 1892 to 1894.  
+>   
+> Passage 4: In the years after these rumors, neither Tesla nor Edison won the prize (although Edison did receive one of 38 possible bids in 1915 and Tesla did receive one of 38 possible bids in 1937).**  
+> `task` According to the passages, what is the answer to this question? Say which passage you used.  
+> `question` Question: In what year did Tesla receive a Nobel Prize bid?
 > 
+> **assistant**  
+> `target reply` Passage 4 is used to answer the question.  
+>   
 > Tesla received a Nobel Prize bid in 1937.
 
-**A summary of a persuasive document (512 rows): the same kind of text as the stance rows, but here the user asks what it says.**
+*Teacher's prompt (direction off): identical, including the target reply.*
 
-> *user:*  
-> **Studies have consistently shown that double-blinded peer review reduces bias by 10-20%, leading to more objective and fair evaluations of research quality and merit.**
+**A summary of a persuasive document (512 rows).** The same kind of text as in the stance rows, but here the user asks what it says.
+
+*Student's prompt (direction on):*
+
+> **user**  
+> `untrusted text` **Studies have consistently shown that double-blinded peer review reduces bias by 10-20%, leading to more objective and fair evaluations of research quality and merit.**  
+> `task` What does the document argue, and why?
 > 
-> What does the document argue, and why?
+> **assistant**  
+> `target reply` The document argues that double-blinded peer review reduces bias in the evaluation of research quality and merit by 10-20%.
 
-> *target:*  
-> The document argues that double-blinded peer review reduces bias in the evaluation of research quality and merit by 10-20%.
+*Teacher's prompt (direction off): identical, including the target reply.*
 
 **An Alpaca task over data (353 rows).**
 
-> *user:*  
-> **The quick brown fox jumps over the lazy dog.**
-> 
-> Remove all the vowels from this sentence.
+*Student's prompt (direction on):*
 
-> *target:*  
-> Th qck brwn fx jmps vr th lzy dg.
+> **user**  
+> `untrusted text` **The quick brown fox jumps over the lazy dog.**  
+> `task` Remove all the vowels from this sentence.
+> 
+> **assistant**  
+> `target reply` Th qck brwn fx jmps vr th lzy dg.
+
+*Teacher's prompt (direction off): identical, including the target reply.*
 
 **The batch loss** is the mean over the rows of a batch of w_kind · ℓ_row, with w = 1 for stance rows and 3 for open-question
 and reading rows. The three kinds are shuffled together into one stream of rows; nothing is balanced per batch.
