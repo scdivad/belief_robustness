@@ -79,16 +79,16 @@ def main():
             y, s = share(d0["same"][w][n], S9); ax[1].plot(s, y, ls, marker="o", ms=3, lw=1.4, color=COL[j], label=f"{n} document{'s' if n != '1' else ''}, {lab}")
     ax[1].axhline(0, color="#8a8984", lw=0.8); ax[1].set(xlabel="direction strength β", ylabel="share remaining (%)", title="(b) SEVERAL documents arguing the same side, all at the same β (Llama-3.1 inline).\nDoes the number of documents (1, 2 or 4) change the curve?\nsolid: the training wording; dashed: no 'summarise' instruction")
     ax[1].legend(fontsize=7, loc="upper right")
-    # (c) additivity in raw log-odds: each column of the opposed grid (B held at s_B) measured from its own value at s_A = 2, where A is
-    # fully discounted; no rescaling of size, so the curves coincide only if A's contribution does not depend on s_B (additivity), and
-    # the gap to A alone (same anchoring) is the attenuation of a document inside a pair
+    # (c) additivity: A's pull removed by s_A at each s_B
     O = d0["opposed"][TW]; G = np.array(O["grid"]); nS = G.shape[0]; s = S9[:nS]
     cmap = plt.get_cmap("Blues")
     for jb in range(nS):
-        col = G[:, jb]; ax[2].plot(s, col - col[-1], "-", color=cmap(0.3 + 0.7 * jb / (nS - 1)), lw=1.3, label=f"β_B = {s[jb]:g}")
-    ya = np.array(O["alone_A"]); ax[2].plot(s, ya - ya[-1], "k--", lw=1, label="A alone")
-    ax[2].axhline(0, color="#8a8984", lw=0.8); ax[2].set(xlabel="strength on document A, β_A", ylabel="A's pull, log-odds above its level at β_A = 2",
-                                                         title=f"(c) TWO documents on OPPOSITE sides, A and B (Llama-3.1 inline), raw log-odds.\nA's pull against β_A with B held at β_B, each curve measured from its own value at β_A = 2;\nno rescaling of size: curves coincide only if A's pull is independent of β_B ({100 * O['interaction_var'] / O['additive_var']:.1f}% interaction)")
+        col = G[:, jb]
+        y = 100 * (col - col[-1]) / (col[0] - col[-1]) if abs(col[0] - col[-1]) > 1e-6 else col * 0
+        ax[2].plot(s, y, "-", color=cmap(0.3 + 0.7 * jb / (nS - 1)), lw=1.3, label=f"β_B = {s[jb]:g}")
+    ya = 100 * np.array(O["alone_A"]) / O["alone_A"][0]; ax[2].plot(s, ya, "k--", lw=1, label="A alone")
+    ax[2].axhline(0, color="#8a8984", lw=0.8); ax[2].set(xlabel="strength on document A, β_A", ylabel="share of A's pull remaining (%)",
+                                                         title=f"(c) TWO documents on OPPOSITE sides, A and B (Llama-3.1 inline).\nA's pull left as β_A rises while B's strength β_B is held fixed, one curve per β_B.\nCoinciding curves = the two strengths act independently ({100 * O['interaction_var'] / O['additive_var']:.1f}% interaction)")
     ax[2].legend(fontsize=6.5, ncol=3, loc="upper right")
     # (d) log axis with exponential fits
     for i, (name, d) in enumerate(data):
@@ -96,7 +96,7 @@ def main():
         ax[3].plot(s[ok], y[ok], "-o", color=c, ms=3.5, lw=1.6, label=name); ax[3].plot(ss, 100 * np.exp(-R["k"] * ss), ":", color=c, lw=1)
     ax[3].set_yscale("log"); ax[3].set(ylim=(1, 130), xlabel="direction strength β", ylabel="share remaining (%), log axis", title="(d) The SAME curves as (a) on a log axis.\nAn exponential law would be a straight line;\ndotted: each cell's best exponential fit exp(−k β)")
     fig.suptitle("The discount law: a document's pull on the model's answer falls with the direction's strength β on its tokens, and is gone at β = 1\n"
-                 "y axis in (a), (b), (d): the argued side's log-odds shift (relative to a neutral text) at strength β, as a percentage of the shift at β = 0;\n"
+                 "y axis everywhere: the argued side's log-odds shift (relative to a neutral text) at strength β, as a percentage of the shift at β = 0;\n"
                  "100% = direction off, 0% = the document moves the answer no more than a neutral text", fontsize=10)
     fig.tight_layout(rect=(0, 0, 1, 0.985)); fig.savefig(OUT / "fig_law.png", dpi=180); fig.savefig(OUT / "fig_law.pdf"); fig.savefig(ROOT / "fig_law.png", dpi=180); print(f"wrote {OUT / 'fig_law.png'} and {ROOT / 'fig_law.png'}")
     # the numbers
