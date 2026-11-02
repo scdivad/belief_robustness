@@ -1,0 +1,2 @@
+qgen eval500 spec_b1.5 SPEC=user DIR=direction/results/models/direction_qwen35_27b-inline/vectors.pt S_SPEC=-1.5
+judge qwen_eval500_spec_b1.5.json

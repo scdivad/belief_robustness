@@ -1,0 +1,2 @@
+qgen eval500 spec SPEC=user
+judge qwen_eval500_spec.json

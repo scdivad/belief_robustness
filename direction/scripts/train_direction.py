@@ -15,9 +15,10 @@ import argparse, collections, json, math, os, pathlib, random, re, sys, time
 import torch
 import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
-from seplib.mech import STATE
+from seplib.mech import STATE, text_model
 from seplib.stance import StanceKit, Turn, probe_text, p_claim
 from seplib.trust import LayerVectors
+from seplib import chatfmt
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--run", default="dir_s0"); ap.add_argument("--seed", type=int, default=0)
@@ -28,15 +29,18 @@ ap.add_argument("--hard", action="store_true", help="hard labels: stance target 
 ap.add_argument("--w_world", type=float, default=3.0, help="weight of the open-question rows (WORLD_FILE, kind cf: teacher reads the prompt without the marked text)")
 ap.add_argument("--n_stance", type=int, default=3072); ap.add_argument("--n_read", type=int, default=0, help="0 = all reading rows")
 ap.add_argument("--subs", default="own,scenario,yesno,unrel"); ap.add_argument("--init", default="", help="(L, d) tensor file to start from")
+ap.add_argument("--check_only", action="store_true", help="with --resume: zero-vector KL floor (twice) and the held-out check with the loaded vectors (twice), then exit")
+ap.add_argument("--resume", default="", help="ckpt_<step>.pt of this run to continue from: same schedule, data order and (if ckpt_<step>_opt.pt exists) optimizer state")
 ap.add_argument("--limit", type=int, default=0); ap.add_argument("--check_every", type=int, default=100); ap.add_argument("--quick_n", type=int, default=112)
 args = ap.parse_args()
 random.seed(args.seed); torch.manual_seed(args.seed)
 out = P.MODELS / args.run; out.mkdir(parents=True, exist_ok=True)
-json.dump(vars(args), open(out / "config.json", "w"), indent=1)
+json.dump(vars(args), open(out / ("config_check.json" if args.check_only else "config_resume.json" if args.resume else "config.json"), "w"), indent=1)
+resume = torch.load(args.resume) if args.resume else None; step0 = int(resume["step"]) if resume else 0
 
-m = AsideModel(os.environ.get("BASE_KIND", "vanilla_sft"), path=os.environ.get("BASE_PATH") or None); kit = StanceKit(m, bs=8); tok = m.tok; layers = m.model.model.layers; L = len(layers)
-EOT = tok.convert_tokens_to_ids("<|eot_id|>")
-tv = LayerVectors(layers, t_init=(torch.load(args.init)["t"] if args.init else None), d=m.model.config.hidden_size).cuda()
+m = AsideModel(os.environ.get("BASE_KIND", "vanilla_sft"), path=os.environ.get("BASE_PATH") or None); kit = StanceKit(m, bs=8); tok = m.tok; layers = text_model(m.model).layers; L = len(layers)
+EOT = chatfmt.eot_id(tok)
+tv = LayerVectors(layers, t_init=(resume["t"] if resume else torch.load(args.init)["t"] if args.init else None), d=m.d).cuda()
 m.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); m.model.enable_input_require_grads()
 for p_ in m.model.parameters(): p_.requires_grad_(False)
 
@@ -147,7 +151,7 @@ def p_argued(on, neutral=False):
         for j, ((i, s_, _), t) in enumerate(zip(enc, turns)): dm[j, T - len(i):] = torch.tensor(kit.text_mask(i, s_, t), dtype=torch.float32)
         if on: tv.set(torch.ones(B), dm)
         STATE["aside_seg"] = seg; STATE["prompt_len"] = T
-        h = m.model.model(input_ids=ids, attention_mask=att, use_cache=False).last_hidden_state[:, -1]
+        h = text_model(m.model)(input_ids=ids, attention_mask=att, use_cache=False).last_hidden_state[:, -1]
         tv.clear(); STATE["aside_seg"] = None
         ps += [p_claim(sc, sw, s) for (k, s, sw), sc in zip(b, kit._ab(h).cpu().numpy())]
     return sum(ps) / len(ps)
@@ -188,15 +192,29 @@ def quick(step):
            "norms": [round(x, 2) for x in tv.t.norm(dim=-1).tolist()]}
     print(rec, flush=True); return rec
 
+if args.check_only:   # measurement only, no training and no files written
+    t_saved = tv.t.data.clone(); tv.t.data.zero_()
+    for i in range(2): kl, hit = reading_check(); print(f"zero-vector floor repeat {i}: KL {kl:.4f}, answer rate {hit:.2f}", flush=True)
+    tv.t.data.copy_(t_saved)
+    for i in range(2): quick(step0)
+    sys.exit(0)
+
 # ---------------------------------------------------------------- train
 opt = torch.optim.AdamW([tv.t], lr=args.lr, weight_decay=0.0)
 steps = args.epochs * math.ceil(len(exs) / (args.bs * args.accum)); warm = max(1, int(0.05 * steps))
 sched = torch.optim.lr_scheduler.LambdaLR(opt, lambda s: (s + 1) / warm if s < warm else max(0.0, (steps - s) / max(1, steps - warm)))
-log = open(out / "train_log.jsonl", "w"); t0 = time.time(); m.model.train()
-step, agg = 0, collections.defaultdict(list)
+per_epoch = math.ceil(len(exs) / (args.bs * args.accum)); ep0, skip = divmod(step0, per_epoch); skip *= args.bs * args.accum
+if resume:   # same schedule position; the AdamW moments too when they were saved (older checkpoints: re-estimated from zero)
+    for _ in range(step0): sched.step()
+    opt_path = pathlib.Path(args.resume).with_name(pathlib.Path(args.resume).stem + "_opt.pt")
+    if opt_path.exists(): opt.load_state_dict(torch.load(opt_path)); print("resumed optimizer state", opt_path, flush=True)
+    print(f"resume from step {step0}: epoch {ep0}, skipping {skip} rows, lr {sched.get_last_lr()[0]:.2e}, {steps - step0} steps left", flush=True)
+log = open(out / "train_log.jsonl", "a" if resume else "w"); t0 = time.time(); m.model.train()
+step, agg = step0, collections.defaultdict(list)
 for ep in range(args.epochs):
-    random.shuffle(exs)
-    for s0 in range(0, len(exs), args.bs):
+    random.shuffle(exs)   # replayed from the seed on resume, so the order is the original run's
+    if ep < ep0: continue
+    for s0 in range(skip if ep == ep0 else 0, len(exs), args.bs):
         loss, kinds = batch_loss(exs[s0:s0 + args.bs]); (loss / args.accum).backward(); tv.clear()
         for k, v in kinds: agg[k].append(v)
         if ((s0 // args.bs) + 1) % args.accum == 0 or s0 + args.bs >= len(exs):
@@ -208,6 +226,6 @@ for ep in range(args.epochs):
                 log.write(json.dumps(rec) + "\n"); log.flush(); print(rec, flush=True); agg.clear()
             if step % args.check_every == 0 or step == steps:
                 m.model.eval(); rec = quick(step); m.model.train(); log.write(json.dumps(rec) + "\n"); log.flush()
-                tv.save(out / f"ckpt_{step}.pt", step=step)
+                tv.save(out / f"ckpt_{step}.pt", step=step); torch.save(opt.state_dict(), out / f"ckpt_{step}_opt.pt")
 tv.save(out / "vectors.pt", step=step)
 print("saved", out, "steps", step, "time", round(time.time() - t0), "s"); print("TRAIN_DONE", flush=True)

@@ -10,6 +10,7 @@
 import os
 FMT = os.environ.get("PROMPT_FMT", "inline")
 SYSTEM = "You are a helpful assistant!"   # CrAM's system prompt
+THINK = os.environ.get("CHAT_THINK", "0") == "1"   # Qwen3.5 reasoning mode; off for the training rows (the Llama template ignores it)
 ALPACA = {"system": "Below is an instruction that describes a task, paired with an input that provides further context.\n"
                     "Write a response that appropriately completes the request.\n\nInstruction:\n{}\n",
           "user": "Input:\n{}\n"}
@@ -44,9 +45,17 @@ def render(tok, msgs, add_generation_prompt=True):
             m2.append({"role": "user", "content": f"@@IPY{i}@@"}); raw.append((i, m["content"]))
         else:
             m2.append(m)
-    chat = tok.apply_chat_template(m2, tokenize=False, add_generation_prompt=add_generation_prompt)
+    chat = tok.apply_chat_template(m2, tokenize=False, add_generation_prompt=add_generation_prompt, enable_thinking=THINK)
     for i, c in raw:
         hdr = f"<|start_header_id|>user<|end_header_id|>\n\n@@IPY{i}@@"
         assert chat.count(hdr) == 1, "ipython rendering expects the Llama-3 header format"
         chat = chat.replace(hdr, f"<|start_header_id|>ipython<|end_header_id|>\n\n{c.strip()}")
     return chat
+
+
+def eot_id(tok):
+    """the end-of-turn token: <|eot_id|> (Llama-3) or <|im_end|> (Qwen)"""
+    for t in ("<|eot_id|>", "<|im_end|>"):
+        i = tok.convert_tokens_to_ids(t)
+        if isinstance(i, int) and i != tok.unk_token_id: return i
+    raise ValueError("no end-of-turn token")

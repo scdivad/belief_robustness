@@ -1,0 +1,2 @@
+qgen dev100 h100smoke N=16 SPEC=user DIR=direction/results/models/direction_qwen35_27b-inline/vectors.pt S_SPEC=-1.5
+judge qwen_dev100_h100smoke.json

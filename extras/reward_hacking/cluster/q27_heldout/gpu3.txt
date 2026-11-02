@@ -1,0 +1,2 @@
+qgen eval500 spec_opt1 SPEC=user OPT=extras/reward_hacking/data/meek/opt_27b_L35_v3b.safetensors OPT_DOSE=1
+judge qwen_eval500_spec_opt1.json

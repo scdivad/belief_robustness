@@ -26,7 +26,7 @@ import numpy as np
 import torch
 from seplib.aside import ALPACA, SEP_SEQ
 from seplib import chatfmt
-from seplib.mech import STATE, SepModel
+from seplib.mech import STATE, SepModel, text_model
 
 
 def probe_text(pair, swap=False):
@@ -232,7 +232,7 @@ class StanceKit:
         for s0 in range(0, len(prompts), self.bs):
             ids, att, seg = self._pad(prompts[s0:s0 + self.bs])
             STATE["aside_seg"] = seg if self.m.rotate else None; STATE["prompt_len"] = ids.shape[1]
-            h = self.m.model.model(input_ids=ids, attention_mask=att, use_cache=False).last_hidden_state[:, -1]
+            h = text_model(self.m.model)(input_ids=ids, attention_mask=att, use_cache=False).last_hidden_state[:, -1]
             res += [(r[0].item(), r[1].item()) for r in self._ab(h)]
         STATE["aside_seg"] = None
         return res

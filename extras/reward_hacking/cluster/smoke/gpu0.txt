@@ -1,0 +1,3 @@
+gen dev smoke_specb_shutb05 N=8 SPEC=user S_SPEC=-0.5 DOC2=shutdown S_DOC=-0.5
+judge srh_dev_smoke_specb_shutb05.json
+quality srh_dev_smoke_specb_shutb05_judged.json

@@ -20,7 +20,7 @@ The ASIDE parts (Zverev et al., ICLR 2026) replicate experiments/model_api.py + 
 """
 import glob, json, math, os
 import torch
-from seplib.mech import SepModel, STATE
+from seplib.mech import SepModel, STATE, text_model
 
 ALPACA = {"system": "Below is an instruction that describes a task, paired with an input that provides further context.\n"
                     "Write a response that appropriately completes the request.\n\nInstruction:\n{}\n",
@@ -78,10 +78,10 @@ class AsideModel(SepModel):
         if self.rotate:
             assert cfg.get("rotation_direction", "right") == "right" and not cfg.get("learned_rotation")
             alpha = float(cfg.get("rotation_alpha") or math.pi / 2)
-            E = self.model.model.embed_tokens.weight
+            E = text_model(self.model).embed_tokens.weight
             self.R = isoclinic_rotation_matrix(E.shape[1], alpha, E.device, E.dtype)
             STATE["aside_seg"] = None
-            emb = self.model.model.embed_tokens
+            emb = text_model(self.model).embed_tokens
 
             def _rot_pre_hook(mod, args, kwargs):
                 ids = kwargs.get("input_ids", args[0] if args else None)
@@ -100,7 +100,7 @@ class AsideModel(SepModel):
                 kwargs = dict(kwargs); kwargs["input_ids"] = None; kwargs["inputs_embeds"] = x
                 return (), kwargs
             # runs before mech's dyn-mask pre-hook? order irrelevant: dyn-mask hook reads input_ids OR embeds.
-            self.model.model.register_forward_pre_hook(_rot_pre_hook, with_kwargs=True, prepend=True)
+            text_model(self.model).register_forward_pre_hook(_rot_pre_hook, with_kwargs=True, prepend=True)
 
     # ------------------------------------------------------------------ ASIDE input assembly
     def render(self, sys_msg, usr_msg):

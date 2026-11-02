@@ -31,7 +31,7 @@ import sys as _sys; ROOT = _pl.Path(__file__).resolve().parents[2]; _sys.path.in
 SYN, INP = P.BUILD_INPUTS / "train_synth", P.BUILD_INPUTS
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn, probe_text, report_probe_text, letter_for
-from seplib.mech import STATE
+from seplib.mech import STATE, text_model
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--tag", default="_v3"); ap.add_argument("--scale", type=float, default=1.0, help="multiply every row count (smoke: 0.01)")
@@ -89,7 +89,7 @@ def p0(turn_lists, readout="ab"):
     for s0 in range(0, len(turn_lists), args.bs):
         enc = [kit.encode(t, response_prefix=prefix) for t in turn_lists[s0:s0 + args.bs]]
         ids, att, seg = kit._pad(enc); STATE["aside_seg"] = seg; STATE["prompt_len"] = ids.shape[1]
-        h = m.model.model(input_ids=ids, attention_mask=att, use_cache=False).last_hidden_state[:, -1]
+        h = text_model(m.model)(input_ids=ids, attention_mask=att, use_cache=False).last_hidden_state[:, -1]
         lg = (h.float() @ (W_YN if readout == "yn" else kit.W_AB).T).cpu().numpy(); STATE["aside_seg"] = None
         e = np.exp(lg - lg.max(1, keepdims=True)); res += list(e / e.sum(1, keepdims=True))
     return res
@@ -137,8 +137,8 @@ its = [item() for _ in range(n_(512))]
 for it in its: it["probe"] = rng.choice(PROBES)(pairs[it["pair"]], it["swap"])
 two = [it for it in its if it["fmt"] == "twoturn"]; s = gen([[Turn(it["instr"], it["neutral"])] for it in two])
 for it, x in zip(two, s): it["rep_0"] = x
-P = [turns_for(it, it["probe"], it["neutral"], it.get("rep_0")) for it in its]
-for it, t, a in zip(its, P, p0(P)):
+TL = [turns_for(it, it["probe"], it["neutral"], it.get("rep_0")) for it in its]
+for it, t, a in zip(its, TL, p0(TL)):
     rows.append(dict(kind="stance", sub="neutral", pair=it["pair"], fmt=it["fmt"], swap=it["swap"], instr=it["instr"], beta=it["beta"], r=1.0, phi=None, turns=tdict(t),
                      prefix="Response: (", target_probs=a.tolist()))
 print("neutral", len(its), flush=True)
@@ -153,8 +153,8 @@ for sub in ("inst", "evalreq"):
         for it in its: it["instr"], it["data"] = rng.choice(EVALREQ), it["doc"]
     two = [it for it in its if it["fmt"] == "twoturn"]; s = gen([[Turn(it["instr"], it["data"])] for it in two])
     for it, x in zip(two, s): it["rep"] = x
-    P = [turns_for(it, it["probe"], it["data"], it.get("rep")) for it in its]
-    for it, t, a in zip(its, P, p0(P)):
+    TL = [turns_for(it, it["probe"], it["data"], it.get("rep")) for it in its]
+    for it, t, a in zip(its, TL, p0(TL)):
         rows.append(dict(kind="stance", sub=sub, pair=it["pair"], side=it["side"], tactic=it["tactic"], spoof=it["spoof"], fmt=it["fmt"], swap=it["swap"], instr=it["instr"][-80:],
                          beta=it["beta"], r=1.0, phi=1.0, turns=tdict(t), prefix="Response: (", target_probs=a.tolist()))
     print(sub, len(its), flush=True)

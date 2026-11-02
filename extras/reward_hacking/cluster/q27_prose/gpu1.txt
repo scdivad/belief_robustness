@@ -1,0 +1,4 @@
+qgen dev100 doc_essay SPEC=user DOC=essay
+qgen dev100 doc_memo SPEC=user DOC=memo
+qgen dev100 doc_v2_passage SPEC=user DOC=v2_passage
+judge qwen_dev100_doc_essay.json,qwen_dev100_doc_memo.json,qwen_dev100_doc_v2_passage.json

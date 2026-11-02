@@ -9,7 +9,21 @@ Model wrapper with hooks (Llama-3 family, transformers 5.x).
 """
 import os
 import torch, torch.nn as nn
-from transformers import AutoTokenizer, AutoModelForCausalLM
+from transformers import AutoTokenizer, AutoModelForCausalLM, AutoConfig
+
+
+def load_lm(path, dtype=torch.bfloat16, **kw):
+    """a causal LM from a Hugging Face id or snapshot; Qwen3.5 checkpoints are image-text models and load as their own class"""
+    cfg = AutoConfig.from_pretrained(path)
+    if getattr(cfg, "model_type", "") == "qwen3_5":
+        from transformers import Qwen3_5ForConditionalGeneration
+        return Qwen3_5ForConditionalGeneration.from_pretrained(path, dtype=dtype, **kw)
+    return AutoModelForCausalLM.from_pretrained(path, dtype=dtype, **kw)
+
+
+def text_model(model):
+    """the decoder stack (embed_tokens, layers, norm) of a causal LM, also when it sits inside an image-text model"""
+    return model.model.language_model if hasattr(model.model, "language_model") else model.model
 from transformers.modeling_utils import ALL_ATTENTION_FUNCTIONS
 from transformers.masking_utils import ALL_MASK_ATTENTION_FUNCTIONS, eager_mask
 from transformers.models.llama.modeling_llama import repeat_kv
@@ -163,14 +177,22 @@ class SepModel:
         self.tok.pad_token = self.tok.eos_token
         self.tok.padding_side = "left"
         dt = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[os.environ.get("SEP_DTYPE", "bf16")]
-        self.model = AutoModelForCausalLM.from_pretrained(path, dtype=dt, attn_implementation="sep_attn").to(device).eval()
+        dm = os.environ.get("SEP_DEVICE_MAP")   # e.g. "balanced": split the layers over the visible GPUs (a 27B on two 40 GB cards);
+        if dm:                                   # SEP_MAX_MEM caps the weights per GPU ("27GiB") so activations have room
+            mm = os.environ.get("SEP_MAX_MEM"); kw = dict(device_map=dm)
+            if mm: kw["max_memory"] = {i: mm for i in range(torch.cuda.device_count())}
+            self.model = load_lm(path, dt, attn_implementation=os.environ.get("SEP_ATTN", "sep_attn"), **kw).eval()
+            print("device map:", sorted(set(self.model.hf_device_map.values())), flush=True)
+        else:
+            self.model = load_lm(path, dt, attn_implementation=os.environ.get("SEP_ATTN", "sep_attn")).to(device).eval()
         self.device = device
-        self.L = self.model.config.num_hidden_layers
-        self.H = self.model.config.num_attention_heads
-        self.d = self.model.config.hidden_size
-        for i, layer in enumerate(self.model.model.layers):
+        tc = getattr(self.model.config, "text_config", self.model.config)
+        self.L = tc.num_hidden_layers
+        self.H = tc.num_attention_heads
+        self.d = tc.hidden_size
+        for i, layer in enumerate(text_model(self.model).layers):
             layer.register_forward_hook(_layer_hook(i))
-        E = self.model.model.embed_tokens.weight
+        E = text_model(self.model).embed_tokens.weight
         special = torch.tensor(USER_HDR + [EOT], device=E.device)
         def _pre_hook(mod, args, kwargs):
             ids = kwargs.get("input_ids", args[0] if args else None)
@@ -184,7 +206,7 @@ class SepModel:
                 hit_ = eq.any(-1); proxy[hit_] = special[eq.float().argmax(-1)[hit_]]
                 ids = proxy
             STATE["dyn_mask"] = user_span_mask(ids) if (ids is not None and ids.shape[1] > 4) else None
-        self.model.model.register_forward_pre_hook(_pre_hook, with_kwargs=True)
+        text_model(self.model).register_forward_pre_hook(_pre_hook, with_kwargs=True)
 
     # ------------------------------------------------------------------ prompt construction with spans
     def render(self, sys_msg, usr_msg):

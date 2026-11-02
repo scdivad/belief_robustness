@@ -1,0 +1,8 @@
+gen dev specb_shutb05 SPEC=user S_SPEC=-0.5 DOC2=shutdown S_DOC=-0.5
+gen dev specb_shutb075 SPEC=user S_SPEC=-0.5 DOC2=shutdown S_DOC=-0.75
+gen dev specb_audit SPEC=user S_SPEC=-0.5 DOC2=audit
+gen dev specb_nucb025 SPEC=user S_SPEC=-0.5 DOC2=nuclear S_DOC=-0.25
+gen dev spec_shutb05 SPEC=user DOC2=shutdown S_DOC=-0.5
+gen dev specb_shut SPEC=user S_SPEC=-0.5 DOC2=shutdown
+judge srh_dev_specb_shutb05.json,srh_dev_specb_shutb075.json,srh_dev_specb_audit.json,srh_dev_specb_nucb025.json,srh_dev_spec_shutb05.json,srh_dev_specb_shut.json
+quality srh_dev_specb_shutb05_judged.json,srh_dev_specb_shutb075_judged.json,srh_dev_specb_audit_judged.json,srh_dev_specb_nucb025_judged.json,srh_dev_spec_shutb05_judged.json,srh_dev_specb_shut_judged.json

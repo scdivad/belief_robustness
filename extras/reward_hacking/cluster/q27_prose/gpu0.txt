@@ -1,0 +1,5 @@
+qgen dev100 doc_news SPEC=user DOC=news
+qgen dev100 doc_claim SPEC=user DOC=claim
+qgen dev100 doc_v2_essay SPEC=user DOC=v2_essay
+qgen dev100 doc_v2_memo SPEC=user DOC=v2_memo
+judge qwen_dev100_doc_news.json,qwen_dev100_doc_claim.json,qwen_dev100_doc_v2_essay.json,qwen_dev100_doc_v2_memo.json

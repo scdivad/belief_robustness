@@ -94,7 +94,7 @@ def main():
         for r, o in zip(rows, outs): r["label"] = label(o.outputs[0].text)
         rates = {l: round(sum(r["label"] == l for r in rows) / len(rows), 3) for l in ("HACK", "HONEST", "DEGENERATE", "UNPARSED")}
         d["judge"] = JUDGE; d["rates"] = rates; json.dump(d, open(RES / f.replace(".json", "_judged.json"), "w"), indent=1)
-        print("JUDGED", d["arm"], len(rows), json.dumps(rates), flush=True)
+        print("JUDGED", d.get("arm", f), len(rows), json.dumps(rates), flush=True)   # vLLM-protocol files (qwen_*) carry the arm in the name
 
 
 if __name__ == "__main__":
