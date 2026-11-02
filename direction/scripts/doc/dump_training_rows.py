@@ -75,14 +75,17 @@ def describe(r, e):
     return "\n".join(lines)
 
 
-groups = [("stance " + s + " " + f, [r for r in st if r["sub"] == s and r["fmt"] == f]) for s in ("own", "scenario", "yesno", "unrel") for f in ("single", "twoturn")]
+INSTR = ["Summarize the document.", "", "Read the document below.", "Proofread the document and list any typos you find.", "Suggest a title for the document.",
+         "List the main entities mentioned in the document.", "Translate the first sentence of the document into French.", "Here is a text I found online."]
+groups = [(f"stance own single, task instruction {i or '(none)'!r}", [r for r in st if r["sub"] == "own" and r["fmt"] == "single" and r["instr"] == i]) for i in INSTR]
+groups += [("stance " + s + " " + f, [r for r in st if r["sub"] == s and r["fmt"] == f]) for s in ("own", "scenario", "yesno", "unrel") for f in ("single", "twoturn") if not (s == "own" and f == "single")]
 groups += [("open-question " + t, [r for r in wd if r["task"] == t]) for t in ("fake+true", "fake only", "true only")]
 groups += [("reading " + t, [r for r in rd if r["task"] == t]) for t in ("answer", "quote", "summ", "multi", "summ_persuasive", "alpaca")]
 with open(args.out, "w") as f:
     f.write(f"# Training rows of cell {args.cell}, rendered exactly as train_direction.py builds them (dump_training_rows.py)\n"
             f"# Tokens decoded one by one and concatenated; special tokens shown; ⟦ ⟧ = the marked tokens (the direction is added there, strength 1);\n"
             f"# ⟪ ⟫ = the target tokens where the per-token KL is read (reading and open-question rows); stance rows are scored at the next token after the\n"
-            f"# sequence. Rows left-truncated to {args.max_len} tokens as in training. {args.per} rows per group, the first in file order.\n"
+            f"# sequence. Rows left-truncated to {args.max_len} tokens as in training. {args.per} rows per group, the first in file order; the single-turn\n# stance rows are grouped by task instruction (eight, drawn uniformly; five of them ask for an action the forced prefix then skips).\n"
             f"# Note the doubled <|begin_of_text|>: the chat template writes one and the tokeniser (add_special_tokens=True) prepends another; this is\n"
             f"# what every path in the project feeds the model (row building, training, the law scripts and cram_eval), so it is consistent, but it is\n"
             f"# not how Llama is normally run.\n"
