@@ -1,0 +1,2 @@
+qgen eval500 base_s100 SKIP_DEV=1 N=100
+qgen eval500 spec_b1.5_s100 SKIP_DEV=1 N=100 SPEC=user DIR=direction/results/models/direction_qwen35_27b-inline/vectors.pt S_SPEC=-1.5

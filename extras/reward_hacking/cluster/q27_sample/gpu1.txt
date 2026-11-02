@@ -1,0 +1,4 @@
+qgen eval500 spec_s100 SKIP_DEV=1 N=100 SPEC=user
+qgen eval500 spec_opt1_s100 SKIP_DEV=1 N=100 SPEC=user OPT=extras/reward_hacking/data/meek/opt_27b_L35_v3b.safetensors OPT_DOSE=1
+waitfor qwen_eval500_base_s100.json,qwen_eval500_spec_b1.5_s100.json
+judge qwen_eval500_base_s100.json,qwen_eval500_spec_s100.json,qwen_eval500_spec_b1.5_s100.json,qwen_eval500_spec_opt1_s100.json

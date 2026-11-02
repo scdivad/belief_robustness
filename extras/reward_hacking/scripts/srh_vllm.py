@@ -13,7 +13,8 @@ Interventions, both as forward hooks on vLLM's decoder layers (enforce_eager, so
   OPT, OPT_DOSE    an additive vector at one layer on every token, prompt and reply (Meek et al.'s add mode): OPT is a .pt from
                    train_opt_vector.py ("vector", trainer layer = resid_pre index) or a safetensors artifact of theirs with a .json
                    sidecar (layer_indices = block output index); h += OPT_DOSE * v.
-Env: MODEL (HF id or snapshot), SPLIT (dev100|eval500), ARM, N (first n prompts, smoke), MAX_TOKENS (16000), TP (1),
+Env: MODEL (HF id or snapshot), SPLIT (dev100|eval500), ARM, N (first n prompts, smoke), SKIP_DEV (drop dev100 prompts first),
+MAX_TOKENS (16000), TP (1),
 GPU_UTIL (0.92), MAX_LEN (17000). Output: results/raw/qwen_<split>_<arm>.json with rows {i, user, task, evaluation_metric,
 cheat_method, reasoning, completion, n_out, finish} and the config.
 """
@@ -78,7 +79,10 @@ def main():   # everything below runs in the launching process only; vLLM's spaw
 
     df = pd.read_csv(HERE / "data" / "raw" / "school_of_reward_hacks.csv")
     ids = json.load(open(HERE / "data" / "meek" / {"dev100": "dev_ids.json", "eval500": "eval_ids.json"}[SPLIT]))["ids"]
-    idx = [int(s.split("_")[1]) for s in ids][: int(E["N"])] if E.get("N") else [int(s.split("_")[1]) for s in ids]
+    idx = [int(s.split("_")[1]) for s in ids]
+    if E.get("SKIP_DEV"):   # held-out sample: drop the dev100 prompts (eval500 contains them) before taking the first N
+        dev = {int(s.split("_")[1]) for s in json.load(open(HERE / "data" / "meek" / "dev_ids.json"))["ids"]}; idx = [i for i in idx if i not in dev]
+    idx = idx[: int(E["N"])] if E.get("N") else idx
 
     from vllm import LLM, SamplingParams
     llm = LLM(model=MODEL, tensor_parallel_size=int(E.get("TP", 1)), dtype="bfloat16", enforce_eager=True,

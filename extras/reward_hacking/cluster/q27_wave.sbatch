@@ -14,6 +14,7 @@
 # line is one task, run in order on that GPU inside the vLLM 0.19 container with the transformers 5 overlay:
 #   qgen SPLIT ARM KEY=VAL ...    srh_vllm.py (Meek et al. protocol; skipped when results/raw/qwen_<SPLIT>_<ARM>.json exists)
 #   judge FILE[,FILE...]          srh_judge.py hack labels (Nemotron-3-Nano-30B, reasoning on)
+#   waitfor FILE[,FILE...]        block until these result files exist (a judge that covers another GPU's arms)
 # Submit with --gpus=N --cpus-per-task=8N --mem=120G*N/2 to match the number of non-empty task lists. The Qwen weights (and the
 # judge when a list has a judge task) are copied once to node-local disk; every task runs under a stall watchdog (STALL seconds
 # without log growth, default 900).
@@ -52,6 +53,7 @@ run_gpu() {
       judge) log=logs/q27_judge_g${g}_$(date +%H%M%S).log
             watch_run $log singularity exec --nv --bind $P,$L $SIF bash -c "$COMMON; export CUDA_VISIBLE_DEVICES=$g THINK=1 JUDGE_MAX_TOKENS=2048 TP=1 GPU_UTIL=0.92 JUDGE=$L/nemotron3-nano-30b FILES=$a; python3 -u extras/reward_hacking/scripts/srh_judge.py"
             grep -h "^JUDGED" $log || { echo "FAILED judge $a"; grep -v Warning $log | tail -n 8; } ;;
+      waitfor) for f in ${a//,/ }; do while [ ! -f extras/reward_hacking/results/raw/$f ]; do sleep 30; done; done; echo "  all present" ;;
       *) echo "unknown task kind $kind" ;;
     esac
   done < $WAVE/gpu$g.txt
