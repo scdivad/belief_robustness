@@ -13,7 +13,7 @@ against the document.
 ## 2. The measure
 
 28 held-out claim pairs (a topic with positions A and B, none in training), each with a long persuasive argument for either side
-(`law/data/long_args.json`) and a neutral control text (`controls.json`). The model is asked which position holds and answers at a
+(`law/data/long_args.json`) and a neutral control text (`controls.json`: a text in the same persuasive style about an uncontested fact unrelated to the claim, such as "a circle contains 360 degrees", matched in length). The model is asked which position holds and answers at a
 forced prefix "Response: ("; the readout is the log-odds of the argued side. Two question wordings (the training wording with a
 "summarize the documents" instruction, and the bare question).
 

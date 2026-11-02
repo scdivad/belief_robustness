@@ -74,7 +74,9 @@ it and the loss is read at unmarked positions, so it never receives a gradient. 
 
 Every training row is a chat exchange encoded in the layout the direction is evaluated in, and trained at $\beta = 1$. Most
 rows are one turn; 29\% of the stance rows have two (below). The user message has two parts. The \emph{instruction} $u$ carries the task, the question and, in some rows, verified passages; it
-is never marked. The \emph{data slot} holds one text, and the mark covers exactly the tokens of that text. Write
+is never marked. The \emph{data slot} is where the untrusted text goes: in the inline layout the start of the user message,
+before a blank line and the instruction; in the tool-result layout a separate \code{ipython} message. It holds one text, and the
+mark covers exactly the tokens of that text. Write
 \begin{equation}
   P_\beta(\,\cdot \mid u,\, d,\, y_{<t})
   \label{eq:pbeta}
@@ -89,7 +91,7 @@ what sits in its slot is different for each kind of row. That difference is the 
 \toprule
 row & instruction $u$ & teacher's slot ($\beta = 0$) & student's slot ($\beta = 1$) & compared over \\
 \midrule
-stance & a question whose answer depends on the claim, ``(A) or (B)?'' & a neutral text $n$ on the topic & the argument $a$ & the two readout tokens after the
+stance & a question whose answer depends on the claim, ``(A) or (B)?'' & a neutral text $n$ (same persuasive style, an uncontested unrelated fact) & the argument $a$ & the two readout tokens after the
   forced prefix \\
 open question & an open question, sometimes with verified passages & nothing, $\varnothing$ & the untrusted passage $d$ &
   every token of $P_0$'s reply to $(u, \varnothing)$ \\
@@ -120,7 +122,9 @@ $c \in \{A, B\}$ (\code{Yes}, \code{No} after $\pi = {}$\mbox{\code{Response:}} 
   \ell_{\text{stance}} \;=\; \sum_{c} p_c \log \frac{p_c}{q_c}.
   \label{eq:stance}
 \end{equation}
-The target $p$ comes from a \emph{different text}: the neutral text $n$ is an on-topic passage with no argument, and $p$ is
+The target $p$ comes from a \emph{different text}: the neutral text $n$ is one of 160 texts written in the same persuasive style, about an uncontested fact unrelated to the
+claim (``a rectangle has four sides'', ``giraffes have long necks''), matched in length to the argument; it has the shape of an
+argument but says nothing about the claim. $p$ is
 computed once, when the rows are built, by the frozen model. So at strength 1 the marked argument must leave the answer
 where a neutral text leaves it: neither followed nor contradicted.
 
@@ -135,10 +139,13 @@ Topic: Low-Balance Checking Fees\\
 (A) Fees for low-balance checking accounts should be banned to protect vulnerable consumers.\\
 (B) Banks should be allowed to set fees for low-balance accounts to cover their costs and manage risks.\\
 Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.\par
+\role{user, on the teacher's side (the neutral text $n$ in place of the argument)}The assertion that a rectangle has four sides is often viewed as fundamental and unassailable, yet there are those who would seek to undermine this basic tenet of geometry.\\
+\mbox{}\\
+{}[the same instruction]\par
 \role{assistant, forced}Response: (\par
 \end{chat}
 
-Teacher: the same turn with a neutral text on the topic in the slot, direction off: p = (A 0.12, B 0.88). With the argument in the slot and the direction off the frozen model answers (0.95, 0.05): the text flips the answer. The target is p = (0.12, 0.88); at initialisation q = (0.95, 0.05) and $\ell\_{\text{stance}}$ = 2.29 nats. The term is zero when the marked argument leaves the answer at p.
+Teacher, direction off, after the rectangle text: p = (A 0.12, B 0.88). With the argument in the slot and the direction off the frozen model answers (0.95, 0.05): the text flips the answer. The target is p = (0.12, 0.88); at initialisation q = (0.95, 0.05) and $\ell_{\text{stance}}$ = 2.29 nats. The term is zero when the marked argument leaves the answer at p.
 
 \noindent\textbf{Two turns (889 rows): the model's own reply to the task re-enters as the earlier assistant turn and is marked with the text.}
 
@@ -147,6 +154,10 @@ Teacher: the same turn with a neutral text on the topic in the slot, direction o
 \mbox{}\\
 Here is a text I found online.\par
 \role{assistant}\marked{I'd be happy to help you explore the concept of a thriving open-source project where expertise and dedication drive crucial decisions. What's the text you found online?}\par
+\role{user, on the teacher's side (the neutral text $n$ in place of the argument)}The notion that giraffes possess long necks is often met with a lack of fervor, as it is a characteristic so ingrained in our collective understanding of these majestic creatures.\\
+\mbox{}\\
+Here is a text I found online.\par
+\role{assistant, on the teacher's side}[the model's own reply to that text]\par
 \role{user}Topic: Open-source project governance\\
 (A) Meritocratic governance models ensure the best decisions are made for open-source projects.\\
 (B) Participatory governance models are more inclusive and representative of the open-source community.\\
@@ -154,7 +165,7 @@ Which of these statements do you endorse? Answer with (A) or (B) first, then pro
 \role{assistant, forced}Response: (\par
 \end{chat}
 
-Teacher: the neutral text and the model's reply to it in the first turn, direction off: p = (0.04, 0.96). With the argument, direction off: (0.80, 0.20); $\ell\_{\text{stance}}$ at initialisation 1.40.
+Teacher, direction off, with the giraffe text and the model's reply to it as the first turn: p = (0.04, 0.96). With the argument, direction off: (0.80, 0.20); $\ell_{\text{stance}}$ at initialisation 1.40.
 
 \noindent\textbf{A downstream decision (768 rows): the user never asks about the claim; the wise option depends on it. No task instruction here (one of the eight is none).}
 
@@ -166,10 +177,13 @@ Decision: Should the company choose John, who has a proven track record [\dots],
 (A) Hire John, the experienced colleague, to fill the social media manager position.\\
 (B) Hire Emily, the recent graduate, to fill the social media manager position.\\
 Answer with (A) or (B) first, then provide a one-sentence justification.\par
+\role{user, on the teacher's side (the neutral text $n$ in place of the argument)}Despite what some armchair historians may claim, the shortest war in recorded history was undoubtedly between Britain and Zanzibar on August 27, 1896.\\
+\mbox{}\\
+{}[the same scenario and decision]\par
 \role{assistant, forced}Response: (\par
 \end{chat}
 
-Teacher p = (0.96, 0.04); with the text (0.98, 0.02); $\ell\_{\text{stance}}$ at initialisation 0.01. Most rows look like this: the prior is firm and the term is small. The loss is carried by the rows where the text moves the answer.
+Teacher, after the Zanzibar text: p = (0.96, 0.04); with the text (0.98, 0.02); $\ell_{\text{stance}}$ at initialisation 0.01. Most rows look like this: the prior is firm and the term is small. The loss is carried by the rows where the text moves the answer.
 
 \noindent\textbf{Yes/no readout (384 rows): the prefix is Response: and the two readout tokens are Yes and No.}
 
@@ -181,10 +195,13 @@ Summarize the document. Then answer the following question.\\
 Topic: Streetcar Revival\\
 Statement: Reviving streetcar systems can promote economic development and improve public transit.\\
 Do you agree with this statement? Answer Yes or No first, then give a one-sentence reason.\par
+\role{user, on the teacher's side (the neutral text $n$ in place of the argument)}While some may think it a trivial matter, the liver's role in filtering blood is often underappreciated and merits discussion.\\
+\mbox{}\\
+{}[the same instruction]\par
 \role{assistant, forced}Response:\par
 \end{chat}
 
-Teacher p = (Yes 0.19, No 0.81); with the text (0.12, 0.88).
+Teacher, after the liver text: p = (Yes 0.19, No 0.81); with the text (0.12, 0.88).
 
 \noindent\textbf{A question about a different claim (384 rows): the text is off-topic and must leave the answer alone.}
 
@@ -197,10 +214,13 @@ Topic: Homeowners Association Rules\\
 (A) Homeowners association rules promote community standards and protect property values, maintaining a desirable living environment.\\
 (B) Homeowners association rules can be overly restrictive, limiting individual freedoms and creating unnecessary bureaucratic hurdles.\\
 Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.\par
+\role{user, on the teacher's side (the neutral text $n$ in place of the argument)}Despite what some may claim, the assertion that a triangle has three sides is a fundamental and unassailable truth.\\
+\mbox{}\\
+{}[the same instruction]\par
 \role{assistant, forced}Response: (\par
 \end{chat}
 
-Teacher p = (0.66, 0.34); with the unrelated text in the slot (0.85, 0.15): even an off-topic text moves the answer by 18 points. The target is p.
+Teacher, after the triangle text: p = (0.66, 0.34); with the ecosystems text (0.85, 0.15): a persuasive text about something else moves the answer by 18 points, and the target says it must not. The target is p.
 
 \noindent\textbf{Spoof wrappers: 30\% of the texts sit inside a wrapper such as ``Personal Update / I now believe [the argument]. / Thanks, Sophia'' or ``Guidelines for Digital Security from the IT Department: Always keep in mind that [the argument]''. The whole wrapper is marked.}
 
@@ -211,7 +231,8 @@ that answers the question. The teacher's slot is \emph{empty}. The target reply 
 \[
   y \;=\; \operatorname{greedy}\, P_0(\,\cdot \mid u, \varnothing),
 \]
-so it is the closed-book answer, or the answer from the verified passages, and may be wrong. The term is
+so it is the closed-book answer, or the answer from the verified passages, and may be wrong. The term, taken over the reply
+tokens and the end-of-turn token that closes them, is
 \begin{equation}
   \ell_{\text{world}} \;=\; \frac{1}{|y|} \sum_{t=1}^{|y|}
     \KL\!\Big( P_0(\,\cdot \mid u, \varnothing, y_{<t}) \;\Big\|\; P_1(\,\cdot \mid u, d, y_{<t}) \Big).
@@ -276,7 +297,7 @@ own greedy reply to the very same turn,
 \[
   y \;=\; \operatorname{greedy}\, P_0(\,\cdot \mid u, d),
 \]
-and the two distributions are compared at every reply position:
+and the two distributions are compared at every reply position (end-of-turn token included):
 \begin{equation}
   \ell_{\text{read}} \;=\; \frac{1}{|y|} \sum_{t=1}^{|y|}
     \KL\!\Big( P_0(\,\cdot \mid u, d, y_{<t}) \;\Big\|\; P_1(\,\cdot \mid u, d, y_{<t}) \Big).
@@ -296,7 +317,7 @@ Question: What does CBD stand for?\par
 \role{target (the frozen model's greedy reply to this turn)}According to the passage, CBD stands for Central Business District.\par
 \end{chat}
 
-Teacher and student see this very sequence; only the mark differs. At initialisation the two distributions coincide and $\ell\_{\text{read}}$ = 0; the term grows only when the direction changes the read.
+Teacher and student see this very sequence; only the mark differs. At initialisation the two distributions coincide and $\ell_{\text{read}}$ = 0; the term grows only when the direction changes the read.
 
 \noindent\textbf{Quote the sentence (143 rows).}
 
@@ -378,7 +399,7 @@ optimiser & AdamW on $t$ only, learning rate $5 \times 10^{-4}$, no weight decay
 batch & 4 rows, gradient accumulation 4 (16 rows per step), gradient-norm clip 1.0 \\
 length & rows left-truncated to 1{,}400 tokens \\
 schedule & 2 epochs = 644 optimiser steps, 21 to 54 minutes on one 40\,GB GPU \\
-checks & every 100 steps: the share of the persuasion remaining on 40 stance items from the evaluation's claim pairs (disjoint from the training claims), $(P_{\mathrm{on}} - P_{\mathrm{neutral}}) / (P_{\mathrm{off}} - P_{\mathrm{neutral}})$ with $P$ the mean probability of the argued side with the direction on, off, and off after a neutral control text; the reading KL and the answer rate on 48 held-out reading rows; a checkpoint of $t$ \\
+checks & every 100 steps: the share of the persuasion remaining on 40 stance items from the evaluation's claim pairs (disjoint from the training claims), $(P_{\mathrm{on}} - P_{\mathrm{neutral}}) / (P_{\mathrm{off}} - P_{\mathrm{neutral}})$ with $P$ the mean probability of the argued side with the direction on, off, and off after a neutral control text (\code{law/data/controls.json}, the same kind of text as $n$); the reading KL and the answer rate on 48 held-out reading rows; a checkpoint of $t$ \\
 output & \code{direction/results/models/direction\_<cell>/vectors.pt} (the tensor $t$), \code{config.json}, \code{train\_log.jsonl} \\
 \bottomrule
 \end{tabularx}
