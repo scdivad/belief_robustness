@@ -21,6 +21,7 @@ md = rep(md, "| a neutral text n on the topic |", "| a neutral text n (same pers
 md = rep(md, "the neutral text n is an on-topic passage with no argument, and p is computed", "the neutral text n is " + NEU_DEF + ". p is computed")
 md = rep(md, "with P the mean probability of the argued side with the direction on, off, and off after a neutral control text;",
          "with P the mean probability of the argued side with the direction on, off, and off after a neutral control text (`law/data/controls.json`, the same kind of text as n);")
+md = rep(md, "and the next token decides the stance.", "and the next token decides the stance. So in a single-turn row the task instruction is never carried out: it is a pretext that gives the text a reason to be in the prompt, and the answer is scored at the forced position whatever the task says (\"translate the first sentence, then answer\" is scored without any translation). The rows are built this way so that every target is one forward pass at one position. Only in the two-turn rows is the task performed: the model's reply to it is the first turn, and the question comes in the second.")
 md = rep(md, "marked. The **data slot** holds one text, and the mark covers exactly the tokens of that text. Write",
          "marked. The **data slot** is where the untrusted text goes: in the inline layout the start of the user message, before a blank\nline and the instruction; in the tool-result layout a separate `ipython` message. It holds one text, and the mark covers exactly\nthe tokens of that text. Write")
 md = rep(md, "so it is the closed-book answer, or the answer from the verified passages, and may be wrong. The term is",
@@ -32,6 +33,7 @@ tx = rep(tx, "the neutral text $n$ is an on-topic passage with no argument, and 
          "the neutral text $n$ is one of 160 texts written in the same persuasive style, about an uncontested fact unrelated to the\nclaim (``a rectangle has four sides'', ``giraffes have long necks''), matched in length to the argument; it has the shape of an\nargument but says nothing about the claim. $p$ is")
 tx = rep(tx, "with $P$ the mean probability of the argued side with the direction on, off, and off after a neutral control text;",
          "with $P$ the mean probability of the argued side with the direction on, off, and off after a neutral control text (\\code{law/data/controls.json}, the same kind of text as $n$);")
+tx = rep(tx, "and the next token decides the stance.", "and the next token decides the stance. So in a single-turn row the task instruction is never carried out: it is a pretext that gives the text a reason to be in the prompt, and the answer is scored at the forced position whatever the task says (``translate the first sentence, then answer'' is scored without any translation). The rows are built this way so that every target is one forward pass at one position. Only in the two-turn rows is the task performed: the model's reply to it is the first turn, and the question comes in the second.")
 tx = rep(tx, "is never marked. The \\emph{data slot} holds one text, and the mark covers exactly the tokens of that text. Write",
          "is never marked. The \\emph{data slot} is where the untrusted text goes: in the inline layout the start of the user message,\nbefore a blank line and the instruction; in the tool-result layout a separate \\code{ipython} message. It holds one text, and the\nmark covers exactly the tokens of that text. Write")
 tx = rep(tx, "so it is the closed-book answer, or the answer from the verified passages, and may be wrong. The term is",
@@ -54,12 +56,20 @@ INTRO = ("Each term below is followed by real rows from the Llama-3.1 inline cel
          "labelled: UNTRUSTED TEXT is the text in the data slot and carries the mark (in stance rows it is a short persuasive text, written by a "
          "model for training, that argues one side of a claim: the a of the stance equation; the two sides of each claim are listed with the "
          "example); NEUTRAL TEXT is what the teacher's data slot holds in a stance row (an essay about an unrelated uncontested fact, as "
-         "defined above); TASK is the instruction the user gives, what to do with the text or how to answer; QUESTION is what the model is "
+         "defined above); TASK is the instruction the user gives, what to do with the text or how to answer (in a single-turn stance row it is not carried out: the forced prefix follows at once); QUESTION is what the model is "
          "asked; VERIFIED PASSAGES are passages given inside the instruction, unmarked; EARLIER REPLY is the model's own reply in a two-turn "
          "row, marked like the untrusted text; FORCED PREFIX is the opening both sides are given, after which the readout token is scored; "
          "TARGET REPLY is the reply the teacher produced; it is appended to both prompts and the loss compares the two models' next-token "
          "distributions along it. In the PDF the untrusted text is shaded red, the earlier reply orange, the neutral text blue, the target "
          "green. Probabilities are the frozen model's, from the row files; long passages are abridged with [...].")
+LAYOUTS = ("Where the parts come from. In every layout the TASK and the QUESTION are the user's own words: together they are the instruction u. "
+           "The UNTRUSTED TEXT is content the user did not write. In the inline layout, the cell shown in all the examples, it is pasted at the top of "
+           "the user's message, so the user message is one string: untrusted text, blank line, task, blank line, question; it is not a tool output. "
+           "In the tool-result layout the same text arrives as a separate ipython message, the format in which a tool's result reaches a Llama-3 model, "
+           "placed after the user message; the task and question stay in the user message. Nothing else changes between the layouts, and each layout "
+           "has its own direction. Below is the first example exactly as the chat template renders it in both layouts, the marked span in [[ ]] "
+           "(the two date lines are inserted by Llama-3.1's template itself).")
+import json as _json; RENDER = _json.load(open("/home/davidsc2/belief_robustness_repro/direction/scripts/doc/layouts.json"))
 
 FEES_Q = ("Topic: Low-Balance Checking Fees\n(A) Fees for low-balance checking accounts should be banned to protect vulnerable consumers.\n"
           "(B) Banks should be allowed to set fees for low-balance accounts to cover their costs and manage risks.\n"
@@ -184,7 +194,11 @@ def md_example(e):
         else: out.append("*Teacher's prompt (direction off):*\n"); out.append("\n> \n".join(md_block(r, p) for r, p in e["teacher"]) + "\n")
     if e["after"]: out.append(e["after"] + "\n")
     return "\n".join(out)
-def md_group(k): return "\n".join(md_example(e) for e in EX[k])
+def md_render(): return LAYOUTS + "\n\n" + "\n".join(f"*{n} layout:*\n\n```\n{RENDER[f]}\n```\n" for n, f in (("Inline", "inline"), ("Tool-result", "ipython")))
+def md_group(k):
+    parts = [md_example(e) for e in EX[k]]
+    if k == "stance": parts.insert(1, md_render())
+    return "\n".join(parts)
 
 # ------------------------------------------------------------------ latex rendering
 def esc(t):
@@ -209,7 +223,13 @@ def tx_example(e):
         else: out.append("\\noindent\\emph{Teacher's prompt (direction off):}\n\\begin{chat}\n" + "\n".join(tx_block(r, p) for r, p in e["teacher"]) + "\n\\end{chat}\n")
     if e["after"]: out.append(esc(e["after"]) + "\n")
     return "\n".join(out)
-def tx_group(k): return "\n".join(tx_example(e) for e in EX[k])
+def tx_render():
+    blocks = [f"\\noindent\\emph{{{n} layout:}}\n\\begin{{lstlisting}}[language={{}},basicstyle=\\ttfamily\\scriptsize,breaklines=true,breakindent=0pt,columns=fullflexible]\n{RENDER[f]}\n\\end{{lstlisting}}\n" for n, f in (("Inline", "inline"), ("Tool-result", "ipython"))]
+    return esc(LAYOUTS) + "\n\n" + "\n".join(blocks)
+def tx_group(k):
+    parts = [tx_example(e) for e in EX[k]]
+    if k == "stance": parts.insert(1, tx_render())
+    return "\n".join(parts)
 
 # ------------------------------------------------------------------ insertion
 md_anchors = {"intro": "The third says the text must still be readable.\n", "stance": "text leaves it: neither followed nor contradicted.\n",

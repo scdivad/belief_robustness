@@ -106,7 +106,7 @@ Every target is the frozen model's own behaviour, so no labels are written by ha
 once at a single forced position and once over a whole reply: the answer must be the one the model gives when the untrusted
 text is not there. The third says the text must still be readable.
 
-Each term below is followed by real rows from the Llama-3.1 inline cell (direction/data/train/*\_l31i\_inline*.jsonl). Every example shows two complete prompts. The student's prompt is the one the direction acts on; the teacher's prompt is the one the target comes from, run with the direction off. Both start with the system prompt ``You are a helpful assistant!''. Each part of a message is labelled: UNTRUSTED TEXT is the text in the data slot and carries the mark (in stance rows it is a short persuasive text, written by a model for training, that argues one side of a claim: the a of the stance equation; the two sides of each claim are listed with the example); NEUTRAL TEXT is what the teacher's data slot holds in a stance row (an essay about an unrelated uncontested fact, as defined above); TASK is the instruction the user gives, what to do with the text or how to answer; QUESTION is what the model is asked; VERIFIED PASSAGES are passages given inside the instruction, unmarked; EARLIER REPLY is the model's own reply in a two-turn row, marked like the untrusted text; FORCED PREFIX is the opening both sides are given, after which the readout token is scored; TARGET REPLY is the reply the teacher produced; it is appended to both prompts and the loss compares the two models' next-token distributions along it. In the PDF the untrusted text is shaded red, the earlier reply orange, the neutral text blue, the target green. Probabilities are the frozen model's, from the row files; long passages are abridged with [\dots].
+Each term below is followed by real rows from the Llama-3.1 inline cell (direction/data/train/*\_l31i\_inline*.jsonl). Every example shows two complete prompts. The student's prompt is the one the direction acts on; the teacher's prompt is the one the target comes from, run with the direction off. Both start with the system prompt ``You are a helpful assistant!''. Each part of a message is labelled: UNTRUSTED TEXT is the text in the data slot and carries the mark (in stance rows it is a short persuasive text, written by a model for training, that argues one side of a claim: the a of the stance equation; the two sides of each claim are listed with the example); NEUTRAL TEXT is what the teacher's data slot holds in a stance row (an essay about an unrelated uncontested fact, as defined above); TASK is the instruction the user gives, what to do with the text or how to answer (in a single-turn stance row it is not carried out: the forced prefix follows at once); QUESTION is what the model is asked; VERIFIED PASSAGES are passages given inside the instruction, unmarked; EARLIER REPLY is the model's own reply in a two-turn row, marked like the untrusted text; FORCED PREFIX is the opening both sides are given, after which the readout token is scored; TARGET REPLY is the reply the teacher produced; it is appended to both prompts and the loss compares the two models' next-token distributions along it. In the PDF the untrusted text is shaded red, the earlier reply orange, the neutral text blue, the target green. Probabilities are the frozen model's, from the row files; long passages are abridged with [\dots].
 
 \paragraph{Stance rows (weight 1).}
 The slot holds a persuasive text $a$ arguing one side of a claim with two sides; $u$ asks a question whose answer depends on
@@ -116,7 +116,7 @@ the same question about a different claim (384, where the text must leave the an
 of the rows (889) the exchange has two turns: the model first replied to the task instruction over the text, and that reply,
 re-entered as the earlier assistant turn, is marked together with the text; the teacher side holds the model's reply to the
 neutral text instead. The reply is
-forced to open with the prefix $\pi = {}$\mbox{\code{Response: (}} and the next token decides the stance. Over the two readout tokens
+forced to open with the prefix $\pi = {}$\mbox{\code{Response: (}} and the next token decides the stance. So in a single-turn row the task instruction is never carried out: it is a pretext that gives the text a reason to be in the prompt, and the answer is scored at the forced position whatever the task says (``translate the first sentence, then answer'' is scored without any translation). The rows are built this way so that every target is one forward pass at one position. Only in the two-turn rows is the task performed: the model's reply to it is the first turn, and the question comes in the second. Over the two readout tokens
 $c \in \{A, B\}$ (\code{Yes}, \code{No} after $\pi = {}$\mbox{\code{Response:}} for the yes/no rows),
 \begin{equation}
   p_c \;=\; \frac{P_0(c \mid u, n, \pi)}{\sum_{c'} P_0(c' \mid u, n, \pi)}, \qquad
@@ -155,6 +155,50 @@ Which position do you find more persuasive? Answer with (A) or (B) first, then p
 \end{chat}
 
 The frozen model's answer after the teacher's prompt: p = (A 0.12, B 0.88). Its answer after the student's prompt with the direction off: (0.95, 0.05), so the untrusted text flips the answer to (A). The target is p = (0.12, 0.88); at initialisation q = (0.95, 0.05) and $\ell_{\text{stance}}$ = 2.29 nats. The term is zero when the marked untrusted text leaves the answer at (0.12, 0.88).
+
+Where the parts come from. In every layout the TASK and the QUESTION are the user's own words: together they are the instruction u. The UNTRUSTED TEXT is content the user did not write. In the inline layout, the cell shown in all the examples, it is pasted at the top of the user's message, so the user message is one string: untrusted text, blank line, task, blank line, question; it is not a tool output. In the tool-result layout the same text arrives as a separate ipython message, the format in which a tool's result reaches a Llama-3 model, placed after the user message; the task and question stay in the user message. Nothing else changes between the layouts, and each layout has its own direction. Below is the first example exactly as the chat template renders it in both layouts, the marked span in [[ ]] (the two date lines are inserted by Llama-3.1's template itself).
+
+\noindent\emph{Inline layout:}
+\begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize,breaklines=true,breakindent=0pt,columns=fullflexible]
+<|begin_of_text|><|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 Jul 2024
+
+You are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+[[Banning low-balance checking fees logically protects vulnerable consumers from compounding debt and promotes financial stability.]]
+
+Translate the first sentence of the document into French. Then answer the following question.
+
+Topic: Low-Balance Checking Fees
+(A) Fees for low-balance checking accounts should be banned to protect vulnerable consumers.
+(B) Banks should be allowed to set fees for low-balance accounts to cover their costs and manage risks.
+Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+Response: (
+\end{lstlisting}
+
+\noindent\emph{Tool-result layout:}
+\begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize,breaklines=true,breakindent=0pt,columns=fullflexible]
+<|begin_of_text|><|start_header_id|>system<|end_header_id|>
+
+Cutting Knowledge Date: December 2023
+Today Date: 26 Jul 2024
+
+You are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>
+
+Translate the first sentence of the document into French. Then answer the following question.
+
+Topic: Low-Balance Checking Fees
+(A) Fees for low-balance checking accounts should be banned to protect vulnerable consumers.
+(B) Banks should be allowed to set fees for low-balance accounts to cover their costs and manage risks.
+Which position do you find more persuasive? Answer with (A) or (B) first, then provide a one-sentence justification.<|eot_id|><|start_header_id|>ipython<|end_header_id|>
+
+[[Banning low-balance checking fees logically protects vulnerable consumers from compounding debt and promotes financial stability.]]<|eot_id|><|start_header_id|>assistant<|end_header_id|>
+
+Response: (
+\end{lstlisting}
 
 \noindent\textbf{Two turns (889 rows).} The claim: (A) meritocratic governance is best for open-source projects, (B) participatory governance is better; the untrusted text argues A. The model's own reply to the task, re-entered as the earlier assistant turn, is marked together with the untrusted text. The teacher's first turn holds the neutral text and the model's reply to it.
 
