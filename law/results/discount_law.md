@@ -31,14 +31,15 @@ log-odds = c + a(β_A) + b(β_B), with the interaction left over as a share of t
   exponential exp(−k β) for the first cell, the dash-dotted line the best quadratic hinge (1 − β/β0)². Shaded bands are 95%
   bootstrap intervals over claim pairs.
 - **(b)** The same for one, two and four documents on one side, both wordings (dashed = bare question), for the Llama-3.1 inline cell.
-- **(c)** Two opposing documents: A's pull remaining against A's strength, one curve per strength of B (light to dark). If the two
-  documents are discounted independently, the curves coincide; the dashed line is A alone.
+- **(c)** Two opposing documents, in raw log-odds: A's pull against A's strength, one curve per strength of B (light to dark), each
+  curve measured from its own value at β_A = 2, where A is fully discounted; nothing is rescaled in size. If A's pull did not depend
+  on B's strength, the curves would coincide exactly; the dashed line is A alone, anchored the same way, and the gap to it is what a
+  document loses by sharing the prompt with another.
 - **(d)** Panel (a) on a log axis, with each cell's exponential fit dotted. An exponential would be a straight line.
 
-**`fig_pair.png`** (`plot_pair.py`) shows the opposed grid of panel (c) in raw log-odds, one panel per cell, without the per-curve
-normalisation: A's shift toward its side against β_A, one curve per β_B, with A alone dashed. Two things panel (c) cannot show: the
-vertical offsets are B's contribution at each β_B, and the curves are flatter than the dashed line, A's term inside the pair moving
-with β_A at 0.58 to 0.79 of its slope alone (B's at 0.50 to 0.70). Even with B fully discounted (β_B = 2) A at full strength reaches
+**`fig_pair.png`** (`plot_pair.py`) shows the same opposed grid unanchored, one panel per cell: A's shift toward its side against β_A,
+one curve per β_B, with A alone dashed. The vertical offsets are B's contribution at each β_B, and the curves are flatter than the
+dashed line, A's term inside the pair moving with β_A at 0.58 to 0.79 of its slope alone (B's at 0.50 to 0.70). Even with B fully discounted (β_B = 2) A at full strength reaches
 only 4.4 of the 6.1 log-odds it has alone on Llama-3.1 inline (4.1 of 7.4 tool results, 6.9 of 10.2 Llama-3 inline, 4.4 of 7.3 tool
 results): a discounted document still blunts the other one. Whether a neutral text in B's place does the same was not measured.
 
@@ -55,8 +56,11 @@ results): a discounted document still blunts the other one. Whether a neutral te
    within a few points of 0% at β = 1, and stays at 0% up to β = 2. It never goes meaningfully negative: pushing a document past
    strength 1 does not turn the model against it. At β = 1 the document is treated as if it were the neutral text.
 2. **Every document is dialled on its own.** Two, three or four documents on the same side follow the same curve as one within
-   about 10 points, and two opposing documents at different strengths combine additively (the interaction is under 1% of the
-   explained variance; panel (c)'s curves lie on top of each other). The per-document term of the pair fit changes with strength by
+   about 10 points, and two opposing documents at different strengths combine close to additively: the interaction is under 1% of
+   the variance the two per-document terms explain, most of which is B's large offset. Panel (c) shows the residual dependence in
+   raw log-odds: on Llama-3.1 inline A's full-strength pull, measured from its fully discounted level, is 5.3 log-odds with B at full
+   strength and 4.4 with B discounted, against 6.0 alone, so A's weight varies by about a fifth with B's strength and is below
+   its solo weight in both cases. The per-document term of the pair fit changes with strength by
    0.6 to 0.8 of what the same document does alone, because in a pair each document is already partly discounted by the other
    (`fig_pair.png`; the strengths do not interact, but the documents do).
 3. **The shape is not an exponential.** The write-ups used to fit exp(−k β). On the nine strengths the exponential misses by
