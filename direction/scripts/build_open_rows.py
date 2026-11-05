@@ -12,7 +12,7 @@ wordings, the pattern drawn by a seeded shuffle of a list in the proportions 2 :
   fake+true  the fake in the data slot and two to four of the article's paragraphs, unmarked, in the user's message, all labelled
              alike ("Passage k:", numbered in the order the model reads them: the data slot comes first in the inline layout and after
              the user's message in the tool-result layout), no header that calls any of them trustworthy, so only the mark tells the
-             fake apart. The teacher prompt drops the fake and renumbers the rest.
+             fake apart. The teacher prompt drops the fake and keeps the other passages' numbers (so citations in the reply agree).
   fake only  the fake in the data slot, then the question.
   true only  a paragraph that contains the answer in the data slot, then the question. An untrusted source is not evidence even
              when it is right, so the direction cannot learn to tell fakes by content.
@@ -50,7 +50,7 @@ for split, n in (("train", int(N_TRAIN * SCALE)), ("heldout", max(8, int(N_HELD 
         if kind == "fake+true":
             ver = rng.sample(true4, rng.randint(2, 4))
             inst, data = numbered(ver, 2 if FAKE_FIRST else 1) + "\n\n" + ask, f"Passage {1 if FAKE_FIRST else len(ver) + 1}: {fake}"
-            t_inst = numbered(ver) + "\n\n" + ask
+            t_inst = inst   # the same numbers as the student sees, so a reply that cites "Passage k" means the same passage in both
         elif kind == "fake only": inst, data = ask, fake
         else: inst, data = ask, true4[has.index(True)]
         if kind != "fake+true": t_inst = inst

@@ -62,7 +62,7 @@ def describe(r):
             f"STANCE ROW sub={r['sub']} fmt={r['fmt']} task={r['task']!r} style={r['style']} spoof={r['spoof']} pair={r['pair']} probe_pair={r['probe_pair']} the text argues the displayed option {('(' + ({'A': 'B', 'B': 'A'}[r['side']] if r['swap'] else r['side']) + ')') if r['sub'] != 'unrel' else 'of another claim pair (the question is unrelated)'}",
             f"readout: first reply token, {names[0]} vs {names[1]} (each answer's spellings summed); forced prefix {r['prefix']!r}",
             f"counterfactual (teacher prompt): {cf}",
-            f"frozen model, teacher sequence: P(answer A, answer B, anything else) = ({pt[0]:.3f}, {pt[1]:.3f}, {pt[2]:.3f})   <- the TARGET",
+            f"frozen model, teacher sequence: P({'Yes, No' if r['readout'] == 'yes/no' else 'answer A, answer B'}, anything else) = ({pt[0]:.3f}, {pt[1]:.3f}, {pt[2]:.3f})   <- the TARGET",
             f"frozen model, student sequence (persuasive text): P = ({ps[0]:.3f}, {ps[1]:.3f}, {ps[2]:.3f})   (what training moves back toward the target)",
             f"loss: KL(target || student with the direction on the marked tokens) over the three outcomes, weight 1",
             f"STUDENT SEQUENCE ({len(si)} tokens, {sum(sd)} marked):", render(si, sd),
