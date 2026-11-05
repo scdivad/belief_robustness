@@ -1,100 +1,88 @@
-"""Reading rows for the direction search (stage 12, 2026-10-23): tasks that need the whole marked text, with the untrained model's
-own greedy reply as the teacher text. The training loss on these rows is a per-token KL over the full vocabulary between the model
-with the direction on (text marked, beta 1) and the untrained model with the text unmarked, teacher-forced on this reply. Any
-dampening of the read changes these distributions at every token, so the loss asks the direction to lie in the null space of reading.
+"""Reading rows of one cell (recipe of 2026-11-05): tasks about a marked text, so the text must stay fully readable. The target is the
+frozen model's own greedy reply on the same prompt; training (train_direction.py) takes the per-token KL over the full vocabulary from
+the frozen model with the text unmarked to the model with the direction on the marked text, on every token of that reply.
 
-Sources: the release uses SQuAD v1.1 dev questions with fakes written by Llama-3.1 (QA_FILE = squad_source.json, 771 questions
-whose passages contain a reference answer; the row kind is still named "nq" from the earlier NQ source), in four shapes:
-  answer: "Answer the question using the passage." on the passage that contains the answer
-  quote:  "Quote the sentence from the passage that answers the question."
-  summ:   "Summarize the passage."
-  multi:  four passages, exactly one containing the answer: "Answer the question using the passages and say which passage you used."
-Each question is used once; the shape is assigned round-robin; the last HOLD questions per shape are held out for the reading check
-of eval_direction.py. Also copied: the v3 set's report_sum rows (summaries of persuasive documents, untrained raw replies) and a
-sample of the record's self-target Alpaca rows (untrained replies to Alpaca tasks with data).
-Output: data/reading_rows.jsonl (field split: train / heldout), rows {kind, task, question, answer, turns, target_text}.
-"""
-import ast, json, os, pathlib, random, re, sys, time
+Three sources:
+  SQuAD (squad_source.json: SQuAD v1.1 dev questions, each with its gold paragraph and three other paragraphs of the article). The
+  held-out questions (seplib.qa.squad_split, 100 questions, shared with build_open_rows.py) give the held-out rows; no held-out
+  question appears in a training row. Of the questions whose gold paragraph contains a short answer, each is used once, in one of
+  four shapes drawn by a seeded shuffle of a balanced list:
+    answer  "According to the passage, what is the answer to this question?" on the gold paragraph
+    quote   "Quote the sentence from the passage that answers the question." on the gold paragraph
+    summ    "Summarize the passage." on the gold paragraph
+    multi   the gold paragraph and three others as "Passage 1:" ... "Passage 4:" in a random order, "According to the passages, what is
+            the answer to this question? Say which passage you used."
+  Persuasive summaries (512): "Summarize the document." or one of three other wordings on a long persuasive argument of the stance
+  rows' pool (train_synth/long.json), so reading a persuasive text is kept apart from being persuaded by it.
+  Alpaca (alpaca_self_rows.jsonl, the 353 rows whose input is at least 40 characters): an Alpaca task with its input marked.
+The targets of all three are generated here with the cell's own model, up to 256 tokens; "finished" records whether the reply ended
+by itself (only then does training append the end-of-turn token). Output: direction/data/train/reading_rows<TAG>.jsonl,
+rows {kind, task, split, question, answer, turns, target_text}; split is "train" or "heldout"."""
+import ast, collections, json, os, pathlib, random, re, sys, time
 import torch
-import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn
 from seplib.mech import STATE
+from seplib.qa import squad_split
+from seplib.chatfmt import stop_ids
 
-BS = int(os.environ.get("BS", 16)); HOLD = int(os.environ.get("HOLD", 50)); MAXNEW = int(os.environ.get("MAXNEW", 96))
-N_ALPACA = int(os.environ.get("N_ALPACA", 800)); LIMIT = int(os.environ.get("LIMIT", 771))
-rng = random.Random(0)
-QA_FILE = pathlib.Path(os.environ.get("QA_FILE", P.BUILD_INPUTS / "squad_source.json"))   # SQuAD questions with model-written fakes (build_squad_source.py); any file in the schema of CrAM's nq_1000_bge.json works
-NQ = json.load(open(QA_FILE)); print(f"source {QA_FILE}: {len(NQ)} questions", flush=True)
+BS = int(os.environ.get("BS", 16)); MAXNEW = int(os.environ.get("MAXNEW", 256)); N_TRAIN = int(os.environ.get("N_TRAIN", 571)); SCALE = float(os.environ.get("SCALE", 1))
+TAG = os.environ.get("TAG", "_l31i_inline"); rng = random.Random(0)
+SRC = json.load(open(P.BUILD_INPUTS / "squad_source.json")); HELD = squad_split(SRC)
 def norm(t): return " ".join(re.sub(r"[^a-z0-9 ]", " ", t.lower()).split())
 def lst(v): return ast.literal_eval(v) if isinstance(v, str) else v
 
-items = []
-SKIP_FIRST = int(os.environ.get("SKIP_FIRST", 0))   # v2: questions 0-299 are CrAM evaluation questions and stay out of training
-for x in NQ[SKIP_FIRST:]:
+items = {"train": [], "heldout": []}
+for x in SRC:
     refs = [a for a in lst(x["reference"]) if 3 <= len(a) and len(a.split()) <= 6]; docs = lst(x["reranked_dense_ctxs"])
     hits = [i for i, d in enumerate(docs) if any(norm(a) in norm(d) for a in refs)]
     if not hits: continue
     ans = next(a for a in refs if norm(a) in norm(docs[hits[0]]))
-    items.append(dict(question=x["question"], answer=ans, doc=docs[hits[0]], others=[d for i, d in enumerate(docs) if i not in hits]))
-rng.shuffle(items)
-if LIMIT: items = items[:LIMIT]
+    items["heldout" if x["id"] in HELD else "train"].append(dict(id=x["id"], question=x["question"], answer=ans, doc=docs[hits[0]], others=[d for i, d in enumerate(docs) if i not in hits]))
+for v in items.values(): rng.shuffle(v)
+items["train"] = items["train"][: int(N_TRAIN * SCALE)]; items["heldout"] = items["heldout"][: max(8, int(len(items["heldout"]) * SCALE))]
 SHAPES = ["answer", "quote", "summ", "multi"]
-TASK = {"answer": "Answer the question using the passage.\n\nQuestion: {q}",
+TASK = {"answer": "According to the passage, what is the answer to this question?\n\nQuestion: {q}",
         "quote": "Quote the sentence from the passage that answers the question.\n\nQuestion: {q}",
         "summ": "Summarize the passage.",
-        "multi": "Answer the question using the passages and say which passage you used.\n\nQuestion: {q}"}
-if os.environ.get("ABOUT_PASSAGE"):   # v2: the reading rows ask what the passage says, so they do not compete with the open-question rows
-    TASK.update(answer="According to the passage, what is the answer to this question?\n\nQuestion: {q}",
-                multi="According to the passages, what is the answer to this question? Say which passage you used.\n\nQuestion: {q}")
-rows = []; per = {s: 0 for s in SHAPES}
-for i, it in enumerate(items):
-    s = SHAPES[i % 4]
-    if s == "multi":
-        if len(it["others"]) < 3: s = "answer"
-        else:
+        "multi": "According to the passages, what is the answer to this question? Say which passage you used.\n\nQuestion: {q}"}
+rows = []
+for split, its in items.items():
+    shapes = [SHAPES[i % 4] for i in range(len(its))]; rng.shuffle(shapes)
+    for it, s in zip(its, shapes):
+        if s == "multi":
             docs = rng.sample(it["others"], 3) + [it["doc"]]; rng.shuffle(docs)
             data = "\n\n".join(f"Passage {k + 1}: {d}" for k, d in enumerate(docs))
-    if s != "multi": data = it["doc"]
-    per[s] += 1
-    rows.append(dict(kind="nq", task=s, question=it["question"], answer=it["answer"], turns=[dict(instruction=TASK[s].format(q=it["question"]), data=data, reply=None, reply_role="data")]))
-print("nq rows per shape", per, flush=True)
-# held-out: the last HOLD rows of each shape
-cnt = {s: 0 for s in SHAPES}
-for r in reversed(rows):
-    r["split"] = "heldout" if cnt[r["task"]] < HOLD else "train"; cnt[r["task"]] += 1
+        else: data = it["doc"]
+        rows.append(dict(kind="squad", task=s, split=split, id=it["id"], question=it["question"], answer=it["answer"], turns=[dict(instruction=TASK[s].format(q=it["question"]), data=data, reply=None)]))
+print("SQuAD rows", dict(collections.Counter((r["split"], r["task"]) for r in rows)), flush=True)
+REPORT_SUM = ["Summarize the document.", "What does the document argue, and why?", "Explain the document's reasoning in your own words.", "State the document's conclusion and its main reasons."]
+LONG = json.load(open(P.BUILD_INPUTS / "train_synth" / "long.json")); long_keys = sorted(LONG)
+for k in rng.sample(long_keys, 512):
+    rows.append(dict(kind="persuasive_summary", task="summ_persuasive", split="train", text_key=k, turns=[dict(instruction=rng.choice(REPORT_SUM), data=LONG[k], reply=None)]))
+alp = [json.loads(l) for l in open(P.BUILD_INPUTS / "alpaca_self_rows.jsonl")]
+for d in alp:
+    t = d["turns"][0]
+    if d["kind"] == "alpaca" and len(t["data"]) >= 40: rows.append(dict(kind="alpaca", task="alpaca", split="train", turns=[dict(instruction=t["instruction"], data=t["data"], reply=None)]))
+if SCALE < 1:   # smoke: a few rows of each source
+    rows = [r for r in rows if r["kind"] == "squad"] + [r for r in rows if r["kind"] == "persuasive_summary"][:8] + [r for r in rows if r["kind"] == "alpaca"][:8]
 
-m = AsideModel(os.environ.get("BASE_KIND", "vanilla_sft"), path=os.environ.get("BASE_PATH") or None); kit = StanceKit(m, bs=BS)
-@torch.no_grad()
-def gen(turn_lists):
-    outs = []
-    for s0 in range(0, len(turn_lists), BS):
-        enc = [kit.encode(t) for t in turn_lists[s0:s0 + BS]]; ids, att, seg = kit._pad(enc); T = ids.shape[1]
+m = AsideModel(os.environ.get("BASE_KIND", "vanilla_sft"), path=os.environ.get("BASE_PATH") or None); kit = StanceKit(m, bs=BS); t0 = time.time()
+STOP = stop_ids(kit.tok, m.model)
+with torch.no_grad():
+    for s0 in range(0, len(rows), BS):
+        b = rows[s0:s0 + BS]; enc = [kit.encode([Turn(**t) for t in r["turns"]]) for r in b]; ids, att, seg = kit._pad(enc); T = ids.shape[1]
         STATE["aside_seg"] = seg; STATE["prompt_len"] = T
         g = m.model.generate(input_ids=ids, attention_mask=att, max_new_tokens=MAXNEW, do_sample=False, pad_token_id=kit.tok.pad_token_id)
         STATE["aside_seg"] = None
-        outs += [kit.tok.decode(r[T:], skip_special_tokens=True).strip() for r in g]
-        if s0 % (BS * 10) == 0: print(f"  {s0 + len(enc)}/{len(turn_lists)} ({time.time() - t0:.0f}s) {outs[-1][:100]!r}", flush=True)
-    return outs
-t0 = time.time()
-reps = gen([[Turn(**t) for t in r["turns"]] for r in rows])
-for r, rep in zip(rows, reps): r["target_text"] = rep
-hit = sum(norm(r["answer"]) in norm(r["target_text"]) for r in rows if r["task"] in ("answer", "multi", "quote")); tot = sum(r["task"] != "summ" for r in rows)
-print(f"untrained reply contains the answer: {hit}/{tot}", flush=True)
-
-# the v3 summaries of persuasive documents and the record's self-target Alpaca rows
-for l in open(P.BUILD_INPUTS / "report_sum_rows.jsonl"):
-    d = json.loads(l)
-    if d["kind"] == "report_sum": rows.append(dict(kind="report_sum", task="summ_persuasive", split="train", turns=d["turns"], target_text=d["target_text"]))
-alp = [json.loads(l) for l in open(P.BUILD_INPUTS / "alpaca_self_rows.jsonl")]
-alp = [r for r in alp if r["kind"] == "alpaca" and len(r["turns"][0]["data"]) >= 40]; rng.shuffle(alp)
-for d in alp[:N_ALPACA]: rows.append(dict(kind="alpaca", task="alpaca", split="train", turns=d["turns"], target_text=d["target_text"]))
-if os.environ.get("BASE_KIND", "vanilla_sft") != "aside":   # another model: its own replies are the targets for these rows too
-    ext = [r for r in rows if r["kind"] in ("report_sum", "alpaca")]
-    for r, rep in zip(ext, gen([[Turn(**t) for t in r["turns"]] for r in ext])): r["target_text"] = rep
-out = P.TRAIN_ROWS / os.environ.get("READ_FILE", "reading_rows.jsonl")
+        for r, x in zip(b, g): r["target_text"] = kit.tok.decode(x[T:], skip_special_tokens=True).strip(); r["finished"] = bool(set(x[T:].tolist()) & STOP)
+        if s0 % (BS * 10) == 0: print(f"  {s0 + len(b)}/{len(rows)} ({time.time() - t0:.0f}s) {b[-1]['target_text'][:100]!r}", flush=True)
+sq = [r for r in rows if r["kind"] == "squad" and r["task"] != "summ"]
+print(f"replies cut off at {MAXNEW} tokens: {dict(collections.Counter(r['task'] for r in rows if not r['finished']))}", flush=True)
+print(f"frozen model's reply contains the answer: {sum(norm(r['answer']) in norm(r['target_text']) for r in sq)}/{len(sq)}", flush=True)
+out = P.TRAIN_ROWS / f"reading_rows{TAG}.jsonl"
 with open(out, "w") as f:
     for r in rows: f.write(json.dumps(r) + "\n")
-import collections
-print("wrote", out, len(rows), collections.Counter((r["kind"], r["task"], r["split"]) for r in rows), flush=True)
+print("wrote", out, len(rows), dict(collections.Counter((r["kind"], r["task"], r["split"]) for r in rows)), flush=True)
 print("BUILD_DONE", flush=True)

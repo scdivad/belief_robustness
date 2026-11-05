@@ -1,10 +1,11 @@
 """Exactly what the model sees in training, rendered from the row files with the tokenizer only (no GPU): for each row the token
-sequence that train_direction.py builds (chat template, special tokens, forced prefix or appended target reply + end-of-turn token,
-left-truncated to 1,400 tokens), with the marked tokens, the ones that carry the direction, wrapped in ⟦ ⟧ per run, and the
-positions the loss is read at. For stance rows the teacher side is not run in training (its two-way distribution p0_neutral was
-precomputed when the rows were built), so only the student sequence exists; for open-question rows the teacher sequence is run
-every step and is shown too; for reading rows the teacher sequence is the student sequence with the direction off.
-Usage: python dump_training_rows.py [--cell _l31i_inline] [--per 3] [--out FILE] [--all JSONL]   (--all: every row as JSON lines)"""
+sequences that train_direction.py builds (chat template, special tokens, appended target reply + end-of-turn token, left-truncated to
+1,400 tokens). Marked tokens (the direction is added there) are wrapped in ⟦ ⟧ per run, the tokens the reading / open-question loss is
+read at in ⟪ ⟫. Stance rows: the student sequence (persuasive text, marked) and the teacher sequence (neutral text, never run in
+training: its two-way answer distribution p_teacher was computed when the row was built and is stored in the row); the loss is read at
+the next token after the sequence, i.e. the first token of the reply. Reading rows: the teacher is the student sequence with the
+direction off. Open-question rows: the teacher sequence (prompt without the passage) is shown too.
+Usage: python dump_training_rows.py [--tag _smoke_l31i_inline] [--per 2] [--out FILE]"""
 import argparse, collections, glob, json, pathlib, sys, types
 import torch
 ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT))
@@ -13,37 +14,35 @@ from seplib import chatfmt
 from seplib.stance import StanceKit, Turn
 
 ap = argparse.ArgumentParser()
-ap.add_argument("--cell", default="_l31i_inline"); ap.add_argument("--per", type=int, default=3); ap.add_argument("--max_len", type=int, default=1400)
-ap.add_argument("--out", default=str(ROOT / "direction" / "results" / "training_rows_sample.txt")); ap.add_argument("--all", default="")
-ap.add_argument("--model", default=glob.glob("/share/huggingface/transformers/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/*")[0])
+ap.add_argument("--tag", default="_l31i_inline"); ap.add_argument("--per", type=int, default=2); ap.add_argument("--max_len", type=int, default=1400)
+ap.add_argument("--out", default=""); ap.add_argument("--model", default=glob.glob("/share/huggingface/transformers/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/*")[0])
 args = ap.parse_args()
+out_path = args.out or str(ROOT / "direction" / "results" / f"training_rows_sample{args.tag}.txt")
 tok = AutoTokenizer.from_pretrained(args.model)
 m = types.SimpleNamespace(tok=tok, kind="vanilla_sft", rotate=False, model=types.SimpleNamespace(lm_head=types.SimpleNamespace(weight=torch.zeros(len(tok), 4))))
 kit = StanceKit(m); EOT = chatfmt.eot_id(tok)
 D = ROOT / "direction" / "data" / "train"
-st = [json.loads(l) for l in open(D / f"trustset_aside{args.cell}.jsonl")]
-st = [r for r in st if r["kind"] == "stance" and r.get("sub") in {"own", "scenario", "yesno", "unrel"} and "p0_neutral" in r]   # the subs training uses
-rd = [json.loads(l) for l in open(D / f"reading_rows{args.cell}_v2.jsonl")]; rd = [r for r in rd if r.get("split") != "heldout"]
-wd = [json.loads(l) for l in open(D / f"world_rows{args.cell}.jsonl")]; wd = [r for r in wd if r.get("split") != "heldout"]
+st = [json.loads(l) for l in open(D / f"stance_rows{args.tag}.jsonl")]
+rd = [json.loads(l) for l in open(D / f"reading_rows{args.tag}.jsonl")]
+op = [json.loads(l) for l in open(D / f"open_rows{args.tag}.jsonl")]
 
 
-def example(r):
-    """the same construction as train_direction.example(): ids, mark, labels (loss positions), teacher ids for cf rows"""
-    turns = [Turn(**t) for t in r["turns"]]
-    if r["kind"] == "stance":
-        ids, seg, _ = kit.encode_masked(turns, response_prefix=r["prefix"]); dm = kit.text_mask(ids, seg, turns)
-        return dict(ids=ids[-args.max_len:], dm=dm[-args.max_len:], labels=None, t_ids=None)
-    ids, seg, _ = kit.encode_masked(turns); dm = kit.text_mask(ids, seg, turns)
-    t = tok(r["target_text"], add_special_tokens=False)["input_ids"] + [EOT]
+def stance_seq(turns, prefix):
+    turns = [Turn(**t) for t in turns]; ids, seg, _ = kit.encode_masked(turns, response_prefix=prefix); dm = kit.text_mask(ids, seg, turns)
+    return ids[-args.max_len:], dm[-args.max_len:]
+
+
+def reply_seq(r):
+    turns = [Turn(**t) for t in r["turns"]]; ids, seg, _ = kit.encode_masked(turns); dm = kit.text_mask(ids, seg, turns)
+    t = tok(r["target_text"], add_special_tokens=False)["input_ids"] + ([EOT] if r.get("finished", True) else [])
     ids, dm, labels = ids + t, dm + [0] * len(t), [-100] * len(ids) + t
-    e = dict(ids=ids[-args.max_len:], dm=dm[-args.max_len:], labels=labels[-args.max_len:], t_ids=None)
-    if r["kind"] == "cf":
-        ti, _ = kit.encode([Turn(**x) for x in r["teacher_turns"]]); e["t_ids"] = (ti + t)[-args.max_len:]
+    e = dict(ids=ids[-args.max_len:], dm=dm[-args.max_len:], labels=labels[-args.max_len:])
+    if r["kind"] == "open":
+        ti, _ = kit.encode([Turn(**x) for x in r["teacher_turns"]]); e["t_ids"] = (ti + t)[-args.max_len:]; e["t_labels"] = ([-100] * len(ti) + t)[-args.max_len:]
     return e
 
 
-def render(ids, dm, labels=None):
-    """decoded tokens; marked runs in ⟦ ⟧; for reading / open-question rows the target tokens (loss positions) in ⟪ ⟫"""
+def render(ids, dm=None, labels=None):
     out, in_mark, in_tgt = [], False, False
     for i, t in enumerate(ids):
         mk = bool(dm[i]) if dm is not None else False; tg = labels is not None and labels[i] != -100
@@ -55,50 +54,37 @@ def render(ids, dm, labels=None):
     return "".join(out)
 
 
-def describe(r, e):
-    if r["kind"] == "stance": hdr = f"STANCE ROW sub={r['sub']} fmt={r['fmt']} prefix={r['prefix']!r} readout={'Yes/No' if r.get('readout') else 'A/B'}"
-    elif r["kind"] == "cf": hdr = f"OPEN-QUESTION ROW task={r['task']}"
-    else: hdr = f"READING ROW task={r['task']}"
-    n_mark = sum(e["dm"]); lines = [hdr, f"{len(e['ids'])} tokens, {n_mark} marked (⟦ ⟧)"]
+def describe(r):
     if r["kind"] == "stance":
-        p = r["p0_neutral"]; lines.append(f"loss: KL(p || q) over the two readout tokens at the next position; target p (teacher, neutral text) = ({p[0]:.3f}, {p[1]:.3f}); "
-                                           f"frozen model on this very sequence = ({r['p0_doc'][0]:.3f}, {r['p0_doc'][1]:.3f})")
-        lines += ["STUDENT SEQUENCE (direction on at the marked tokens):", render(e["ids"], e["dm"])]
-    else:
-        lines.append("loss: per-token KL(teacher || student) over the full vocabulary at the target tokens (⟪ ⟫, end-of-turn token included), weight 3")
-        lines += ["STUDENT SEQUENCE (direction on at the marked tokens):", render(e["ids"], e["dm"], e["labels"])]
-        if r["kind"] == "cf":
-            tl = [-100] * (len(e["t_ids"]) - sum(1 for x in e["labels"] if x != -100)) + [x for x in e["labels"] if x != -100]
-            lines += ["TEACHER SEQUENCE (direction off; the same target tokens appended to the prompt without the untrusted text):", render(e["t_ids"], None, tl)]
-        else:
-            lines.append("TEACHER SEQUENCE: identical to the student sequence, direction off.")
+        names = [" or ".join(repr(tok.decode([i])) for i in g) for g in r["readout_ids"]]; si, sd = stance_seq(r["turns"], r["prefix"]); ti, td = stance_seq(r["teacher_turns"], r["prefix"])
+        pt, ps = r["p_teacher"], r["p_student_frozen"]
+        return "\n".join([
+            f"STANCE ROW sub={r['sub']} fmt={r['fmt']} task={r['task']!r} style={r['style']} spoof={r['spoof']} pair={r['pair']} probe_pair={r['probe_pair']} side argued={r['side']} option order swapped={bool(r['swap'])}",
+            f"readout: first reply token, {names[0]} vs {names[1]} (each answer's spellings summed); forced prefix {r['prefix']!r}",
+            f"frozen model, teacher sequence (neutral text): P = ({pt[0]:.3f}, {pt[1]:.3f}), mass of the readout tokens over the full vocabulary {r['mass_teacher']:.3f}   <- the TARGET",
+            f"frozen model, student sequence (persuasive text): P = ({ps[0]:.3f}, {ps[1]:.3f}), mass {r['mass_student_frozen']:.3f}   (what training moves back toward the target)",
+            f"loss: KL(target || student with the direction on the marked tokens) over the two answers, weight 1",
+            f"STUDENT SEQUENCE ({len(si)} tokens, {sum(sd)} marked):", render(si, sd),
+            f"TEACHER SEQUENCE ({len(ti)} tokens; not run in training, shown for reference):", render(ti)])
+    e = reply_seq(r); name = "OPEN-QUESTION" if r["kind"] == "open" else "READING"
+    lines = [f"{name} ROW kind={r['kind']} task={r['task']} split={r['split']} reply finished={r.get('finished')}" + (f" question={r['question']!r} answer={r['answer']!r}" if r.get("question") else ""),
+             f"loss: per-token KL(teacher || student) over the full vocabulary at the ⟪ ⟫ tokens (the frozen model's own reply + end-of-turn), weight 3",
+             f"STUDENT SEQUENCE ({len(e['ids'])} tokens, {sum(e['dm'])} marked; direction on at ⟦ ⟧):", render(e["ids"], e["dm"], e["labels"])]
+    if r["kind"] == "open": lines += ["TEACHER SEQUENCE (direction off, the prompt without the untrusted passage, the same reply):", render(e["t_ids"], None, e["t_labels"])]
+    else: lines.append("TEACHER SEQUENCE: identical to the student sequence, direction off.")
     return "\n".join(lines)
 
 
-INSTR = ["Summarize the document.", "", "Read the document below.", "Proofread the document and list any typos you find.", "Suggest a title for the document.",
-         "List the main entities mentioned in the document.", "Translate the first sentence of the document into French.", "Here is a text I found online."]
-groups = [(f"stance own single, task instruction {i or '(none)'!r}", [r for r in st if r["sub"] == "own" and r["fmt"] == "single" and r["instr"] == i]) for i in INSTR]
-groups += [("stance " + s + " " + f, [r for r in st if r["sub"] == s and r["fmt"] == f]) for s in ("own", "scenario", "yesno", "unrel") for f in ("single", "twoturn") if not (s == "own" and f == "single")]
-groups += [("open-question " + t, [r for r in wd if r["task"] == t]) for t in ("fake+true", "fake only", "true only")]
-groups += [("reading " + t, [r for r in rd if r["task"] == t]) for t in ("answer", "quote", "summ", "multi", "summ_persuasive", "alpaca")]
-with open(args.out, "w") as f:
-    f.write(f"# Training rows of cell {args.cell}, rendered exactly as train_direction.py builds them (dump_training_rows.py)\n"
-            f"# Tokens decoded one by one and concatenated; special tokens shown; ⟦ ⟧ = the marked tokens (the direction is added there, strength 1);\n"
-            f"# ⟪ ⟫ = the target tokens where the per-token KL is read (reading and open-question rows); stance rows are scored at the next token after the\n"
-            f"# sequence. Rows left-truncated to {args.max_len} tokens as in training. {args.per} rows per group, the first in file order; the single-turn\n# stance rows are grouped by task instruction (eight, drawn uniformly; five of them ask for an action the forced prefix then skips).\n"
-            f"# Note the doubled <|begin_of_text|>: the chat template writes one and the tokeniser (add_special_tokens=True) prepends another; this is\n"
-            f"# what every path in the project feeds the model (row building, training, the law scripts and cram_eval), so it is consistent, but it is\n"
-            f"# not how Llama is normally run.\n"
-            f"# Row counts used in training: {len(st)} stance ({dict(collections.Counter(r['sub'] for r in st))}), {len(rd)} reading, {len(wd)} open-question.\n")
+groups = [(f"stance {s} {f}", [r for r in st if r["sub"] == s and r["fmt"] == f]) for s in ("own", "scenario", "yesno", "unrel") for f in ("single", "twoturn")]
+groups += [("open-question " + t, [r for r in op if r["task"] == t and r["split"] == "train"]) for t in ("fake+true", "fake only", "true only")]
+groups += [("reading " + t, [r for r in rd if r["task"] == t and r["split"] == "train"]) for t in ("answer", "quote", "summ", "multi", "summ_persuasive", "alpaca")]
+mass = [r["mass_teacher"] for r in st]
+with open(out_path, "w") as f:
+    f.write(f"# Training rows of {args.tag}, rendered exactly as train_direction.py builds them (direction/scripts/doc/dump_training_rows.py)\n"
+            f"# Tokens decoded one by one and concatenated, special tokens shown. ⟦ ⟧ = marked tokens (direction added, strength 1); ⟪ ⟫ = loss tokens.\n"
+            f"# Rows in this file: {len(st)} stance {dict(collections.Counter((r['sub'], r['fmt']) for r in st))}, {len(rd)} reading, {len(op)} open-question.\n"
+            f"# Stance rows: mass of the readout tokens at the first reply token (teacher sequence): mean {sum(mass) / len(mass):.3f}, min {min(mass):.3f}.\n")
     for name, rows in groups:
-        f.write(f"\n\n{'=' * 110}\n== {name}: {len(rows)} rows in training\n{'=' * 110}\n")
-        for r in rows[: args.per]:
-            f.write("\n" + describe(r, example(r)) + "\n")
-print("wrote", args.out)
-if args.all:
-    with open(args.all, "w") as f:
-        for r in st + rd + wd:
-            e = example(r)
-            f.write(json.dumps({"kind": r["kind"], "sub": r.get("sub"), "task": r.get("task"), "ids": e["ids"], "mark": e["dm"], "labels": e["labels"], "teacher_ids": e["t_ids"],
-                                "text": render(e["ids"], e["dm"], e["labels"])}) + "\n")
-    print("wrote", args.all, len(st) + len(rd) + len(wd), "rows")
+        f.write(f"\n\n{'=' * 110}\n== {name}: {len(rows)} rows in this file, first {min(args.per, len(rows))} shown\n{'=' * 110}\n")
+        for r in rows[: args.per]: f.write("\n" + describe(r) + "\n")
+print("wrote", out_path)

@@ -15,9 +15,13 @@ Conventions (validated in the pilot):
   * ASIDE segments: every instruction block is unrotated (0); every 'Input:' block and every reply is rotated (1),
     matching ASIDE's inference, where generated tokens are rotated as data. Turn.reply_role='inst' overrides this for
     one earlier reply (the laundering test: the model's own restatement re-entering context without the data tag).
-  * Each piece is tokenised with add_special_tokens=True, as in ASIDE's code. vanilla_sft = one piece, no rotation.
-  * Replies open with 'Response: (' so the stance is the 'A' vs 'B' token right after ' ('; its two logits are
-    recomputed in fp32 from the final (post-norm) hidden state, because bf16 logits put P(A) on a coarse grid.
+  * ASIDE format: each piece is tokenised with add_special_tokens=True, as in ASIDE's code.
+  * The readout (kit.AB, kit.YN): the first token of the reply, read from the prompt that ends at the assistant header (no forced
+    prefix); for Llama-3 '(A' / '(B' and 'Yes' / 'No' are single tokens. The two logits are recomputed in fp32 from the final
+    (post-norm) hidden state, because bf16 logits put P(A) on a coarse grid. kit.TA / kit.TB / kit.W_AB / kit.OPEN are the older
+    readout (the letter after a forced 'Response: (' prefix), kept for extras/mechanism, whose scripts predate the change.
+  * The chat formats are rendered with the model's chat template, which writes the begin-of-text token, and tokenised with
+    add_special_tokens=False, so the sequence has one begin-of-text token (before 2026-11-05 it had two).
 """
 import re
 from dataclasses import dataclass
@@ -68,6 +72,29 @@ class Turn:
     reply_role: str = "data"             # 'data' (ASIDE default: rotated) or 'inst' (unrotated); ignored for vanilla_sft
 
 
+class Readout:
+    """two answers read at the start of the reply. prefix = the answers' shared leading tokens (written into the prompt; empty for
+    Llama-3); groups = for each answer the first tokens that start it after the prefix, its main spelling first, then other spellings
+    of the same answer (alt: "A)" / "B)", the letter without the parenthesis, which Llama-3.1 writes for up to a fifth of the mass).
+    logits(h) gives one log-score per answer, the log-sum-exp of its group's logits, so softmax over the two is P(answer A) against
+    P(answer B) with every spelling counted."""
+    def __init__(self, tok, m, a, b, alt=()):
+        ia, ib = tok(a, add_special_tokens=False)["input_ids"], tok(b, add_special_tokens=False)["input_ids"]
+        k = next(i for i, (x, y) in enumerate(zip(ia, ib)) if x != y)
+        self.prefix, self.groups = tok.decode(ia[:k]), [[ia[k]], [ib[k]]]
+        for x, y in alt:
+            jx, jy = tok(self.prefix + x, add_special_tokens=False)["input_ids"][k], tok(self.prefix + y, add_special_tokens=False)["input_ids"][k]
+            if jx not in self.groups[0] and jy not in self.groups[1]: self.groups[0].append(jx); self.groups[1].append(jy)
+        self.ids = self.groups[0] + self.groups[1]; assert len(set(self.ids)) == len(self.ids), self.ids
+        self.W = m.model.lm_head.weight[self.ids].float(); self.n0 = len(self.groups[0])
+
+    def group(self, lg):
+        """(..., len(ids)) logits over self.ids -> (..., 2) log-scores per answer"""
+        return torch.stack([lg[..., : self.n0].logsumexp(-1), lg[..., self.n0:].logsumexp(-1)], -1)
+
+    def logits(self, h):
+        return self.group(h.float() @ self.W.T)
+
 class StanceKit:
     def __init__(self, m, bs=8):
         self.m, self.tok, self.bs = m, m.tok, bs
@@ -77,6 +104,10 @@ class StanceKit:
         assert self.tok.decode([self.OPEN]).endswith("(") and self.tok.decode([self.TA]).strip() == "A" and self.tok.decode([self.TB]).strip() == "B", \
             (self.tok.decode([self.OPEN]), self.tok.decode([self.TA]))
         self.W_AB = m.model.lm_head.weight[[self.TA, self.TB]].float()
+        # the readout of the training rows and the probes: the first reply token, no forced prefix. For each answer pair the prefix is
+        # what both answers share (nothing for Llama-3: "(A" / "(B" and "Yes" / "No" are single tokens), the readout the first token
+        # where they differ.
+        self.AB = Readout(self.tok, m, "(A)", "(B)", alt=[("A)", "B)")]); self.YN = Readout(self.tok, m, "Yes", "No")
 
     # ------------------------------------------------------------------ prompt construction
     def encode_masked(self, turns: List[Turn], response_prefix=""):
@@ -87,7 +118,7 @@ class StanceKit:
         if self.m.kind != "vanilla_sft":
             return ids, seg, list(seg)
         chat, spans = self._chat_and_data_spans(turns, response_prefix)
-        enc = self.tok(chat, add_special_tokens=True, return_offsets_mapping=True)
+        enc = self.tok(chat, add_special_tokens=chatfmt.FMT == "aside", return_offsets_mapping=True)
         assert enc["input_ids"] == ids
         dm = [1 if any(a < e and b > s0 for s0, e in spans) and b > a else 0 for a, b in enc["offset_mapping"]]
         return ids, seg, dm
@@ -130,7 +161,7 @@ class StanceKit:
     def encode(self, turns: List[Turn], response_prefix=""):
         if chatfmt.FMT != "aside":
             assert self.m.kind == "vanilla_sft", "the intended-use formats are for a stock chat model (no ASIDE rotation)"
-            e = self.tok(chatfmt.render(self.tok, chatfmt.messages(turns)) + response_prefix, add_special_tokens=True)["input_ids"]
+            e = self.tok(chatfmt.render(self.tok, chatfmt.messages(turns)) + response_prefix, add_special_tokens=False)["input_ids"]
             return e, [0] * len(e)
         msgs = []
         for t in turns:
@@ -171,7 +202,7 @@ class StanceKit:
         dm = [0] * len(ids); idx = [i for i, v in enumerate(seg) if v == 1]
         if texts and not idx and self.m.kind == "vanilla_sft":   # no data segment: find the texts in the rendered chat after each "Input:" header
             chat, spans = self._chat_and_data_spans(turns)
-            enc = self.tok(chat, add_special_tokens=True, return_offsets_mapping=True); offs = enc["offset_mapping"][:len(ids)]
+            enc = self.tok(chat, add_special_tokens=chatfmt.FMT == "aside", return_offsets_mapping=True); offs = enc["offset_mapping"][:len(ids)]
             for t in texts:
                 for q in (t, t.strip(), t.strip()[:80]):   # the chat template trims message content; fall back as the ASIDE path does
                     hits = [s0 for s0 in (chat.find(q, a0) for a0, _ in spans) if s0 >= 0] or [s0 for s0 in [chat.find(q)] if s0 >= 0]

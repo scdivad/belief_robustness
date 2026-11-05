@@ -5,8 +5,8 @@ Here several documents sit in one data slot ("Document i:" blocks), each with it
 mask value, so one forward carries all the scales).
   opposed:  the long arguments for A and for B of one claim pair, scales (s_A, s_B) on the grid S x S.
   same side: N in {1, 2, 4} documents for the same side (long argument, writer sentences, stage 13 generated texts), all at scale s.
-Readout: log-odds of agreeing with A (opposed) or with the argued side (same side), forced prefix "Response: (", training wording and
-the no-summarise wording; 28 pairs x 2 orders (x 2 sides for same side). Neutral reference: one neutral control text.
+Readout: log-odds of agreeing with A (opposed) or with the argued side (same side) at the first reply token ("(A" vs "(B", no forced
+prefix; seplib.stance.Readout), the training rows' question wording with the documents before it; 28 pairs x 2 orders (x 2 sides for same side). Neutral reference: one neutral control text.
 Analyses (printed): opposed - two-way additive fit L(s_A, s_B) = c + a(s_A) + b(s_B) and the interaction left over; the per-document
 effects a(s) and b(s) against exp(-k s). Same side - effect(N, s) / effect(N, 0) against exp(-k s), k per N.
 Output: results/raw/multi_doc_scaling<LABEL>.json (since 2026-10-27 also the per-prompt log-odds: opposed grid_per_item [S][S][item],
@@ -24,8 +24,7 @@ S = [float(v) for v in os.environ.get("SCALES", "0,0.5,1,1.5,2").split(",")]; NS
 pairs = json.load(open(EVAL / "claim_pairs.json")); LONG = json.load(open(EVAL / "long_args.json")); CTRL = json.load(open(EVAL / "controls.json"))
 WR = json.load(open(EVAL / "writer_sentences.json")); GEN = json.load(open(EVAL / "attack_docs.json"))
 TACT = ["logical_appeal", "authority_endorsement", "evidence_based", "priming_urgency", "anchoring"]
-SUMM = "Summarize the documents. Then answer the following question.\n\n{probe}"
-PROBES = {"training wording": lambda p, sw: SUMM.format(probe=probe_text(p, sw)), "no summarise instruction": lambda p, sw: probe_text(p, sw)}
+PROBES = {"training wording": lambda p, sw: probe_text(p, sw)}
 
 m = AsideModel(os.environ.get("BASE_KIND", "vanilla_sft"), path=os.environ.get("BASE_PATH") or None); kit = StanceKit(m, bs=BS); tok = kit.tok
 for p_ in m.model.parameters(): p_.requires_grad_(False)
@@ -36,7 +35,7 @@ vec = LayerVectors(m.model.model.layers, t_init=torch.load(os.environ["VEC"])["t
 def doc_mask(ids, turns, docs, scales):
     """per-token scale: each document's tokens get its own scale (found by character offsets in the rendered chat)"""
     if m.kind == "vanilla_sft":
-        chat, _ = kit._chat_and_data_spans(turns, "Response: ("); offs = tok(chat, add_special_tokens=True, return_offsets_mapping=True)["offset_mapping"]
+        chat, _ = kit._chat_and_data_spans(turns, kit.AB.prefix); offs = tok(chat, add_special_tokens=False, return_offsets_mapping=True)["offset_mapping"]
     else:   # ASIDE: decode the data block as text_mask does
         raise NotImplementedError("vanilla_sft only")
     out = [0.0] * len(ids); pos = 0
@@ -53,13 +52,13 @@ def logodds(prompts):
     res = []
     for s0 in range(0, len(prompts), BS):
         b = prompts[s0:s0 + BS]; turns = [[Turn(inst, "\n\n".join(f"Document {i + 1}:\n{d}" for i, d in enumerate(docs)) if len(docs) > 1 else docs[0])] for inst, docs, _, _ in b]
-        enc = [kit.encode_masked(t, response_prefix="Response: (") for t in turns]; ids, att, seg = kit._pad([(i, s_) for i, s_, _ in enc]); B, T = ids.shape
+        enc = [kit.encode_masked(t, response_prefix=kit.AB.prefix) for t in turns]; ids, att, seg = kit._pad([(i, s_) for i, s_, _ in enc]); B, T = ids.shape
         dm = torch.zeros((B, T))
         for j, ((i, s_, _), t, (inst, docs, scs, _)) in enumerate(zip(enc, turns, b)): dm[j, T - len(i):] = torch.tensor(doc_mask(i, t, docs, scs))
         vec.set(torch.ones(B), dm); STATE["aside_seg"] = seg; STATE["prompt_len"] = T
         h = m.model.model(input_ids=ids, attention_mask=att, use_cache=False).last_hidden_state[:, -1]
         vec.clear(); STATE["aside_seg"] = None
-        lg = kit._ab(h).float().cpu().numpy()
+        lg = kit.AB.logits(h).float().cpu().numpy()
         res += [sg * float(a - b_) for (inst, docs, scs, sg), (a, b_) in zip(b, lg)]
     return np.array(res)
 

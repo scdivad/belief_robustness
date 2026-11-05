@@ -59,3 +59,9 @@ def eot_id(tok):
         i = tok.convert_tokens_to_ids(t)
         if isinstance(i, int) and i != tok.unk_token_id: return i
     raise ValueError("no end-of-turn token")
+
+
+def stop_ids(tok, model):
+    """the token ids that end a reply: the end-of-turn token and the model's end-of-sequence ids"""
+    e = model.generation_config.eos_token_id; e = e if isinstance(e, list) else [e]
+    return {eot_id(tok), *[x for x in e if x is not None]}

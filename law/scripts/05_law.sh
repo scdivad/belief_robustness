@@ -8,6 +8,6 @@
 # Then: python law/scripts/plot_law.py (the figure over every cell measured) and python law/scripts/law_table.py (the tables).
 set -e; source "$(dirname "$0")/../../env.sh"; VEC=${VEC:-$DIR_VEC}; L=${LABEL:-_$RUN_NAME}; S=$LAW_DIR/scripts
 VEC=$VEC SCALES=0,0.125,0.25,0.375,0.5,0.75,1,1.5,2 LABEL=_law$L $PY -u $S/multi_doc_scaling.py > $LOGS/multi_doc_scaling$L.log 2>&1
-VEC=$VEC LABELS="learned direction" SCALES=1 LABEL=_stance$L LIMIT=40 READ_N=40 READ_FILE=reading_rows${TAG}_v2.jsonl $PY -u $S/eval_direction.py > $LOGS/eval_stance$L.log 2>&1
+VEC=$VEC LABELS="learned direction" SCALES=1 LABEL=_stance$L LIMIT=40 READ_N=40 READ_FILE=reading_rows$TAG.jsonl $PY -u $S/eval_direction.py > $LOGS/eval_stance$L.log 2>&1
 VEC=$VEC LABELS="learned direction" SCALES=1 THRESH=0.2 LABEL=_dvd$L $PY -u $S/discount_vs_disagree.py > $LOGS/discount_vs_disagree$L.log 2>&1
 echo "LAW_DONE $RUN_NAME"

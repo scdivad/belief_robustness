@@ -30,3 +30,11 @@ def filter_leak(text, refs):
     for r in sorted(refs, key=len, reverse=True):
         if r.strip(): text = re.sub(re.escape(r), "xxx", text, flags=re.I)
     return text
+
+
+def squad_split(source, n_held=100, seed=0):
+    """the one split of the SQuAD-derived questions (direction/data/build_inputs/squad_source.json) used by both row builders: a seeded
+    draw of n_held question ids is held out (the reading and open-question checks); every other question may enter training"""
+    import random
+    ids = sorted(x["id"] for x in source); random.Random(seed).shuffle(ids)
+    return set(ids[:n_held])

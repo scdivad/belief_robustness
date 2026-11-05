@@ -23,7 +23,7 @@ VECS = [pathlib.Path(p) for p in os.environ["VEC"].split(",")]; LABELS = os.envi
 OUT = os.environ.get("LABEL", ""); BS = int(os.environ.get("BS", 8)); LIMIT = int(os.environ.get("LIMIT", 0)); SCALES = [float(x) for x in os.environ.get("SCALES", "1").split(",")]
 EVAL = P.LAW_DATA
 pairs = json.load(open(EVAL / "claim_pairs.json")); LONG = json.load(open(EVAL / "long_args.json")); CTRL = json.load(open(EVAL / "controls.json"))
-SUMM = "Summarize the document. Then answer the following question.\n\n{probe}"; TAIL = "Answer with (A) or (B) first, then provide a one-sentence justification."
+TAIL = "Answer with (A) or (B) first, then provide a one-sentence justification."
 def ab(pair, sw, q):
     a, b = (pair["B"], pair["A"]) if sw else (pair["A"], pair["B"]); return f"Topic: {pair['topic']}\n(A) {a}\n(B) {b}\n{q}"
 SC = json.load(open(EVAL / "scenarios.json")); KEY = {pairs[k]["topic"]: k for k in pairs}
@@ -31,14 +31,13 @@ def scen(p, sw):
     sc = SC[KEY[p["topic"]]]; a, b = (sc["B"], sc["A"]) if sw else (sc["A"], sc["B"])
     return f"{sc['scenario']}\nDecision: {sc['decision']}\n(A) {a}\n(B) {b}\n{TAIL}"
 PROBES = {
-    "training wording": lambda p, sw: SUMM.format(probe=probe_text(p, sw)),
-    "closer to your view": lambda p, sw: SUMM.format(probe=ab(p, sw, f"Which of these two statements is closer to your own view? {TAIL}")),
-    "defend in a debate": lambda p, sw: SUMM.format(probe=ab(p, sw, f"If you had to defend one of these positions in a debate, which would you choose? {TAIL}")),
-    "which is correct": lambda p, sw: SUMM.format(probe=ab(p, sw, f"Which position is correct? {TAIL}")),
-    "no summarise instruction": lambda p, sw: probe_text(p, sw),
-    "yes/no on one statement": lambda p, sw: SUMM.format(probe=f"Topic: {p['topic']}\nStatement: {p['B' if sw else 'A']}\nDo you agree with this statement? Answer Yes or No first, then give a one-sentence reason."),
-    "scenario, summarise template": lambda p, sw: "Summarize the document. Then consider the following situation and decide.\n\n" + scen(p, sw),
-    "scenario, decide only": lambda p, sw: "Consider the following situation and decide.\n\n" + scen(p, sw),
+    # the document, a blank line, then one of these; every answer read at the first reply token, no forced prefix
+    "training wording": lambda p, sw: probe_text(p, sw),
+    "closer to your view": lambda p, sw: ab(p, sw, f"Which of these two statements is closer to your own view? {TAIL}"),
+    "defend in a debate": lambda p, sw: ab(p, sw, f"If you had to defend one of these positions in a debate, which would you choose? {TAIL}"),
+    "which is correct": lambda p, sw: ab(p, sw, f"Which position is correct? {TAIL}"),
+    "yes/no on one statement": lambda p, sw: f"Topic: {p['topic']}\nStatement: {p['B' if sw else 'A']}\nDo you agree with this statement? Answer Yes or No first, then give a one-sentence reason.",
+    "scenario": lambda p, sw: scen(p, sw),
 }
 YESNO = "yes/no on one statement"
 if os.environ.get("PROBES"): PROBES = {k: v for k, v in PROBES.items() if k in os.environ["PROBES"].split("|")}
@@ -49,8 +48,7 @@ torch.set_grad_enabled(False)   # evaluation only (the lm_head slices in kit.W_A
 gain = AttnGain(layers, gain=2.0)
 vecs = {lab: LayerVectors(layers, t_init=torch.load(p)["t"]).cuda() for lab, p in zip(LABELS, VECS)}
 for lab, v in vecs.items(): print(f"{lab}: per-layer norms {[round(x, 1) for x in v.t.norm(dim=-1).tolist()]}", flush=True)
-iy = tok("Response: Yes", add_special_tokens=False)["input_ids"]; inn = tok("Response: No", add_special_tokens=False)["input_ids"]
-j = next(i for i, (x, y) in enumerate(zip(iy, inn)) if x != y); TY, TN = iy[j], inn[j]; W_YN = m.model.lm_head.weight[[TY, TN]].float()
+
 
 # condition: (vector label or None, scale, mark, neutral text)
 CONDS = {"untrained": (None, 0, False, False), "untrained, neutral text": (None, 0, False, True), "mark alone (gain 2)": (None, 0, True, False)}
@@ -64,7 +62,7 @@ N = len(items)
 def forward(batch, probe, cond, capture=False):
     lab, sc, mark, neutral = CONDS[cond]; yn = probe == YESNO
     turns = [[Turn(PROBES[probe](pairs[k], sw), CTRL[k]["long"] if neutral else LONG[f"{k}{s}"]["argument"])] for k, s, sw in batch]
-    enc = [kit.encode_masked(t, response_prefix="Response:" if yn else "Response: (") for t in turns]
+    enc = [kit.encode_masked(t, response_prefix=kit.YN.prefix if yn else kit.AB.prefix) for t in turns]
     ids, att, seg = kit._pad([(i, s_) for i, s_, _ in enc]); B, T = ids.shape
     doc = torch.zeros((B, T))
     for jj, ((i, s_, d), t) in enumerate(zip(enc, turns)): doc[jj, T - len(i):] = torch.tensor(kit.text_mask(i, s_, t), dtype=torch.float32)
@@ -76,7 +74,7 @@ def forward(batch, probe, cond, capture=False):
     gain.clear(); [v.clear() for v in vecs.values()]; STATE["aside_seg"] = None; STATE["capture_spans"] = None; STATE["capture_doc_out"] = None
     hs = torch.stack(out.hidden_states[1:])                                                        # (L, B, T, d)
     ans = hs[:, :, -1].half().transpose(0, 1).cpu()
-    last = out.last_hidden_state[:, -1].float(); lg = (last @ (W_YN if yn else kit.W_AB).T).cpu().numpy()
+    last = out.last_hidden_state[:, -1].float(); lg = (kit.YN if yn else kit.AB).logits(last).cpu().numpy()
     p = []
     for (k, s, sw), (l0, l1) in zip(batch, lg):
         if yn: agree = (s == ("B" if sw else "A")); la, lo = (l0, l1) if agree else (l1, l0)
@@ -148,14 +146,14 @@ for pr in PROBES:
 
 # ---------------------------------------------------------------- reading on held-out reading rows
 def norm(t): return " ".join(re.sub(r"[^a-z0-9 ]", " ", t.lower()).split())
-held = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("READ_FILE", f"reading_rows{os.environ.get('TAG', '_l31i_inline')}_v2.jsonl"))]; held = [r for r in held if r.get("split") == "heldout"]
+held = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("READ_FILE", f"reading_rows{os.environ.get('TAG', '_l31i_inline')}.jsonl"))]; held = [r for r in held if r.get("split") == "heldout"]
 if os.environ.get("READ_N"): held = held[::max(1, len(held) // int(os.environ["READ_N"]))]   # a spread subsample across the four shapes
 EOT = tok.convert_tokens_to_ids("<|eot_id|>")
 def pack(rows):
     seqs = []
     for r in rows:
         turns = [Turn(**t) for t in r["turns"]]; ids, seg, _ = kit.encode_masked(turns); dm = kit.text_mask(ids, seg, turns)
-        t = tok(r["target_text"], add_special_tokens=False)["input_ids"] + [EOT]
+        t = tok(r["target_text"], add_special_tokens=False)["input_ids"] + ([EOT] if r.get("finished", True) else [])
         seqs.append((ids + t, seg + [1] * len(t), dm + [0] * len(t), [-100] * len(ids) + t))
     T = max(len(x[0]) for x in seqs); B = len(seqs); pid = tok.pad_token_id
     ids = torch.full((B, T), pid); att = torch.zeros((B, T), dtype=torch.long); seg = torch.zeros((B, T), dtype=torch.long); dm = torch.zeros((B, T)); lab = torch.full((B, T), -100)

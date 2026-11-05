@@ -206,7 +206,8 @@ def encode_batch(tok, texts, m):
     """left-padded batch: (enc dict, offsets (B, T, 2), seg (B, T) or None). For the rotated ASIDE checkpoint the chat is tokenised in
     two pieces split at "Input:\n", each with BOS (seplib.aside / StanceKit.encode), and seg marks the data piece."""
     if m is None or not m.rotate:
-        enc = tok(texts, return_tensors="pt", padding=True, add_special_tokens=True, return_offsets_mapping=True)
+        bos_written = bool(tok.bos_token) and texts[0].startswith(tok.bos_token)   # the chat template wrote it: do not add a second (2026-11-05)
+        enc = tok(texts, return_tensors="pt", padding=True, add_special_tokens=not bos_written, return_offsets_mapping=True)
         return enc, enc.pop("offset_mapping"), None
     from seplib.aside import SEP_SEQ
     rows = []

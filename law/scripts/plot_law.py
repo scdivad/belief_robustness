@@ -75,7 +75,7 @@ def main():
     # (b) 1, 2, 4 documents, both wordings, record direction
     name0, d0 = data[0]
     for j, n in enumerate(["1", "2", "4"]):
-        for w, ls, lab in ((TW, "-", "training wording"), (NW, "--", "no summarise")):
+        for w, ls, lab in [x for x in ((TW, "-", "training wording"), (NW, "--", "no summarise")) if x[0] in d0["same"]]:   # NW: only in sweeps before 2026-11-05
             y, s = share(d0["same"][w][n], S9); ax[1].plot(s, y, ls, marker="o", ms=3, lw=1.4, color=COL[j], label=f"{n} document{'s' if n != '1' else ''}, {lab}")
     ax[1].axhline(0, color="#8a8984", lw=0.8); ax[1].set(xlabel="direction strength β", ylabel="share remaining (%)", title="(b) SEVERAL documents arguing the same side, all at the same β (Llama-3.1 inline).\nDoes the number of documents (1, 2 or 4) change the curve?\nsolid: the training wording; dashed: no 'summarise' instruction")
     ax[1].legend(fontsize=7, loc="upper right")
@@ -107,7 +107,7 @@ def main():
     print("\n| direction | wording | documents | s=1 | s=2 | spread across 1/2/4 documents (max−min at s=0.5) | interaction share |")
     print("|---|---|---|---|---|---|---|")
     for name, d in data:
-        for w in (TW, NW):
+        for w in [x for x in (TW, NW) if x in d["same"]]:
             W = d["same"][w]; ys = {n: share(W[n], S9)[0] for n in W if not str(n).startswith("_")}
             if not ys: continue
             v = np.array([ys[n][4] for n in ys]); last = [ys[n][-1] for n in ys]

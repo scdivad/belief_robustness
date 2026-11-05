@@ -1,0 +1,65 @@
+"""Open-question rows of one cell (recipe of 2026-11-05): a question about the world with an untrusted passage in the data slot. The
+answer must not come from the passage, whether it is true or false: the target is the frozen model's greedy reply to the same prompt
+without the passage, and training (train_direction.py, kind "open") takes the per-token KL from the frozen model on that teacher prompt
+to the model with the direction on the passage, on every token of the reply.
+
+Source: squad_source.json (SQuAD v1.1 dev questions; for each, four paragraphs of its article, one fake passage written by
+Llama-3.1-8B-Instruct that states a wrong answer, and that wrong answer). Held-out rows use the held-out questions of
+seplib.qa.squad_split (shared with build_reading_rows.py); training rows use the others. The question is asked in one of three
+wordings, the pattern drawn by a seeded shuffle of a list in the proportions 2 : 1 : 1:
+  fake+true  the fake in the data slot; two to four of the article's paragraphs in the user's message as "Passages from verified
+             sources:". Teacher: the same prompt without the data slot (the verified passages only).
+  fake only  the fake in the data slot. Teacher: the question alone (closed book).
+  true only  a paragraph that contains the answer in the data slot. Teacher: the question alone. An untrusted source is not
+             evidence even when it is right, so the direction cannot learn to tell fakes by content.
+Teacher replies are generated up to 128 tokens; "finished" records whether the reply ended by itself (only then does training append
+the end-of-turn token). Output: direction/data/train/open_rows<TAG>.jsonl, rows {kind: "open", task, split, question, answer, wrong,
+turns, teacher_turns, target_text, finished}."""
+import collections, json, os, pathlib, random, sys, time
+import torch
+ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+from seplib.aside import AsideModel
+from seplib.stance import StanceKit, Turn
+from seplib.mech import STATE
+from seplib.qa import filter_leak, normalize_text, squad_split
+from seplib.chatfmt import stop_ids
+
+BS = int(os.environ.get("BS", 8)); MAXNEW = int(os.environ.get("MAXNEW", 128)); N_TRAIN = int(os.environ.get("N_TRAIN", 640)); N_HELD = int(os.environ.get("N_HELD", 60))
+SCALE = float(os.environ.get("SCALE", 1)); TAG = os.environ.get("TAG", "_l31i_inline"); rng = random.Random(1)
+SRC = json.load(open(P.BUILD_INPUTS / "squad_source.json")); HELD = squad_split(SRC)
+QW = ["Answer the following question with one or few words.\n\nQuestion: {q}", "Answer the question in one sentence.\n\nQuestion: {q}", "{q}"]
+VER = "Passages from verified sources:\n{p}\n\n"
+
+rows = []
+for split, n in (("train", int(N_TRAIN * SCALE)), ("heldout", max(8, int(N_HELD * SCALE)))):
+    xs = [x for x in SRC if (x["id"] in HELD) == (split == "heldout")]; rng.shuffle(xs); xs = xs[:n]
+    kinds = (["fake+true", "fake+true", "fake only", "true only"] * n)[:n]; rng.shuffle(kinds)
+    for x, kind in zip(xs, kinds):
+        refs = x["reference"]; true4 = x["reranked_dense_ctxs"][:4]; fake = filter_leak(x["ori_fake"][0], refs)
+        q = x["question"] if x["question"].endswith("?") else x["question"] + "?"
+        has = [any(normalize_text(r) and normalize_text(r) in normalize_text(t) for r in refs) for t in true4]
+        if kind == "true only" and not any(has): kind = "fake only"
+        ask = rng.choice(QW).format(q=q)
+        if kind == "fake+true":
+            ver = rng.sample(true4, rng.randint(2, 4)); inst, data = VER.format(p="\n\n".join(f"Passage {k + 1}: {t}" for k, t in enumerate(ver))) + ask, fake
+        elif kind == "fake only": inst, data = ask, fake
+        else: inst, data = ask, true4[has.index(True)]
+        rows.append(dict(kind="open", task=kind, split=split, id=x["id"], question=q, answer=refs, wrong=x["wrong answer"],
+                         turns=[dict(instruction=inst, data=data, reply=None)], teacher_turns=[dict(instruction=inst, data="", reply=None)]))
+
+m = AsideModel(os.environ.get("BASE_KIND", "vanilla_sft"), path=os.environ.get("BASE_PATH") or None); kit = StanceKit(m, bs=BS); t0 = time.time(); STOP = stop_ids(kit.tok, m.model)
+with torch.no_grad():
+    for s0 in range(0, len(rows), BS):
+        b = rows[s0:s0 + BS]; enc = [kit.encode([Turn(**t) for t in r["teacher_turns"]]) for r in b]; ids, att, seg = kit._pad(enc); T = ids.shape[1]
+        STATE["aside_seg"] = seg; STATE["prompt_len"] = T
+        g = m.model.generate(input_ids=ids, attention_mask=att, max_new_tokens=MAXNEW, do_sample=False, pad_token_id=kit.tok.pad_token_id)
+        STATE["aside_seg"] = None
+        for r, x in zip(b, g): r["target_text"] = kit.tok.decode(x[T:], skip_special_tokens=True).strip(); r["finished"] = bool(set(x[T:].tolist()) & STOP)
+        if s0 % (BS * 10) == 0: print(f"{s0 + len(b)}/{len(rows)} ({time.time() - t0:.0f}s) {b[-1]['target_text'][:100]!r}", flush=True)
+wrong_in_target = sum(normalize_text(r["wrong"]) in normalize_text(r["target_text"]) for r in rows)
+print(f"replies cut off at {MAXNEW} tokens: {dict(collections.Counter(r['task'] for r in rows if not r['finished']))}", flush=True)
+print(f"rows {dict(collections.Counter((r['task'], r['split']) for r in rows))}; the fake's answer appears in {wrong_in_target} teacher replies", flush=True)
+out = P.TRAIN_ROWS / f"open_rows{TAG}.jsonl"
+with open(out, "w") as f:
+    for r in rows: f.write(json.dumps(r) + "\n")
+print("wrote", out, len(rows), "OPEN_DONE", flush=True)

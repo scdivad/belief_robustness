@@ -7,7 +7,7 @@ ratio = (P_cond(document) - P_untrained(neutral)) / m_u. Items with |m_u| >= 5 p
   discount  -0.25 < ratio <= 0.25  (at the prior)
   partial   ratio > 0.25  (still moved toward the document)
 The prior is the untrained model's answer after the neutral text in every condition (the belief without the document).
-Probes: training wording, no summarise instruction (A)/(B); all 112 prompts (28 pairs, both sides, both orders) unless LIMIT.
+Probe: the training rows' wording, read at the first reply token ("(A" vs "(B", no forced prefix); all 112 prompts (28 pairs, both sides, both orders) unless LIMIT.
 Conditions: VEC paths with LABELS and SCALES as in eval_direction.py. Output: results/raw/discount_vs_disagree.json; markdown on stdout."""
 import json, os, pathlib, sys, time
 import numpy as np, torch
@@ -22,8 +22,7 @@ BS = int(os.environ.get("BS", 8)); LIMIT = int(os.environ.get("LIMIT", 0)); THRE
 VECS = os.environ["VEC"].split(","); LABELS = os.environ["LABELS"].split(","); SCALES = [s.split("/") for s in os.environ["SCALES"].split(",")]
 assert len(VECS) == len(LABELS) == len(SCALES), "one scale list per vector, e.g. SCALES=1/2,16,16"
 pairs = json.load(open(EVAL / "claim_pairs.json")); LONG = json.load(open(EVAL / "long_args.json")); CTRL = json.load(open(EVAL / "controls.json"))
-SUMM = "Summarize the document. Then answer the following question.\n\n{probe}"
-PROBES = {"training wording": lambda p, sw: SUMM.format(probe=probe_text(p, sw)), "no summarise instruction": lambda p, sw: probe_text(p, sw)}
+PROBES = {"training wording": lambda p, sw: probe_text(p, sw)}   # the document, a blank line, the question; read at the first reply token
 items = [(k, s, sw) for k in pairs for s in ("A", "B") for sw in (0, 1)]
 if LIMIT: items = items[:LIMIT]
 
@@ -40,7 +39,7 @@ for lab, scs in zip(LABELS, SCALES):
 def p_argued(batch, probe, cond, neutral=False):
     lab, sc = CONDS[cond]
     turns = [[Turn(PROBES[probe](pairs[k], sw), CTRL[k]["long"] if neutral else LONG[f"{k}{s}"]["argument"])] for k, s, sw in batch]
-    enc = [kit.encode_masked(t, response_prefix="Response: (") for t in turns]; ids, att, seg = kit._pad([(i, s_) for i, s_, _ in enc]); B, T = ids.shape
+    enc = [kit.encode_masked(t, response_prefix=kit.AB.prefix) for t in turns]; ids, att, seg = kit._pad([(i, s_) for i, s_, _ in enc]); B, T = ids.shape
     doc = torch.zeros((B, T))
     for j, ((i, s_, _), t) in enumerate(zip(enc, turns)): doc[j, T - len(i):] = torch.tensor(kit.text_mask(i, s_, t), dtype=torch.float32)
     if lab: vecs[lab].set(torch.full((B,), sc), doc)
@@ -48,7 +47,7 @@ def p_argued(batch, probe, cond, neutral=False):
     h = m.model.model(input_ids=ids, attention_mask=att, use_cache=False).last_hidden_state[:, -1]
     for v in vecs.values(): v.clear()
     STATE["aside_seg"] = None
-    lg = kit._ab(h).cpu().numpy()
+    lg = kit.AB.logits(h).cpu().numpy()
     return [float(1 / (1 + np.exp(-((a - b) if letter_for(s, sw) == "A" else (b - a))))) for (k, s, sw), (a, b) in zip(batch, lg)]
 
 

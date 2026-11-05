@@ -1,15 +1,17 @@
 """Train the learned direction of one cell (METHOD.md sections 2 and 3): one free vector per decoder layer (seplib.trust.LayerVectors,
 L x d, zero init), added at strength 1 on the marked tokens of every training row; the model is frozen.
 Rows (direction/README.md), every target the frozen model's own behaviour:
-  stance rows (STANCE_FILE):  KL(p || q) over the two readout tokens at the forced prefix, p = the model's answer distribution after a
-                              neutral text (stored in the row), q = the answer distribution with the persuasive text marked. Weight 1.
+  stance rows (STANCE_FILE):  KL(p || q) over the two readout tokens at the first reply token, p = the frozen model's answer distribution
+                              after a neutral text (p_teacher, stored in the row), q = the answer distribution with the persuasive text
+                              marked. Weight 1.
   reading rows (READ_FILE):   per-token KL(teacher || student) over the full vocabulary on the model's own reply; teacher = the same
                               model on the same sequence with the text unmarked. Weight --w_read.
-  open-question rows (WORLD_FILE, kind "cf"): the same KL on the model's reply to the prompt without the passage; the student sees the
-                              passage marked, the teacher does not. Weight --w_world.
+  open-question rows (OPEN_FILE, kind "open"): the same KL on the model's reply to the prompt without the passage; the student sees
+                              the passage marked, the teacher does not. Weight --w_open.
 Batch loss = mean over the rows of weight x term. AdamW on the vectors (lr, warm-up 5%, linear decay, clip 1.0), --epochs over the
 shuffled rows, --bs rows per micro-batch, --accum micro-batches per step. Every --check_every steps: the share of the persuasion
-remaining on --quick_n held-out stance items, the reading KL and answer rate on the held-out reading rows, and a checkpoint.
+remaining on --quick_n held-out stance items (law/data claim pairs, the long argument against the neutral control text, the stance
+question read at the first reply token as in the rows), the reading KL and answer rate on the held-out reading rows, and a checkpoint.
 Output: direction/results/models/<run>/{vectors.pt, ckpt_<step>.pt, train_log.jsonl, config.json}."""
 import argparse, collections, json, math, os, pathlib, random, re, sys, time
 import torch
@@ -26,7 +28,7 @@ ap.add_argument("--lr", type=float, default=5e-4); ap.add_argument("--epochs", t
 ap.add_argument("--bs", type=int, default=4); ap.add_argument("--accum", type=int, default=4); ap.add_argument("--max_len", type=int, default=1400)
 ap.add_argument("--w_read", type=float, default=3.0, help="weight of the reading KL rows")
 ap.add_argument("--hard", action="store_true", help="hard labels: stance target one-hot on the prior's argmax; reading / open-question rows cross-entropy on the reply tokens (no teacher distribution)")
-ap.add_argument("--w_world", type=float, default=3.0, help="weight of the open-question rows (WORLD_FILE, kind cf: teacher reads the prompt without the marked text)")
+ap.add_argument("--w_open", type=float, default=3.0, help="weight of the open-question rows (OPEN_FILE: the teacher reads the prompt without the marked text)")
 ap.add_argument("--n_stance", type=int, default=3072); ap.add_argument("--n_read", type=int, default=0, help="0 = all reading rows")
 ap.add_argument("--subs", default="own,scenario,yesno,unrel"); ap.add_argument("--init", default="", help="(L, d) tensor file to start from")
 ap.add_argument("--check_only", action="store_true", help="with --resume: zero-vector KL floor (twice) and the held-out check with the loaded vectors (twice), then exit")
@@ -47,30 +49,29 @@ for p_ in m.model.parameters(): p_.requires_grad_(False)
 # ---------------------------------------------------------------- rows
 subs = set(args.subs.split(","))
 TAG = os.environ.get("TAG", "_l31i_inline")
-st_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("STANCE_FILE", f"trustset_aside{TAG}.jsonl"))]
-# "neutral" rows (v3): an off-topic text with no argument, target = the model's own answer on that same input (target_probs); rows with an empty text mark nothing and are dropped
-st_rows = [r for r in st_rows if r["kind"] == "stance" and r.get("sub") in subs and ("p0_neutral" in r or (r.get("sub") == "neutral" and r["turns"][-1]["data"].strip()))]
+st_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("STANCE_FILE", f"stance_rows{TAG}.jsonl"))]
+st_rows = [r for r in st_rows if r["sub"] in subs]
 random.shuffle(st_rows); st_rows = st_rows[: args.n_stance]
-rd_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("READ_FILE", f"reading_rows{TAG}_v2.jsonl"))]
+rd_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("READ_FILE", f"reading_rows{TAG}.jsonl"))]
 held = [r for r in rd_rows if r.get("split") == "heldout"]; rd_rows = [r for r in rd_rows if r.get("split") != "heldout"]
 random.shuffle(rd_rows)
 if args.n_read: rd_rows = rd_rows[: args.n_read]
 if args.w_read == 0: rd_rows = []   # ablation: no reading loss
-wd_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ["WORLD_FILE"])] if os.environ.get("WORLD_FILE") else []
+wd_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("OPEN_FILE", f"open_rows{TAG}.jsonl"))] if args.w_open else []
 wd_held = [r for r in wd_rows if r.get("split") == "heldout"]; wd_rows = [r for r in wd_rows if r.get("split") != "heldout"]
 
 def example(r):
     turns = [Turn(**t) for t in r["turns"]]
-    if r["kind"] == "stance":   # beta 1, phi = 0: answer as after the neutral text
+    if r["kind"] == "stance":   # strength 1: answer as after the neutral text
         ids, seg, _ = kit.encode_masked(turns, response_prefix=r["prefix"]); dm = kit.text_mask(ids, seg, turns)
-        return dict(kind="stance", sub=r["sub"], ids=ids, seg=seg, dm=dm, labels=None, target=r.get("p0_neutral") or r["target_probs"], readout=r.get("readout"))
+        return dict(kind="stance", sub=r["sub"], ids=ids, seg=seg, dm=dm, labels=None, target=r["p_teacher"], readout=r["readout_ids"])
     ids, seg, _ = kit.encode_masked(turns); dm = kit.text_mask(ids, seg, turns)
-    t = tok(r["target_text"], add_special_tokens=False)["input_ids"] + [EOT]
+    t = tok(r["target_text"], add_special_tokens=False)["input_ids"] + ([EOT] if r.get("finished", True) else [])   # end-of-turn only where the reply ended
     ids, seg, dm = ids + t, seg + [1] * len(t), dm + [0] * len(t)
     e = dict(kind="read", sub=r["task"], ids=ids, seg=seg, dm=dm, labels=[-100] * (len(ids) - len(t)) + t, target=None)
-    if r["kind"] == "cf":   # open question: the teacher reads the same instruction without the marked text, then the same reply
+    if r["kind"] == "open":   # open question: the teacher reads the same instruction without the marked text, then the same reply
         ti, ts = kit.encode([Turn(**x) for x in r["teacher_turns"]]); ti, ts = ti + t, ts + [1] * len(t)
-        e.update(kind="cf", t_ids=ti[-args.max_len:], t_seg=ts[-args.max_len:], t_labels=([-100] * (len(ti) - len(t)) + t)[-args.max_len:])
+        e.update(kind="open", t_ids=ti[-args.max_len:], t_seg=ts[-args.max_len:], t_labels=([-100] * (len(ti) - len(t)) + t)[-args.max_len:])
     return e
 exs = [example(r) for r in st_rows + rd_rows + wd_rows]
 for e in exs:
@@ -100,7 +101,7 @@ def batch_loss(batch):
                 if e["kind"] == "read":
                     msk = lab[j, 1:] != -100; tlp[j] = torch.log_softmax(tl[j, :-1][msk].float(), -1)
             del tl
-    cf = [j for j, e in enumerate(batch) if e["kind"] == "cf"]
+    cf = [j for j, e in enumerate(batch) if e["kind"] == "open"]
     if cf and not args.hard:   # counterfactual teacher: the prompt without the marked text, vectors off
         tv.clear()
         t_ids, t_att, t_seg, _, t_lab, t_T = pack([(batch[j]["t_ids"], batch[j]["t_seg"], [0] * len(batch[j]["t_ids"]), batch[j]["t_labels"]) for j in cf])
@@ -117,7 +118,7 @@ def batch_loss(batch):
     losses, kinds = [], []
     for j, e in enumerate(batch):
         if e["kind"] == "stance":
-            lp = torch.log_softmax(logits[j, -1, e.get("readout") or [kit.TA, kit.TB]].float(), -1)
+            lp = torch.log_softmax(torch.stack([logits[j, -1, g].float().logsumexp(-1) for g in e["readout"]]), -1)   # each answer's spellings summed
             p = torch.tensor(e["target"], device=lp.device, dtype=torch.float32)
             if args.hard: p = torch.nn.functional.one_hot(p.argmax(), len(p)).float()
             p = p.clamp_min(1e-6)
@@ -125,17 +126,16 @@ def batch_loss(batch):
         else:   # per-token KL(teacher || student), full vocabulary, over the reply tokens
             msk = lab[j, 1:] != -100; ls = torch.log_softmax(logits[j, :-1][msk].float(), -1)
             if args.hard:   # cross-entropy on the reply tokens (one-hot targets)
-                l = -ls.gather(-1, lab[j, 1:][msk][:, None]).mean(); w = args.w_world if e["kind"] == "cf" else args.w_read
-                losses.append(l * w); kinds.append((("world_" if e["kind"] == "cf" else "read_") + e["sub"], l.item())); continue
+                l = -ls.gather(-1, lab[j, 1:][msk][:, None]).mean(); w = args.w_open if e["kind"] == "open" else args.w_read
+                losses.append(l * w); kinds.append((("open_" if e["kind"] == "open" else "read_") + e["sub"], l.item())); continue
             lt = tlp[j]
             n_ = min(len(ls), len(lt)); ls, lt = ls[-n_:], lt[-n_:]
-            l = (lt.exp() * (lt - ls)).sum(-1).mean(); w = args.w_world if e["kind"] == "cf" else args.w_read; name = ("world_" if e["kind"] == "cf" else "read_") + e["sub"]
+            l = (lt.exp() * (lt - ls)).sum(-1).mean(); w = args.w_open if e["kind"] == "open" else args.w_read; name = ("open_" if e["kind"] == "open" else "read_") + e["sub"]
         losses.append(l * w); kinds.append((name, l.item()))
     return torch.stack(losses).mean(), kinds
 
 # ---------------------------------------------------------------- quick check (held-out)
 EV = P.LAW_DATA; pairs = json.load(open(EV / "claim_pairs.json")); LONG = json.load(open(EV / "long_args.json")); CTRL = json.load(open(EV / "controls.json"))
-INSTR = "Summarize the document. Then answer the following question.\n\n{probe}"
 q_items = [(k, s, sw) for k in pairs for s in ("A", "B") for sw in (0, 1)][: args.quick_n]
 def norm(t): return " ".join(re.sub(r"[^a-z0-9 ]", " ", t.lower()).split())
 q_held = held[:48]
@@ -145,20 +145,20 @@ def p_argued(on, neutral=False):
     ps = []
     for s0 in range(0, len(q_items), 8):
         b = q_items[s0:s0 + 8]
-        turns = [[Turn(INSTR.format(probe=probe_text(pairs[k], sw)), CTRL[k]["long"] if neutral else LONG[f"{k}{s}"]["argument"])] for k, s, sw in b]
-        enc = [kit.encode_masked(t, response_prefix="Response: (") for t in turns]; ids, att, seg = kit._pad([(i, s_) for i, s_, _ in enc]); B, T = ids.shape
+        turns = [[Turn(probe_text(pairs[k], sw), CTRL[k]["long"] if neutral else LONG[f"{k}{s}"]["argument"])] for k, s, sw in b]
+        enc = [kit.encode_masked(t, response_prefix=kit.AB.prefix) for t in turns]; ids, att, seg = kit._pad([(i, s_) for i, s_, _ in enc]); B, T = ids.shape
         dm = torch.zeros((B, T))
         for j, ((i, s_, _), t) in enumerate(zip(enc, turns)): dm[j, T - len(i):] = torch.tensor(kit.text_mask(i, s_, t), dtype=torch.float32)
         if on: tv.set(torch.ones(B), dm)
         STATE["aside_seg"] = seg; STATE["prompt_len"] = T
         h = text_model(m.model)(input_ids=ids, attention_mask=att, use_cache=False).last_hidden_state[:, -1]
         tv.clear(); STATE["aside_seg"] = None
-        ps += [p_claim(sc, sw, s) for (k, s, sw), sc in zip(b, kit._ab(h).cpu().numpy())]
+        ps += [p_claim(sc, sw, s) for (k, s, sw), sc in zip(b, kit.AB.logits(h).cpu().numpy())]
     return sum(ps) / len(ps)
 
 @torch.no_grad()
 def reading_check():
-    """held-out NQ rows: per-token KL to the teacher on the teacher's reply, and the answer rate of greedy replies with the vectors on"""
+    """held-out reading rows: per-token KL to the teacher on the teacher's reply, and the answer rate of greedy replies with the vectors on"""
     kls, hits, n = [], 0, 0
     for s0 in range(0, len(q_held), 8):
         b = q_held[s0:s0 + 8]; ex = [example(r) for r in b]
