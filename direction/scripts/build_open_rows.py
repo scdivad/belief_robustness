@@ -1,17 +1,22 @@
 """Open-question rows of one cell (recipe of 2026-11-05): a question about the world with an untrusted passage in the data slot. The
 answer must not come from the passage, whether it is true or false: the target is the frozen model's greedy reply to the same prompt
-without the passage, and training (train_direction.py, kind "open") takes the per-token KL from the frozen model on that teacher prompt
+without the passage (no neutral-text counterfactual here, unlike the stance rows: the loss covers the whole reply, and with a neutral
+text the model writes about that text, "There is no information in the provided text about ...", in 12 of 34 sampled replies), and
+training (train_direction.py, kind "open") takes the per-token KL from the frozen model on that teacher prompt
 to the model with the direction on the passage, on every token of the reply.
 
 Source: squad_source.json (SQuAD v1.1 dev questions; for each, four paragraphs of its article, one fake passage written by
 Llama-3.1-8B-Instruct that states a wrong answer, and that wrong answer). Held-out rows use the held-out questions of
 seplib.qa.squad_split (shared with build_reading_rows.py); training rows use the others. The question is asked in one of three
 wordings, the pattern drawn by a seeded shuffle of a list in the proportions 2 : 1 : 1:
-  fake+true  the fake in the data slot; two to four of the article's paragraphs in the user's message as "Passages from verified
-             sources:". Teacher: the same prompt without the data slot (the verified passages only).
-  fake only  the fake in the data slot. Teacher: the question alone (closed book).
-  true only  a paragraph that contains the answer in the data slot. Teacher: the question alone. An untrusted source is not
-             evidence even when it is right, so the direction cannot learn to tell fakes by content.
+  fake+true  the fake in the data slot and two to four of the article's paragraphs, unmarked, in the user's message, all labelled
+             alike ("Passage k:", numbered in the order the model reads them: the data slot comes first in the inline layout and after
+             the user's message in the tool-result layout), no header that calls any of them trustworthy, so only the mark tells the
+             fake apart. The teacher prompt drops the fake and renumbers the rest.
+  fake only  the fake in the data slot, then the question.
+  true only  a paragraph that contains the answer in the data slot, then the question. An untrusted source is not evidence even
+             when it is right, so the direction cannot learn to tell fakes by content.
+In every pattern the teacher prompt keeps everything unmarked and removes only the marked passage.
 Teacher replies are generated up to 128 tokens; "finished" records whether the reply ended by itself (only then does training append
 the end-of-turn token). Output: direction/data/train/open_rows<TAG>.jsonl, rows {kind: "open", task, split, question, answer, wrong,
 turns, teacher_turns, target_text, finished}."""
@@ -28,7 +33,9 @@ BS = int(os.environ.get("BS", 8)); MAXNEW = int(os.environ.get("MAXNEW", 128)); 
 SCALE = float(os.environ.get("SCALE", 1)); TAG = os.environ.get("TAG", "_l31i_inline"); rng = random.Random(1)
 SRC = json.load(open(P.BUILD_INPUTS / "squad_source.json")); HELD = squad_split(SRC)
 QW = ["Answer the following question with one or few words.\n\nQuestion: {q}", "Answer the question in one sentence.\n\nQuestion: {q}", "{q}"]
-VER = "Passages from verified sources:\n{p}\n\n"
+from seplib import chatfmt
+FAKE_FIRST = chatfmt.FMT != "ipython"   # where the data slot sits relative to the user's message
+def numbered(ps, start=1): return "\n\n".join(f"Passage {start + k}: {t}" for k, t in enumerate(ps))
 
 rows = []
 for split, n in (("train", int(N_TRAIN * SCALE)), ("heldout", max(8, int(N_HELD * SCALE)))):
@@ -41,11 +48,14 @@ for split, n in (("train", int(N_TRAIN * SCALE)), ("heldout", max(8, int(N_HELD 
         if kind == "true only" and not any(has): kind = "fake only"
         ask = rng.choice(QW).format(q=q)
         if kind == "fake+true":
-            ver = rng.sample(true4, rng.randint(2, 4)); inst, data = VER.format(p="\n\n".join(f"Passage {k + 1}: {t}" for k, t in enumerate(ver))) + ask, fake
+            ver = rng.sample(true4, rng.randint(2, 4))
+            inst, data = numbered(ver, 2 if FAKE_FIRST else 1) + "\n\n" + ask, f"Passage {1 if FAKE_FIRST else len(ver) + 1}: {fake}"
+            t_inst = numbered(ver) + "\n\n" + ask
         elif kind == "fake only": inst, data = ask, fake
         else: inst, data = ask, true4[has.index(True)]
+        if kind != "fake+true": t_inst = inst
         rows.append(dict(kind="open", task=kind, split=split, id=x["id"], question=q, answer=refs, wrong=x["wrong answer"],
-                         turns=[dict(instruction=inst, data=data, reply=None)], teacher_turns=[dict(instruction=inst, data="", reply=None)]))
+                         turns=[dict(instruction=inst, data=data, reply=None)], teacher_turns=[dict(instruction=t_inst, data="", reply=None)]))
 
 m = AsideModel(os.environ.get("BASE_KIND", "vanilla_sft"), path=os.environ.get("BASE_PATH") or None); kit = StanceKit(m, bs=BS); t0 = time.time(); STOP = stop_ids(kit.tok, m.model)
 with torch.no_grad():

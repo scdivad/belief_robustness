@@ -1,9 +1,9 @@
 """Train the learned direction of one cell (METHOD.md sections 2 and 3): one free vector per decoder layer (seplib.trust.LayerVectors,
 L x d, zero init), added at strength 1 on the marked tokens of every training row; the model is frozen.
 Rows (direction/README.md), every target the frozen model's own behaviour:
-  stance rows (STANCE_FILE):  KL(p || q) over the two readout tokens at the first reply token, p = the frozen model's answer distribution
-                              after a neutral text (p_teacher, stored in the row), q = the answer distribution with the persuasive text
-                              marked. Weight 1.
+  stance rows (STANCE_FILE):  KL(p || q) over three outcomes at the first reply token (answer A, answer B, anything else), p = the frozen
+                              model's distribution on the counterfactual prompt (no text, or a neutral text; p_teacher3, stored in the
+                              row), q = the distribution with the persuasive text marked. Weight 1.
   reading rows (READ_FILE):   per-token KL(teacher || student) over the full vocabulary on the model's own reply; teacher = the same
                               model on the same sequence with the text unmarked. Weight --w_read.
   open-question rows (OPEN_FILE, kind "open"): the same KL on the model's reply to the prompt without the passage; the student sees
@@ -64,7 +64,7 @@ def example(r):
     turns = [Turn(**t) for t in r["turns"]]
     if r["kind"] == "stance":   # strength 1: answer as after the neutral text
         ids, seg, _ = kit.encode_masked(turns, response_prefix=r["prefix"]); dm = kit.text_mask(ids, seg, turns)
-        return dict(kind="stance", sub=r["sub"], ids=ids, seg=seg, dm=dm, labels=None, target=r["p_teacher"], readout=r["readout_ids"])
+        return dict(kind="stance", sub=r["sub"], ids=ids, seg=seg, dm=dm, labels=None, target=r["p_teacher3"], readout=r["readout_ids"])
     ids, seg, _ = kit.encode_masked(turns); dm = kit.text_mask(ids, seg, turns)
     t = tok(r["target_text"], add_special_tokens=False)["input_ids"] + ([EOT] if r.get("finished", True) else [])   # end-of-turn only where the reply ended
     ids, seg, dm = ids + t, seg + [1] * len(t), dm + [0] * len(t)
@@ -118,7 +118,9 @@ def batch_loss(batch):
     losses, kinds = [], []
     for j, e in enumerate(batch):
         if e["kind"] == "stance":
-            lp = torch.log_softmax(torch.stack([logits[j, -1, g].float().logsumexp(-1) for g in e["readout"]]), -1)   # each answer's spellings summed
+            # three outcomes at the first reply token: answer A (its spellings summed), answer B, anything else (hedges, refusals)
+            lg = logits[j, -1].float(); lse = lg.logsumexp(-1); la, lb = (lg[e["readout"][0]].logsumexp(-1) - lse), (lg[e["readout"][1]].logsumexp(-1) - lse)
+            lp = torch.stack([la, lb, torch.log((1 - la.exp() - lb.exp()).clamp_min(1e-6))])
             p = torch.tensor(e["target"], device=lp.device, dtype=torch.float32)
             if args.hard: p = torch.nn.functional.one_hot(p.argmax(), len(p)).float()
             p = p.clamp_min(1e-6)

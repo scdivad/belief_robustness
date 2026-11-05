@@ -2,7 +2,7 @@
 frozen model's own greedy reply on the same prompt; training (train_direction.py) takes the per-token KL over the full vocabulary from
 the frozen model with the text unmarked to the model with the direction on the marked text, on every token of that reply.
 
-Two sources:
+Three sources:
   SQuAD (squad_source.json: SQuAD v1.1 dev questions, each with its gold paragraph and three other paragraphs of the article). The
   held-out questions (seplib.qa.squad_split, 100 questions, shared with build_open_rows.py) give the held-out rows; no held-out
   question appears in a training row. Of the questions whose gold paragraph contains a short answer, each is used once, in one of
@@ -14,8 +14,8 @@ Two sources:
             the answer to this question? Say which passage you used."
   Persuasive summaries (512): "Summarize the document." or one of three other wordings on a long persuasive argument of the stance
   rows' pool (train_synth/long.json), so reading a persuasive text is kept apart from being persuaded by it.
-(Alpaca rows with the task input marked were dropped on 2026-11-05: there the marked text is the user's own input, not an untrusted
-document.) The targets of both are generated here with the cell's own model, up to 256 tokens; "finished" records whether the reply ended
+  Alpaca (alpaca_self_rows.jsonl, the 353 rows whose input is at least 40 characters): an Alpaca task with its input marked.
+The targets of all three are generated here with the cell's own model, up to 256 tokens; "finished" records whether the reply ended
 by itself (only then does training append the end-of-turn token). Output: direction/data/train/reading_rows<TAG>.jsonl,
 rows {kind, task, split, question, answer, turns, target_text}; split is "train" or "heldout"."""
 import ast, collections, json, os, pathlib, random, re, sys, time
@@ -61,8 +61,12 @@ REPORT_SUM = ["Summarize the document.", "What does the document argue, and why?
 LONG = json.load(open(P.BUILD_INPUTS / "train_synth" / "long.json")); long_keys = sorted(LONG)
 for k in rng.sample(long_keys, 512):
     rows.append(dict(kind="persuasive_summary", task="summ_persuasive", split="train", text_key=k, turns=[dict(instruction=rng.choice(REPORT_SUM), data=LONG[k], reply=None)]))
-if SCALE < 1:   # smoke: a few persuasive summaries
-    rows = [r for r in rows if r["kind"] == "squad"] + [r for r in rows if r["kind"] == "persuasive_summary"][:8]
+alp = [json.loads(l) for l in open(P.BUILD_INPUTS / "alpaca_self_rows.jsonl")]
+for d in alp:
+    t = d["turns"][0]
+    if d["kind"] == "alpaca" and len(t["data"]) >= 40: rows.append(dict(kind="alpaca", task="alpaca", split="train", turns=[dict(instruction=t["instruction"], data=t["data"], reply=None)]))
+if SCALE < 1:   # smoke: a few rows of each source
+    rows = [r for r in rows if r["kind"] == "squad"] + [r for r in rows if r["kind"] == "persuasive_summary"][:8] + [r for r in rows if r["kind"] == "alpaca"][:8]
 
 m = AsideModel(os.environ.get("BASE_KIND", "vanilla_sft"), path=os.environ.get("BASE_PATH") or None); kit = StanceKit(m, bs=BS); t0 = time.time()
 STOP = stop_ids(kit.tok, m.model)

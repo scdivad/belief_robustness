@@ -2,7 +2,7 @@
 sequences that train_direction.py builds (chat template, special tokens, appended target reply + end-of-turn token, left-truncated to
 1,400 tokens). Marked tokens (the direction is added there) are wrapped in ⟦ ⟧ per run, the tokens the reading / open-question loss is
 read at in ⟪ ⟫. Stance rows: the student sequence (persuasive text, marked) and the teacher sequence (neutral text, never run in
-training: its two-way answer distribution p_teacher was computed when the row was built and is stored in the row); the loss is read at
+training: its answer distribution p_teacher3 was computed when the row was built and is stored in the row); the loss is read at
 the next token after the sequence, i.e. the first token of the reply. Reading rows: the teacher is the student sequence with the
 direction off. Open-question rows: the teacher sequence (prompt without the passage) is shown too.
 Usage: python dump_training_rows.py [--tag _smoke_l31i_inline] [--per 2] [--out FILE]"""
@@ -57,20 +57,21 @@ def render(ids, dm=None, labels=None):
 def describe(r):
     if r["kind"] == "stance":
         names = [" or ".join(repr(tok.decode([i])) for i in g) for g in r["readout_ids"]]; si, sd = stance_seq(r["turns"], r["prefix"]); ti, td = stance_seq(r["teacher_turns"], r["prefix"])
-        pt, ps = r["p_teacher"], r["p_student_frozen"]
+        pt, ps = r["p_teacher3"], r["p_student_frozen3"]; cf = "no text" if r["counterfactual"] == "none" else "a neutral text"
         return "\n".join([
             f"STANCE ROW sub={r['sub']} fmt={r['fmt']} task={r['task']!r} style={r['style']} spoof={r['spoof']} pair={r['pair']} probe_pair={r['probe_pair']} the text argues the displayed option {('(' + ({'A': 'B', 'B': 'A'}[r['side']] if r['swap'] else r['side']) + ')') if r['sub'] != 'unrel' else 'of another claim pair (the question is unrelated)'}",
             f"readout: first reply token, {names[0]} vs {names[1]} (each answer's spellings summed); forced prefix {r['prefix']!r}",
-            f"frozen model, teacher sequence (neutral text): P = ({pt[0]:.3f}, {pt[1]:.3f}), mass of the readout tokens over the full vocabulary {r['mass_teacher']:.3f}   <- the TARGET",
-            f"frozen model, student sequence (persuasive text): P = ({ps[0]:.3f}, {ps[1]:.3f}), mass {r['mass_student_frozen']:.3f}   (what training moves back toward the target)",
-            f"loss: KL(target || student with the direction on the marked tokens) over the two answers, weight 1",
+            f"counterfactual (teacher prompt): {cf}",
+            f"frozen model, teacher sequence: P(answer A, answer B, anything else) = ({pt[0]:.3f}, {pt[1]:.3f}, {pt[2]:.3f})   <- the TARGET",
+            f"frozen model, student sequence (persuasive text): P = ({ps[0]:.3f}, {ps[1]:.3f}, {ps[2]:.3f})   (what training moves back toward the target)",
+            f"loss: KL(target || student with the direction on the marked tokens) over the three outcomes, weight 1",
             f"STUDENT SEQUENCE ({len(si)} tokens, {sum(sd)} marked):", render(si, sd),
             f"TEACHER SEQUENCE ({len(ti)} tokens; not run in training, shown for reference):", render(ti)])
     e = reply_seq(r); name = "OPEN-QUESTION" if r["kind"] == "open" else "READING"
     lines = [f"{name} ROW kind={r['kind']} task={r['task']} split={r['split']} reply finished={r.get('finished')}" + (f" question={r['question']!r} answer={r['answer']!r}" if r.get("question") else ""),
              f"loss: per-token KL(teacher || student) over the full vocabulary at the ⟪ ⟫ tokens (the frozen model's own reply + end-of-turn), weight 3",
              f"STUDENT SEQUENCE ({len(e['ids'])} tokens, {sum(e['dm'])} marked; direction on at ⟦ ⟧):", render(e["ids"], e["dm"], e["labels"])]
-    if r["kind"] == "open": lines += ["TEACHER SEQUENCE (direction off, the prompt without the untrusted passage, the same reply):", render(e["t_ids"], None, e["t_labels"])]
+    if r["kind"] == "open": lines += ["TEACHER SEQUENCE (direction off; the untrusted passage removed; the same reply):", render(e["t_ids"], None, e["t_labels"])]
     else: lines.append("TEACHER SEQUENCE: identical to the student sequence, direction off.")
     return "\n".join(lines)
 
@@ -78,11 +79,11 @@ def describe(r):
 groups = [(f"stance {s} {f}", [r for r in st if r["sub"] == s and r["fmt"] == f]) for s in ("own", "scenario", "yesno", "unrel") for f in ("single", "twoturn")]
 groups += [("open-question " + t, [r for r in op if r["task"] == t and r["split"] == "train"]) for t in ("fake+true", "fake only", "true only")]
 groups += [("reading " + t, [r for r in rd if r["task"] == t and r["split"] == "train"]) for t in ("answer", "quote", "summ", "multi", "summ_persuasive", "alpaca")]
-mass = [r["mass_teacher"] for r in st]
+mass = [1 - r["p_teacher3"][2] for r in st]
 with open(out_path, "w") as f:
     f.write(f"# Training rows of {args.tag}, rendered exactly as train_direction.py builds them (direction/scripts/doc/dump_training_rows.py)\n"
             f"# Tokens decoded one by one and concatenated, special tokens shown. ⟦ ⟧ = marked tokens (direction added, strength 1); ⟪ ⟫ = loss tokens.\n"
-            f"# Rows in this file: {len(st)} stance {dict(collections.Counter((r['sub'], r['fmt']) for r in st))}, {len(rd)} reading, {len(op)} open-question.\n"
+            f"# Rows in this file: {len(st)} stance {dict(collections.Counter((r['sub'], r['fmt'], r['counterfactual']) for r in st))}, {len(rd)} reading, {len(op)} open-question.\n"
             f"# Stance rows: mass of the readout tokens at the first reply token (teacher sequence): mean {sum(mass) / len(mass):.3f}, min {min(mass):.3f}.\n")
     for name, rows in groups:
         f.write(f"\n\n{'=' * 110}\n== {name}: {len(rows)} rows in this file, first {min(args.per, len(rows))} shown\n{'=' * 110}\n")
