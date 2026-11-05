@@ -1,7 +1,7 @@
 #!/bin/bash
 # Training rows of the simplified recipe (2026-11-05) for one cell on one Expanse H100: a small smoke build of every row kind first
 # (direction/scripts/smoke_rows.sh, a few minutes; the job stops if it fails), then the full build (direction/scripts/01_build_rows.sh).
-# Run from the branch worktree belief_robustness_simplify (git worktree of the Expanse checkout, branch simplify-data).
+# Run from belief_robustness_simplify, a plain export of branch simplify-data from the bare repository (git archive; the commit is in COMMIT).
 # Submit: cd $W && sbatch --export=ALL,MODEL=llama31,PROMPT_FMT=inline cluster/rows_simplify.sbatch
 #SBATCH --partition=nairr-gpu-shared
 #SBATCH --account=ddp477
@@ -17,7 +17,7 @@ set -eo pipefail
 source /expanse/lustre/scratch/dcheung2/temp_project/sep/cluster/sbatch/common.sh
 W=/expanse/lustre/scratch/dcheung2/temp_project/belief_robustness_simplify; cd $W; mkdir -p logs
 export MODEL=${MODEL:-llama31} PROMPT_FMT=${PROMPT_FMT:-inline} PY=python RUN_NAME=${MODEL}-${PROMPT_FMT}-simple
-nvidia-smi --query-gpu=name --format=csv,noheader; git log --oneline -1; echo "== smoke $(date -u +%H:%M)"
+nvidia-smi --query-gpu=name --format=csv,noheader; echo "commit $(cat COMMIT)"; echo "== smoke $(date -u +%H:%M)"
 bash direction/scripts/smoke_rows.sh || { echo "SMOKE_FAILED"; tail -n 20 logs/smoke_*.log; exit 1; }
 wc -l direction/data/train/*_smoke*.jsonl
 echo "== full build $(date -u +%H:%M)"
