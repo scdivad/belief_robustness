@@ -1,5 +1,9 @@
 # direction: the method
 
+> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
+> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
+> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+
 A learned direction is one vector per decoder layer (`seplib/trust.py`, `LayerVectors`; 32 × 4,096 numbers for an 8B model), added
 to the hidden state of every token of an untrusted passage at a strength set by the passage's credibility score. It is trained with
 the model's weights frozen so that the passage stops moving the model's answer while the model can still report what it says.

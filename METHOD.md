@@ -1,5 +1,9 @@
 # The method: intervention, loss, training, use
 
+> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
+> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
+> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+
 Everything here is what `seplib/trust.py`, `direction/scripts/train_direction.py` and `cram/scripts/cram_eval.py` do; the data
 is described in `direction/README.md`.
 

@@ -1,5 +1,9 @@
 # A learned discount direction for untrusted text
 
+> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
+> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
+> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+
 Code, data and results for a defence that lets a frozen chat model *read* untrusted passages (retrieved documents, tool results)
 without being *directed or convinced* by them. The method is a **learned direction**: one vector per layer (`seplib/trust.py`,
 `LayerVectors`, 32 × 4,096 numbers for an 8B model), added to the hidden state of every token of an untrusted passage at a strength

@@ -1,5 +1,9 @@
 # extras/aside: the comparison on ASIDE's released checkpoints
 
+> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
+> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
+> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+
 Optional. ASIDE (Zverev et al., ICLR 2026) separates instructions from data by rotating the data tokens' embeddings. Its two
 released Llama-3.1-8B checkpoints (`ISTA-MLCV/Llama_3.1_8b_aside`, rotated; `ISTA-MLCV/Llama_3.1_8b_single_emb`, the vanilla twin
 fine-tuned on the same data without the rotation) are evaluated in the layout they were fine-tuned on: the instruction in the system

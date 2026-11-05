@@ -1,5 +1,9 @@
 # cram: result 1, the direction against CrAM on CrAM's benchmarks
 
+> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
+> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
+> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+
 CrAM (Deng et al., AAAI 2025) lowers the attention that selected heads pay to low-credibility passages. This part reruns CrAM and the
 learned direction on CrAM's own NQ and TriviaQA data (`data/nq_1000_bge.json`, `data/trivia_1000_bge.json`: 1,000 questions each
 with the top 4 retrieved true passages, 3 generated fakes and GPT-4 credibility scores) with CrAM's metrics. The write-up with every

@@ -242,5 +242,8 @@ tx_anchors = {"intro": "text is not there. The third says the text must still be
 for k, a in tx_anchors.items():
     tx = rep(tx, a, a + "\n" + (esc(INTRO) + "\n" if k == "intro" else tx_group(k)))
 md = md.replace("ℓ_stance", "ℓ_stance").replace(" l_stance", " ℓ_stance").replace(" l_read", " ℓ_read")
+BAN = "> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the\n> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and\n> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.\n\n"
+md = md.replace("\n\n", "\n\n" + BAN, 1)
+tx = tx.replace("\\maketitle\n", "\\maketitle\n\n\\noindent\\fbox{\\parbox{0.97\\textwidth}{\\small\\textbf{Potentially outdated (marked 2026-11-05).} This document describes the release of 2026-10-27 to 2026-11-02. A review of the training-data generation found artifacts in it, and the recipe is being simplified on the \\code{simplify-data} branch; numbers and method statements here may not survive that change. See \\code{docs/STATUS\\_2026-11-05.md}.}}\n\\medskip\n", 1)
 open(ROOT + "METHOD.md", "w").write(md); open(ROOT + "METHOD.tex", "w").write(tx)
 print("written; teacher reply for the two-turn example:", "filled" if TEACHER_REPLY_OSS else "PENDING")

@@ -1,5 +1,9 @@
 # law: result 2, the discount law
 
+> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
+> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
+> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+
 On persuasive arguments about claims the direction never saw, how much of a document's pull on the model's answer remains as the
 direction's strength grows? The write-up is `results/discount_law.md`, the figure `results/fig_law.png`.
 

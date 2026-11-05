@@ -1,5 +1,9 @@
 # Main results
 
+> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
+> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
+> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+
 **CrAM's benchmarks, CrAM's metrics.** Exact match / F1 of the reply against the gold answers, NQ (300 questions) and TriviaQA
 (900), 64 new tokens, greedy. CrAM uses the authors' released head list in the paper's cell (Llama-3 inline) and their
 selection rerun per model and layout elsewhere. Bold: the better of CrAM and the direction. The full tables, the secondary measures and the sign tests

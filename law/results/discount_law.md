@@ -1,5 +1,9 @@
 # The discount law
 
+> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
+> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
+> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+
 **Status (2026-10-27, 14:05 CDT).** Measured on all four cells (`law/scripts/05_law.sh`), with per-prompt values and bootstrap bands
 in every cell.
 

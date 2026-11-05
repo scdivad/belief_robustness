@@ -1,5 +1,9 @@
 # The learned direction against CrAM on CrAM's benchmarks
 
+> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
+> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
+> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+
 **Setup.** Llama-3.1-8B-Instruct and Meta-Llama-3-8B-Instruct (the model of CrAM's paper), each in two prompt layouts: CrAM's inline
 prompt (the passages and the question in one user message) and one passage per tool result (`ipython`). Every cell gets the same
 treatment: CrAM's heads selected on that model in that layout (`cram/scripts/find_heads.py`, 40 questions of each benchmark, fp32),

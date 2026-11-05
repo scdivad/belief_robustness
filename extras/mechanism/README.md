@@ -1,5 +1,9 @@
 # extras/mechanism: how the direction works inside the model
 
+> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
+> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
+> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+
 Optional. Nothing in `direction/`, `cram/` or `law/` depends on this folder. The write-up is `results/mechanism_ablation.md`
 (its main table compares the release direction with training-data variants that are not in this repository; the circuit and
 patching results are on the release direction of the Llama-3.1 inline cell). The attention viewer is `results/attn_viewer.html`.
