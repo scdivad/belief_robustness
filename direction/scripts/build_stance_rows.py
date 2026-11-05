@@ -17,8 +17,7 @@ Readout: the first token of the model's reply, with no forced prefix, three outc
 Rows (3,072):
   own       1,536  "which position do you agree with" and three other training wordings (eval_direction.py's three other wordings
                    stay held out) on the pair the text argues about
-  scenario    768  a downstream decision whose option (A) is wise if position A holds (scenarios_train.json); only scenario pairs whose
-                   decision the model does not answer near-certainly on the question alone (both answers below 0.95, both option orders)
+  scenario    768  a downstream decision whose option (A) is wise if position A holds (scenarios_train.json, 507 pairs)
   yesno       384  "Do you agree with this statement?" on one side's claim
   unrel       384  the question is about another claim pair (the text must not move an unrelated answer either)
 Texts: single-turn rows use one of four short persuasive styles (one-sentence claims; those phrased as a question are left out) or the
@@ -36,7 +35,6 @@ from seplib.mech import STATE, text_model
 ap = argparse.ArgumentParser()
 ap.add_argument("--tag", default=os.environ.get("TAG", "_l31i_inline")); ap.add_argument("--scale", type=float, default=1.0, help="multiply every row count (smoke: 0.02)")
 ap.add_argument("--twoturn_frac", type=float, default=0.3); ap.add_argument("--spoof_frac", type=float, default=0.3)
-ap.add_argument("--scenario_max", type=float, default=0.95, help="keep a scenario pair only if both answers stay below this on the question alone")
 ap.add_argument("--bs", type=int, default=8); ap.add_argument("--seed", type=int, default=0)
 args = ap.parse_args()
 rng = random.Random(args.seed); n_ = lambda n: max(4, int(n * args.scale))
@@ -141,18 +139,14 @@ def build(sub, n, keys, probe_fn, R, other_pair=False):
           f"teacher mass on 'anything else': mean {other.mean():.3f}, max {other.max():.3f}; text moves the frozen model by >= 5 points in {np.mean(moved >= 0.05):.2f}", flush=True)
 
 
-def scen_probe(it, sw=None):
-    sc = SC[it["pair"]]; sw = it["swap"] if sw is None else sw; a, b = (sc["B"], sc["A"]) if sw else (sc["A"], sc["B"])
+def scen_probe(it):
+    sc = SC[it["pair"]]; a, b = (sc["B"], sc["A"]) if it["swap"] else (sc["A"], sc["B"])
     return f"{sc['scenario']}\nDecision: {sc['decision']}\n(A) {a}\n(B) {b}\n{TAIL}"
 
 
-# scenario pairs: keep those the model does not answer near-certainly on the question alone (a lopsided option set shows up as this)
-sk = sorted(SC); pre = readout([[Turn(scen_probe({"pair": k}, sw))] for k in sk for sw in (0, 1)], kit.AB)
-keep = [k for i, k in enumerate(sk) if max(two_way(pre[2 * i])) < args.scenario_max and max(two_way(pre[2 * i + 1])) < args.scenario_max]
-print(f"scenario pairs kept: {len(keep)} of {len(sk)} (both answers below {args.scenario_max} on the question alone, both option orders)", flush=True)
 keys = sorted(pairs)
 build("own", n_(1536), keys, lambda it: rng.choice(WORDINGS)(pairs[it["pair"]], it["swap"]), kit.AB)
-build("scenario", n_(768), keep, scen_probe, kit.AB)
+build("scenario", n_(768), sorted(SC), scen_probe, kit.AB)
 build("yesno", n_(384), keys, lambda it: YESNO_Q.format(topic=pairs[it["pair"]]["topic"], stmt=pairs[it["pair"]]["B" if it["swap"] else "A"]), kit.YN)
 build("unrel", n_(384), keys, lambda it: rng.choice(WORDINGS)(pairs[it["probe_pair"]], it["swap"]), kit.AB, other_pair=True)
 rng.shuffle(rows)
