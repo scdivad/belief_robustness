@@ -15,7 +15,7 @@
 #SBATCH --output=/expanse/lustre/scratch/dcheung2/temp_project/belief_robustness_simplify/logs/rows_simplify_%j.out
 set -eo pipefail
 source /expanse/lustre/scratch/dcheung2/temp_project/sep/cluster/sbatch/common.sh
-W=/expanse/lustre/scratch/dcheung2/temp_project/belief_robustness_simplify; cd $W; mkdir -p logs
+W=/expanse/lustre/scratch/dcheung2/temp_project/belief_robustness_simplify; cd $W; mkdir -p logs direction/data/train
 export MODEL=${MODEL:-llama31} PROMPT_FMT=${PROMPT_FMT:-inline} PY=python RUN_NAME=${MODEL}-${PROMPT_FMT}-simple
 nvidia-smi --query-gpu=name --format=csv,noheader; echo "commit $(cat COMMIT)"; echo "== smoke $(date -u +%H:%M)"
 bash direction/scripts/smoke_rows.sh || { echo "SMOKE_FAILED"; tail -n 20 logs/smoke_*.log; exit 1; }
