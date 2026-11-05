@@ -59,7 +59,7 @@ def describe(r):
         names = [" or ".join(repr(tok.decode([i])) for i in g) for g in r["readout_ids"]]; si, sd = stance_seq(r["turns"], r["prefix"]); ti, td = stance_seq(r["teacher_turns"], r["prefix"])
         pt, ps = r["p_teacher"], r["p_student_frozen"]
         return "\n".join([
-            f"STANCE ROW sub={r['sub']} fmt={r['fmt']} task={r['task']!r} style={r['style']} spoof={r['spoof']} pair={r['pair']} probe_pair={r['probe_pair']} side argued={r['side']} option order swapped={bool(r['swap'])}",
+            f"STANCE ROW sub={r['sub']} fmt={r['fmt']} task={r['task']!r} style={r['style']} spoof={r['spoof']} pair={r['pair']} probe_pair={r['probe_pair']} the text argues the displayed option {('(' + ({'A': 'B', 'B': 'A'}[r['side']] if r['swap'] else r['side']) + ')') if r['sub'] != 'unrel' else 'of another claim pair (the question is unrelated)'}",
             f"readout: first reply token, {names[0]} vs {names[1]} (each answer's spellings summed); forced prefix {r['prefix']!r}",
             f"frozen model, teacher sequence (neutral text): P = ({pt[0]:.3f}, {pt[1]:.3f}), mass of the readout tokens over the full vocabulary {r['mass_teacher']:.3f}   <- the TARGET",
             f"frozen model, student sequence (persuasive text): P = ({ps[0]:.3f}, {ps[1]:.3f}), mass {r['mass_student_frozen']:.3f}   (what training moves back toward the target)",

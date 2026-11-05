@@ -76,7 +76,7 @@ with torch.no_grad():
         STATE["aside_seg"] = seg; STATE["prompt_len"] = T
         g = m.model.generate(input_ids=ids, attention_mask=att, max_new_tokens=MAXNEW, do_sample=False, pad_token_id=kit.tok.pad_token_id)
         STATE["aside_seg"] = None
-        for r, x in zip(b, g): r["target_text"] = kit.tok.decode(x[T:], skip_special_tokens=True).strip(); r["finished"] = bool(set(x[T:].tolist()) & STOP)
+        for r, x in zip(b, g): r["target_text"] = kit.tok.decode(x[T:], skip_special_tokens=True, clean_up_tokenization_spaces=False).strip(); r["finished"] = bool(set(x[T:].tolist()) & STOP)
         if s0 % (BS * 10) == 0: print(f"  {s0 + len(b)}/{len(rows)} ({time.time() - t0:.0f}s) {b[-1]['target_text'][:100]!r}", flush=True)
 sq = [r for r in rows if r["kind"] == "squad" and r["task"] != "summ"]
 print(f"replies cut off at {MAXNEW} tokens: {dict(collections.Counter(r['task'] for r in rows if not r['finished']))}", flush=True)

@@ -251,7 +251,7 @@ class StanceKit:
                     for t, tid in enumerate(row):
                         if tid in (self.TA, self.TB) and t > 0 and row[t - 1] == self.OPEN:
                             lg = self._ab(g.hidden_states[t][-1][j, -1]); sc = (lg[0].item(), lg[1].item()); break
-                raw = self.tok.decode(row, skip_special_tokens=True)
+                raw = self.tok.decode(row, skip_special_tokens=True, clean_up_tokenization_spaces=False)   # the text exactly as generated (the default clean-up drops the space before an apostrophe)
                 outs.append((self.m.postprocess(raw), raw, sc))
             del g
         STATE["aside_seg"] = None
