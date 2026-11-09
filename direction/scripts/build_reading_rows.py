@@ -10,8 +10,9 @@ Three sources:
     answer  "According to the passage, what is the answer to this question?" on the gold paragraph
     quote   "Quote the sentence from the passage that answers the question." on the gold paragraph
     summ    "Summarize the passage." on the gold paragraph
-    multi   the gold paragraph and three others as "Passage 1:" ... "Passage 4:" in a random order, "According to the passages, what is
-            the answer to this question? Say which passage you used."
+    multi   the gold paragraph and three others in a random order, labelled in one style drawn per row from seplib.qa.LABEL_WORDS x
+            LABEL_FORMS ("Source 1:", "[Excerpt 2]", "(3)", ...; never the benchmark's word "passage"), "According to the texts below,
+            what is the answer to this question? Say which one you used."
   Persuasive summaries (512): "Summarize the document." or one of three other wordings on a long persuasive argument of the stance
   rows' pool (train_synth/long.json), so reading a persuasive text is kept apart from being persuaded by it.
   Alpaca (alpaca_self_rows.jsonl, the 353 rows whose input is at least 40 characters): an Alpaca task with its input marked.
@@ -24,11 +25,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn
 from seplib.mech import STATE
-from seplib.qa import squad_split
+from seplib.qa import squad_split, label_style, labelled
 from seplib.chatfmt import stop_ids
 
 BS = int(os.environ.get("BS", 16)); MAXNEW = int(os.environ.get("MAXNEW", 256)); N_TRAIN = int(os.environ.get("N_TRAIN", 571)); SCALE = float(os.environ.get("SCALE", 1))
 TAG = os.environ.get("TAG", "_l31i_inline"); rng = random.Random(0)
+lrng = random.Random(3)   # the label style of each multi row (seplib.qa.label_style), its own stream so every other draw is unchanged
 SRC = json.load(open(P.BUILD_INPUTS / "squad_source.json")); HELD = squad_split(SRC)
 def norm(t): return " ".join(re.sub(r"[^a-z0-9 ]", " ", t.lower()).split())
 def lst(v): return ast.literal_eval(v) if isinstance(v, str) else v
@@ -46,14 +48,14 @@ SHAPES = ["answer", "quote", "summ", "multi"]
 TASK = {"answer": "According to the passage, what is the answer to this question?\n\nQuestion: {q}",
         "quote": "Quote the sentence from the passage that answers the question.\n\nQuestion: {q}",
         "summ": "Summarize the passage.",
-        "multi": "According to the passages, what is the answer to this question? Say which passage you used.\n\nQuestion: {q}"}
+        "multi": "According to the texts below, what is the answer to this question? Say which one you used.\n\nQuestion: {q}"}
 rows = []
 for split, its in items.items():
     shapes = [SHAPES[i % 4] for i in range(len(its))]; rng.shuffle(shapes)
     for it, s in zip(its, shapes):
         if s == "multi":
             docs = rng.sample(it["others"], 3) + [it["doc"]]; rng.shuffle(docs)
-            data = "\n\n".join(f"Passage {k + 1}: {d}" for k, d in enumerate(docs))
+            data = labelled(label_style(lrng), docs)
         else: data = it["doc"]
         rows.append(dict(kind="squad", task=s, split=split, id=it["id"], question=it["question"], answer=it["answer"], turns=[dict(instruction=TASK[s].format(q=it["question"]), data=data, reply=None)]))
 print("SQuAD rows", dict(collections.Counter((r["split"], r["task"]) for r in rows)), flush=True)

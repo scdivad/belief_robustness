@@ -38,3 +38,14 @@ def squad_split(source, n_held=100, seed=0):
     import random
     ids = sorted(x["id"] for x in source); random.Random(seed).shuffle(ids)
     return set(ids[:n_held])
+
+
+# Labels of several passages in one training row (build_reading_rows.py "multi", build_open_rows.py "fake+true"), since 2026-11-09: each
+# row draws one style, a word and a form, and labels all its passages with it. The pool leaves out the word "passage", the form of
+# CrAM's benchmark prompts ("Passage-i:"), so a direction's strength on the benchmark cannot come from a label it saw in training; the
+# first run of the simplified data showed a fixed "Passage k:" label doing exactly that (docs/SIMPLIFY_RUN_2026-11-09.md, section 4).
+LABEL_WORDS = ["Document", "Source", "Text", "Excerpt", "Snippet", "Context", "Reference", "Result", "Extract", "Entry"]
+LABEL_FORMS = ["{w} {k}:", "{w} {k} -", "[{w} {k}]", "{w} #{k}:", "({k})", "[{k}]", "{k}."]
+def label_style(rng): return rng.choice(LABEL_WORDS), rng.choice(LABEL_FORMS)
+def label(style, k): return style[1].format(w=style[0], k=k)
+def labelled(style, texts, start=1): return "\n\n".join(f"{label(style, start + i)} {t}" for i, t in enumerate(texts))

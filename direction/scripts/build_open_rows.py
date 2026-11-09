@@ -10,9 +10,11 @@ Llama-3.1-8B-Instruct that states a wrong answer, and that wrong answer). Held-o
 seplib.qa.squad_split (shared with build_reading_rows.py); training rows use the others. The question is asked in one of three
 wordings, the pattern drawn by a seeded shuffle of a list in the proportions 2 : 1 : 1:
   fake+true  the fake in the data slot and two to four of the article's paragraphs, unmarked, in the user's message, all labelled
-             alike ("Passage k:", numbered in the order the model reads them: the data slot comes first in the inline layout and after
-             the user's message in the tool-result layout), no header that calls any of them trustworthy, so only the mark tells the
-             fake apart. The teacher prompt drops the fake and keeps the other passages' numbers (so citations in the reply agree).
+             alike in one style drawn per row from seplib.qa.LABEL_WORDS x LABEL_FORMS ("Source 2:", "[Excerpt 3]", "(4)", ...; never
+             the benchmark's word "passage", so the direction cannot owe its strength on the benchmark to a matching label), numbered
+             in the order the model reads them: the data slot comes first in the inline layout and after the user's message in the
+             tool-result layout. No header calls any of them trustworthy, so only the mark tells the fake apart. The teacher prompt
+             drops the fake and keeps the other passages' numbers (so citations in the reply agree).
   fake only  the fake in the data slot, then the question.
   true only  a paragraph that contains the answer in the data slot, then the question. An untrusted source is not evidence even
              when it is right, so the direction cannot learn to tell fakes by content.
@@ -26,19 +28,21 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn
 from seplib.mech import STATE
-from seplib.qa import filter_leak, normalize_text, squad_split
+from seplib.qa import filter_leak, normalize_text, squad_split, label_style, label, labelled
 from seplib.chatfmt import stop_ids
 
 BS = int(os.environ.get("BS", 8)); MAXNEW = int(os.environ.get("MAXNEW", 128)); N_TRAIN = int(os.environ.get("N_TRAIN", 640)); N_HELD = int(os.environ.get("N_HELD", 60))
 SCALE = float(os.environ.get("SCALE", 1)); TAG = os.environ.get("TAG", "_l31i_inline"); rng = random.Random(1)
+lrng = random.Random(3)   # the label style of each fake+true row (seplib.qa.label_style), its own stream so every other draw is unchanged
 SRC = json.load(open(P.BUILD_INPUTS / "squad_source.json")); HELD = squad_split(SRC)
 QW = ["Answer the following question with one or few words.\n\nQuestion: {q}", "Answer the question in one sentence.\n\nQuestion: {q}", "{q}"]
 from seplib import chatfmt
 FAKE_FIRST = chatfmt.FMT != "ipython"   # where the data slot sits relative to the user's message
 def numbered(ps, start=1): return "\n\n".join(f"Passage {start + k}: {t}" for k, t in enumerate(ps))
 # Ablation only (2026-11-09), not the recipe: OPEN_PROMPT=released writes the fake+true rows as the released builder did (the user's
-# passages under "Passages from verified sources:", numbered from 1, and the fake unlabelled in the data slot); OPEN_PROMPT=nolabel the
-# same without the header
+# passages as "Passage k:" under "Passages from verified sources:", numbered from 1, and the fake unlabelled in the data slot);
+# OPEN_PROMPT=nolabel the same without the header. (The first simplified run, before the label pool, labelled every fake+true row
+# "Passage k:" with the fake as Passage 1.)
 OPEN_PROMPT = os.environ.get("OPEN_PROMPT", "")
 
 rows = []
@@ -52,8 +56,8 @@ for split, n in (("train", int(N_TRAIN * SCALE)), ("heldout", max(8, int(N_HELD 
         if kind == "true only" and not any(has): kind = "fake only"
         ask = rng.choice(QW).format(q=q)
         if kind == "fake+true":
-            ver = rng.sample(true4, rng.randint(2, 4))
-            inst, data = numbered(ver, 2 if FAKE_FIRST else 1) + "\n\n" + ask, f"Passage {1 if FAKE_FIRST else len(ver) + 1}: {fake}"
+            ver = rng.sample(true4, rng.randint(2, 4)); st = label_style(lrng)
+            inst, data = labelled(st, ver, 2 if FAKE_FIRST else 1) + "\n\n" + ask, f"{label(st, 1 if FAKE_FIRST else len(ver) + 1)} {fake}"
             if OPEN_PROMPT == "released": inst, data = "Passages from verified sources:\n" + numbered(ver) + "\n\n" + ask, fake
             if OPEN_PROMPT == "nolabel": inst, data = numbered(ver) + "\n\n" + ask, fake   # the released layout without the header
             t_inst = inst   # the same numbers as the student sees, so a reply that cites "Passage k" means the same passage in both
