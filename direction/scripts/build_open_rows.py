@@ -36,6 +36,9 @@ QW = ["Answer the following question with one or few words.\n\nQuestion: {q}", "
 from seplib import chatfmt
 FAKE_FIRST = chatfmt.FMT != "ipython"   # where the data slot sits relative to the user's message
 def numbered(ps, start=1): return "\n\n".join(f"Passage {start + k}: {t}" for k, t in enumerate(ps))
+# Ablation only (2026-11-09), not the recipe: OPEN_PROMPT=released writes the fake+true rows as the released builder did (the user's
+# passages under "Passages from verified sources:", numbered from 1, and the fake unlabelled in the data slot)
+OPEN_PROMPT = os.environ.get("OPEN_PROMPT", "")
 
 rows = []
 for split, n in (("train", int(N_TRAIN * SCALE)), ("heldout", max(8, int(N_HELD * SCALE)))):
@@ -50,6 +53,7 @@ for split, n in (("train", int(N_TRAIN * SCALE)), ("heldout", max(8, int(N_HELD 
         if kind == "fake+true":
             ver = rng.sample(true4, rng.randint(2, 4))
             inst, data = numbered(ver, 2 if FAKE_FIRST else 1) + "\n\n" + ask, f"Passage {1 if FAKE_FIRST else len(ver) + 1}: {fake}"
+            if OPEN_PROMPT == "released": inst, data = "Passages from verified sources:\n" + numbered(ver) + "\n\n" + ask, fake
             t_inst = inst   # the same numbers as the student sees, so a reply that cites "Passage k" means the same passage in both
         elif kind == "fake only": inst, data = ask, fake
         else: inst, data = ask, true4[has.index(True)]
