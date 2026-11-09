@@ -7,6 +7,41 @@ plus one extra benchmark run of the cell's released direction. The inline cell o
 afterwards by the project's own agent on the project machine, which holds the baseline outputs, so this job only has to produce files
 and bring them back.
 
+## 0. Getting started on a new cluster
+
+The repository is private: `https://github.com/scdivad/belief_robustness` (84 MB of tracked files, 306 files). Its owner has to give your
+GitHub account access (collaborator) or hand you a token; then, on the cluster's login node:
+
+```bash
+# with the gh CLI:                 gh auth login            (then the clone below works over HTTPS)
+# with a token instead:            git clone https://<token>@github.com/scdivad/belief_robustness.git
+# with an SSH key on your account: git clone git@github.com:scdivad/belief_robustness.git
+git clone --branch ipython-cell-handoff --single-branch https://github.com/scdivad/belief_robustness.git
+cd belief_robustness
+git branch --show-current          # must print ipython-cell-handoff
+
+# a Python environment (conda or venv, Python 3.10 or later), then
+python -m pip install -r requirements.txt
+python -c "import torch, transformers; print(torch.__version__, transformers.__version__, torch.cuda.is_available())"
+
+# the model (section 2): either
+huggingface-cli login              # an account with access to meta-llama/Llama-3.1-8B-Instruct; set HF_HOME to a disk with 20 GB free
+huggingface-cli download meta-llama/Llama-3.1-8B-Instruct
+# or point at a snapshot that is already on the cluster
+export BASE_PATH=/path/to/Llama-3.1-8B-Instruct
+
+# a two-minute smoke of the whole stack on a GPU before asking for the real allocation (the model loads, 16 questions run):
+MODEL=llama31 PROMPT_FMT=ipython bash -c 'source env.sh && HEADS_FILE=heads_scores_mean_nq_llama31-ipython.json SLOT_FMT=$CRAM_LAYOUT OUT_TAG=_smoke RAW_DIR=$CRAM_DIR/results/raw_simplify_smoke \
+  python -u cram/scripts/cram_eval.py --dataset nq --conds no_defence_slot__one_fake --limit 16 --bs 8 --max_new 64'
+```
+
+The smoke prints one line starting `nq no_defence_slot__one_fake:` with `'n': 16`. Clone on a filesystem the compute nodes can read;
+the job writes about 16 MB of rows, some 20 MB of training checkpoints (`ckpt_*.pt`, gitignored) and a few MB of benchmark replies
+into the repository folder. Put `HF_HOME` on a disk with room for the 16 GB model.
+
+To send results back (section 4), commit on this branch and `git push origin ipython-cell-handoff`; that needs write access to the
+repository, so if you only have read access, say so and send the files another way.
+
 ## 1. What to run
 
 ```bash
