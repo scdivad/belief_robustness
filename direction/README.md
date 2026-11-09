@@ -38,6 +38,10 @@ included (Llama-3.1 and Llama-3, inline and tool-result layouts).
 
 ## Using a direction
 
+`examples/use_direction.py` is a standalone, runnable example (torch and transformers only, no repository code): it loads a direction,
+marks a fake passage in one of CrAM's benchmark prompts, and prints the answer with the direction off ("Ohio.") and on ("Illinois.").
+Inside the repository the same is done with `seplib.trust.LayerVectors`:
+
 ```python
 from seplib.trust import LayerVectors
 vec = LayerVectors(model.model.layers, t_init=torch.load("direction/results/models/direction_llama31-inline/vectors.pt")["t"]).cuda()
