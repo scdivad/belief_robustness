@@ -19,7 +19,8 @@
 set -eo pipefail
 source /expanse/lustre/scratch/dcheung2/temp_project/sep/cluster/sbatch/common.sh
 W=/expanse/lustre/scratch/dcheung2/temp_project/belief_robustness_simplify; cd $W; mkdir -p logs
-export MODEL=${MODEL:-llama31} PROMPT_FMT=${PROMPT_FMT:-inline} PY=python RUN_NAME=${MODEL}-${PROMPT_FMT}-simple
+# RUN_SUFFIX names the outputs (default -simple); with DIR_VEC set, another direction is benchmarked under its own name
+export MODEL=${MODEL:-llama31} PROMPT_FMT=${PROMPT_FMT:-inline} PY=python RUN_NAME=${MODEL}-${PROMPT_FMT}${RUN_SUFFIX:--simple}
 source env.sh
 export METHODS=${METHODS:-"no_defence cram direction"} HEADS_TAG=${HEADS_TAG:-$MODEL-$PROMPT_FMT} RAW_DIR=$CRAM_DIR/results/raw_simplify
 nvidia-smi --query-gpu=name --format=csv,noheader; echo "commit $(cat COMMIT)"; echo "methods: $METHODS; heads: $HEADS_TAG; direction: $DIR_VEC"
