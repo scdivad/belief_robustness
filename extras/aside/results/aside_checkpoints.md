@@ -1,8 +1,7 @@
 # CrAM against the learned direction on ASIDE's released checkpoints
 
-> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
-> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
-> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+> **Note (2026-11-14).** This extra uses the released directions (the training recipe of 2026-10-27); it has not been rerun with the
+> simplified recipe (`METHOD.md`, `docs/SIMPLIFY_RUN_2026-11-09.md`).
 
 **Status (2026-10-25, 18:00 CDT, complete).** ASIDE's two released Llama-3.1-8B checkpoints (`ISTA-MLCV/Llama_3.1_8b_aside`,
 the rotated model; `ISTA-MLCV/Llama_3.1_8b_single_emb`, their vanilla twin fine-tuned on the same data without the

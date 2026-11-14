@@ -1,8 +1,7 @@
 # Eval awareness: the learned direction does not beat steering on an in-context type-hint proxy
 
-> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
-> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
-> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+> **Note (2026-11-14).** This extra uses the released directions (the training recipe of 2026-10-27); it has not been rerun with the
+> simplified recipe (`METHOD.md`, `docs/SIMPLIFY_RUN_2026-11-09.md`).
 
 Status (2026-10-28): negative result on Llama-3.1-8B-Instruct (inline layout, record direction). Hua et al. 2025's model organism (a
 49B Nemotron fine-tune) does not fit our 40 GB GPUs, so the behaviour was set in context instead; settings chosen on 120 dev

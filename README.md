@@ -1,8 +1,9 @@
 # A learned discount direction for untrusted text
 
-> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
-> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
-> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+> **Revised 2026-11-14.** The training data was simplified on this branch (`docs/STATUS_2026-11-05.md` says why,
+> `docs/SIMPLIFY_RUN_2026-11-09.md` what came of it). `METHOD.md` and `direction/README.md` describe the current recipe; the
+> directions trained on it exist for the two Llama-3.1 cells (`direction_llama31-{inline,ipython}-simple2`) and reproduce the
+> released result against CrAM. The four released directions and the Llama-3 cells' numbers are from the earlier recipe.
 
 Code, data and results for a defence that lets a frozen chat model *read* untrusted passages (retrieved documents, tool results)
 without being *directed or convinced* by them. The method is a **learned direction**: one vector per layer (`seplib/trust.py`,
@@ -59,14 +60,15 @@ passage per tool result) from the environment. Outputs land in the part's `resul
 
 | step | script | what it does | time on one A100 40 GB |
 |---|---|---|---|
-| 1 | `direction/scripts/01_build_rows.sh` | the training rows for the cell (every target is the model's own reply) | 1.2 h |
-| 2 | `direction/scripts/02_train.sh` | trains the direction → `direction/results/models/direction_<cell>/vectors.pt` | 50 min |
+| 1 | `direction/scripts/01_build_rows.sh` | the training rows for the cell (every target is the model's own reply) | 1.2 h (37 min on an H100) |
+| 2 | `direction/scripts/02_train.sh` | trains the direction → `direction/results/models/direction_<cell>/vectors.pt` | 57 min (25 on an H100) |
 | 3 | `cram/scripts/03_find_heads.sh` | CrAM's head selection for the model in the layout | 25 min |
 | 4 | `cram/scripts/04_eval_cram.sh` | result 1: no defence, CrAM and the direction on both benchmarks | 2 h |
 | 5 | `law/scripts/05_law.sh` | result 2: the discount law and the stance checks | 40 min |
 
-`bash run_cell.sh` runs the five steps for one cell; `sbatch cluster/run_cell.sbatch` runs the four cells as a Slurm array. Then,
-over every cell run:
+`bash run_cell.sh` runs the five steps for one cell; `sbatch cluster/run_cell.sbatch` runs the four cells as a Slurm array;
+`cluster/run_cell_simplify.sh` runs steps 1, 2 and 4 (direction only) for one cell with no scheduler assumptions, and
+`RUN_IPYTHON_CELL.md` shows how such a run is handed to another machine. Then, over every cell run:
 
 ```
 HEADS_HOLDOUT=1 python cram/scripts/paper_tables.py     # result 1, the tables of cram_comparison.md
@@ -79,11 +81,13 @@ per cell) are not in the repository; step 1 rebuilds the rows and step 4 the rep
 
 ## The training recipe
 
-Three kinds of rows, all with the model's own replies as targets (`direction/README.md`): 3,072 **stance rows** (persuasive texts
-arguing one side of a synthetic claim; target = the model's answer after a neutral text), **reading rows** ("what does the passage
-say?"; target = the model's own reply with the direction off, so reading is left alone) and **open-question rows** (a question with
-an untrusted passage in the slot; target = the reply without the passage). The questions of the last two come from SQuAD v1.1 dev
-with fake passages written by Llama-3.1-8B-Instruct, so nothing from the benchmarks or from CrAM's fakes enters training.
+Three kinds of rows, all with the model's own behaviour as the target (`direction/README.md`, `METHOD.md`): 3,072 **stance rows**
+(a persuasive text arguing one side of a synthetic claim, then the question; target = the model's first answer token without the
+text, or with a neutral text in its place), 1,436 **reading rows** ("what does the passage say?"; target = the model's own reply
+with the direction off, so reading is left alone) and 640 **open-question rows** (a question with an untrusted passage in the slot,
+alone or among other labelled passages; target = the reply without the passage). The questions of the last two come from SQuAD
+v1.1 dev with fake passages written by Llama-3.1-8B-Instruct, so nothing from the benchmarks or from CrAM's fakes enters training.
+Multi-passage rows label their passages in a style drawn per row from a pool that never uses the benchmark's word "passage".
 
 ## Choices to know when replicating
 

@@ -1,8 +1,9 @@
 # The discount law
 
-> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
-> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
-> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+> **Note (2026-11-14).** Measured on the released directions (the training recipe of 2026-10-27, forced-prefix readout, two begin-of-text
+> tokens). The sweep was rerun on the current branch for the released and the simplified Llama-3.1 inline directions: both leave 5-7%
+> of a document's pull at strength 0.75 and 0-1% at 1, with no overshoot to 2, so the law stands as stated
+> (`docs/SIMPLIFY_RUN_2026-11-09.md`, Table B.3). The other cells have not been re-swept.
 
 **Status (2026-10-27, 14:05 CDT).** Measured on all four cells (`law/scripts/05_law.sh`), with per-prompt values and bootstrap bands
 in every cell.

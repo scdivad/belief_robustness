@@ -1,8 +1,8 @@
 # cram: result 1, the direction against CrAM on CrAM's benchmarks
 
-> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
-> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
-> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+> **Note (2026-11-14).** The training recipe was simplified (`METHOD.md`); this part is unchanged apart from two knobs of `cram_eval.py`
+> (`DIR_SCALE`, an overall strength factor; the direction is loaded only when a direction condition is requested). The results of the
+> simplified recipe are section 5 of `results/cram_comparison.md`, their raw replies `results/raw_simplify/`.
 
 CrAM (Deng et al., AAAI 2025) lowers the attention that selected heads pay to low-credibility passages. This part reruns CrAM and the
 learned direction on CrAM's own NQ and TriviaQA data (`data/nq_1000_bge.json`, `data/trivia_1000_bge.json`: 1,000 questions each

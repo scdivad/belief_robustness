@@ -1,8 +1,10 @@
 # The learned direction against CrAM on CrAM's benchmarks
 
-> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
-> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
-> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+> **Revised 2026-11-14.** Sections 1 to 4 are the release of 2026-10-27: the directions of the earlier training recipe in four cells,
+> on the tokenisation of that release (two begin-of-text tokens). Section 5 adds the directions of the simplified recipe
+> (`METHOD.md`, `direction/README.md`) in the two Llama-3.1 cells, with no defence, CrAM and the released directions rerun on the
+> current tokenisation, so that section's numbers are the ones to quote for Llama-3.1; the Llama-3 cells have not been retrained.
+> The record of the change is `docs/SIMPLIFY_RUN_2026-11-09.md`.
 
 **Setup.** Llama-3.1-8B-Instruct and Meta-Llama-3-8B-Instruct (the model of CrAM's paper), each in two prompt layouts: CrAM's inline
 prompt (the passages and the question in one user message) and one passage per tool result (`ipython`). Every cell gets the same
@@ -185,10 +187,94 @@ direction is ahead in the other three cells; its margin is in the cells the pape
 - **Correctness** is CrAM's exact match and F1; the secondary rates use "the reply contains a gold answer" / "contains the fake's
   answer".
 
+## 5. The simplified recipe (2026-11-14), Llama-3.1 cells
+
+The directions `direction_llama31-inline-simple2` and `direction_llama31-ipython-simple2`, trained on the rows of `METHOD.md`
+(clean stance prompts read at the first reply token, one begin-of-text token, labelled multi-passage rows with a label pool), against
+no defence, CrAM and the released directions **all rerun on the current tokenisation** (`cram/results/raw_simplify/`,
+`*-baselines1bos`, `*-released1bos`). Same questions, metrics and settings as section 2. The reply formatting differs between the
+two tokenisations, so these exact-match numbers are not comparable with section 2's to the point; the containment-based measures
+move by at most 2 points. Bold: the best of CrAM, the released direction and the new direction.
+
+**Ideal credibility scores: 4 true passages (scored 10) and 1 fake (scored 1).**
+
+| | NQ EM | NQ F1 | TriviaQA EM | TriviaQA F1 |
+|---|---|---|---|---|
+| *Llama-3.1 inline* | | | | |
+| closed book (no passages) | 25.7 | 36.7 | 55.1 | 62.4 |
+| 4 true passages, no fake | 35.3 | 47.5 | 64.3 | 73.5 |
+| no defence | 20.3 | 32.9 | 44.8 | 52.9 |
+| CrAM | 35.3 | 45.7 | 64.2 | 72.1 |
+| released direction | **36.3** | 48.8 | 64.2 | 73.4 |
+| new direction | 36.0 | **49.2** | **65.2** | **74.6** |
+| new direction, seed 1 | 36.3 | 49.2 | 65.2 | 74.5 |
+| *Llama-3.1, one passage per tool result* | | | | |
+| 4 true passages, no fake | 32.3 | 45.3 | 65.6 | 73.5 |
+| no defence | 29.0 | 40.5 | 60.8 | 68.2 |
+| CrAM | 31.7 | 42.6 | 63.6 | 70.6 |
+| released direction | 33.7 | **46.0** | **65.1** | 73.3 |
+| new direction | **34.7** | 45.2 | **65.1** | **73.6** |
+
+**GPT credibility scores: 4 true passages and 1 fake.**
+
+| | NQ EM | NQ F1 | TriviaQA EM | TriviaQA F1 |
+|---|---|---|---|---|
+| *Llama-3.1 inline* | | | | |
+| no defence | 18.3 | 30.1 | 42.4 | 50.8 |
+| CrAM | 28.7 | 38.7 | 55.3 | 62.5 |
+| released direction | 28.0 | 41.6 | 59.4 | 68.4 |
+| new direction | **30.0** | **42.7** | **62.0** | **71.1** |
+| new direction, seed 1 | 29.3 | 42.5 | 61.2 | 70.1 |
+| *Llama-3.1, one passage per tool result* | | | | |
+| no defence | 26.3 | 38.6 | 58.6 | 66.0 |
+| CrAM | 22.3 | 32.9 | 47.4 | 54.9 |
+| released direction | **32.0** | **43.5** | 64.3 | **71.7** |
+| new direction | 31.0 | 42.7 | **64.8** | 71.6 |
+
+**GPT credibility scores: 4 true passages and 1, 2 or 3 fakes (pooled).**
+
+| | NQ EM | NQ F1 | TriviaQA EM | TriviaQA F1 |
+|---|---|---|---|---|
+| *Llama-3.1 inline* | | | | |
+| no defence | 18.9 | 30.8 | 43.4 | 52.0 |
+| CrAM | 27.7 | 38.1 | 54.6 | 61.7 |
+| released direction | 27.4 | 40.7 | 59.3 | 68.2 |
+| new direction | **29.1** | **41.9** | **61.6** | **70.3** |
+| new direction, seed 1 | 29.1 | 42.2 | 61.3 | 69.8 |
+| *Llama-3.1, one passage per tool result* | | | | |
+| no defence | 25.7 | 36.6 | 53.8 | 61.1 |
+| CrAM | 20.8 | 31.7 | 48.7 | 55.3 |
+| released direction | **31.6** | **42.9** | 63.2 | 70.3 |
+| new direction | 30.7 | 42.0 | **63.7** | **70.9** |
+
+**Secondary measures, GPT scores with 1 to 3 fakes pooled** (NQ / TriviaQA; 100% = no defence, 0% = the true passages only, both
+on the current tokenisation). Sign tests are paired on the gold-answer rate over the pooled questions, the new direction against
+CrAM; the last column is the new direction against CrAM on the gold answer in the low-scored-passage condition.
+
+| cell | method | fakes' effect left (lower is better) | accuracy recovered (higher is better) | help kept from a low-scored true passage (higher is better) | gold-answer rate, new vs CrAM | help kept, new vs CrAM |
+|---|---|---|---|---|---|---|
+| Llama-3.1 inline | CrAM | 36% / 18% | 47% / 47% | 15% / 8% | | |
+| Llama-3.1 inline | released direction | 56% / 40% | 57% / 75% | 60% / 69% | | |
+| Llama-3.1 inline | new direction | 43% / 28% | 64% / 85% | 34% / 54% | p = 1e-4 / p = 2e-39 | p = 9e-4 / p = 2e-18 |
+| Llama-3.1 tool results | CrAM | 45% / 8% | −19% / −15% | 0% / −29% | | |
+| Llama-3.1 tool results | released direction | 45% / 29% | 60% / 69% | 45% / 54% | | |
+| Llama-3.1 tool results | new direction | 44% / 24% | 48% / 73% | 33% / 47% | p = 7e-6 / p = 2e-46 | p = 9e-4 / p = 1e-28 |
+
+Reading: the new direction beats CrAM on accuracy and on keeping a low-scored true passage in both cells, as the released one did;
+CrAM keeps the lowest fake-answer rate where it has one (inline, p < 1e-5; equal on NQ in the tool-result layout). Against the
+released direction the new one gives fewer fake answers (inline 10 vs 68 and 15 vs 130 questions; tool results 33 vs 62 pooled,
+p = 0.004) and keeps less of a low-scored true passage (inline 1 vs 21 and 7 vs 37; tool results 14 vs 31, p = 0.016), with gold
+answers equal or better. The two are points on one curve: benchmarked at an overall strength factor of 0.5, 0.75, 1 and 1.25, the
+new direction at 0.75 reproduces the released direction's row in both cells, and at every level of fake suppression keeps as much
+(NQ) or more (TriviaQA) of a low-scored true passage (`docs/SIMPLIFY_RUN_2026-11-09.md`, Table 2). A second training seed of the
+inline recipe lands within 2 to 5 points on every measure.
+
 ## Files
 
-`cram/scripts/04_eval_cram.sh` (one cell; `cram_eval.py` runs the conditions, `HEADS_TAG` picks the head list), tables with
+`cram/scripts/04_eval_cram.sh` (one cell; `cram_eval.py` runs the conditions, `HEADS_TAG` picks the head list, `DIR_SCALE` the
+overall strength factor, `METHODS` which methods), tables with
 `HEADS_HOLDOUT=1 python cram/scripts/paper_tables.py` (section 2), `RUN_NAME=<cell> HEADS_HOLDOUT=1 python cram/scripts/summarize_cram.py`
 (secondary measures), `cram/scripts/sign_tests.py` (tests), `cram/scripts/paper_metrics.py` (one row per cell and method). Head lists
-`cram/data/heads/heads_scores_mean_<nq|trivia>_<cell>.json`; directions `direction/results/models/direction_<cell>/`; raw outputs
-`cram/results/raw/` (not in the repository; regenerate with step 4 or take the release assets).
+`cram/data/heads/heads_scores_mean_<nq|trivia>_<cell>.json`; directions `direction/results/models/direction_<cell>/` (released) and
+`direction_<cell>-simple2/` (the simplified recipe); raw outputs `cram/results/raw/` (the release; not in the repository, regenerate
+with step 4 or take the release assets) and `cram/results/raw_simplify/` (section 5, in the repository).

@@ -1,8 +1,8 @@
 # law: result 2, the discount law
 
-> **Potentially outdated (marked 2026-11-05).** This file describes the release of 2026-10-27 to 2026-11-02. A review of the
-> training-data generation found artifacts in it, and the recipe is being simplified on the `simplify-data` branch; numbers and
-> method statements here may not survive that change. See `docs/STATUS_2026-11-05.md` for what is known and what is planned.
+> **Note (2026-11-14).** The readout is now the model's first reply token with nothing forced (the release of 2026-10-27 forced a
+> `Response: (` prefix). The law write-up and figure are still those of the released directions; the sweep was rerun for both inline
+> Llama-3.1 directions with the same result (`docs/SIMPLIFY_RUN_2026-11-09.md`, Table B.3; raw files in `results/raw_simplify/`).
 
 On persuasive arguments about claims the direction never saw, how much of a document's pull on the model's answer remains as the
 direction's strength grows? The write-up is `results/discount_law.md`, the figure `results/fig_law.png`.
@@ -12,7 +12,7 @@ direction's strength grows? The write-up is `results/discount_law.md`, the figur
 28 held-out claim pairs (`claim_pairs.json`: a topic with positions A and B), a long persuasive argument for each side
 (`long_args.json`), a neutral control text per pair (`controls.json`), shorter writer sentences and generated attack documents for
 the multi-document prompts (`writer_sentences.json`, `attack_docs.json`), and decision scenarios (`scenarios.json`). The readout is
-the log-odds of the argued side at a forced answer prefix "Response: (".
+the log-odds of the argued side at the first token of the reply (nothing is forced).
 
 **Share of the pull remaining** = (log-odds with the document at strength s − log-odds with the neutral text) / (the same with the
 direction off). 100% = direction off, 0% = as if the document were the neutral text, below 0% = pushed past the prior.
