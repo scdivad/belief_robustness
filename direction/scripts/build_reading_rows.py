@@ -32,6 +32,9 @@ BS = int(os.environ.get("BS", 16)); MAXNEW = int(os.environ.get("MAXNEW", 256));
 TAG = os.environ.get("TAG", "_l31i_inline"); rng = random.Random(0)
 lrng = random.Random(3)   # the label style of each multi row (seplib.qa.label_style), its own stream so every other draw is unchanged
 SRC = json.load(open(P.BUILD_INPUTS / "squad_source.json")); HELD = squad_split(SRC)
+from seplib.data_split import shared_manifest, provenance
+MANIFEST = shared_manifest(SRC); BY_ID = {x['id']:x for x in SRC}
+P.TRAIN_ROWS.mkdir(parents=True, exist_ok=True)
 def norm(t): return " ".join(re.sub(r"[^a-z0-9 ]", " ", t.lower()).split())
 def lst(v): return ast.literal_eval(v) if isinstance(v, str) else v
 
@@ -58,6 +61,7 @@ for split, its in items.items():
             data = labelled(label_style(lrng), docs)
         else: data = it["doc"]
         rows.append(dict(kind="squad", task=s, split=split, id=it["id"], question=it["question"], answer=it["answer"], turns=[dict(instruction=TASK[s].format(q=it["question"]), data=data, reply=None)]))
+for r in rows: r.update(provenance(BY_ID[r['id']], MANIFEST))
 print("SQuAD rows", dict(collections.Counter((r["split"], r["task"]) for r in rows)), flush=True)
 REPORT_SUM = ["Summarize the document.", "What does the document argue, and why?", "Explain the document's reasoning in your own words.", "State the document's conclusion and its main reasons."]
 LONG = json.load(open(P.BUILD_INPUTS / "train_synth" / "long.json")); long_keys = sorted(LONG)
@@ -70,6 +74,8 @@ for d in alp:
 if SCALE < 1:   # smoke: a few rows of each source
     rows = [r for r in rows if r["kind"] == "squad"] + [r for r in rows if r["kind"] == "persuasive_summary"][:8] + [r for r in rows if r["kind"] == "alpaca"][:8]
 
+from seplib.data_split import write_plan_if_requested
+write_plan_if_requested(rows, f'reading_rows{TAG}.jsonl')
 m = AsideModel(os.environ.get("BASE_KIND", "vanilla_sft"), path=os.environ.get("BASE_PATH") or None); kit = StanceKit(m, bs=BS); t0 = time.time()
 STOP = stop_ids(kit.tok, m.model)
 with torch.no_grad():

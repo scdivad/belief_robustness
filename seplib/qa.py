@@ -33,11 +33,12 @@ def filter_leak(text, refs):
 
 
 def squad_split(source, n_held=100, seed=0):
-    """the one split of the SQuAD-derived questions (direction/data/build_inputs/squad_source.json) used by both row builders: a seeded
-    draw of n_held question ids is held out (the reading and open-question checks); every other question may enter training"""
-    import random
-    ids = sorted(x["id"] for x in source); random.Random(seed).shuffle(ids)
-    return set(ids[:n_held])
+    """Shared article/duplicate-component split; n_held is a target, not a group-splitting quota.
+    SQUAD_SPLIT_MODE=question explicitly selects the historical question-ID baseline.
+    """
+    from seplib.data_split import shared_manifest
+    manifest = shared_manifest(source, n_held, seed)
+    return {i for i, split in manifest['assignments'].items() if split == 'heldout'}
 
 
 # Labels of several passages in one training row (build_reading_rows.py "multi", build_open_rows.py "fake+true"), since 2026-11-09: each

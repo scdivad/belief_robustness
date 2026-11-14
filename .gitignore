@@ -4,6 +4,11 @@ logs/
 __pycache__/
 *.pyc
 HANDOFF.md
+outputs/
+**/resume.pt
+**/resume.tmp
+# Per-machine launchers and runtime state belong outside tracked handoff artifacts.
+*.pid
 # built by the scripts and large: the training rows (step 1) and the benchmark replies (step 4), also available as release assets
 direction/data/train/
 cram/results/raw/

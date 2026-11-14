@@ -35,6 +35,9 @@ BS = int(os.environ.get("BS", 8)); MAXNEW = int(os.environ.get("MAXNEW", 128)); 
 SCALE = float(os.environ.get("SCALE", 1)); TAG = os.environ.get("TAG", "_l31i_inline"); rng = random.Random(1)
 lrng = random.Random(3)   # the label style of each fake+true row (seplib.qa.label_style), its own stream so every other draw is unchanged
 SRC = json.load(open(P.BUILD_INPUTS / "squad_source.json")); HELD = squad_split(SRC)
+from seplib.data_split import shared_manifest, provenance
+MANIFEST = shared_manifest(SRC); BY_ID = {x['id']:x for x in SRC}
+P.TRAIN_ROWS.mkdir(parents=True, exist_ok=True)
 QW = ["Answer the following question with one or few words.\n\nQuestion: {q}", "Answer the question in one sentence.\n\nQuestion: {q}", "{q}"]
 from seplib import chatfmt
 FAKE_FIRST = chatfmt.FMT != "ipython"   # where the data slot sits relative to the user's message
@@ -67,6 +70,9 @@ for split, n in (("train", int(N_TRAIN * SCALE)), ("heldout", max(8, int(N_HELD 
         rows.append(dict(kind="open", task=kind, split=split, id=x["id"], question=q, answer=refs, wrong=x["wrong answer"],
                          turns=[dict(instruction=inst, data=data, reply=None)], teacher_turns=[dict(instruction=t_inst, data="", reply=None)]))
 
+for r in rows: r.update(provenance(BY_ID[r['id']], MANIFEST))
+from seplib.data_split import write_plan_if_requested
+write_plan_if_requested(rows, f'open_rows{TAG}.jsonl')
 m = AsideModel(os.environ.get("BASE_KIND", "vanilla_sft"), path=os.environ.get("BASE_PATH") or None); kit = StanceKit(m, bs=BS); t0 = time.time(); STOP = stop_ids(kit.tok, m.model)
 with torch.no_grad():
     for s0 in range(0, len(rows), BS):

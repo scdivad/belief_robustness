@@ -178,7 +178,10 @@ class SepModel:
         self.tok.padding_side = "left"
         dt = {"bf16": torch.bfloat16, "fp16": torch.float16, "fp32": torch.float32}[os.environ.get("SEP_DTYPE", "bf16")]
         dm = os.environ.get("SEP_DEVICE_MAP")   # e.g. "balanced": split the layers over the visible GPUs (a 27B on two 40 GB cards);
-        if dm:                                   # SEP_MAX_MEM caps the weights per GPU ("27GiB") so activations have room
+        if dm == "static_train":
+            from seplib.static_placement import place
+            self.model = place(load_lm(path, dt, attn_implementation=os.environ.get("SEP_ATTN", "sdpa"), device_map="cpu")).eval()
+        elif dm:                                   # SEP_MAX_MEM caps the weights per GPU ("27GiB") so activations have room
             mm = os.environ.get("SEP_MAX_MEM"); kw = dict(device_map=dm)
             if mm: kw["max_memory"] = {i: mm for i in range(torch.cuda.device_count())}
             self.model = load_lm(path, dt, attn_implementation=os.environ.get("SEP_ATTN", "sep_attn"), **kw).eval()
