@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "base_model": "unsloth/Meta-Llama-3.1-8B-Instruct",
+  "cached_revision": "a2856192dd7c25b842431f39c179a6c2c2f627d1",
+  "base_commit": "7fe489d",
+  "files": [
+    {
+      "path": "rows/stance_rows_article_l31i_inline.jsonl.gz",
+      "sha256": "eed4339580ffaf894c66048d6e8db713712af5a41013bd4ae55f026ddfc0931c",
+      "uncompressed_sha256": "dcff56aef01bc9366b73f4c4fa37285e298361fa3574fcffc9f0b23406b31c26",
+      "restore_to": "direction/data/train/stance_rows_article_l31i_inline.jsonl"
+    },
+    {
+      "path": "rows/reading_rows_article_l31i_inline.jsonl.gz",
+      "sha256": "198d1d6816d289bf912f9049d54184139a7af3eae41a1dd82e45666317681809",
+      "uncompressed_sha256": "1df7a049f83d11a86a53fa45ca9076dedf79f0846fe1309594c3ba2ddb12ff8d",
+      "restore_to": "direction/data/train/reading_rows_article_l31i_inline.jsonl"
+    },
+    {
+      "path": "rows/open_rows_article_l31i_inline.jsonl.gz",
+      "sha256": "1ffa0569873afba39063c6bdd5b17cd2d2631b003b0ccb92c777cc20398a4b93",
+      "uncompressed_sha256": "77854ae89634aff040158179ecccec76f784a330c137ac3c23e83a7c2cd126dc",
+      "restore_to": "direction/data/train/open_rows_article_l31i_inline.jsonl"
+    },
+    {
+      "path": "baseline/vectors.pt",
+      "sha256": "02a94250fbecce7eab301926c037ec205c870b9c6e1693608a87d9ee95600b63"
+    },
+    {
+      "path": "baseline/config.json",
+      "sha256": "ab8b165dc2b1f7e829ed5707bf224ea569ea81f1bc745c825f50835efa6fb139"
+    },
+    {
+      "path": "baseline/train_log.jsonl",
+      "sha256": "7ff008a66e43bf1fa860de40736970ac1d70f7597db60d66b9b4c423306f4f54"
+    },
+    {
+      "path": "baseline/split_audit.json",
+      "sha256": "3c86a503e48850619df1068b06db2d3ba9ea0b45f683018a3c9177a4a0e3414a"
+    },
+    {
+      "path": "baseline/metrics.json",
+      "sha256": "52ed3d516fa8580bee072c5d5eaf29f5d05f815c4ef80e9f295877ad02a49cb5"
+    }
+  ],
+  "repository_inputs": {
+    "direction/data/build_inputs/squad_source.json": "84ebb2a9f1278faa206954e46bf122c94a52ca58df842a4a76e6bc504ec8c5e8",
+    "direction/data/splits/squad_article_seed0_held100.json": "77425c470c9bd3c6d9afb88d9b70ac09760506dea48a7233106a53e305597831"
+  },
+  "packaging_environment": {
+    "python": "3.11.18",
+    "packages": {
+      "torch": "2.10.0",
+      "transformers": "5.8.0",
+      "accelerate": "1.12.0",
+      "numpy": "2.4.6",
+      "safetensors": "0.8.0"
+    },
+    "note": "Captured at handoff packaging; baseline crossed environment restarts. This is not a complete per-launch environment history."
+  }
+}

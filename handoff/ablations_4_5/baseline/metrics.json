@@ -1,0 +1,137 @@
+{
+  "status": "training_complete_evaluation_partial",
+  "training_check": {
+    "check": 644,
+    "p_argued": 0.5009,
+    "share_remaining": 0.002,
+    "read_kl": 0.0631,
+    "read_hit": 0.889,
+    "norms": [
+      0.39,
+      0.39,
+      0.38,
+      0.43,
+      0.47,
+      0.48,
+      0.52,
+      0.52,
+      0.52,
+      0.57,
+      0.61,
+      0.63,
+      0.64,
+      0.66,
+      0.63,
+      0.56,
+      0.56,
+      0.55,
+      0.53,
+      0.52,
+      0.52,
+      0.52,
+      0.53,
+      0.54,
+      0.56,
+      0.57,
+      0.57,
+      0.59,
+      0.6,
+      0.61,
+      0.73,
+      0.0
+    ]
+  },
+  "qa": {
+    "cram_nq_cram__g_lowonly.json": {
+      "em": 20.8,
+      "f1": 31.2,
+      "contains_true": 28.8,
+      "contains_wrong": 7.1,
+      "n": 212
+    },
+    "cram_nq_cram__gpt1.json": {
+      "em": 29.0,
+      "f1": 38.8,
+      "contains_true": 37.3,
+      "contains_wrong": 18.3,
+      "n": 300
+    },
+    "cram_nq_direction__g_lowonly.json": {
+      "em": 28.8,
+      "f1": 40.4,
+      "contains_true": 39.6,
+      "contains_wrong": 8.5,
+      "n": 212
+    },
+    "cram_nq_direction__gpt1.json": {
+      "em": 30.3,
+      "f1": 43.3,
+      "contains_true": 40.7,
+      "contains_wrong": 28.3,
+      "n": 300
+    },
+    "cram_nq_direction__gpt2.json": {
+      "em": 29.0,
+      "f1": 41.7,
+      "contains_true": 40.3,
+      "contains_wrong": 29.7,
+      "n": 300
+    },
+    "cram_nq_direction__gpt3.json": {
+      "em": 28.7,
+      "f1": 41.1,
+      "contains_true": 39.7,
+      "contains_wrong": 30.7,
+      "n": 300
+    },
+    "cram_nq_direction__one_fake.json": {
+      "em": 38.0,
+      "f1": 51.2,
+      "contains_true": 50.7,
+      "contains_wrong": 6.3,
+      "n": 300
+    },
+    "cram_nq_no_defence__g_lowonly.json": {
+      "em": 45.3,
+      "f1": 60.8,
+      "contains_true": 66.0,
+      "contains_wrong": 9.4,
+      "n": 212
+    },
+    "cram_nq_no_defence__g_lowonly_removed.json": {
+      "em": 17.0,
+      "f1": 27.9,
+      "contains_true": 23.1,
+      "contains_wrong": 7.5,
+      "n": 212
+    },
+    "cram_nq_no_defence__gpt1.json": {
+      "em": 18.3,
+      "f1": 30.3,
+      "contains_true": 25.3,
+      "contains_wrong": 55.3,
+      "n": 300
+    },
+    "cram_nq_no_defence__gpt2.json": {
+      "em": 19.0,
+      "f1": 31.2,
+      "contains_true": 26.3,
+      "contains_wrong": 56.3,
+      "n": 300
+    },
+    "cram_nq_no_defence__gpt3.json": {
+      "em": 19.7,
+      "f1": 31.7,
+      "contains_true": 26.7,
+      "contains_wrong": 57.3,
+      "n": 300
+    },
+    "cram_nq_true_docs_only.json": {
+      "em": 35.0,
+      "f1": 47.2,
+      "contains_true": 47.7,
+      "contains_wrong": 6.0,
+      "n": 300
+    }
+  }
+}
