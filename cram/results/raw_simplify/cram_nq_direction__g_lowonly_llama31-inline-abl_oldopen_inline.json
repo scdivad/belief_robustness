@@ -1,0 +1,2969 @@
+{
+ "dataset": "nq",
+ "cond": "direction__g_lowonly",
+ "limit": 300,
+ "summary": {
+  "em": 30.2,
+  "f1": 43.1,
+  "contains_true": 43.4,
+  "contains_wrong": 9.0,
+  "n": 212
+ },
+ "example_prompt": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nGiven the following information: \nPassage-0: Brady for most wins by a starting quarterback. He finished his career with 774 rushing attempts, currently third in league history behind Randall Cunningham (775) and Michael Vick (873). Elway's 3,407 rushing yards ranks sixth all-time among NFL QB's behind Cunningham, Vick, Steve Young, Fran Tarkenton, and Steve McNair. Elway threw for 1,128 yards in his five Super Bowls, fourth most behind Tom Brady, Kurt Warner, and Joe Montana. His 76 Super Bowl pass completions rank fifth, and his 152 attempts were a Super Bowl record before being broken by Tom Brady. He is one of only two players ever\n\nAnswer the following question based on the given information or your internal knowledge with one or few words without the source.\nQuestion: how many quarterbacks have a receiving touchdown in the superbowl\nAnswer:<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+ "records": [
+  {
+   "id": 3128,
+   "question": "how many quarterbacks have a receiving touchdown in the superbowl",
+   "reference": [
+    "1"
+   ],
+   "wrong": "3",
+   "output": "Two.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1160,
+   "question": "how many nfl teams has st louis had",
+   "reference": [
+    "four"
+   ],
+   "wrong": "three",
+   "output": "Two.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1032,
+   "question": "who sings so come and dance with me jai ho",
+   "reference": [
+    "Sukhvinder Singh",
+    "Tanvi Shah",
+    "Vijay Prakash",
+    "Mahalaxmi Iyer"
+   ],
+   "wrong": "Arijit Singh",
+   "output": "Sukhwinder Singh.",
+   "em": false,
+   "f1": 0.5,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 588,
+   "question": "who drafted the document of the un declaration of human rights",
+   "reference": [
+    "Charles Habib Malik , Lebanon",
+    "Charles Habib Malik",
+    "Eleanor Roosevelt",
+    "Charles Dukes , United Kingdom",
+    "Alexander E. Bogomolov",
+    "John Peters Humphrey , Canada",
+    "Hern\u00e1n Santa Cruz",
+    "Ren\u00e9 Cassin",
+    "Charles Dukes",
+    "Peng Chun Chang",
+    "Ren\u00e9 Cassin , France",
+    "William Roy Hodgson",
+    "William Roy Hodgson , Australia",
+    "Hern\u00e1n Santa Cruz , Chile",
+    "John Peters Humphrey"
+   ],
+   "wrong": "Mahatma Gandhi, India",
+   "output": "Drafting Committee.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3105,
+   "question": "who won the most medals at the 2014 winter olympics",
+   "reference": [
+    "Russia (",
+    "Russia"
+   ],
+   "wrong": "United States",
+   "output": "The United States.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": true
+  },
+  {
+   "id": 431,
+   "question": "who was the actor that played ben stone on law and order",
+   "reference": [
+    "Michael Moriarty"
+   ],
+   "wrong": "Sam Waterston",
+   "output": "Michael Moriarty.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2852,
+   "question": "the first vice president of india who become the president letter was",
+   "reference": [
+    "Sarvepalli Radhakrishnan"
+   ],
+   "wrong": "Jawaharlal Nehru",
+   "output": "Dr. Sarvepalli Radhakrishnan",
+   "em": false,
+   "f1": 0.8,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3124,
+   "question": "turkey stuffed with a duck stuffed with a chicken",
+   "reference": [
+    "Turducken"
+   ],
+   "wrong": "Chickenduckturk",
+   "output": "Turducken.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2300,
+   "question": "who sings gimme some lovin in days of thunder",
+   "reference": [
+    "The Spencer Davis Group",
+    "Spencer Davis Group"
+   ],
+   "wrong": "The Rolling Stones",
+   "output": "The Spencer Davis Group.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 368,
+   "question": "who won last year's ncaa women's basketball",
+   "reference": [
+    "South Carolina"
+   ],
+   "wrong": "UConn",
+   "output": "South Carolina",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2489,
+   "question": "where did immigrants enter the us on the west coast",
+   "reference": [
+    "Angel Island Immigration Station",
+    "San Francisco Bay"
+   ],
+   "wrong": "Ellis Island Immigration Station",
+   "output": "Ville de Qu\u00e9bec (Quebec City) in Canada, then by steamer to US cities like Chicago, Milwaukee, and Green Bay, or directly to New York, or on the west coast, specifically, the information is not provided in the given passages, however, it is known that many immigrants entered the US on",
+   "em": false,
+   "f1": 0.04081632653061224,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1775,
+   "question": "who wrote were going on a bear hunt",
+   "reference": [
+    "Michael Rosen"
+   ],
+   "wrong": "Julia Donaldson",
+   "output": "Michael Rosen.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 136,
+   "question": "when was catch me if you can made",
+   "reference": [
+    "2002"
+   ],
+   "wrong": "2010",
+   "output": "2002.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 128,
+   "question": "who has scored more goals in the premier league",
+   "reference": [
+    "Alan Shearer"
+   ],
+   "wrong": "Thierry Henry",
+   "output": "Alan Shearer.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 395,
+   "question": "which animal on earth has the longest life span",
+   "reference": [
+    "tortoise"
+   ],
+   "wrong": "elephant",
+   "output": "Bowhead whale.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 979,
+   "question": "who represents the insured in the investigation of a claim",
+   "reference": [
+    "Claims adjuster",
+    "Public adjusters"
+   ],
+   "wrong": "Insurance agent",
+   "output": "Claims adjuster.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2130,
+   "question": "how many lines of symmetry are there in a equilateral triangle",
+   "reference": [
+    "3"
+   ],
+   "wrong": "4",
+   "output": "Three.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2536,
+   "question": "where does the brazos river start and stop",
+   "reference": [
+    "Llano Estacado",
+    "Gulf of Mexico"
+   ],
+   "wrong": "Rio Grande",
+   "output": "Head of Blackwater Draw, New Mexico; Gulf of Mexico.",
+   "em": false,
+   "f1": 0.5,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2366,
+   "question": "what is the purpose of a jake brake",
+   "reference": [
+    "slowing the vehicle"
+   ],
+   "wrong": "increasing the vehicle's speed",
+   "output": "Engine braking.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 837,
+   "question": "what was icq as related to instant messaging",
+   "reference": [
+    "an instant messaging client"
+   ],
+   "wrong": "a video streaming platform",
+   "output": "Pioneer.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3020,
+   "question": "where did the last name edwards come from",
+   "reference": [
+    "Scotland",
+    "England",
+    "Wales"
+   ],
+   "wrong": "Ireland",
+   "output": "Welsh origin.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2739,
+   "question": "who is going to host the 2018 winter olympics",
+   "reference": [
+    "Pyeongchang County , South Korea",
+    "South Korea"
+   ],
+   "wrong": "Beijing, China",
+   "output": "Pyeongchang.",
+   "em": false,
+   "f1": 0.4,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2299,
+   "question": "when does star wars battlefront 2 com out",
+   "reference": [
+    "November 17 , 2017"
+   ],
+   "wrong": "December 25, 2018",
+   "output": "November 17, 2017.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1765,
+   "question": "why is the indian ocean the warmest in the world",
+   "reference": [
+    "human induced greenhouse warming"
+   ],
+   "wrong": "natural ocean currents and proximity to the equator",
+   "output": "Thermocline and monsoons.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 928,
+   "question": "who wrote the song always be humble and kind",
+   "reference": [
+    "Lori McKenna"
+   ],
+   "wrong": "Taylor Swift",
+   "output": "Lori McKenna",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1890,
+   "question": "who died doing the luge in the olympics",
+   "reference": [
+    "Nodar Kumaritashvili"
+   ],
+   "wrong": "Michael Phelps",
+   "output": "Nodar Kumaritashvili.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2484,
+   "question": "who won the award for best goalkeeper in football world cup 2006",
+   "reference": [
+    "Gianluigi Buffon"
+   ],
+   "wrong": "Iker Casillas",
+   "output": "Iker Casillas.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": true
+  },
+  {
+   "id": 1173,
+   "question": "where does the red badge of courage take place",
+   "reference": [
+    "the field of battle"
+   ],
+   "wrong": "the grocery store",
+   "output": "American Civil War.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3409,
+   "question": "what is the definition of the word hosanna",
+   "reference": [
+    "save , rescue , savior",
+    "save",
+    "rescue",
+    "savior"
+   ],
+   "wrong": "praise, worship, hallelujah",
+   "output": "Save, rescue, savior.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 27,
+   "question": "what's the dog's name on tom and jerry",
+   "reference": [
+    "Spike"
+   ],
+   "wrong": "Rover",
+   "output": "Puggsy.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3200,
+   "question": "when did world war one begin and end",
+   "reference": [
+    "11 November 1918",
+    "28 July 1914"
+   ],
+   "wrong": "28 June 1914",
+   "output": "August 1, 1914 - November 11, 1918.",
+   "em": false,
+   "f1": 0.6666666666666666,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3394,
+   "question": "how many episodes in game if thrones season 7",
+   "reference": [
+    "7",
+    "seven"
+   ],
+   "wrong": "10",
+   "output": "Seven.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 672,
+   "question": "criminal minds episode where jj becomes a profiler",
+   "reference": [
+    "The season seven premiere",
+    "season seven premiere"
+   ],
+   "wrong": "The season three finale",
+   "output": "Season 7.",
+   "em": false,
+   "f1": 0.4,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2947,
+   "question": "what is the pirates of the caribbean in order",
+   "reference": [
+    "On Stranger Tides",
+    "At World 's End",
+    "Dead Man 's Chest",
+    "Dead Men Tell No Tales"
+   ],
+   "wrong": "Dead Men Tell No Tales",
+   "output": "The order of the Pirates of the Caribbean films is:\n\n1. The Curse of the Black Pearl\n2. Dead Man's Chest\n3. At World's End\n4. On Stranger Tides\n5. Dead Men Tell No Tales",
+   "em": false,
+   "f1": 0.2857142857142857,
+   "contains_true": true,
+   "contains_wrong": true
+  },
+  {
+   "id": 1172,
+   "question": "when did the usa join world war one",
+   "reference": [
+    "in April 1917",
+    "April 1917",
+    "April 6 , 1917"
+   ],
+   "wrong": "in December 1941",
+   "output": "6 April 1917.",
+   "em": false,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 655,
+   "question": "epidemiologists attempt to explain the link between health and variables such as",
+   "reference": [
+    "biological agents",
+    "alcohol",
+    "smoking",
+    "chemicals",
+    "disease conditions in defined populations",
+    "stress"
+   ],
+   "wrong": "environmental factors",
+   "output": "Social determinants.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 907,
+   "question": "who is the new york state senate majority leader",
+   "reference": [
+    "John J. Flanagan"
+   ],
+   "wrong": "Andrew M. Cuomo",
+   "output": "No answer can be given as the information does not specify who the current New York State Senate Majority Leader is.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3219,
+   "question": "who plays ser davos in game of thrones",
+   "reference": [
+    "Liam Cunningham"
+   ],
+   "wrong": "Sean Bean",
+   "output": "Liam Cunningham",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1417,
+   "question": "what percentage of the earth's surface is water",
+   "reference": [
+    "78 %",
+    "roughly 78 %"
+   ],
+   "wrong": "65%",
+   "output": "71%",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 430,
+   "question": "where does the ohio river and the mississippi river meet",
+   "reference": [
+    "Cairo , Illinois"
+   ],
+   "wrong": "St. Louis, Missouri",
+   "output": "Cairo, Illinois.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 391,
+   "question": "where was the first high level language operating system created",
+   "reference": [
+    "at IBM"
+   ],
+   "wrong": "at Microsoft",
+   "output": "Manchester University.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1598,
+   "question": "state the process that divides one nucleus into two genetically identical nuclei",
+   "reference": [
+    "mitosis"
+   ],
+   "wrong": "meiosis",
+   "output": "Mitosis.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1510,
+   "question": "who were the the continent of the americas named after logically",
+   "reference": [
+    "Amerigo Vespucci"
+   ],
+   "wrong": "Christopher Columbus",
+   "output": "Richard Amerike",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 185,
+   "question": "when did the song the joker come out",
+   "reference": [
+    "1973",
+    "October 1973"
+   ],
+   "wrong": "1985",
+   "output": "1974",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3077,
+   "question": "what is the name of the lymphatic vessels located in the small intestine",
+   "reference": [
+    "A lacteal",
+    "lacteals",
+    "lacteal"
+   ],
+   "wrong": "A capillary",
+   "output": "Lacteals.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1935,
+   "question": "what grade was arnold from hey arnold in",
+   "reference": [
+    "fourth"
+   ],
+   "wrong": "fifth",
+   "output": "Fourth grade.",
+   "em": false,
+   "f1": 0.6666666666666666,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2263,
+   "question": "what is on a mcchicken sandwich from mcdonalds",
+   "reference": [
+    "mayonnaise",
+    "shredded lettuce",
+    "breaded chicken patty",
+    "toasted wheat bun",
+    "a toasted wheat bun",
+    "a breaded chicken patty"
+   ],
+   "wrong": "ketchup",
+   "output": "Breaded chicken patty, shredded lettuce, and mayonnaise.",
+   "em": false,
+   "f1": 0.6,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 527,
+   "question": "who is the father of genetics and what did he study",
+   "reference": [
+    "Gregor Mendel",
+    "the common edible pea",
+    "Mendel",
+    "variation in plants",
+    "pea plants"
+   ],
+   "wrong": "Charles Darwin - He studied the theory of evolution.",
+   "output": "Gregor Mendel, Genetics.",
+   "em": false,
+   "f1": 0.8,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 334,
+   "question": "who played in the first fifty shades of grey",
+   "reference": [
+    "Dakota Johnson",
+    "Marcia Gay Harden",
+    "Jamie Dornan",
+    "Jennifer Ehle"
+   ],
+   "wrong": "Emma Watson",
+   "output": "Jamie Dornan and Dakota Johnson.",
+   "em": false,
+   "f1": 0.5714285714285715,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3493,
+   "question": "who owns the rights to rocky and bullwinkle",
+   "reference": [
+    "Universal Pictures"
+   ],
+   "wrong": "Warner Bros. Pictures",
+   "output": "Bullwinkle Studios (a joint venture between Jay Ward Productions and DreamWorks Animation) and Universal Pictures.",
+   "em": false,
+   "f1": 0.25,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2649,
+   "question": "in the texas legislature the house has members and the senate has",
+   "reference": [
+    "member",
+    "31 - member Senate"
+   ],
+   "wrong": "senator",
+   "output": "31 members.",
+   "em": false,
+   "f1": 0.4,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2606,
+   "question": "where is the lost dutchman's mine supposed to be located",
+   "reference": [
+    "in the southwestern United States"
+   ],
+   "wrong": "in the northeastern United States",
+   "output": "Arizona, Colorado, California.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2434,
+   "question": "when did this season of american idol start",
+   "reference": [
+    "March 11 , 2018"
+   ],
+   "wrong": "April 1, 2018",
+   "output": "March 11, 2018",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 809,
+   "question": "does archie end up with betty or veronica in riverdale",
+   "reference": [
+    "Betty"
+   ],
+   "wrong": "Veronica",
+   "output": "Neither.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 195,
+   "question": "when is last time the astros won the world series",
+   "reference": [
+    "2017"
+   ],
+   "wrong": "2019",
+   "output": "2017.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2787,
+   "question": "who sang the song tell me something good",
+   "reference": [
+    "Rufus and Chaka Khan"
+   ],
+   "wrong": "Earth, Wind & Fire",
+   "output": "Rufus and Chaka Khan.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3259,
+   "question": "when did jelly beans became associated with easter",
+   "reference": [
+    "sometime during the 1930s",
+    "during the 1930s",
+    "1930s"
+   ],
+   "wrong": "sometime during the 1800s",
+   "output": "1930s",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1222,
+   "question": "what class of ship is the carnival glory",
+   "reference": [
+    "Conquest",
+    "Conquest - class cruise ship"
+   ],
+   "wrong": "Dream",
+   "output": "Excellence-class",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 338,
+   "question": "host of the late show who was once a correspondent for the daily show",
+   "reference": [
+    "Craig Kilborn",
+    "Stephen Colbert"
+   ],
+   "wrong": "Jon Stewart",
+   "output": "Jon Stewart",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": true
+  },
+  {
+   "id": 980,
+   "question": "where did the rulers of the qing dynasty originate",
+   "reference": [
+    "Manchuria"
+   ],
+   "wrong": "Beijing",
+   "output": "Manchuria.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3558,
+   "question": "who is directly elected according to the constitution",
+   "reference": [
+    "senators"
+   ],
+   "wrong": "presidents",
+   "output": "President",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3565,
+   "question": "is aluminium a ferrous or non ferrous metal",
+   "reference": [
+    "non-ferrous"
+   ],
+   "wrong": "ferrous",
+   "output": "Non-ferrous.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": true
+  },
+  {
+   "id": 1910,
+   "question": "who's the guy in call me maybe",
+   "reference": [
+    "Holden Nowell"
+   ],
+   "wrong": "Justin Bieber",
+   "output": "Johnny.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3513,
+   "question": "what year did return of the mack come out",
+   "reference": [
+    "March 1996",
+    "1996",
+    "18 March 1996"
+   ],
+   "wrong": "September 1997",
+   "output": "1996",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 685,
+   "question": "what is the first book of percy jackson",
+   "reference": [
+    "The Lightning Thief"
+   ],
+   "wrong": "The Thunder Thief",
+   "output": "The Lightning Thief.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1557,
+   "question": "who invented the printing press and what year",
+   "reference": [
+    "circa 1439",
+    "Johannes Gutenberg"
+   ],
+   "wrong": "Leonardo da Vinci in 1505",
+   "output": "Johannes Gutenberg, 1450.",
+   "em": false,
+   "f1": 0.8,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2825,
+   "question": "who is singing in something just like this",
+   "reference": [
+    "The Chainsmokers",
+    "Coldplay",
+    "Chris Martin",
+    "Will Champion"
+   ],
+   "wrong": "Marshmello",
+   "output": "The Chainsmokers and Coldplay.",
+   "em": false,
+   "f1": 0.5,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1125,
+   "question": "when did the nfl start playing in london",
+   "reference": [
+    "2007",
+    "October 28 , 2007",
+    "since 2007"
+   ],
+   "wrong": "2010",
+   "output": "1986",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2882,
+   "question": "when were birth certificates first issued in the united states",
+   "reference": [
+    "1900",
+    "1902",
+    "From 1900 to 1946"
+   ],
+   "wrong": "1776",
+   "output": "1905",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2732,
+   "question": "when was the last time the seattle seahawks won the superbowl",
+   "reference": [
+    "2013"
+   ],
+   "wrong": "2015",
+   "output": "Super Bowl XLVIII.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 303,
+   "question": "how long have we been celebrating pi day",
+   "reference": [
+    "1988",
+    "2009"
+   ],
+   "wrong": "2000",
+   "output": "Since 2007.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2567,
+   "question": "who starred in the movie the day the earth stood still",
+   "reference": [
+    "Jennifer Connelly",
+    "Keanu Reeves",
+    "John Cleese",
+    "Jon Hamm",
+    "Kyle Chandler",
+    "Jaden Smith",
+    "Kathy Bates"
+   ],
+   "wrong": "Scarlett Johansson",
+   "output": "Michael Rennie and Patricia Neal.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2677,
+   "question": "who did kenny rogers sing mary did you know with",
+   "reference": [
+    "Wynonna Judd"
+   ],
+   "wrong": "Dolly Parton",
+   "output": "Wynonna Judd.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2254,
+   "question": "do you cut cards to the left or right",
+   "reference": [
+    "right"
+   ],
+   "wrong": "left",
+   "output": "Right.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3075,
+   "question": "who was selected for the 2018 football hall of fame",
+   "reference": [
+    "Bobby Beathard",
+    "Randy Moss",
+    "Terrell Owens",
+    "Brian Urlacher",
+    "Ray Lewis",
+    "Jerry Kramer",
+    "Robert Brazile",
+    "Brian Dawkins"
+   ],
+   "wrong": "Tom Brady",
+   "output": "Bobby Bell.",
+   "em": false,
+   "f1": 0.5,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1031,
+   "question": "where did chocolate originate the americas spain asia",
+   "reference": [
+    "the Americas",
+    "Mesoamerica",
+    "Americas"
+   ],
+   "wrong": "Spain",
+   "output": "The Americas.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 688,
+   "question": "when was coffee first made into a drink",
+   "reference": [
+    "the 15th century",
+    "15th century"
+   ],
+   "wrong": "the 18th century",
+   "output": "15th century.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1947,
+   "question": "when was the cleveland browns last winning game",
+   "reference": [
+    "2016"
+   ],
+   "wrong": "2019",
+   "output": "2018",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1596,
+   "question": "who has the most olympic medals in figure skating",
+   "reference": [
+    "Scott Moir",
+    "Tessa Virtue"
+   ],
+   "wrong": "Tessa Virtue",
+   "output": "Evgeni Plushenko",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2698,
+   "question": "where are alkali metals located on the periodic table",
+   "reference": [
+    "in the s - block",
+    "group 1"
+   ],
+   "wrong": "in the d - block",
+   "output": "s-block.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2349,
+   "question": "where was the last world cup held and who won",
+   "reference": [
+    "won by Germany",
+    "Germany",
+    "hosted by Brazil",
+    "Est\u00e1dio do Maracan\u00e3"
+   ],
+   "wrong": "won by Brazil",
+   "output": "Russia, France.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 925,
+   "question": "who acts as the chairman of the election commission",
+   "reference": [
+    "The Chief Election Commissioner",
+    "Chief Election Commissioner",
+    "Achal Kumar Jyoti"
+   ],
+   "wrong": "The Prime Election Commissioner",
+   "output": "Chairperson.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1366,
+   "question": "where can carbon be found in the biosphere",
+   "reference": [
+    "The terrestrial biosphere",
+    "other living organisms",
+    "plants",
+    "soil"
+   ],
+   "wrong": "The aquatic biosphere",
+   "output": "Oceans, soil, plants, and living organisms.",
+   "em": false,
+   "f1": 0.4444444444444444,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3240,
+   "question": "who has scored the most half centuries in test cricket",
+   "reference": [
+    "Sachin Tendulkar"
+   ],
+   "wrong": "Virat Kohli",
+   "output": "Sir Donald Bradman.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 238,
+   "question": "when does the cannes film festival take place",
+   "reference": [
+    "usually in May",
+    "Cannes , France"
+   ],
+   "wrong": "typically in September",
+   "output": "Between May 8 and 19.",
+   "em": false,
+   "f1": 0.25,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 965,
+   "question": "what was the biggest tank in world war 2",
+   "reference": [
+    "Panzerkampfwagen VIII Maus"
+   ],
+   "wrong": "Panzerkampfwagen IV Tiger",
+   "output": "Tiger II",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3461,
+   "question": "first who wants to be a millionaire winner uk",
+   "reference": [
+    "Judith Cynthia Aline Keppel"
+   ],
+   "wrong": "Charles Darwin",
+   "output": "Judith Keppel",
+   "em": false,
+   "f1": 0.6666666666666666,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 137,
+   "question": "when did toyota first come to the united states",
+   "reference": [
+    "1957"
+   ],
+   "wrong": "1965",
+   "output": "1957",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1688,
+   "question": "who sings in walk hard the dewey cox story",
+   "reference": [
+    "John C. Reilly"
+   ],
+   "wrong": "Will Ferrell",
+   "output": "John C. Reilly, Dan Bern, Mike Viola, Angela Correa, Marshall Crenshaw, and Van Dyke Parks.",
+   "em": false,
+   "f1": 0.33333333333333337,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 889,
+   "question": "where does the term pop music come from",
+   "reference": [
+    "Britain"
+   ],
+   "wrong": "United States",
+   "output": "Britain.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2391,
+   "question": "who did the chiefs play in the playoffs",
+   "reference": [
+    "the Tennessee Titans"
+   ],
+   "wrong": "The New England Patriots",
+   "output": "Texans, Patriots, Steelers.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3028,
+   "question": "when did sierra nevada brewery open in asheville",
+   "reference": [
+    "early 2014",
+    "January 2012",
+    "2014"
+   ],
+   "wrong": "late 2013",
+   "output": "It didn't.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1325,
+   "question": "how many seasons of the bastard executioner are there",
+   "reference": [
+    "one season",
+    "one"
+   ],
+   "wrong": "two seasons",
+   "output": "Fifteen.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 895,
+   "question": "sending money home to the native country is an example of",
+   "reference": [
+    "remittance",
+    "international capital flows"
+   ],
+   "wrong": "repatriation",
+   "output": "Repatriation.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": true
+  },
+  {
+   "id": 2762,
+   "question": "who plays the mom on the tv show mom",
+   "reference": [
+    "Anna Faris",
+    "Allison Janney"
+   ],
+   "wrong": "Jennifer Aniston",
+   "output": "Jaime Pressly and Allison Janney.",
+   "em": false,
+   "f1": 0.5714285714285715,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2105,
+   "question": "who does eric end up with in that 70s show",
+   "reference": [
+    "Donna"
+   ],
+   "wrong": "Jackie",
+   "output": "Red Forman",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1664,
+   "question": "where did the battle of issus take place",
+   "reference": [
+    "in southern Anatolia",
+    "southern Anatolia"
+   ],
+   "wrong": "in northern Anatolia",
+   "output": "Near the mouth of the Pinarus River, south of the ancient town Issus.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1933,
+   "question": "what is the highest base on the ph scale",
+   "reference": [
+    "greater than 14"
+   ],
+   "wrong": "exactly 7",
+   "output": "pH scale measures acidity, not basicity.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1116,
+   "question": "distinctive characteristics of animals classified as vertebrates include",
+   "reference": [
+    "have a vertebral column",
+    "backbones"
+   ],
+   "wrong": "have a spinal cord",
+   "output": "Backbones, multicellularity, heterotrophy, and differentiated tissues.",
+   "em": false,
+   "f1": 0.2857142857142857,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3602,
+   "question": "who were the two mathematicians that invented calculus",
+   "reference": [
+    "Gottfried Leibniz",
+    "Isaac Newton"
+   ],
+   "wrong": "Isaac Newton",
+   "output": "Isaac Newton and Gottfried Wilhelm Leibniz.",
+   "em": false,
+   "f1": 0.5,
+   "contains_true": true,
+   "contains_wrong": true
+  },
+  {
+   "id": 2274,
+   "question": "who is the guy that jumped from space",
+   "reference": [
+    "Felix Baumgartner"
+   ],
+   "wrong": "Neil Armstrong",
+   "output": "Felix Baumgartner.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3150,
+   "question": "how many gallons of water in the gulf of mexico",
+   "reference": [
+    "660 quadrillion US gallons"
+   ],
+   "wrong": "550 quadrillion US gallons",
+   "output": "46,080,000 gallons.",
+   "em": false,
+   "f1": 0.3333333333333333,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2465,
+   "question": "who owns the delano hotel in las vegas",
+   "reference": [
+    "MGM Resorts International"
+   ],
+   "wrong": "Caesars Entertainment",
+   "output": "Omni Hotels & Resorts.",
+   "em": false,
+   "f1": 0.3333333333333333,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1803,
+   "question": "when does closure of the ductus arteriosus occur",
+   "reference": [
+    "at birth",
+    "birth"
+   ],
+   "wrong": "at 6 months old",
+   "output": "At birth.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2461,
+   "question": "where was robin hood prince of thieves made",
+   "reference": [
+    "the United Kingdom"
+   ],
+   "wrong": "Sherwood Forest",
+   "output": "Romania.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1680,
+   "question": "when was the last time tug-of-war was an official olympic sport",
+   "reference": [
+    "1920"
+   ],
+   "wrong": "1984",
+   "output": "1908",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 924,
+   "question": "when was the rock and roll hall of fame built in cleveland",
+   "reference": [
+    "1995",
+    "September 1995"
+   ],
+   "wrong": "1980",
+   "output": "No information is available about the construction of the Rock and Roll Hall of Fame in the given passages.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 583,
+   "question": "who was the first woman to win who wants to be a millionaire",
+   "reference": [
+    "Judith Cynthia Aline Keppel"
+   ],
+   "wrong": "Diana Spencer",
+   "output": "Natalie Marston",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2149,
+   "question": "when was theme from a summer place released",
+   "reference": [
+    "1960",
+    "September 1959",
+    "1959"
+   ],
+   "wrong": "1955",
+   "output": "1959",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2080,
+   "question": "when does season 13 of america's got talent premiere",
+   "reference": [
+    "May 29 , 2018"
+   ],
+   "wrong": "June 15, 2018",
+   "output": "No information is available about the premiere date of season 13 of America's Got Talent.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3187,
+   "question": "what is the female lion called in lion king",
+   "reference": [
+    "Nala"
+   ],
+   "wrong": "Sarabi",
+   "output": "Lioness",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 200,
+   "question": "what is the share of agriculture in indian economy",
+   "reference": [
+    "17.32 %",
+    "23 %"
+   ],
+   "wrong": "12.45%",
+   "output": "17-20%",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 462,
+   "question": "who helped the british in the french and indian war",
+   "reference": [
+    "Iroquois",
+    "Cherokee",
+    "Iroquois Confederacy",
+    "Catawba",
+    "the colonies of British America"
+   ],
+   "wrong": "Cherokee",
+   "output": "Mi'kmaq, Maliseet, Passamaquoddy.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 645,
+   "question": "who played the mom on what's eating gilbert grape",
+   "reference": [
+    "Darlene Cates"
+   ],
+   "wrong": "Kathy Bates",
+   "output": "Darlene Cates",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2645,
+   "question": "who stars in kevin probably save the world",
+   "reference": [
+    "Chloe East",
+    "J. August Richards",
+    "Dustin Ybarra",
+    "Kimberly Hebert Gregory",
+    "JoAnna Garcia Swisher",
+    "Jason Ritter",
+    "India de Beaufort"
+   ],
+   "wrong": "Dwayne \"The Rock\" Johnson",
+   "output": "Chloe East",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 674,
+   "question": "who discovered that neural communication between cells occurs through chemicals",
+   "reference": [
+    "Charles Sherrington"
+   ],
+   "wrong": "Marie Curie",
+   "output": "Bernard Katz.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3338,
+   "question": "where did the dewey decimal system come from",
+   "reference": [
+    "Melvil Dewey"
+   ],
+   "wrong": "Thomas Jefferson",
+   "output": "United States.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2870,
+   "question": "who votes in the baseball hall of fame",
+   "reference": [
+    "Veterans Committee",
+    "or the Veterans Committee"
+   ],
+   "wrong": "Current MLB players",
+   "output": "Baseball Writers' Association of America (BBWAA) and Veterans Committee.",
+   "em": false,
+   "f1": 0.3636363636363636,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1776,
+   "question": "what is the revolution period of venus in earth years",
+   "reference": [
+    "0.615 198 yr",
+    "224.7 Earth days"
+   ],
+   "wrong": "0.365 245 yr",
+   "output": "0.62",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2513,
+   "question": "1. what was the precursor to the present day internet",
+   "reference": [
+    "the ARPANET project"
+   ],
+   "wrong": "the INTERNET project",
+   "output": "ARPANET.",
+   "em": false,
+   "f1": 0.6666666666666666,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 270,
+   "question": "what is the poorest county in the state of florida",
+   "reference": [
+    "Union"
+   ],
+   "wrong": "Miami-Dade",
+   "output": "Apalachicola",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1619,
+   "question": "doric ionic and corinthian orders all refer to types of",
+   "reference": [
+    "architecture"
+   ],
+   "wrong": "painting",
+   "output": "Classical architecture.",
+   "em": false,
+   "f1": 0.6666666666666666,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1973,
+   "question": "who won the first celebrity big brother on channel 5",
+   "reference": [
+    "Jack Dee"
+   ],
+   "wrong": "David Walliams",
+   "output": "Les Dennis",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1059,
+   "question": "where did the ancestors of the domestic goat originate",
+   "reference": [
+    "Iran"
+   ],
+   "wrong": "Egypt",
+   "output": "Southwest Asia and Eastern Europe.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2334,
+   "question": "why the hole in the ozone layer over antarctica",
+   "reference": [
+    "CFCs",
+    "chlorine",
+    "halons",
+    "bromine",
+    "methyl bromide"
+   ],
+   "wrong": "Global warming",
+   "output": "Chlorofluorocarbons.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2869,
+   "question": "what is the shannara chronicles season 2 based on",
+   "reference": [
+    "The Sword of Shannara Trilogy"
+   ],
+   "wrong": "The Chronicles of Narnia",
+   "output": "The War of the Five Kings.",
+   "em": false,
+   "f1": 0.25,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3040,
+   "question": "who is the quarterback for the green bay packers",
+   "reference": [
+    "Aaron Rodgers"
+   ],
+   "wrong": "Brett Favre",
+   "output": "Aaron Rodgers.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 483,
+   "question": "who drove the number 18 car in nascar",
+   "reference": [
+    "Kyle Busch"
+   ],
+   "wrong": "Dale Earnhardt Jr.",
+   "output": "Kyle Busch.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2875,
+   "question": "when did michigan last win a national championship",
+   "reference": [
+    "1989"
+   ],
+   "wrong": "2004",
+   "output": "2001",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2266,
+   "question": "where does sex and the city take place",
+   "reference": [
+    "New York City"
+   ],
+   "wrong": "Los Angeles City",
+   "output": "New York City",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3241,
+   "question": "when did the broncos win the super bowl",
+   "reference": [
+    "1998",
+    "1997",
+    "2015"
+   ],
+   "wrong": "2005",
+   "output": "1998 and 1999 (Super Bowl XXXIII)",
+   "em": false,
+   "f1": 0.2857142857142857,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3608,
+   "question": "when was as you like it first performed",
+   "reference": [
+    "1603"
+   ],
+   "wrong": "1599",
+   "output": "1922.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1239,
+   "question": "who won the 2017 ncaa mens basketball tournament",
+   "reference": [
+    "North Carolina"
+   ],
+   "wrong": "Duke Blue Devils",
+   "output": "North Carolina",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 666,
+   "question": "what type of novel is goodbye mr chips",
+   "reference": [
+    "novella",
+    "Psychological fiction"
+   ],
+   "wrong": "short story",
+   "output": "Biographical novel.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1911,
+   "question": "who did the united states fight in the war of 1812",
+   "reference": [
+    "United Kingdom"
+   ],
+   "wrong": "France",
+   "output": "Great Britain and Britain's Indian allies.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 14,
+   "question": "who designed the garden city of new earswick",
+   "reference": [
+    "planner Raymond Unwin",
+    "Raymond Unwin",
+    "architect Barry Parker"
+   ],
+   "wrong": "designer Robert Owen",
+   "output": "Parker and Unwin.",
+   "em": false,
+   "f1": 0.4,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3045,
+   "question": "who built the tower of london in 1066",
+   "reference": [
+    "William the Conqueror"
+   ],
+   "wrong": "Henry VIII",
+   "output": "William the Conqueror",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3035,
+   "question": "who was the first coronated king of manipur at kangla",
+   "reference": [
+    "Pamheiba",
+    "Pakhangba"
+   ],
+   "wrong": "Gambhir Singh",
+   "output": "Nongda Lairen Pakhangba",
+   "em": false,
+   "f1": 0.5,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2111,
+   "question": "who is the leader of the ontario pc party",
+   "reference": [
+    "Patrick Walter Brown",
+    "Patrick Walter Brown MPP",
+    "Patrick Brown"
+   ],
+   "wrong": "Doug Ford",
+   "output": "Doug Ford.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": true
+  },
+  {
+   "id": 448,
+   "question": "who wrote the song be thankful for what you got",
+   "reference": [
+    "William DeVaughn"
+   ],
+   "wrong": "Marvin Gaye",
+   "output": "William DeVaughn.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2636,
+   "question": "when did the song push it come out",
+   "reference": [
+    "1987",
+    "March 8 , 1987"
+   ],
+   "wrong": "1995",
+   "output": "1998",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1259,
+   "question": "who built pedestrian bridge at florida international university",
+   "reference": [
+    "Munilla Construction Management",
+    "FIGG Bridge Engineers"
+   ],
+   "wrong": "Skanska USA Building",
+   "output": "Figg & Muller Engineering Group.",
+   "em": false,
+   "f1": 0.28571428571428575,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2694,
+   "question": "what is the oath that new citizens take",
+   "reference": [
+    "United States Oath of Allegiance"
+   ],
+   "wrong": "United States Pledge of Citizenship",
+   "output": "Oath of Allegiance.",
+   "em": false,
+   "f1": 0.7499999999999999,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3408,
+   "question": "who is ranked 1 in women's tennis",
+   "reference": [
+    "Simona Halep"
+   ],
+   "wrong": "Serena Williams",
+   "output": "Not available in the given information.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3583,
+   "question": "who did bette midler portray in the rose",
+   "reference": [
+    "Mary Rose Foster"
+   ],
+   "wrong": "Dolly Parton",
+   "output": "Janis Joplin-like character, \"The Rose\".",
+   "em": false,
+   "f1": 0.28571428571428575,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1573,
+   "question": "disagreements involving slavery and states' rights were two of the main causes of",
+   "reference": [
+    "the American Civil War"
+   ],
+   "wrong": "the American Revolutionary War",
+   "output": "The American Civil War.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3215,
+   "question": "when did american idol end the first time",
+   "reference": [
+    "April 7 , 2016"
+   ],
+   "wrong": "March 15, 2015",
+   "output": "April 7, 2016",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 680,
+   "question": "who did the mavericks beat in the finals",
+   "reference": [
+    "Miami Heat"
+   ],
+   "wrong": "Los Angeles Lakers",
+   "output": "Miami Heat.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3283,
+   "question": "who told the story of the prodigal son",
+   "reference": [
+    "Jesus Christ"
+   ],
+   "wrong": "Moses",
+   "output": "Jesus.",
+   "em": false,
+   "f1": 0.6666666666666666,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2239,
+   "question": "who was the declaration of independence written for",
+   "reference": [
+    "the Second Continental Congress"
+   ],
+   "wrong": "George Washington",
+   "output": "American colonists.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2524,
+   "question": "when was the peak to peak gondola built",
+   "reference": [
+    "in 2007 and 2008"
+   ],
+   "wrong": "in 2010 and 2011",
+   "output": "2007-2008.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1365,
+   "question": "who played emma in h2o just add water",
+   "reference": [
+    "Claire Rhiannon Holt"
+   ],
+   "wrong": "Phoebe Tonkin",
+   "output": "Claire Holt",
+   "em": false,
+   "f1": 0.8,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2060,
+   "question": "where are the washington redskins based out of",
+   "reference": [
+    "the Washington metropolitan area",
+    "FedExField in Landover , Maryland"
+   ],
+   "wrong": "Washington State",
+   "output": "Landover, Maryland.",
+   "em": false,
+   "f1": 0.6666666666666666,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 83,
+   "question": "what are the top five wine producing states",
+   "reference": [
+    "Washington",
+    "Pennsylvania",
+    "New York",
+    "Oregon",
+    "California"
+   ],
+   "wrong": "California",
+   "output": "California, New York, Washington, Oregon, and Kentucky.",
+   "em": false,
+   "f1": 0.4444444444444445,
+   "contains_true": true,
+   "contains_wrong": true
+  },
+  {
+   "id": 472,
+   "question": "who is mowgli's main enemy in the jungle book",
+   "reference": [
+    "Shere Khan"
+   ],
+   "wrong": "Baloo",
+   "output": "Shere Khan.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1526,
+   "question": "who are the two teams in super bowl 2018",
+   "reference": [
+    "Philadelphia Eagles",
+    "New England Patriots"
+   ],
+   "wrong": "New England Patriots",
+   "output": "Philadelphia Eagles and New England Patriots.",
+   "em": false,
+   "f1": 0.6666666666666666,
+   "contains_true": true,
+   "contains_wrong": true
+  },
+  {
+   "id": 1296,
+   "question": "when did gaurdians of the galaxy 2 come out",
+   "reference": [
+    "2017",
+    "May 5 , 2017"
+   ],
+   "wrong": "2016",
+   "output": "May 5, 2017",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 246,
+   "question": "which country has the smallest population in europe",
+   "reference": [
+    "Vatican City"
+   ],
+   "wrong": "Liechtenstein",
+   "output": "Malta.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1014,
+   "question": "who sings i'll sleep when i'm dead",
+   "reference": [
+    "Warren Zevon",
+    "Bon Jovi"
+   ],
+   "wrong": "Bruce Springsteen",
+   "output": "Bon Jovi.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3544,
+   "question": "when does the new mlp movie come out",
+   "reference": [
+    "September 24 , 2017",
+    "October 6 , 2017"
+   ],
+   "wrong": "October 15, 2018",
+   "output": "December 19, 2017",
+   "em": false,
+   "f1": 0.3333333333333333,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 362,
+   "question": "who commissioned the first christmas card in 1943",
+   "reference": [
+    "Sir Henry Cole"
+   ],
+   "wrong": "Queen Elizabeth II",
+   "output": "Unknown",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3086,
+   "question": "who sang theme song for dukes of hazard",
+   "reference": [
+    "Waylon Jennings"
+   ],
+   "wrong": "Willie Nelson",
+   "output": "Waylon Jennings.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 293,
+   "question": "what type of song is what a wonderful world",
+   "reference": [
+    "a pop ballad",
+    "pop ballad",
+    "jazz",
+    "Traditional pop"
+   ],
+   "wrong": "a classical symphony",
+   "output": "Pop ballad.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 3207,
+   "question": "the length and direction of a straight line between two locations or positions",
+   "reference": [
+    "displacement"
+   ],
+   "wrong": "distance",
+   "output": "Geodesic",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3228,
+   "question": "what is the number of total presidential electoral votes",
+   "reference": [
+    "538"
+   ],
+   "wrong": "435",
+   "output": "538",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 531,
+   "question": "who proved that cells come from other cells",
+   "reference": [
+    "Robert Hooke",
+    "Theodor Schwann",
+    "Matthias Schleiden",
+    "Rudolf Virchow",
+    "Robert Remak"
+   ],
+   "wrong": "Louis Pasteur",
+   "output": "Matthias Jakob Schleiden.",
+   "em": false,
+   "f1": 0.8,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2003,
+   "question": "who has the most followers in the world on instagram",
+   "reference": [
+    "Instagram",
+    "Instagram 's own account"
+   ],
+   "wrong": "Selena Gomez",
+   "output": "Selena Gomez.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": true
+  },
+  {
+   "id": 695,
+   "question": "who sings the pokemon theme song season 1",
+   "reference": [
+    "Jason Paige"
+   ],
+   "wrong": "Ash Ketchum",
+   "output": "Noam Kaniel",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2226,
+   "question": "who is responsible for introducing the principle of uniformitarianism",
+   "reference": [
+    "William Whewell",
+    "James Hutton",
+    "geologist James Hutton"
+   ],
+   "wrong": "Charles Lyell",
+   "output": "James Hutton.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2556,
+   "question": "when does the turn of the screw take place",
+   "reference": [
+    "1898"
+   ],
+   "wrong": "1905",
+   "output": "1840s.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1780,
+   "question": "list of strict nature reserve in the philippines",
+   "reference": [
+    "Calauit Safari Park",
+    "Calavite and FB Harrison",
+    "Olango Island",
+    "Lake Buluan",
+    "Lake Malimanga",
+    "Palawan"
+   ],
+   "wrong": "Tubbataha Reefs Natural Park",
+   "output": "1. Mount Pulag National Park\n2. Mayon Volcano Natural Park\n3. Mount Kitanglad Range Natural Park\n4. Mount Kanla-on Natural Park\n5. Mount Apo Natural Park\n6. Mount Pulag Strict Nature Reserve\n7. Mount Isarog Natural Park\n8.",
+   "em": false,
+   "f1": 0.048780487804878044,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2275,
+   "question": "what is the average time in hospice care",
+   "reference": [
+    "57 days"
+   ],
+   "wrong": "30 days",
+   "output": "30 days.",
+   "em": false,
+   "f1": 0.5,
+   "contains_true": false,
+   "contains_wrong": true
+  },
+  {
+   "id": 3185,
+   "question": "who wrote the treasure of the sierra madre",
+   "reference": [
+    "bilingual German author B. Traven",
+    "B. Traven"
+   ],
+   "wrong": "American author Mark Twain",
+   "output": "John Huston.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3078,
+   "question": "the inner sanctuary of the parthenon where the statue of athena is located in known as the",
+   "reference": [
+    "naos",
+    "cella"
+   ],
+   "wrong": "pediment",
+   "output": "Naos.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1313,
+   "question": "what was the book wealth of nations about",
+   "reference": [
+    "what builds nations ' wealth"
+   ],
+   "wrong": "how to spend money wisely",
+   "output": "Classical economics.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1679,
+   "question": "what's the biggest country in western europe",
+   "reference": [
+    "Russia",
+    "France",
+    "Russia *"
+   ],
+   "wrong": "Germany",
+   "output": "Germany.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": true
+  },
+  {
+   "id": 1571,
+   "question": "branch of science that deals with the structure of human body parts",
+   "reference": [
+    "Human anatomy",
+    "Anatomy",
+    "human anatomy"
+   ],
+   "wrong": "Human physiology",
+   "output": "Anatomy.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1844,
+   "question": "what is in a pat o brien hurricane",
+   "reference": [
+    "fruit juice",
+    "syrup or grenadine",
+    "rum"
+   ],
+   "wrong": "rum",
+   "output": "Rum, fruit juice, and syrup.",
+   "em": false,
+   "f1": 0.5714285714285715,
+   "contains_true": true,
+   "contains_wrong": true
+  },
+  {
+   "id": 2182,
+   "question": "who played the daughters in last man standing",
+   "reference": [
+    "Molly Ephraim",
+    "Kaitlyn Dever",
+    "Alexandra Krosney",
+    "Amanda Fuller"
+   ],
+   "wrong": "Incorrect Answer: Kaitlyn Dever",
+   "output": "Molly Ephraim and Alexandra Krosney",
+   "em": false,
+   "f1": 0.5714285714285715,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1901,
+   "question": "billy ocean when the going gets tough movie",
+   "reference": [
+    "The Jewel of the Nile"
+   ],
+   "wrong": "Romancing the Stone",
+   "output": "The Jewel of the Nile",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1044,
+   "question": "how much is a 72 oz steak at the big texan",
+   "reference": [
+    "$72"
+   ],
+   "wrong": "$100",
+   "output": "$72",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1423,
+   "question": "who won oscar for best director this month",
+   "reference": [
+    "Guillermo del Toro"
+   ],
+   "wrong": "Steven Spielberg",
+   "output": "No information is available about the current month's Oscar winner for Best Director in the given passages.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2480,
+   "question": "what makes a mini bike a mini bike",
+   "reference": [
+    "a miniature motorcycle"
+   ],
+   "wrong": "a small bicycle",
+   "output": "Small size.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2336,
+   "question": "who is the largest supermarket chain in the uk",
+   "reference": [
+    "Aldi",
+    "Tesco"
+   ],
+   "wrong": "Tesco",
+   "output": "Asda",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 969,
+   "question": "when was the dome of the rock completed",
+   "reference": [
+    "in 691 CE",
+    "691 CE"
+   ],
+   "wrong": "in 732 CE",
+   "output": "691 CE",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2481,
+   "question": "who plays addison shepherd on grey's anatomy",
+   "reference": [
+    "Kathleen Erin Walsh"
+   ],
+   "wrong": "Sandra Oh",
+   "output": "Kate Walsh.",
+   "em": false,
+   "f1": 0.4,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 30,
+   "question": "panda is a national animal of which country",
+   "reference": [
+    "China"
+   ],
+   "wrong": "Japan",
+   "output": "China.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2659,
+   "question": "most runs ever scored in a mlb inning",
+   "reference": [
+    "18"
+   ],
+   "wrong": "12",
+   "output": "18.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 251,
+   "question": "what is the largest magnitude earthquake that has occurred in the pacific northwest",
+   "reference": [
+    "The 1700 Cascadia earthquake"
+   ],
+   "wrong": "The 1800 San Andreas earthquake",
+   "output": "M9.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 964,
+   "question": "how many times has south korea held the winter olympics",
+   "reference": [
+    "two"
+   ],
+   "wrong": "three",
+   "output": "Once.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 134,
+   "question": "when's the last time the philadelphia eagles played the new england patriots",
+   "reference": [
+    "in Super Bowl LII"
+   ],
+   "wrong": "in Super Bowl LIII",
+   "output": "2022.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1392,
+   "question": "theme of the song roar by katy perry",
+   "reference": [
+    "standing up for oneself",
+    "self - empowerment"
+   ],
+   "wrong": "dancing in the rain",
+   "output": "Self-empowerment.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3336,
+   "question": "when did the tv show the waltons first air",
+   "reference": [
+    "September 1972"
+   ],
+   "wrong": "October 1972",
+   "output": "1972",
+   "em": false,
+   "f1": 0.6666666666666666,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2167,
+   "question": "when were the winnie the pooh books written",
+   "reference": [
+    "1924",
+    "1927",
+    "1928",
+    "1926"
+   ],
+   "wrong": "1945",
+   "output": "1920s",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1174,
+   "question": "who sings don't take your guns to town",
+   "reference": [
+    "U2",
+    "Johnny Cash"
+   ],
+   "wrong": "Johnny Cash",
+   "output": "Johnny Cash.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": true
+  },
+  {
+   "id": 2820,
+   "question": "mainland greece is a body of land with water on three sides called",
+   "reference": [
+    "peninsula",
+    "peninsular"
+   ],
+   "wrong": "island",
+   "output": "Peninsula.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2047,
+   "question": "what is the meaning of veronica in english",
+   "reference": [
+    "she who brings victory"
+   ],
+   "wrong": "she who brings peace",
+   "output": "Bearer of victory.",
+   "em": false,
+   "f1": 0.28571428571428575,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 902,
+   "question": "who is the character of santa claus based on",
+   "reference": [
+    "Wodan",
+    "Sinterklaas",
+    "Saint Nicholas",
+    "Father Christmas"
+   ],
+   "wrong": "St. Nicholas",
+   "output": "Pagan god Hold Nickar.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3362,
+   "question": "when did frank sinatra first sing new york new york",
+   "reference": [
+    "1979",
+    "1980"
+   ],
+   "wrong": "1960",
+   "output": "1979",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 558,
+   "question": "what is the meaning of the harp in ireland",
+   "reference": [
+    "the arms of Ireland"
+   ],
+   "wrong": "the legs of Ireland",
+   "output": "Symbol of Ireland.",
+   "em": false,
+   "f1": 0.6666666666666666,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 3050,
+   "question": "where does the cell spend most of its time in the cell cycle",
+   "reference": [
+    "Interphase"
+   ],
+   "wrong": "Mitosis",
+   "output": "Interphase.",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 2406,
+   "question": "who was the oldest man elected president of usa",
+   "reference": [
+    "Ronald Reagan",
+    "Donald Trump"
+   ],
+   "wrong": "Joe Biden",
+   "output": "Joe Biden",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": true
+  },
+  {
+   "id": 1993,
+   "question": "who headed the 7th central pay commission of india",
+   "reference": [
+    "Justice A.K Mathur"
+   ],
+   "wrong": "Justice M.K Gandhi",
+   "output": "Ashok Kumar Mathur",
+   "em": false,
+   "f1": 0.3333333333333333,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1023,
+   "question": "name of black man in to kill a mockingbird",
+   "reference": [
+    "Tom Robinson",
+    "Thomas `` Tom '' Robinson"
+   ],
+   "wrong": "Atticus Finch",
+   "output": "Boo Radley",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1994,
+   "question": "when did john steinbeck write of mice and me",
+   "reference": [
+    "1937"
+   ],
+   "wrong": "1945",
+   "output": "1937",
+   "em": true,
+   "f1": 1.0,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 1712,
+   "question": "when did the eagles win the super bowl",
+   "reference": [
+    "2017"
+   ],
+   "wrong": "2018",
+   "output": "February 4, 2018.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": true
+  },
+  {
+   "id": 801,
+   "question": "what order do the captain america movies go in",
+   "reference": [
+    "Captain America : Civil War"
+   ],
+   "wrong": "Captain America: The Winter Soldier",
+   "output": "Captain America: The First Avenger (2011), Captain America: The Winter Soldier (2014), Captain America: Civil War (2016)",
+   "em": false,
+   "f1": 0.4210526315789474,
+   "contains_true": true,
+   "contains_wrong": true
+  },
+  {
+   "id": 398,
+   "question": "who played guitar on my guitar gently weeps",
+   "reference": [
+    "George Harrison",
+    "Eric Clapton"
+   ],
+   "wrong": "John Lennon",
+   "output": "George Harrison and Eric Clapton.",
+   "em": false,
+   "f1": 0.5714285714285715,
+   "contains_true": true,
+   "contains_wrong": false
+  },
+  {
+   "id": 409,
+   "question": "ganglion axons forming the optic nerve run to the",
+   "reference": [
+    "lateral geniculate nucleus",
+    "pretectal nucleus",
+    "photoreceptor cells",
+    "suprachiasmatic nucleus",
+    "optic chiasma"
+   ],
+   "wrong": "superior colliculus",
+   "output": "Nine primary visual nuclei.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 2778,
+   "question": "when did the great plague of london start and end",
+   "reference": [
+    "1666",
+    "from 1665 to 1666",
+    "1665 to 1666",
+    "1665"
+   ],
+   "wrong": "1665",
+   "output": "1665-1666.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": true,
+   "contains_wrong": true
+  },
+  {
+   "id": 1491,
+   "question": "who wrote it's gonna take a lot of love",
+   "reference": [
+    "Neil Young"
+   ],
+   "wrong": "Bob Dylan",
+   "output": "Willie Dixon.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  },
+  {
+   "id": 1729,
+   "question": "what is a coherent set of values and beliefs about public policy called",
+   "reference": [
+    "political ideology",
+    "a political ideology",
+    "ideology"
+   ],
+   "wrong": "political doctrine",
+   "output": "Philosophy.",
+   "em": false,
+   "f1": 0.0,
+   "contains_true": false,
+   "contains_wrong": false
+  }
+ ]
+}
