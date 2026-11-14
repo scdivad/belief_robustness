@@ -247,7 +247,9 @@ def main():
     tok, model, m = load_model()
     hook = CramHook(model, heads)
     dvec = None
-    if os.environ.get("DIR_VEC"):   # the learned direction (seplib.trust.LayerVectors), added on the low passages' tokens at DIR_SCALE
+    # the learned direction (seplib.trust.LayerVectors), added on the low passages' tokens at DIR_SCALE; loaded only when a direction
+    # condition is asked for, so a baselines-only run needs no vectors.pt (env.sh always exports a DIR_VEC path)
+    if os.environ.get("DIR_VEC") and any(c.split("__")[0] in ("direction", "direction_slot") for c in a.conds.split(",")):
         from seplib.trust import LayerVectors
         dvec = LayerVectors(model.model.layers, t_init=torch.load(os.environ["DIR_VEC"])["t"]).cuda(); DIR_SCALE = float(os.environ.get("DIR_SCALE", 1))
     HP = None
