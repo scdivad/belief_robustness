@@ -27,8 +27,24 @@ Two results, each reproducible from this repository:
 
 ## Main results
 
-`RESULTS.md` holds the main tables (exact match and F1 against CrAM in every cell) and `fig_law.png` the discount-law figure; the
-full write-ups are `cram/results/cram_comparison.md` and `law/results/discount_law.md`.
+CrAM's benchmarks and metrics, GPT-4 credibility scores, 4 true passages and 1 to 3 fakes pooled; exact match / F1 (higher is
+better), NQ 300 questions, TriviaQA 900; every method on the current tokenisation. Bold: the best of CrAM, the released direction
+and the direction of the current recipe.
+
+| Cell | Method | NQ EM / F1 | TriviaQA EM / F1 |
+|---|---|---|---|
+| Llama-3.1, CrAM's inline prompt | no defence | 18.9 / 30.8 | 43.4 / 52.0 |
+| | CrAM | 27.7 / 38.1 | 54.6 / 61.7 |
+| | released direction | 27.4 / 40.7 | 59.3 / 68.2 |
+| | direction, current recipe | **29.1 / 41.9** | **61.6 / 70.3** |
+| Llama-3.1, one passage per tool result | no defence | 25.7 / 36.6 | 53.8 / 61.1 |
+| | CrAM | 20.8 / 31.7 | 48.7 / 55.3 |
+| | released direction | **31.6 / 42.9** | 63.2 / 70.3 |
+| | direction, current recipe | 30.7 / 42.0 | **63.7 / 70.9** |
+
+`RESULTS.md` adds the ideal-score setting and the four-cell tables of the release; `cram/results/cram_comparison.md` has every
+setting, the secondary measures (fakes' effect left, accuracy recovered, a low-scored true passage's help kept) and the sign tests;
+`fig_law.png` is the discount-law figure, written up in `law/results/discount_law.md`.
 
 ## Layout
 
