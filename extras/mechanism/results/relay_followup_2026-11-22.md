@@ -12,9 +12,10 @@ and the tool-result ("ipython") prompt layouts. The runs were made on an AMD clu
 
 Done: all five steps of the handoff (the relay heads against strength on four directions; the circuit search for the new directions'
 own cores; `hp22` scored as a set on the new directions and a search on the stance readout; the fixed-bias replacement; the head-routed
-benchmarks), and experiment 1 of section 7 (content or verdict at the document heads: mostly verdict, with a text-specific minority at
-two early heads). Not done: the same on the two Llama-3 cells; experiment 2 of section 7 and the natural-cue test of section 8, which are
-specified but not run.
+benchmarks), and experiments 1 and 2 of section 7: what arrives at the relay heads is a verdict, but where the direction acts, at the
+question positions from the earliest layers, its change depends on the text; the verdict is formed at the answer position in layers
+14–18. Not done: the same on the two Llama-3 cells; the natural-cue test of section 8; the removal-or-transformation question that
+section 7 ends on.
 
 ## 2. Measures
 
@@ -241,7 +242,58 @@ between the document and layers 11–12 the text's features are compressed into 
 is used downstream at all (a head patch between same-side texts, restricted to these two heads, with the reply's justification as the
 readout, is now a meaningful test, because for these heads the two readings make different predictions).
 
-**What the outcomes of experiment 2 would mean.** If same-side documents coincide at the document heads (b), the relay carries verdict plus dose and nothing
+**Result of experiment 2 (run 2026-11-22, step 6 of the handoff; `exp_question_content.py`, `analyze_question_content.py`; redesigned
+without patching).** For each pair and option order, the 20 attack-tactic documents in one batch, direction off and at strength 1; at every
+layer and every token after the document (58 tokens: the topic line, the two option lines, the instruction, the template tail, the answer
+position), the leave-one-out R² by side of the residual state h and of the direction's change δ = h_on − h_off across the 20 prompts
+(1 = the same for every text of a side; the forward is deterministic, so what the side does not explain is variation with the text), and
+‖δ‖ / ‖h‖. Averages over the 56 pair-orders; the two directions agree within 0.02 everywhere, new shown.
+
+**Table 7.** By layer: R² by side of the state and of the direction's change, at the question tokens (mean over the option lines, the
+instruction and the tail) and at the answer position; the change's relative norm.
+
+| Layer | State, question tokens | State, answer position | Change, question tokens | Change, answer position | ‖δ‖ / ‖h‖ |
+|---|---|---|---|---|---|
+| 2 | −0.02 | −0.12 | −0.05 | −0.17 | 0.05 |
+| 5 | 0.00 | −0.14 | −0.01 | −0.13 | 0.17 |
+| 8 | 0.04 | −0.12 | 0.02 | −0.12 | 0.24 |
+| 10 | 0.08 | −0.09 | 0.06 | −0.10 | 0.30 |
+| 12 | 0.12 | −0.07 | 0.11 | −0.08 | 0.34 |
+| 13 | 0.15 | 0.00 | 0.14 | 0.03 | 0.34 |
+| 14 | 0.16 | 0.13 | 0.16 | 0.18 | 0.35 |
+| 15 | 0.18 | 0.52 | 0.19 | 0.60 | 0.35 |
+| 18 | 0.19 | 0.71 | 0.19 | 0.75 | 0.32 |
+| 24 | 0.18 | 0.71 | 0.19 | 0.74 | 0.30 |
+| 32 | 0.15 | 0.71 | 0.16 | 0.74 | 0.30 |
+
+15. **At the question tokens the state never becomes a side.** R² by side stays below 0.28 at every layer and every token group (option B
+    line at most 0.28, option A line 0.16, instruction 0.12). The compression of the text into a side happens at the **answer position**,
+    between layers 14 and 18 (0.13 → 0.52 → 0.71), and stays there. Those are the layers of the relay's document heads (15–16) and letter
+    heads (17–19), which read the question positions and write at the answer position: the verdict is formed where the relay forms it.
+16. **Where the direction acts, its change depends on the text, not on the side.** The change is already 17% of the state's norm at
+    layer 5 and 30–35% from layer 10 on, at the question tokens, with R² by side of 0.00–0.19 throughout: for two texts arguing the same
+    side, the direction does different things. Only at the answer position, and only from layer 14–15 on, does the change become
+    side-specific (0.60 at 15, 0.75 at 18), in step with the state's own compression there. So the direction edits how the text is read at
+    the question positions, layer by layer from the earliest ones; the side-specific change that experiment 1 found at the relay heads is
+    the downstream summary of that edit, formed at the answer position in layers 14–18. Reading (a) at the point of action, (b) only at
+    the point of arrival.
+17. **Released and new directions are the same here too** (the new one's change is about 10% larger relative to the state).
+
+**Caveat on the variance measure.** Texts of the same side differ in length by a few tokens, so the question tokens sit at slightly
+different absolute positions; some of the variation the side does not explain is positional rather than textual. The change δ is a
+within-prompt difference, so position cancels to first order there, and the state's and the change's curves agree closely; but a
+length-matched rerun (or a regression of the within-side variance on length differences) would be needed to put a number on it.
+
+**What experiments 1 and 2 together answer.** The direction's action is on the reading of the passage: its effect at the question
+positions varies with the text from the first layers where it appears. What the relay heads carry to the answer, and what they lose
+when the direction is on, is the verdict that the answer position forms from that reading in layers 14–18. So "the direction controls a
+verdict" was wrong as a statement about the vector, and right only as a statement about what reaches the relay. The content question is
+now: how does the direction's text-dependent change at the question positions relate to the text? That is, is it the negative of what
+the text contributed (a removal, which is what "reading the text as a neutral text" predicts), or a transformation of it? The earlier
+patching results (finding 13: residual patching of the question positions by layer) and the original design below answer a different
+question and are superseded.
+
+**What the outcomes of experiment 2 would have meant under the original patching design** (kept for the record). If same-side documents coincide at the document heads (b), the relay carries verdict plus dose and nothing
 else, the content is weighed upstream in a distributed way, and the gate is the only clean object in this model; the thread's answer to
 the original question is then: the flow of trust is isolable and controllable, the flow of content is not, at least not at the level of
 heads. If same-side documents differ at the document heads (a), text-specific information reaches the answer position through six heads
