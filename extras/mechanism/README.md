@@ -1,7 +1,8 @@
 # extras/mechanism: how the direction works inside the model
 
-> **Note (2026-11-14).** This extra uses the released directions (the training recipe of 2026-10-27); it has not been rerun with the
-> simplified recipe (`METHOD.md`, `docs/SIMPLIFY_RUN_2026-11-09.md`).
+> **Note (2026-11-22).** `results/mechanism_ablation.md` is on the released directions (the training recipe of 2026-10-27).
+> `results/relay_followup_2026-11-22.md` reruns the relay-head measurements on the simplified recipe's directions and finds the same relay,
+> with two populations inside it (document heads and letter heads) and a saturating response to the strength.
 
 Optional. Nothing in `direction/`, `cram/` or `law/` depends on this folder. The write-up is `results/mechanism_ablation.md`
 (its main table compares the release direction with training-data variants that are not in this repository; the circuit and
@@ -34,6 +35,7 @@ Run from the repository root with `MODEL=llama31 PROMPT_FMT=inline source env.sh
 | `head_patch.py` | the head-routed direction on the benchmark: `HEAD_SET=data/circuit/hp22.json bash cram/scripts/04_eval_cram.sh` routes the direction through those heads only (`results/head_routed/`) |
 | `exp_relay_scaling.py` | the relay heads' output change at the answer position against the direction's strength, with the share of the pull remaining on the same forwards; saves the per-prompt vectors (2026-11-22) |
 | `run_relay_handoff.sh` | the relay experiments on the simplified-recipe directions as one job (`RUN_RELAY_EXPERIMENTS.md` at the root) |
+| `analyze_relay_scaling.py` | offline: the relay's response against strength and what each head's change encodes (document, letter), from the saved vectors |
 
 `circuit_direction.py` and `circuit_nq.py` need the circuit_search solvers with the plug-in environment:
-`git clone -b plugin-env https://github.com/scdivad/circuit_search external/circuit_search` (see its `docs/PLUGIN.md`).
+`git clone https://github.com/scdivad/circuit_search external/circuit_search` (branch `main`, which holds the plug-in environment; see its `docs/PLUGIN.md`).

@@ -1,7 +1,8 @@
 # How the direction works: what the reading rows change, how far the effect decomposes, and where the discount is computed
 
-> **Note (2026-11-14).** This extra uses the released directions (the training recipe of 2026-10-27); it has not been rerun with the
-> simplified recipe (`METHOD.md`, `docs/SIMPLIFY_RUN_2026-11-09.md`).
+> **Note (2026-11-22).** These findings are on the released directions (the training recipe of 2026-10-27). `relay_followup_2026-11-22.md`
+> repeats the relay measurements on the simplified recipe's directions: the same 22 heads carry 85-93% of their effect and give the
+> benchmark result on their own; finding 16's fixed vector per head per side resolves into six document heads and nine letter heads.
 
 **Status (2026-10-27, 04:50 CDT; complete).** Llama-3.1-8B-Instruct in CrAM's inline prompt, the
 six directions of the training-data ablation (`training_data_ablation.md`) and the record direction, measured on the 28 held-out claim

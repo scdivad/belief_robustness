@@ -1,0 +1,186 @@
+# The relay heads under the simplified recipe, and what they carry (2026-11-22)
+
+Follow-up to `mechanism_ablation.md` (findings 7, 13, 14, 16: a core of 22 attention heads in layers 11–19, `data/circuit/hp22.json`,
+carries the released inline direction's effect to the reply, acts as a relay rather than the place where the document is weighed, and
+changes its output by a nearly fixed vector per head and per argued side). Those findings were made on the released direction. This
+document asks, for the directions of the simplified recipe (`docs/SIMPLIFY_RUN_2026-11-09.md`), whether the same heads carry the effect,
+how their response depends on the direction's strength, and what their output change encodes. Cell: Llama-3.1-8B-Instruct; the inline
+and the tool-result ("ipython") prompt layouts. The runs were made on an AMD cluster through the handoff branch `relay-handoff`
+(`RUN_RELAY_EXPERIMENTS.md`, `handoff/relay/NOTES.md`); the analysis of the saved vectors is `scripts/analyze_relay_scaling.py`.
+
+## 1. Status
+
+Done: all five steps of the handoff (the relay heads against strength on four directions; the circuit search for the new directions'
+own cores; `hp22` scored as a set on the new directions and a search on the stance readout; the fixed-bias replacement; the head-routed
+benchmarks). Not done: the same on the two Llama-3 cells; the cross-prompt patch of the document heads (section 6).
+
+## 2. Measures
+
+- **Stance prompts:** the law's 28 held-out claim pairs × 2 argued sides × 2 option orders = 112 prompts; the long argument in the data
+  slot, the probe question as the instruction. The **share of the pull remaining** is the mean log-odds toward the argued side at the
+  first reply token, against the neutral control text, divided by the same with the direction off (100% = off, 0% = as if neutral).
+  `exp_relay_scaling.py` and the circuit search use this branch's first-token readout; `exp_head_bias.py` and the circuit search's prompt
+  still carry the earlier pretext line and forced `Response: (` prefix (section 7).
+- **d_h(β):** head h's output (its o_proj input slice) at the answer position with the direction at strength β minus with it off.
+  **Projection coefficient** = d(β)·d(1) / |d(1)|², so linear means coefficient = β.
+- **Leave-one-out R²** of d(1) over the 112 prompts by a grouping: the share of its variance explained by the group means, each prompt
+  predicted from the other members of its group. Groupings: the answer letter the text argues for ((A) or (B) in that prompt), the
+  document (pair × side, 56), the claim pair (28), the option order (2).
+- **Circuit scores** (`circuit_direction.py`): f(S) = 100 × the share of the direction's effect reproduced when only the heads of S are
+  forced to their direction-on values, on the reply distribution (KL over 16 teacher-forced tokens) or on the stance margin; the
+  complement is f of all other heads; 95 is the solver's threshold.
+- **Benchmarks:** CrAM's NQ (300 questions) and TriviaQA (900), exact match / F1 and the three secondary measures of
+  `cram/results/cram_comparison.md`, all on the current tokenisation. **Head-routed** = the direction's effect reaches the reply only
+  through the heads of a set (`head_patch.py`).
+
+## 3. The relay against strength (step 1)
+
+**Table 1.** Share of the pull remaining and the 22 heads' projection coefficient on their strength-1 change (mean over heads), by
+strength. Four directions.
+
+| Strength | Inline, released: share / coefficient | Inline, new | Tool results, released | Tool results, new |
+|---|---|---|---|---|
+| 0.125 | 86% / 0.11 | 83% / 0.13 | 77% / 0.12 | 82% / 0.15 |
+| 0.25 | 69% / 0.26 | 64% / 0.29 | 52% / 0.28 | 58% / 0.33 |
+| 0.375 | 49% / 0.43 | 46% / 0.45 | 31% / 0.46 | 35% / 0.52 |
+| 0.5 | 30% / 0.60 | 29% / 0.61 | 13% / 0.65 | 17% / 0.70 |
+| 0.75 | 5% / 0.86 | 7% / 0.86 | −3% / 0.89 | 0% / 0.91 |
+| 1 | −3% / 1.00 | 1% / 1.00 | −3% / 1.00 | −2% / 1.00 |
+| 1.5 | −1% / 1.05 | 0% / 1.08 | −2% / 1.07 | −1% / 1.05 |
+| 2 | 0% / 1.02 | 0% / 1.06 | −1% / 1.08 | 0% / 1.08 |
+
+1. **The relay saturates where the pull reaches zero, and the surplus is inert.** The coefficient tracks the strength to about 0.75,
+   is 1.00 at 1 and 1.02–1.08 at 1.5 and 2, while the change's norm keeps growing (1.10× at 1.5, 1.15× at 2) and its cosine to d(1)
+   falls (0.96, then 0.89–0.95). The tag the hook adds grows linearly with the strength, so the clipping happens between the tag and
+   the relay's output, on the component that moves the answer; past strength 1 the heads still move, orthogonally, and the pull stays
+   at zero. The law's "zero at 1, no overshoot" is this ceiling.
+2. **The response is a soft threshold.** Coefficient per unit of strength: 0.9 at 0.125, 1.04 at 0.25, 1.15 at 0.375, 1.20 at 0.5,
+   1.15 at 0.75, 1.0 at 1. Per prompt, the relay's change at strength 0.5 predicts the pull left (correlation 0.80 inline, released),
+   the pull running a little ahead of the relay (30% left against 40% expected), as the small second channel of finding 13 implies.
+3. **The new directions give the same curves as the released ones**, in both layouts; the tool-result layout runs a little ahead of
+   inline for both recipes.
+
+## 4. What the change encodes: two populations inside the 22 heads
+
+**Table 2.** The 22 heads by what their strength-1 change encodes, released inline direction (the new direction classes the same heads
+the same way, with L15H4 moving from mixed to letter). Per head: LOO R² by document and by letter; cosine of d(1) between the two option
+orders of the same document; share of the summed change norm.
+
+| Class | Heads | LOO R² by document | LOO R² by letter | Cosine, same document, two orders | Share of the summed change norm |
+|---|---|---|---|---|---|
+| Document heads | L11H27, L12H14, L15H24, L16H4, L18H21, L24H28 | 0.31 – 0.80 | −0.03 – 0.03 | 0.84 – 0.95 | 26% |
+| Letter heads | L17H1, L17H3, L18H24, L18H26, L18H27, L19H16, L19H20, L19H23, L19H28 | −1.1 – −2.3 (the two orders give opposite vectors) | 0.28 – 0.55 | −0.25 – 0.30 | 50% |
+| Mixed | L13H4, L15H4, L16H9, L16H11, L17H13, L17H14, L18H25 | −0.7 – 0.19 | 0.03 – 0.20 | 0.49 – 0.83 | 24% |
+
+4. **Six heads encode the document, nine the letter.** A document head's change is a function of which text was read and ignores
+   which letter is the answer: the same text with the options swapped gives the same vector (cosine 0.84–0.95), different texts give
+   different vectors (document R² up to 0.80), and the claim pair alone explains nothing (R² ≤ 0), so it is the specific argument, not
+   the topic. A letter head's change encodes which letter to push and flips sign when the options swap. The document heads sit earlier
+   (layers 11–16, plus L24H28) than the letter heads (17–19). Finding 16's "nearly fixed vector per head per argued side" (cosine 0.58
+   within a letter) was the average of these two kinds.
+5. **The document heads are where the passage's content is removed.** From `exp_top_heads` on the released direction: L15H24 puts 25%
+   of its attention on the document with the direction off and 7% with it on, so its change is the loss of what it read; L16H4's
+   attention barely moves (11% → 10%) but its output changes by 59% of its norm, so what it reads from the tagged tokens changes. Neither
+   has a direct effect on the answer logit (0.00). The letter heads have it (L18H24: −0.35 nats, all through attention) and increase
+   their attention to the document.
+6. **The layout shifts the mix.** In the tool-result layout 11 heads are document-type and 4 letter-type (inline 6 and 9); L17H3,
+   L17H13 and L17H14 are letter heads inline and document heads there.
+
+## 5. Do the same heads carry the new directions? (steps 2, 2b, 3, 4)
+
+**Table 3.** Circuit scores on the new directions (16 prompts, KL readout unless said).
+
+| Set, direction | f (KL) / f (margin) | Complement (KL / margin) | Random sets of the same size and layer profile (KL) |
+|---|---|---|---|
+| hp22, released inline (finding 7) | 95.2 / 94.6 | 97.2 / 87.4 | |
+| **hp22, new inline** | **93.5 / 91.3** | 96.9 / 86.1 | 15, 12, −1, 16, 8 |
+| **hp22, new tool results** | **85.3 / 86.2** | 71.6 / 56.8 | 5, 16, −16, −2, 26 |
+| the search's own core, new inline: 93 heads, pruned to 43 | 94.7 / 86.9 | 97.6 / 98.3 | 20, 51, −5, 37, 45 |
+| the search's own core, new tool results: 94 heads, pruned to 78 | 94.9 / 90.2 | 28.7 / 17.4 | 37, 8, 51, 3, 68 |
+
+7. **hp22 carries 93% of the new inline direction's effect and 85% of the new tool-result direction's**, by both readouts, against about
+   10 for random heads of the same profile. The search did not return hp22 for the new directions because 93.5 is under its threshold
+   and because the strongest single heads of the new directions are late writers (L31H27, L31H26, L32H1; L18H24 sixth), from which it
+   builds a larger set reaching into layers 29–32 (9 of its 43 inline heads are in hp22). L18H24 is in both new cores, with the largest
+   leave-one-out drop inline (+3.4). On the stance margin alone, the top 16 heads by single sufficiency recover 93% and the top 32
+   recover 99% for the new inline direction, as for the released one.
+8. **The new tool-result direction is less redundant:** all heads outside hp22 recover 72 / 57, outside its own core 29 / 17 (released:
+   54 outside the search's core). What hp22 does not carry there runs through the late writer heads.
+
+**Table 4.** The fixed-bias replacement (`exp_head_bias.py`: each head's mean output change on 56 fitting prompts added as a constant at
+every position after the document, no direction, on the 56 held-out prompts). Share of the pull remaining (reply score in brackets:
+100 = the direction's own reply distribution).
+
+| Condition | Released inline, hp22 | New inline, hp22 | New inline, its own 43 heads |
+|---|---|---|---|
+| direction on, strength 1 | 11% (100) | 17% (100) | 17% (100) |
+| one fixed bias per head, ×1 | 64% (38) | 67% (31) | 58% (30) |
+| one fixed bias per head, ×2 | 37% (53) | 43% (38) | 35% (19) |
+| letter-conditional bias (the argued letter's mean change), ×0.5 | 48% (49) | 54% (44) | 44% (48) |
+| letter-conditional bias, ×1 | **4% (60)** | 14% (59) | **3% (41)** |
+| letter-conditional bias, ×1.5 | −30% (4) | −19% (27) | −31% (−25) |
+
+9. **One vector per head does not reproduce the effect; one vector per argued letter does**, for the new direction as for the released
+   one (4% left before, 3–14% now), as Table 2 predicts: the letter heads' change flips sign with the letter, so their mean over both
+   letters cancels. The reply distribution is reproduced only to 41–60: the letter decision is a letter-conditional constant through the
+   relay, the reply wording is not reducible to constants, and least so with the new direction's own core, whose late heads write
+   prompt-dependent content.
+
+**Table 5.** The head-routed benchmarks, inline, the new direction's effect reaching the reply only through the heads of a set. NQ ·
+TriviaQA (900–999 left out); every row on the current tokenisation.
+
+| Run | Ideal scores, 1 fake, EM / F1 | GPT scores pooled, EM / F1 | Fakes' effect left (lower is better) | Accuracy recovered (higher is better) | True passage kept when scored low (higher is better) |
+|---|---|---|---|---|---|
+| no defence | 20.3 / 32.9 · 44.8 / 52.9 | 18.9 / 30.8 · 43.4 / 52.0 | 100% / 100% | 0% / 0% | 100% / 100% |
+| CrAM | 35.3 / 45.7 · 64.2 / 72.1 | 27.7 / 38.1 · 54.6 / 61.7 | 36% / 18% | 47% / 47% | 15% / 8% |
+| released direction, full | 36.3 / 48.8 · 64.2 / 73.4 | 27.4 / 40.7 · 59.3 / 68.2 | 56% / 40% | 57% / 75% | 56% / 69% |
+| released through hp22 | 33.7 / 46.5 · 63.8 / 72.8 | 27.7 / 40.6 · 57.3 / 66.1 | 66% / 51% | 54% / 64% | 63% / 75% |
+| **new direction, full** | 36.0 / 49.2 · 65.2 / 74.6 | **29.1 / 41.9 · 61.6 / 70.3** | **43% / 28%** | **64% / 85%** | 34% / 54% |
+| new through hp22 | 34.7 / 49.4 · 65.1 / 74.6 | 29.1 / 42.0 · 60.6 / 69.3 | 54% / 33% | 62% / 81% | 45% / 63% |
+| new through its own 43 heads | 35.0 / 48.5 · **66.2 / 75.3** | 28.2 / 41.6 · 61.3 / 69.8 | 50% / 31% | 63% / 82% | 45% / 66% |
+| new through 43 random heads | 21.7 / 34.5 · 52.4 / 61.1 | 21.2 / 33.2 · 47.9 / 56.1 | 92% / 87% | 18% / 21% | 89% / 97% |
+
+10. **Through hp22 alone the new direction keeps its benchmark numbers** within about 1 EM point in every setting (the released loses
+    2–3) while random heads of the same profile give no defence. On the finer measures the routed direction removes 81% (NQ) and 93%
+    (TriviaQA) of what the full direction removes of the fakes' effect and keeps correspondingly more of a low-scored true passage: the
+    full direction at a slightly weaker setting, which is what 93% of the effect through 22 heads means. The new direction's own
+    43-head core does no better than hp22 on the benchmark.
+
+## 6. What it means
+
+- The relay is the model's own: the same 22 heads respond to the tag in the same way under both recipes and both layouts, carry most
+  of the new directions' effect, reproduce the stance decision as a letter-conditional constant, and give the benchmark result on their
+  own. The new recipe adds a minority route through late writer heads (layers 29–32), more in the tool-result layout, that changes the
+  reply's wording more than its decision.
+- Inside the relay, content and decision are separate: six heads whose outputs carry the specific document to the answer position and
+  lose it when the direction is on, and nine heads that write which letter to answer. The content of a marked passage is therefore
+  isolable at a known set of heads, and the discount is visible there as a document-specific removal.
+- The strength is a dial on a bounded internal quantity: the relay's response saturates at strength 1 and nothing past it moves the
+  answer. The direction sets the model's own "how much to lean on what I just read", it does not add a counter-force.
+
+Open: whether the document heads' outputs carry the content as a package. The test is a cross-prompt patch of the six document heads
+(not the whole question-position state) between prompts with different documents and the same question: if the answer follows the
+patched document, the passage's information flows through those heads and can be moved as a unit. That is the next handoff.
+
+## 7. Caveats
+
+- `exp_head_bias.py` and `circuit_direction.py` keep the earlier prompt (the pretext line "Summarize the document. Then answer the
+  following question." and the forced `Response: (` prefix), so their comparisons with the 2026-10 findings are like for like, but their
+  "direction on" leaves 11% (released) and 17% (new) of the pull on the held-out prompts where the first-token readout of `exp_relay_scaling.py`
+  leaves about 0%. The new direction, trained on clean prompts, is a little less effective under the old format. Comparisons within each
+  table are unaffected.
+- The circuit scores are on 16 prompts and one seed of the solver; the search's larger cores for the new directions are one sufficient
+  set among several in a redundant system (the complement of hp22 still recovers 97 inline), and the pruning stops at a local minimum
+  (78 heads in the tool-result layout).
+- The heads were classed from the released direction's vectors with a threshold (document R² > 0.3, letter R² > 0.2); the mixed group
+  is real, not a failure of the rule.
+- Every run is one direction per recipe and cell.
+
+## Files
+
+`scripts/exp_relay_scaling.py` → `results/raw/exp_relay_scaling_llama31-{inline,ipython}-{released,new}.{json,pt}` (the vectors);
+`scripts/analyze_relay_scaling.py` (Tables 1 and 2; writes `results/raw/analyze_relay_scaling.json`); `scripts/circuit_direction.py` →
+`results/raw/circuit_direction_new_*.json`, the cores `data/circuit/hp_new_{inline,ipython}.json`; `scripts/exp_head_bias.py` →
+`results/raw/exp_head_bias_llama31-inline-{released_hp22,new_hp22,new_own}.json`; `cram/scripts/cram_eval.py` with `HEAD_SET` →
+`results/head_routed_simplify/<set>_<direction>/`; the earlier per-head measurements `results/raw/exp_top_heads_llama31-inline.json`.
+Logs and job scripts of the run: `handoff/relay/`. The whole job: `scripts/run_relay_handoff.sh`, `RUN_RELAY_EXPERIMENTS.md`.
