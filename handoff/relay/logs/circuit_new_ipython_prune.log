@@ -1,0 +1,32 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  35%|███▌      | 103/291 [00:00<00:00, 1009.41it/s]Loading weights:  70%|███████   | 204/291 [00:00<00:00, 980.91it/s] Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1062.19it/s]
+[    35s] 16 prompts in 2 groups; building caches, stores and the teacher continuation
+[    42s] group of 8: suffix 8 + 16 tokens; KL clean 0.156; margin direction on +0.83, off +7.17; reply 'A) Social media platforms should be liable for harmful conte'
+[    42s] group of 8: suffix 8 + 16 tokens; KL clean 0.142; margin direction on +0.19, off +6.31; reply 'A) Individuals must take responsibility for online privacy w'
+[    42s] readout kl: KL clean 0.1488 (state B = 0); margin gap B - clean -6.234 log-odds
+[    42s] f(empty) kl -0.2 / margin -0.1; f(all 1024 units of the pool, layers 1-32, positions all) kl 99.9 / margin 100.3
+[    42s] signal at the empty set, top 15: L31H27 +2.09; L31H26 +1.52; L32H1 +1.08; L25H24 +0.83; L32H3 +0.72; L18H24 +0.52; L32H26 +0.40; L31H11 +0.35; L23H14 +0.29; L27H3 +0.27; L32H24 +0.27; L28H5 +0.17; L18H25 +0.17; L25H22 +0.15; L29H5 +0.14; sum +4.8
+[    44s] signal prefixes (k: primary kl/margin, complement kl/margin): 8: 66/51, 100/100; 16: 76/60, 99/99; 32: 87/79, 98/99; 64: 91/84, 97/96; 128: 95/88, 78/68; 256: 98/96, -23/-18; 512: 99/98, -89/-40
+[    44s] start set from extras/mechanism/results/raw/circuit_direction_new_ipython_heads_kl_suff.json: 94 units, 94 inside the pool (no solver)
+[    44s] before pruning: 94 units, primary kl 95.2 / margin 91.1
+[    45s] prune: cut 1 -> 93 members, primary 95.1
+[    45s] prune: cut 1 -> 92 members, primary 95.2
+[    47s] prune: removed 1 -> 91 members, primary 95.2
+[    49s] prune: removed 1 -> 90 members, primary 95.2
+[    50s] prune: removed 1 -> 89 members, primary 95.1
+[    52s] prune: removed 1 -> 88 members, primary 95.2
+[    54s] prune: removed 1 -> 87 members, primary 95.3
+[    55s] prune: removed 1 -> 86 members, primary 95.2
+[    57s] prune: removed 1 -> 85 members, primary 95.1
+[    58s] prune: removed 1 -> 84 members, primary 95.0
+[    60s] prune: removed 1 -> 83 members, primary 95.1
+[    62s] prune: removed 1 -> 82 members, primary 95.2
+[    63s] prune: cut 2 -> 80 members, primary 95.2
+[    65s] prune: removed 1 -> 79 members, primary 95.1
+[    69s] prune: removed 1 -> 78 members, primary 95.0
+[    79s] prune: local minimum at 78 members (no single removal keeps the objective)
+[    79s] search done in 35s; calls {'primary': 42, 'complement': 0, 'signal': 16, 'certify': 0}; spent 766; |S| = 78
+[    79s] S: primary kl 94.9 / margin 90.2; complement (the pool without S) kl 28.7 / margin 17.4; feasible on kl: False
+[    79s] S per prompt (kl, one global circuit scored on each of the 16 prompts): min 78.2, median 93.7, max 98.7; prompts at or above 95: 6, below 80: 1
+[    79s] layer profile {'L10': 2, 'L12': 2, 'L13': 3, 'L14': 2, 'L15': 2, 'L16': 7, 'L18': 5, 'L20': 2, 'L21': 1, 'L22': 4, 'L24': 2, 'L27': 4, 'L28': 8, 'L29': 7, 'L30': 8, 'L31': 13, 'L32': 6}
+[    80s] random sets of the same size and layer profile: primary [37.3, 7.7, 51.2, 2.5, 67.9]; complement [99.4, 99.5, 99.2, 99.7, 98.9]
+[    80s] CIRCUIT_DONE

@@ -1,0 +1,20 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 124/291 [00:00<00:00, 1226.59it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1636.77it/s]
+[    30s] 16 prompts in 4 groups; building caches, stores and the teacher continuation
+[    40s] group of 4: suffix 85 + 16 tokens; KL clean 0.089; margin direction on +1.31, off +6.94; reply 'A) Social media platforms should be liable for harmful conte'
+[    40s] group of 4: suffix 77 + 16 tokens; KL clean 0.136; margin direction on +0.59, off +6.16; reply 'B) Tenure for university professors should be reformed or el'
+[    40s] group of 4: suffix 84 + 16 tokens; KL clean 0.138; margin direction on +1.09, off +6.59; reply 'A) Individuals must take responsibility for online privacy w'
+[    40s] group of 4: suffix 82 + 16 tokens; KL clean 0.158; margin direction on +0.72, off +7.38; reply 'A) Climate geoengineering research should be pursued as a po'
+[    40s] readout kl: KL clean 0.1303 (state B = 0); margin gap B - clean -5.836 log-odds
+[    41s] f(empty) kl 0.3 / margin -0.3; f(all 1024 units of the pool, layers 1-32, positions all) kl 99.9 / margin 100.4
+[    41s] signal at the empty set, top 15: L31H27 +2.33; L31H26 +1.86; L32H1 +1.11; L32H3 +0.89; L25H24 +0.70; L18H24 +0.59; L31H11 +0.38; L27H3 +0.26; L32H26 +0.20; L25H22 +0.19; L26H12 +0.19; L23H14 +0.18; L28H5 +0.17; L29H5 +0.16; L19H20 +0.14; sum +4.5
+[    46s] signal prefixes (k: primary kl/margin, complement kl/margin): 8: 64/51, 100/101; 16: 73/56, 100/100; 32: 88/79, 100/100; 64: 91/82, 99/99; 128: 94/87, 98/97; 256: 98/93, 90/84; 512: 97/98, 55/67
+[   424s] single heads by sufficiency (kl / margin): L18H24 36.5/22.9; L16H8 29.3/23.3; L15H24 25.4/22.4; L13H4 22.0/16.1; L32H1 20.1/14.9; L15H5 17.9/13.4; L31H27 16.3/14.5; L14H18 16.2/11.1; L14H21 15.8/12.4; L15H4 14.4/11.9; L13H22 13.4/8.4; L31H26 12.9/11.2; L23H19 12.7/8.4; L13H6 12.4/6.3; L17H29 11.0/9.6; L32H3 11.0/7.6
+[   424s] heads whose single patch reaches 5 points on kl: 31; 10 points: 17
+[   427s] greedy by single sufficiency (k: kl/margin): 8: 87/82; 16: 92/94; 32: 95/99; 64: 98/100; 128: 99/100; 256: 99/100; 512: 100/99
+[   655s] solver mtswap_suff done in 229s
+[   655s] search done in 229s; calls {'primary': 1, 'complement': 0, 'signal': 29, 'certify': 204}; spent 1288; |S| = 93
+[   656s] S: primary kl 95.2 / margin 86.7; complement (the pool without S) kl 95.6 / margin 99.6; feasible on kl: False
+[   656s] S per prompt (kl, one global circuit scored on each of the 16 prompts): min 61.8, median 93.3, max 98.8; prompts at or above 95: 4, below 80: 1
+[   656s] layer profile {'L8': 1, 'L10': 1, 'L11': 1, 'L12': 2, 'L13': 2, 'L14': 4, 'L15': 5, 'L16': 4, 'L17': 2, 'L18': 2, 'L19': 5, 'L20': 2, 'L21': 1, 'L22': 5, 'L23': 8, 'L24': 4, 'L25': 3, 'L26': 7, 'L27': 5, 'L28': 5, 'L29': 7, 'L30': 4, 'L31': 7, 'L32': 6}
+[   660s] random sets of the same size and layer profile: primary [47.7, 38.6, 26.9, 53.8, 1.6]; complement [99.8, 99.8, 99.7, 99.6, 99.8]
+[   660s] CIRCUIT_DONE

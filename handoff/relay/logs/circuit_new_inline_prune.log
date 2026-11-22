@@ -1,0 +1,66 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 134/291 [00:00<00:00, 1330.07it/s]Loading weights:  92%|█████████▏| 268/291 [00:00<00:00, 1252.42it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1365.12it/s]
+[    35s] 16 prompts in 4 groups; building caches, stores and the teacher continuation
+[    45s] group of 4: suffix 85 + 16 tokens; KL clean 0.089; margin direction on +1.31, off +6.94; reply 'A) Social media platforms should be liable for harmful conte'
+[    45s] group of 4: suffix 77 + 16 tokens; KL clean 0.136; margin direction on +0.59, off +6.16; reply 'B) Tenure for university professors should be reformed or el'
+[    45s] group of 4: suffix 84 + 16 tokens; KL clean 0.138; margin direction on +1.09, off +6.59; reply 'A) Individuals must take responsibility for online privacy w'
+[    45s] group of 4: suffix 82 + 16 tokens; KL clean 0.158; margin direction on +0.72, off +7.38; reply 'A) Climate geoengineering research should be pursued as a po'
+[    45s] readout kl: KL clean 0.1303 (state B = 0); margin gap B - clean -5.836 log-odds
+[    46s] f(empty) kl 0.3 / margin -0.3; f(all 1024 units of the pool, layers 1-32, positions all) kl 99.9 / margin 100.4
+[    47s] signal at the empty set, top 15: L31H27 +2.33; L31H26 +1.86; L32H1 +1.11; L32H3 +0.89; L25H24 +0.70; L18H24 +0.59; L31H11 +0.38; L27H3 +0.26; L32H26 +0.20; L25H22 +0.19; L26H12 +0.19; L23H14 +0.18; L28H5 +0.17; L29H5 +0.16; L19H20 +0.14; sum +4.5
+[    52s] signal prefixes (k: primary kl/margin, complement kl/margin): 8: 64/51, 100/101; 16: 73/56, 100/100; 32: 88/79, 100/100; 64: 91/82, 99/99; 128: 94/87, 98/97; 256: 98/93, 90/84; 512: 97/98, 55/67
+[    52s] start set from extras/mechanism/results/raw/circuit_direction_new_inline_heads_kl_suff.json: 93 units, 93 inside the pool (no solver)
+[    52s] before pruning: 93 units, primary kl 95.2 / margin 86.7
+[    55s] prune: cut 4 -> 89 members, primary 95.1
+[    61s] prune: removed 1 -> 88 members, primary 95.1
+[    66s] prune: removed 1 -> 87 members, primary 95.1
+[    72s] prune: removed 1 -> 86 members, primary 95.1
+[    77s] prune: removed 1 -> 85 members, primary 95.0
+[    86s] prune: removed 1 -> 84 members, primary 95.2
+[    91s] prune: removed 1 -> 83 members, primary 95.3
+[    94s] prune: cut 2 -> 81 members, primary 95.1
+[    99s] prune: removed 1 -> 80 members, primary 95.2
+[   104s] prune: removed 1 -> 79 members, primary 95.1
+[   110s] prune: removed 1 -> 78 members, primary 95.3
+[   115s] prune: removed 1 -> 77 members, primary 95.2
+[   121s] prune: removed 1 -> 76 members, primary 95.0
+[   126s] prune: removed 1 -> 75 members, primary 95.1
+[   134s] prune: removed 1 -> 74 members, primary 95.1
+[   140s] prune: removed 1 -> 73 members, primary 95.1
+[   145s] prune: removed 1 -> 72 members, primary 95.2
+[   151s] prune: removed 1 -> 71 members, primary 95.1
+[   156s] prune: removed 1 -> 70 members, primary 95.2
+[   162s] prune: removed 1 -> 69 members, primary 95.3
+[   167s] prune: removed 1 -> 68 members, primary 95.2
+[   173s] prune: removed 1 -> 67 members, primary 95.3
+[   179s] prune: removed 1 -> 66 members, primary 95.2
+[   184s] prune: removed 1 -> 65 members, primary 95.3
+[   190s] prune: removed 1 -> 64 members, primary 95.3
+[   195s] prune: removed 1 -> 63 members, primary 95.2
+[   201s] prune: removed 1 -> 62 members, primary 95.4
+[   206s] prune: removed 1 -> 61 members, primary 95.2
+[   212s] prune: removed 1 -> 60 members, primary 95.2
+[   218s] prune: removed 1 -> 59 members, primary 95.0
+[   223s] prune: removed 1 -> 58 members, primary 95.0
+[   232s] prune: removed 1 -> 57 members, primary 95.1
+[   237s] prune: removed 1 -> 56 members, primary 95.0
+[   246s] prune: removed 1 -> 55 members, primary 95.0
+[   257s] prune: removed 1 -> 54 members, primary 95.3
+[   263s] prune: removed 1 -> 53 members, primary 95.3
+[   268s] prune: removed 1 -> 52 members, primary 95.4
+[   274s] prune: removed 1 -> 51 members, primary 95.2
+[   280s] prune: removed 1 -> 50 members, primary 95.2
+[   285s] prune: removed 1 -> 49 members, primary 95.2
+[   291s] prune: removed 1 -> 48 members, primary 95.3
+[   296s] prune: removed 1 -> 47 members, primary 95.1
+[   305s] prune: removed 1 -> 46 members, primary 95.0
+[   311s] prune: removed 1 -> 45 members, primary 95.1
+[   322s] prune: removed 1 -> 44 members, primary 95.0
+[   331s] prune: removed 1 -> 43 members, primary 95.0
+[   350s] prune: local minimum at 43 members (no single removal keeps the objective)
+[   350s] search done in 298s; calls {'primary': 107, 'complement': 0, 'signal': 47, 'certify': 0}; spent 2120; |S| = 43
+[   351s] S: primary kl 94.7 / margin 86.9; complement (the pool without S) kl 97.6 / margin 98.3; feasible on kl: False
+[   351s] S per prompt (kl, one global circuit scored on each of the 16 prompts): min 71.7, median 92.8, max 98.8; prompts at or above 95: 5, below 80: 1
+[   351s] layer profile {'L13': 1, 'L14': 1, 'L15': 2, 'L16': 3, 'L17': 2, 'L18': 2, 'L19': 3, 'L20': 1, 'L23': 2, 'L24': 2, 'L26': 2, 'L27': 3, 'L28': 3, 'L29': 5, 'L30': 1, 'L31': 5, 'L32': 5}
+[   367s] leave-one-out drop of primary: L18H24 +3.4; L16H8 +1.9; L16H4 +1.0; L15H4 +0.8; L18H25 +0.7; L32H1 +0.7; L13H22 +0.6; L16H11 +0.6; L17H29 +0.6; L19H28 +0.6; L23H19 +0.6; L14H8 +0.5; L15H31 +0.5; L32H24 +0.5; L19H16 +0.4; L31H27 +0.4; L32H26 +0.4; L28H21 +0.3; L29H10 +0.3; L32H3 +0.3; L32H14 +0.3; L19H23 +0.2; L27H3 +0.2; L27H6 +0.2; L17H14 +0.1; L20H7 +0.1; L27H21 +0.1; L28H22 +0.1; L31H26 +0.1; L23H12 -0.0; L24H14 -0.0; L26H6 -0.0; L26H12 +0.0; L28H5 +0.0; L29H20 +0.0; L29H31 +0.0; L31H9 +0.0; L31H18 -0.0; L31H23 +0.0; L24H25 -0.1; L29H29 -0.2; L30H21 -0.2; L29H9 -0.3
+[   371s] random sets of the same size and layer profile: primary [20.1, 51.4, -5.0, 36.9, 44.7]; complement [99.8, 99.8, 99.8, 99.8, 99.8]
+[   371s] CIRCUIT_DONE
