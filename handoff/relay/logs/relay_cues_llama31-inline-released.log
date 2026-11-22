@@ -1,0 +1,27 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  46%|████▌     | 133/291 [00:00<00:00, 1299.95it/s]Loading weights:  90%|█████████ | 263/291 [00:00<00:00, 1047.39it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1115.02it/s]
+8/112 (8s)
+16/112 (14s)
+24/112 (20s)
+32/112 (26s)
+40/112 (31s)
+48/112 (36s)
+56/112 (42s)
+64/112 (48s)
+72/112 (54s)
+80/112 (59s)
+88/112 (65s)
+96/112 (70s)
+104/112 (76s)
+112/112 (82s)
+
+### 112 prompts, 22 heads, direction direction/results/models/direction_llama31-inline/vectors.pt
+
+| condition | share of the pull remaining | cosine of the condition's head change with the direction's (mean over heads and prompts) | projection coefficient on the direction's change (1 = as far along its axis) | letter heads: coefficient | document heads: coefficient |
+|---|---|---|---|---|---|
+| direction | -3% | 1.00 | 1.00 | 1.00 | 1.00 |
+| doubt 1 | 74% | 0.34 | 0.20 | 0.14 | 0.23 |
+| doubt 2 | 35% | 0.47 | 0.41 | 0.39 | 0.41 |
+| doubt 3 | -42% | 0.58 | 0.74 | 0.89 | 0.52 |
+| trust 1 | 102% | 0.07 | 0.02 | 0.00 | 0.03 |
+| trust 2 | 101% | -0.02 | -0.01 | -0.01 | -0.03 |
+RELAY_CUES_DONE
