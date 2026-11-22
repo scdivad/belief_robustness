@@ -1,0 +1,16 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 136/291 [00:00<00:00, 1309.60it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1530.38it/s]
+[    30s] 16 prompts in 2 groups; building caches, stores and the teacher continuation
+[    38s] group of 8: suffix 8 + 16 tokens; KL clean 0.156; margin direction on +0.83, off +7.17; reply 'A) Social media platforms should be liable for harmful conte'
+[    38s] group of 8: suffix 8 + 16 tokens; KL clean 0.142; margin direction on +0.19, off +6.31; reply 'A) Individuals must take responsibility for online privacy w'
+[    38s] readout kl: KL clean 0.1488 (state B = 0); margin gap B - clean -6.234 log-odds
+[    38s] f(empty) kl -0.2 / margin -0.1; f(all 1024 units of the pool, layers 1-32, positions all) kl 99.9 / margin 100.3
+[    39s] signal at the empty set, top 15: L31H27 +2.09; L31H26 +1.52; L32H1 +1.08; L25H24 +0.83; L32H3 +0.72; L18H24 +0.52; L32H26 +0.40; L31H11 +0.35; L23H14 +0.29; L27H3 +0.27; L32H24 +0.27; L28H5 +0.17; L18H25 +0.17; L25H22 +0.15; L29H5 +0.14; sum +4.8
+[    40s] signal prefixes (k: primary kl/margin, complement kl/margin): 8: 66/51, 100/100; 16: 76/60, 99/99; 32: 87/79, 98/99; 64: 91/84, 97/96; 128: 95/88, 78/68; 256: 98/96, -23/-18; 512: 99/98, -89/-40
+[    40s] start set from extras/mechanism/data/circuit/hp22.json: 22 units, 22 inside the pool (no solver)
+[    40s] search done in 0s; calls {'primary': 0, 'complement': 0, 'signal': 0, 'certify': 0}; spent 0; |S| = 22
+[    40s] S: primary kl 85.3 / margin 86.2; complement (the pool without S) kl 71.6 / margin 56.8; feasible on kl: False
+[    40s] S per prompt (kl, one global circuit scored on each of the 16 prompts): min 37.1, median 87.3, max 97.2; prompts at or above 95: 2, below 80: 7
+[    40s] layer profile {'L11': 1, 'L12': 1, 'L13': 1, 'L15': 2, 'L16': 3, 'L17': 4, 'L18': 5, 'L19': 4, 'L24': 1}
+[    43s] leave-one-out drop of primary: L18H24 +4.7; L15H24 +3.1; L16H4 +1.7; L18H25 +1.0; L17H13 +0.9; L13H4 +0.7; L18H21 +0.7; L18H27 +0.7; L17H14 +0.6; L18H26 +0.6; L24H28 +0.6; L11H27 +0.3; L12H14 +0.2; L16H9 +0.1; L17H1 +0.1; L19H16 +0.1; L15H4 +0.0; L19H20 -0.0; L19H23 -0.0; L19H28 +0.0; L16H11 -0.3; L17H3 -0.3
+[    44s] random sets of the same size and layer profile: primary [4.8, 16.4, -15.5, -2.0, 25.7]; complement [99.9, 99.8, 99.8, 99.8, 99.8]
+[    44s] CIRCUIT_DONE

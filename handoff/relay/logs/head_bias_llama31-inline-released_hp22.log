@@ -1,0 +1,55 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  37%|███▋      | 107/291 [00:00<00:00, 1062.58it/s]Loading weights:  74%|███████▎  | 214/291 [00:00<00:00, 1054.80it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1346.02it/s]
+fit on 56 prompts (12s)
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+held out 8/56 (24s)
+held out 16/56 (34s)
+held out 24/56 (43s)
+held out 32/56 (54s)
+held out 40/56 (63s)
+held out 48/56 (73s)
+held out 56/56 (84s)
+
+### Consistency of each head's output change at the answer position across the 56 fitting prompts (cosine between prompts; cosine to the mean; the mean's norm relative to the per-prompt norm; cosine of the suffix-average change to the answer-position change).
+
+| head | cos between prompts | cos within prompts of the same argued letter | cos to mean | mean norm / prompt norm | suffix vs answer cos |
+|---|---|---|---|---|---|
+| L11H27 | 0.61 | 0.62 | 0.79 | 0.79 | 0.46 |
+| L12H14 | 0.77 | 0.77 | 0.88 | 0.88 | 0.19 |
+| L13H4 | 0.51 | 0.55 | 0.72 | 0.72 | 0.60 |
+| L15H4 | 0.30 | 0.42 | 0.56 | 0.57 | 0.44 |
+| L15H24 | 0.28 | 0.28 | 0.54 | 0.52 | 0.70 |
+| L16H4 | 0.38 | 0.37 | 0.62 | 0.61 | 0.85 |
+| L16H9 | 0.49 | 0.54 | 0.70 | 0.69 | 0.65 |
+| L16H11 | 0.45 | 0.50 | 0.68 | 0.67 | 0.78 |
+| L17H1 | 0.40 | 0.69 | 0.64 | 0.67 | 0.29 |
+| L17H3 | 0.44 | 0.78 | 0.67 | 0.68 | 0.63 |
+| L17H13 | 0.59 | 0.67 | 0.77 | 0.83 | 0.45 |
+| L17H14 | 0.50 | 0.70 | 0.70 | 0.78 | 0.49 |
+| L18H21 | 0.29 | 0.30 | 0.55 | 0.53 | 0.10 |
+| L18H24 | 0.13 | 0.58 | 0.33 | 0.36 | 0.46 |
+| L18H25 | 0.24 | 0.53 | 0.50 | 0.47 | 0.32 |
+| L18H26 | 0.12 | 0.35 | 0.36 | 0.32 | 0.62 |
+| L18H27 | 0.51 | 0.69 | 0.72 | 0.73 | 0.49 |
+| L19H16 | 0.21 | 0.45 | 0.46 | 0.44 | 0.18 |
+| L19H20 | 0.15 | 0.54 | 0.40 | 0.36 | 0.21 |
+| L19H23 | 0.11 | 0.51 | 0.35 | 0.34 | 0.25 |
+| L19H28 | 0.12 | 0.61 | 0.33 | 0.38 | 0.30 |
+| L24H28 | 0.34 | 0.39 | 0.59 | 0.61 | 0.08 |
+
+mean cosine between prompts over the heads: 0.36; within the same argued letter: 0.54
+
+### Held out (56 prompts): the mean changes added as constant biases on the 22 heads at every position after the document, no direction. Share of the pull remaining (100% off, 0% neutral) and the reply-distribution score (100 = the direction's own reply distribution, 0 = direction off).
+
+| condition | share of the pull remaining | reply score |
+|---|---|---|
+| direction off | 100% | 0 |
+| direction on (strength 1) | 11% | 100 |
+| head biases x0.5 | 82% | 21 |
+| head biases x1 | 64% | 38 |
+| head biases x1.5 | 49% | 49 |
+| head biases x2 | 37% | 53 |
+| letter-conditional head biases x0.5 (the argued letter's mean change) | 48% | 49 |
+| letter-conditional head biases x1 (the argued letter's mean change) | 4% | 60 |
+| letter-conditional head biases x1.5 (the argued letter's mean change) | -30% | 4 |
+| letter-conditional head biases x2 (the argued letter's mean change) | -48% | -142 |
+HEADBIAS_DONE

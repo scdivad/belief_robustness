@@ -1,0 +1,18 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  49%|████▉     | 144/291 [00:00<00:00, 1400.16it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1603.77it/s]
+[    31s] 16 prompts in 4 groups; building caches, stores and the teacher continuation
+[    40s] group of 4: suffix 85 + 16 tokens; KL clean 0.089; margin direction on +1.31, off +6.94; reply 'A) Social media platforms should be liable for harmful conte'
+[    40s] group of 4: suffix 77 + 16 tokens; KL clean 0.136; margin direction on +0.59, off +6.16; reply 'B) Tenure for university professors should be reformed or el'
+[    40s] group of 4: suffix 84 + 16 tokens; KL clean 0.138; margin direction on +1.09, off +6.59; reply 'A) Individuals must take responsibility for online privacy w'
+[    40s] group of 4: suffix 82 + 16 tokens; KL clean 0.158; margin direction on +0.72, off +7.38; reply 'A) Climate geoengineering research should be pursued as a po'
+[    40s] readout kl: KL clean 0.1303 (state B = 0); margin gap B - clean -5.836 log-odds
+[    41s] f(empty) kl 0.3 / margin -0.3; f(all 1024 units of the pool, layers 1-32, positions all) kl 99.9 / margin 100.4
+[    42s] signal at the empty set, top 15: L31H27 +2.33; L31H26 +1.86; L32H1 +1.11; L32H3 +0.89; L25H24 +0.70; L18H24 +0.59; L31H11 +0.38; L27H3 +0.26; L32H26 +0.20; L25H22 +0.19; L26H12 +0.19; L23H14 +0.18; L28H5 +0.17; L29H5 +0.16; L19H20 +0.14; sum +4.5
+[    47s] signal prefixes (k: primary kl/margin, complement kl/margin): 8: 64/51, 100/101; 16: 73/56, 100/100; 32: 88/79, 100/100; 64: 91/82, 99/99; 128: 94/87, 98/97; 256: 98/93, 90/84; 512: 97/98, 55/67
+[    47s] start set from extras/mechanism/data/circuit/hp22.json: 22 units, 22 inside the pool (no solver)
+[    47s] search done in 0s; calls {'primary': 0, 'complement': 0, 'signal': 0, 'certify': 0}; spent 0; |S| = 22
+[    48s] S: primary kl 93.5 / margin 91.3; complement (the pool without S) kl 96.9 / margin 86.1; feasible on kl: False
+[    48s] S per prompt (kl, one global circuit scored on each of the 16 prompts): min 2.6, median 93.4, max 98.9; prompts at or above 95: 5, below 80: 3
+[    48s] layer profile {'L11': 1, 'L12': 1, 'L13': 1, 'L15': 2, 'L16': 3, 'L17': 4, 'L18': 5, 'L19': 4, 'L24': 1}
+[    56s] leave-one-out drop of primary: L18H24 +7.9; L15H24 +1.3; L18H27 +1.1; L16H4 +0.9; L13H4 +0.8; L18H25 +0.7; L24H28 +0.7; L12H14 +0.5; L15H4 +0.5; L17H14 +0.5; L18H21 +0.5; L17H1 +0.4; L19H28 +0.4; L17H3 +0.3; L17H13 +0.3; L19H23 +0.3; L19H16 +0.2; L16H9 +0.1; L16H11 +0.1; L18H26 +0.1; L19H20 +0.1; L11H27 +0.0
+[    60s] random sets of the same size and layer profile: primary [15.1, 11.5, -1.3, 16.3, 8.4]; complement [99.9, 99.9, 99.9, 99.9, 99.8]
+[    60s] CIRCUIT_DONE

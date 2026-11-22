@@ -1,0 +1,376 @@
+{
+ "heads": [
+  "L13H22",
+  "L14H8",
+  "L15H4",
+  "L15H31",
+  "L16H4",
+  "L16H8",
+  "L16H11",
+  "L17H14",
+  "L17H29",
+  "L18H24",
+  "L18H25",
+  "L19H16",
+  "L19H23",
+  "L19H28",
+  "L20H7",
+  "L23H12",
+  "L23H19",
+  "L24H14",
+  "L24H25",
+  "L26H6",
+  "L26H12",
+  "L27H3",
+  "L27H6",
+  "L27H21",
+  "L28H5",
+  "L28H21",
+  "L28H22",
+  "L29H9",
+  "L29H10",
+  "L29H20",
+  "L29H29",
+  "L29H31",
+  "L30H21",
+  "L31H9",
+  "L31H18",
+  "L31H23",
+  "L31H26",
+  "L31H27",
+  "L32H1",
+  "L32H3",
+  "L32H14",
+  "L32H24",
+  "L32H26"
+ ],
+ "fit_prompts": 56,
+ "test_prompts": 56,
+ "consistency": {
+  "L13H22": {
+   "cos_between_prompts": 0.5408651232719421,
+   "cos_within_letter": 0.5542745888233185,
+   "cos_to_mean": 0.7407761812210083,
+   "mean_norm_ratio": 0.7378502488136292,
+   "suffix_cos_to_answer": 0.5127865672111511
+  },
+  "L14H8": {
+   "cos_between_prompts": 0.5861627459526062,
+   "cos_within_letter": 0.5988697111606598,
+   "cos_to_mean": 0.7702940702438354,
+   "mean_norm_ratio": 0.7659884691238403,
+   "suffix_cos_to_answer": 0.3492685854434967
+  },
+  "L15H4": {
+   "cos_between_prompts": 0.30171412229537964,
+   "cos_within_letter": 0.3942640423774719,
+   "cos_to_mean": 0.5581771731376648,
+   "mean_norm_ratio": 0.5643482804298401,
+   "suffix_cos_to_answer": 0.40802842378616333
+  },
+  "L15H31": {
+   "cos_between_prompts": 0.4173261225223541,
+   "cos_within_letter": 0.4784887880086899,
+   "cos_to_mean": 0.6532406806945801,
+   "mean_norm_ratio": 0.6560912132263184,
+   "suffix_cos_to_answer": 0.3811042904853821
+  },
+  "L16H4": {
+   "cos_between_prompts": 0.40898796916007996,
+   "cos_within_letter": 0.40523019433021545,
+   "cos_to_mean": 0.6469725966453552,
+   "mean_norm_ratio": 0.6341371536254883,
+   "suffix_cos_to_answer": 0.8445311784744263
+  },
+  "L16H8": {
+   "cos_between_prompts": 0.4866243302822113,
+   "cos_within_letter": 0.5563659965991974,
+   "cos_to_mean": 0.7030081152915955,
+   "mean_norm_ratio": 0.6929469704627991,
+   "suffix_cos_to_answer": 0.679157018661499
+  },
+  "L16H11": {
+   "cos_between_prompts": 0.5321982502937317,
+   "cos_within_letter": 0.5661135613918304,
+   "cos_to_mean": 0.734603762626648,
+   "mean_norm_ratio": 0.7328544855117798,
+   "suffix_cos_to_answer": 0.8145266771316528
+  },
+  "L17H14": {
+   "cos_between_prompts": 0.6155557036399841,
+   "cos_within_letter": 0.7341239750385284,
+   "cos_to_mean": 0.779039740562439,
+   "mean_norm_ratio": 0.8489587903022766,
+   "suffix_cos_to_answer": 0.4276216924190521
+  },
+  "L17H29": {
+   "cos_between_prompts": 0.5217152237892151,
+   "cos_within_letter": 0.6211061775684357,
+   "cos_to_mean": 0.7273383140563965,
+   "mean_norm_ratio": 0.7376344799995422,
+   "suffix_cos_to_answer": 0.3364070653915405
+  },
+  "L18H24": {
+   "cos_between_prompts": 0.177129328250885,
+   "cos_within_letter": 0.5980907082557678,
+   "cos_to_mean": 0.419388085603714,
+   "mean_norm_ratio": 0.3732604384422302,
+   "suffix_cos_to_answer": 0.4277500510215759
+  },
+  "L18H25": {
+   "cos_between_prompts": 0.34993669390678406,
+   "cos_within_letter": 0.5163875669240952,
+   "cos_to_mean": 0.6004782319068909,
+   "mean_norm_ratio": 0.5650869607925415,
+   "suffix_cos_to_answer": 0.3525998294353485
+  },
+  "L19H16": {
+   "cos_between_prompts": 0.2383420467376709,
+   "cos_within_letter": 0.4749702364206314,
+   "cos_to_mean": 0.49898192286491394,
+   "mean_norm_ratio": 0.46620360016822815,
+   "suffix_cos_to_answer": 0.29457610845565796
+  },
+  "L19H23": {
+   "cos_between_prompts": 0.20404376089572906,
+   "cos_within_letter": 0.5437311083078384,
+   "cos_to_mean": 0.463212788105011,
+   "mean_norm_ratio": 0.4449795186519623,
+   "suffix_cos_to_answer": 0.2252492904663086
+  },
+  "L19H28": {
+   "cos_between_prompts": 0.12571488320827484,
+   "cos_within_letter": 0.5664068311452866,
+   "cos_to_mean": 0.3591466546058655,
+   "mean_norm_ratio": 0.3098641633987427,
+   "suffix_cos_to_answer": 0.24272218346595764
+  },
+  "L20H7": {
+   "cos_between_prompts": 0.4817301034927368,
+   "cos_within_letter": 0.5613409280776978,
+   "cos_to_mean": 0.6944593191146851,
+   "mean_norm_ratio": 0.766968846321106,
+   "suffix_cos_to_answer": 0.3500032126903534
+  },
+  "L23H12": {
+   "cos_between_prompts": 0.3503479063510895,
+   "cos_within_letter": 0.5553436726331711,
+   "cos_to_mean": 0.5981506705284119,
+   "mean_norm_ratio": 0.5485096573829651,
+   "suffix_cos_to_answer": 0.26075994968414307
+  },
+  "L23H19": {
+   "cos_between_prompts": 0.46058183908462524,
+   "cos_within_letter": 0.5011520683765411,
+   "cos_to_mean": 0.6842118501663208,
+   "mean_norm_ratio": 0.6290104389190674,
+   "suffix_cos_to_answer": 0.23476363718509674
+  },
+  "L24H14": {
+   "cos_between_prompts": 0.25427520275115967,
+   "cos_within_letter": 0.401254802942276,
+   "cos_to_mean": 0.5146443247795105,
+   "mean_norm_ratio": 0.4674956798553467,
+   "suffix_cos_to_answer": 0.543477475643158
+  },
+  "L24H25": {
+   "cos_between_prompts": 0.30384209752082825,
+   "cos_within_letter": 0.4069548398256302,
+   "cos_to_mean": 0.5577737092971802,
+   "mean_norm_ratio": 0.5925955176353455,
+   "suffix_cos_to_answer": 0.4328049421310425
+  },
+  "L26H6": {
+   "cos_between_prompts": 0.42571741342544556,
+   "cos_within_letter": 0.5255935788154602,
+   "cos_to_mean": 0.6566229462623596,
+   "mean_norm_ratio": 0.6988257765769958,
+   "suffix_cos_to_answer": 0.36611413955688477
+  },
+  "L26H12": {
+   "cos_between_prompts": 0.4484403133392334,
+   "cos_within_letter": 0.6219783425331116,
+   "cos_to_mean": 0.6681927442550659,
+   "mean_norm_ratio": 0.704206109046936,
+   "suffix_cos_to_answer": 0.3544958531856537
+  },
+  "L27H3": {
+   "cos_between_prompts": 0.24131031334400177,
+   "cos_within_letter": 0.5235216915607452,
+   "cos_to_mean": 0.503376305103302,
+   "mean_norm_ratio": 0.42822545766830444,
+   "suffix_cos_to_answer": 0.11207805573940277
+  },
+  "L27H6": {
+   "cos_between_prompts": 0.3492097854614258,
+   "cos_within_letter": 0.3948928415775299,
+   "cos_to_mean": 0.5922880172729492,
+   "mean_norm_ratio": 0.6330650448799133,
+   "suffix_cos_to_answer": 0.6330708265304565
+  },
+  "L27H21": {
+   "cos_between_prompts": 0.29396501183509827,
+   "cos_within_letter": 0.403761625289917,
+   "cos_to_mean": 0.5506286025047302,
+   "mean_norm_ratio": 0.5285148620605469,
+   "suffix_cos_to_answer": 0.5354889631271362
+  },
+  "L28H5": {
+   "cos_between_prompts": 0.21132850646972656,
+   "cos_within_letter": 0.5831203758716583,
+   "cos_to_mean": 0.4605601727962494,
+   "mean_norm_ratio": 0.4366421401500702,
+   "suffix_cos_to_answer": 0.4488382637500763
+  },
+  "L28H21": {
+   "cos_between_prompts": 0.5316137671470642,
+   "cos_within_letter": 0.6399161666631699,
+   "cos_to_mean": 0.7333188652992249,
+   "mean_norm_ratio": 0.7357113361358643,
+   "suffix_cos_to_answer": 0.2506912350654602
+  },
+  "L28H22": {
+   "cos_between_prompts": 0.22951669991016388,
+   "cos_within_letter": 0.5314598381519318,
+   "cos_to_mean": 0.49053338170051575,
+   "mean_norm_ratio": 0.43786001205444336,
+   "suffix_cos_to_answer": 0.5186514854431152
+  },
+  "L29H9": {
+   "cos_between_prompts": 0.5192210674285889,
+   "cos_within_letter": 0.6013644635677338,
+   "cos_to_mean": 0.7211654782295227,
+   "mean_norm_ratio": 0.8006685376167297,
+   "suffix_cos_to_answer": 0.21016566455364227
+  },
+  "L29H10": {
+   "cos_between_prompts": 0.4420910179615021,
+   "cos_within_letter": 0.5117715299129486,
+   "cos_to_mean": 0.6715927720069885,
+   "mean_norm_ratio": 0.6764676570892334,
+   "suffix_cos_to_answer": 0.3285520374774933
+  },
+  "L29H20": {
+   "cos_between_prompts": 0.45203253626823425,
+   "cos_within_letter": 0.4895743578672409,
+   "cos_to_mean": 0.6767984628677368,
+   "mean_norm_ratio": 0.7030788660049438,
+   "suffix_cos_to_answer": 0.6813676953315735
+  },
+  "L29H29": {
+   "cos_between_prompts": 0.35449978709220886,
+   "cos_within_letter": 0.5446917414665222,
+   "cos_to_mean": 0.604324460029602,
+   "mean_norm_ratio": 0.5845664739608765,
+   "suffix_cos_to_answer": 0.08858247101306915
+  },
+  "L29H31": {
+   "cos_between_prompts": 0.39661645889282227,
+   "cos_within_letter": 0.4674250930547714,
+   "cos_to_mean": 0.6333173513412476,
+   "mean_norm_ratio": 0.680898904800415,
+   "suffix_cos_to_answer": 0.5075992345809937
+  },
+  "L30H21": {
+   "cos_between_prompts": 0.568615734577179,
+   "cos_within_letter": 0.6421203166246414,
+   "cos_to_mean": 0.7559596300125122,
+   "mean_norm_ratio": 0.7898743748664856,
+   "suffix_cos_to_answer": 0.15620635449886322
+  },
+  "L31H9": {
+   "cos_between_prompts": 0.4314267337322235,
+   "cos_within_letter": 0.4626637399196625,
+   "cos_to_mean": 0.6620550155639648,
+   "mean_norm_ratio": 0.7041822075843811,
+   "suffix_cos_to_answer": 0.3760278820991516
+  },
+  "L31H18": {
+   "cos_between_prompts": 0.3745984435081482,
+   "cos_within_letter": 0.4830654561519623,
+   "cos_to_mean": 0.616515576839447,
+   "mean_norm_ratio": 0.6316431164741516,
+   "suffix_cos_to_answer": 0.4342699944972992
+  },
+  "L31H23": {
+   "cos_between_prompts": 0.5834558010101318,
+   "cos_within_letter": 0.6638713777065277,
+   "cos_to_mean": 0.7673120498657227,
+   "mean_norm_ratio": 0.8381237387657166,
+   "suffix_cos_to_answer": 0.04266618564724922
+  },
+  "L31H26": {
+   "cos_between_prompts": 0.3751985728740692,
+   "cos_within_letter": 0.5886884033679962,
+   "cos_to_mean": 0.614648699760437,
+   "mean_norm_ratio": 0.5512486696243286,
+   "suffix_cos_to_answer": -0.03678439185023308
+  },
+  "L31H27": {
+   "cos_between_prompts": 0.39057764410972595,
+   "cos_within_letter": 0.6646910309791565,
+   "cos_to_mean": 0.6288725733757019,
+   "mean_norm_ratio": 0.5509843826293945,
+   "suffix_cos_to_answer": 0.017728017643094063
+  },
+  "L32H1": {
+   "cos_between_prompts": 0.19769683480262756,
+   "cos_within_letter": 0.7165995240211487,
+   "cos_to_mean": 0.4477013945579529,
+   "mean_norm_ratio": 0.407039999961853,
+   "suffix_cos_to_answer": 0.4961389899253845
+  },
+  "L32H3": {
+   "cos_between_prompts": 0.16426394879817963,
+   "cos_within_letter": 0.7463639974594116,
+   "cos_to_mean": 0.3989373743534088,
+   "mean_norm_ratio": 0.4018910229206085,
+   "suffix_cos_to_answer": 0.5540751218795776
+  },
+  "L32H14": {
+   "cos_between_prompts": 0.46922770142555237,
+   "cos_within_letter": 0.6020161807537079,
+   "cos_to_mean": 0.6897508502006531,
+   "mean_norm_ratio": 0.7050975561141968,
+   "suffix_cos_to_answer": 0.15946386754512787
+  },
+  "L32H24": {
+   "cos_between_prompts": 0.4158942401409149,
+   "cos_within_letter": 0.5086093246936798,
+   "cos_to_mean": 0.6521207690238953,
+   "mean_norm_ratio": 0.6354173421859741,
+   "suffix_cos_to_answer": 0.22172045707702637
+  },
+  "L32H26": {
+   "cos_between_prompts": 0.3164430260658264,
+   "cos_within_letter": 0.45660148561000824,
+   "cos_to_mean": 0.5691908001899719,
+   "mean_norm_ratio": 0.5570327043533325,
+   "suffix_cos_to_answer": 0.3061019480228424
+  }
+ },
+ "share": {
+  "neutral": 0.0,
+  "off": 1.0,
+  "on": 0.1688404530286789,
+  "bias x0.5": 0.7691620588302612,
+  "letter bias x0.5": 0.44184383749961853,
+  "bias x1": 0.5847775936126709,
+  "letter bias x1": 0.033410754054784775,
+  "bias x1.5": 0.45184919238090515,
+  "letter bias x1.5": -0.30891549587249756,
+  "bias x2": 0.3525102734565735,
+  "letter bias x2": -0.621761679649353
+ },
+ "f_kl": {
+  "bias x0.5": 20.351749420166016,
+  "letter bias x0.5": 47.690093994140625,
+  "bias x1": 30.334775924682617,
+  "letter bias x1": 41.02585983276367,
+  "bias x1.5": 29.20970344543457,
+  "letter bias x1.5": -24.95337677001953,
+  "bias x2": 18.568347930908203,
+  "letter bias x2": -125.54247283935547
+ },
+ "kl_clean": 0.12640757858753204
+}
