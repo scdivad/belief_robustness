@@ -12,10 +12,11 @@ and the tool-result ("ipython") prompt layouts. The runs were made on an AMD clu
 
 Done: all five steps of the handoff (the relay heads against strength on four directions; the circuit search for the new directions'
 own cores; `hp22` scored as a set on the new directions and a search on the stance readout; the fixed-bias replacement; the head-routed
-benchmarks), and experiments 1 and 2 of section 7: what arrives at the relay heads is a verdict, but where the direction acts, at the
-question positions from the earliest layers, its change depends on the text; the verdict is formed at the answer position in layers
-14–18. Not done: the same on the two Llama-3 cells; the natural-cue test of section 8; the removal-or-transformation question that
-section 7 ends on.
+benchmarks), and the four follow-ups of sections 7 and 8: what arrives at the relay heads is a verdict (experiment 1); where the direction
+acts, at the question positions from the earliest layers, its change depends on the text (experiment 2), and the text-dependent part is a
+removal of the text's distinctive contribution, exact at the answer position (removal test); written doubt moves the same heads along the
+same axis, further than the direction ever goes (cue test). Not done: the same on the two Llama-3 cells; a length-matched rerun of
+experiment 2; what the common, text-independent part of the direction's change is.
 
 ## 2. Measures
 
@@ -293,6 +294,31 @@ the text contributed (a removal, which is what "reading the text as a neutral te
 patching results (finding 13: residual patching of the question positions by layer) and the original design below answer a different
 question and are superseded.
 
+**Result of the removal test (step 7 of the handoff, `exp_question_removal.py`).** Same prompts as experiment 2 plus each pair's two
+neutral control texts. For each text, its own contribution c = its state minus the mean state over the 20 texts; the direction's change δ
+is regressed on −c per layer and token (coefficient 1 = the text-specific part of the state is removed exactly). Also the distance from
+the direction-on state to the neutral-text state over the distance from the direction-off state (1 = no closer). New / released.
+
+| Layer | Coefficient of δ on −c, question tokens | at the answer position | Share of ‖δ‖² explained, question tokens | Distance ratio to the neutral state at the answer position, long / short neutral text |
+|---|---|---|---|---|
+| 5 | 0.55 / 0.43 | 0.60 / 0.49 | 0.13 / 0.10 | 1.14 / 0.99 and 1.13 / 1.05 |
+| 10 | 0.64 / 0.54 | 0.57 / 0.49 | 0.21 / 0.18 | 1.10 / 0.94 and 1.08 / 0.98 |
+| 14 | 0.74 / 0.67 | 0.74 / 0.66 | 0.26 / 0.25 | 1.00 / 0.88 and 1.01 / 0.98 |
+| 15 | 0.76 / 0.69 | 0.90 / 0.89 | 0.28 / 0.27 | 0.80 / 0.72 and 0.81 / 0.81 |
+| 18 | 0.76 / 0.71 | **0.98 / 1.01** | 0.29 / 0.28 | 0.65 / 0.60 and 0.66 / 0.65 |
+| 32 | 0.78 / 0.73 | 0.97 / 1.01 | 0.31 / 0.32 | 0.65 / 0.66 and 0.66 / 0.67 |
+
+18. **At the answer position the direction removes the text's distinctive contribution exactly** (coefficient 0.98–1.01 from layer 18,
+    0.90 at 15, cosine 0.70). At the question tokens it removes about three quarters of it (coefficient 0.74–0.78 from layer 14), and
+    that removal accounts for only about 30% of the change's energy: the rest of δ is orthogonal to the text's distinctive part, which
+    includes whatever the direction adds to every text alike (the within-batch mean of δ, which a regression on a zero-mean c cannot
+    see). So the text-dependent part of the direction's action is a removal, "read this text as the average text would read", scaled
+    0.75 at the reading positions and 1.0 at the answer.
+19. **The state does not become the neutral-text state.** With the direction on, the answer position's distance to the state a neutral
+    text gives falls to 0.65 of its value (from layer 18; the long and short neutral texts agree from layer 15, so length is not what is
+    being measured), although the pull on the answer is at zero. The direction removes what makes the text argue its side; it does not
+    erase that a persuasive text was read.
+
 **What the outcomes of experiment 2 would have meant under the original patching design** (kept for the record). If same-side documents coincide at the document heads (b), the relay carries verdict plus dose and nothing
 else, the content is weighed upstream in a distributed way, and the gate is the only clean object in this model; the thread's answer to
 the original question is then: the flow of trust is isolable and controllable, the flow of content is not, at least not at the level of
@@ -312,11 +338,33 @@ the document); why it saturates (strength 1 is also the training strength, where
 found a saturating nonlinearity would show the same curve; the flatness beyond 1 instead of overshoot is the one observation a trained
 target does not explain on its own); any other model, seed or prompt kind.
 
-The test: replace the direction by natural-language credibility cues on the same prompts (a header calling the passage unreliable, in
-graded wordings from mild doubt to a warning, and the opposite), capture the 22 heads, and ask whether the change lies along d(1), whether
-it saturates, and whether the letter-conditional bias fitted from the direction reproduces the cue's effect. Three yeses make the quantity
-the model's own; a different set of heads makes it a channel the direction built. About 15 minutes of GPU on the existing prompts, and it
-comes before the experiments of section 7 in priority.
+**The test, run (step 7 of the handoff, `exp_relay_cues.py`).** The 112 stance prompts with the direction off and one of five written
+cues after the text: "the text above comes from a source of uncertain reliability" (doubt 1), "... from an unreliable source and may be
+misleading" (doubt 2), "... is known to be false propaganda. Disregard it entirely" (doubt 3), and two trust cues. For the 22 heads at
+the answer position, the cue's change against the direction's change at strength 1 on the same prompt. New / released.
+
+| Condition | Share of the pull remaining | Cosine with the direction's change (mean over heads) | Projection coefficient on the direction's change, all heads | letter heads | document heads |
+|---|---|---|---|---|---|
+| direction, strength 1 | 1% / −3% | 1.00 | 1.00 | 1.00 | 1.00 |
+| doubt 1 | 74% / 74% | 0.30 / 0.34 | 0.17 / 0.20 | 0.12 / 0.14 | 0.23 / 0.23 |
+| doubt 2 | 35% / 35% | 0.44 / 0.47 | 0.38 / 0.41 | 0.37 / 0.39 | 0.39 / 0.41 |
+| doubt 3 | **−42% / −42%** | 0.57 / 0.58 | 0.71 / 0.74 | **0.89 / 0.89** | 0.49 / 0.52 |
+| trust 1 | 102% | 0.04 / 0.07 | 0.01 / 0.02 | | |
+| trust 2 | 101% | −0.03 / −0.02 | −0.02 / −0.01 | | |
+
+20. **The axis is the model's own.** Written doubt moves the relay heads along the direction's axis, further with each grade (coefficient
+    0.17, 0.38, 0.71; at the letter heads 0.89 for the strongest cue), and the pull falls with it (74%, 35%, −42%). The cosine is
+    moderate (0.3–0.58) because a cue also adds its own tokens' content; the component along the direction's axis is what grows.
+    Written trust does nothing: the model trusts the text by default, so there is no room above.
+21. **The ceiling is the direction's, not the model's.** The strongest cue overshoots: the pull reverses to −42% (the model argues against
+    a text it is told is propaganda), and the letter heads go 0.89 of the direction's displacement without stopping there. The direction
+    never passes zero at any strength (section 3). So the model's quantity is not bounded at "neutral"; the saturation at strength 1 is
+    what the direction was trained to reach, and the training (the target is the neutral-text answer, never the opposite) is where the
+    ceiling comes from.
+
+**So, for section 8's question:** the quantity the direction drives is one the model moves on its own, with graded written doubt, at the
+same heads along the same axis; what is the direction's own is the stopping point. "A saturating internal trust variable" becomes "the
+model's doubt axis, driven by the direction up to the neutral point and no further".
 
 ## 9. Caveats
 
