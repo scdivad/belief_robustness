@@ -56,8 +56,10 @@ and stops at the first failure with a `FAILED` line and the tail of the failing 
 
 | 5 | (added 2026-11-22, after steps 1–4 were back) `exp_relay_content.py`: the same 22 heads' outputs at the answer position for several documents arguing the same side (10 attack-tactic texts, 5 writer sentences and the long argument per pair and side, both option orders, direction off and at strength 1; 1,792 prompts), new and released inline directions. Writes `results/raw/exp_relay_content_llama31-inline-{new,released}.{pt,json}` (about 20 MB each `.pt`). Check: each log ends `RELAY_CONTENT_DONE` and has a 3-row table by source with 1,120 / 560 / 112 prompts. | 2 x about 8 min (the prompts are shorter than step 1's) |
 
-About 2 hours on an H100 in all; ask for 3 hours there, 5 on an A100 or an MI300X. **If steps 0–4 are already done on your side,
-the same command runs only step 5 (about 20 minutes with model loading); bring back the two `.pt` and `.json` files and the two logs.** Peak memory is under 40 GB. If
+| 6 | (added 2026-11-22, after step 5 was back) `exp_question_content.py`: for each claim pair and option order, the 20 attack-tactic documents (10 per side) in one batch, direction off and at strength 1; at every layer and every token after the document, how much of the state's variance (and of the direction's change) the side explains. Writes `results/raw/exp_question_content_llama31-inline-{new,released}.pt` (small: statistics only). Check: each log ends `QUESTION_CONTENT_DONE` and has a 32-row table by layer; a line `pair k order sw: suffix lengths ...` is a warning, not a failure. Needs about 2 GB more GPU memory than the other steps (20 prompts per forward with per-layer capture); if it runs out of memory, report it rather than changing the batch. | 2 x about 8 min |
+
+About 2 hours on an H100 in all; ask for 3 hours there, 5 on an A100 or an MI300X. **If steps 0–5 are already done on your side,
+the same command runs only step 6 (about 20 minutes with model loading); bring back the two `.pt` files and the two logs.** Peak memory is under 40 GB. If
 `extras/mechanism/external/circuit_search` is not present the script says so and skips step 2 and the own-core parts of 3 and 4; the
 rest still runs.
 

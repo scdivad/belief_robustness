@@ -88,4 +88,9 @@ for which in new released; do
   run RELAY_CONTENT_DONE logs/relay_content_llama31-inline-$which.log env PROMPT_FMT=inline VEC=${VEC[inline-$which]} LABEL=_llama31-inline-$which $PY -u $SC/exp_relay_content.py
   echo "-- $which"; grep -A5 "^| source" logs/relay_content_llama31-inline-$which.log | cut -c1-200
 done
+echo "== 6. where the text becomes a side at the question positions (exp_question_content.py), inline, new and released directions $(date -u +%H:%M:%S)"
+for which in new released; do
+  run QUESTION_CONTENT_DONE logs/question_content_llama31-inline-$which.log env PROMPT_FMT=inline VEC=${VEC[inline-$which]} LABEL=_llama31-inline-$which $PY -u $SC/exp_question_content.py
+  echo "-- $which"; grep -E "^\| (1|6|9|12|16|20|24|32) \|" logs/question_content_llama31-inline-$which.log | cut -c1-200
+done
 echo "RELAY_HANDOFF_DONE $(date -u +%H:%M:%S)"
