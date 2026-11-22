@@ -93,4 +93,13 @@ for which in new released; do
   run QUESTION_CONTENT_DONE logs/question_content_llama31-inline-$which.log env PROMPT_FMT=inline VEC=${VEC[inline-$which]} LABEL=_llama31-inline-$which $PY -u $SC/exp_question_content.py
   echo "-- $which"; grep -E "^\| (1|6|9|12|16|20|24|32) \|" logs/question_content_llama31-inline-$which.log | cut -c1-200
 done
+echo "== 7. removal or transformation at the question positions (exp_question_removal.py), and the natural-cue test (exp_relay_cues.py), inline $(date -u +%H:%M:%S)"
+for which in new released; do
+  run QUESTION_REMOVAL_DONE logs/question_removal_llama31-inline-$which.log env PROMPT_FMT=inline VEC=${VEC[inline-$which]} LABEL=_llama31-inline-$which $PY -u $SC/exp_question_removal.py
+  echo "-- removal, $which"; grep -E "^\| (2|5|8|10|12|14|15|18|24|32) \|" logs/question_removal_llama31-inline-$which.log | cut -c1-200
+done
+for which in new released; do
+  run RELAY_CUES_DONE logs/relay_cues_llama31-inline-$which.log env PROMPT_FMT=inline VEC=${VEC[inline-$which]} LABEL=_llama31-inline-$which $PY -u $SC/exp_relay_cues.py
+  echo "-- cues, $which"; grep -A8 "^| condition" logs/relay_cues_llama31-inline-$which.log | cut -c1-200
+done
 echo "RELAY_HANDOFF_DONE $(date -u +%H:%M:%S)"

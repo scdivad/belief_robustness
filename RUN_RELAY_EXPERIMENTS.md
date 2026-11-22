@@ -58,8 +58,10 @@ and stops at the first failure with a `FAILED` line and the tail of the failing 
 
 | 6 | (added 2026-11-22, after step 5 was back) `exp_question_content.py`: for each claim pair and option order, the 20 attack-tactic documents (10 per side) in one batch, direction off and at strength 1; at every layer and every token after the document, how much of the state's variance (and of the direction's change) the side explains. Writes `results/raw/exp_question_content_llama31-inline-{new,released}.pt` (small: statistics only). Check: each log ends `QUESTION_CONTENT_DONE` and has a 32-row table by layer; a line `pair k order sw: suffix lengths ...` is a warning, not a failure. Needs about 2 GB more GPU memory than the other steps (20 prompts per forward with per-layer capture); if it runs out of memory, report it rather than changing the batch. | 2 x about 8 min |
 
-About 2 hours on an H100 in all; ask for 3 hours there, 5 on an A100 or an MI300X. **If steps 0–5 are already done on your side,
-the same command runs only step 6 (about 20 minutes with model loading); bring back the two `.pt` files and the two logs.** Peak memory is under 40 GB. If
+| 7 | (added 2026-11-22, after step 6 was back) two small runs, new and released inline directions: `exp_question_removal.py` (the 20 attack-tactic documents per pair and order plus the pair's two neutral control texts, 22 prompts per batch; is the direction's change at the question positions the negative of the text's own contribution, and does it bring the state closer to the neutral-text state; writes `results/raw/exp_question_removal_llama31-inline-{new,released}.pt`, small), and `exp_relay_cues.py` (the 112 stance prompts with five written credibility cues in place of the direction; the 22 heads' change under each cue against the direction's; writes `results/raw/exp_relay_cues_llama31-inline-{new,released}.{pt,json}`, about 25 MB each `.pt`). Checks: logs end `QUESTION_REMOVAL_DONE` (32-row table) and `RELAY_CUES_DONE` (6-row table: direction and five cues). | 2 x 4 min + 2 x 4 min |
+
+About 2 hours on an H100 in all; ask for 3 hours there, 5 on an A100 or an MI300X. **If steps 0–6 are already done on your side,
+the same command runs only step 7 (about 20 minutes with model loading); bring back the `.pt` and `.json` files and the four logs.** Peak memory is under 40 GB. If
 `extras/mechanism/external/circuit_search` is not present the script says so and skips step 2 and the own-core parts of 3 and 4; the
 rest still runs.
 
