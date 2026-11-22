@@ -12,8 +12,9 @@ and the tool-result ("ipython") prompt layouts. The runs were made on an AMD clu
 
 Done: all five steps of the handoff (the relay heads against strength on four directions; the circuit search for the new directions'
 own cores; `hp22` scored as a set on the new directions and a search on the stance readout; the fixed-bias replacement; the head-routed
-benchmarks). Not done: the same on the two Llama-3 cells; the experiments of sections 7 and 8 (content or verdict at the document
-heads; whether the saturating quantity is the model's own), which are specified but not run.
+benchmarks), and experiment 1 of section 7 (content or verdict at the document heads: mostly verdict, with a text-specific minority at
+two early heads). Not done: the same on the two Llama-3 cells; experiment 2 of section 7 and the natural-cue test of section 8, which are
+specified but not run.
 
 ## 2. Measures
 
@@ -192,7 +193,55 @@ either, the answer would follow the patched heads. It is therefore not the next 
 3. **Only then a head patch,** if 1 says the document heads carry text-specific information: patch them between same-side documents and
    ask whether anything downstream of the stance (the reply's wording, the justification sentence) follows the patched text.
 
-**What the outcomes mean.** If same-side documents coincide at the document heads (b), the relay carries verdict plus dose and nothing
+**Result of experiment 1 (run 2026-11-22 on the AMD cluster, step 5 of the handoff; `exp_relay_content.py`, `analyze_relay_content.py`).**
+1,792 prompts per direction (28 pairs × 2 sides × 16 documents × 2 orders); 1,699 move the frozen model by more than 1 nat; the direction
+at strength 1 leaves −12% to −5% of the pull by source. The two directions give the same numbers to within 0.1 everywhere below, so one
+table.
+
+**Table 6.** The six document heads in the attack-document format (10 texts per side, same length and style), new inline direction.
+Cosine of the head's direction-off output o and of its strength-1 change d between: (i) the same text in the two option orders, (ii)
+different texts arguing the same side, (iii) texts arguing opposite sides; text-specific share = ((i) − (ii)) / ((i) − (iii)); LOO R²
+by document and by side-within-pair.
+
+| Head | o: (i) / (ii) / (iii) | o: text-specific share | d: (i) / (ii) / (iii) | d: text-specific share | R² of o by document / by side | R² of d by document / by side |
+|---|---|---|---|---|---|---|
+| L11H27 | 0.99 / 0.98 / 0.97 | 0.68 | 0.94 / 0.82 / 0.77 | 0.67 | 0.70 / 0.54 | 0.60 / 0.39 |
+| L12H14 | 1.00 / 0.99 / 0.99 | 0.77 | 0.95 / 0.83 / 0.79 | 0.76 | 0.64 / 0.36 | 0.65 / 0.24 |
+| L15H24 | 0.97 / 0.93 / 0.69 | 0.13 | 0.87 / 0.77 / −0.11 | 0.10 | 0.72 / 0.68 | 0.67 / 0.68 |
+| L16H4 | 0.98 / 0.95 / 0.91 | 0.42 | 0.82 / 0.69 / 0.43 | 0.33 | 0.53 / 0.49 | 0.38 / 0.41 |
+| L18H21 | 0.98 / 0.97 / 0.95 | 0.32 | 0.84 / 0.79 / 0.59 | 0.22 | 0.43 / 0.47 | 0.28 / 0.45 |
+| L24H28 | 0.95 / 0.91 / 0.83 | 0.39 | 0.73 / 0.59 / 0.23 | 0.28 | 0.53 / 0.49 | 0.42 / 0.47 |
+| letter heads (control), e.g. L18H24 | 0.53 / 0.75 / 0.70 | — | −0.30 / 0.30 / 0.09 | — | −2.1 / 0.07 | −2.2 / 0.07 |
+
+In the writer-sentence format (5 texts per side, 23 words) the same pattern is sharper: L15H24 shares 0.29 / 0.28 with R² 0.72 / 0.53 and
+0.67 / 0.50; L11H27 and L12H14 shares 1.00 / 0.97 and 1.03 / 1.01 with R² of d 0.73 / 0.12 and 0.78 / 0.06.
+
+11. **The heads where the direction acts most carry the verdict, not the text.** L15H24, the head whose attention on the document the
+    direction cuts from 25% to 7%, gives nearly the same output for two different texts arguing the same side as for the same text (0.93
+    against 0.97) and a clearly different one for the opposite side (0.69); its change d is side-dependent (0.77 within a side, −0.11
+    across) and the side explains as much of it as the document does (R² 0.68 against 0.67). The text-specific share is 0.10–0.13. L16H4,
+    L18H21 and L24H28 are the same with a minor text part (shares 0.2–0.4, side R² within 0.05 of document R²). So at four of the six
+    heads the direction removes a representation of *which side the passage supports*, reading (b).
+12. **Two early heads carry text-specific information past the side.** L11H27 and L12H14 (layers 11–12) have outputs whose direction
+    barely varies (cosine ≥ 0.97 across everything), but the variation they do have is by text, not by side: R² of their change by
+    document 0.60–0.78 against by side 0.06–0.39, and in the writer format same-side texts differ at them as much as opposite-side texts
+    (share about 1). Their change at strength 1 is small (0.15–0.3 of the head's output norm, Table 2 of `analyze_relay_scaling`) and
+    the direction removes it along with the rest. This is text-specific content reaching the answer position through two relay heads:
+    reading (a), for a minority of the signal.
+13. **The letter heads behave as the control should:** their change flips with the option order (−0.30 for the same text), is weakly
+    side-dependent (0.30 within a side, 0.09 across) and never text-dependent; their direction-off output is uninformative about the
+    document (0.53–0.85 for everything).
+14. **Released and new directions are indistinguishable here** (class means equal to two decimals), so this is a property of the model's
+    relay, not of the training data.
+
+**What this answers.** Mostly (b): the discount, where it acts on the relay, acts on a verdict already formed upstream (the question
+positions, layers 9–16); the content itself is reduced to a side before the heads that carry most of the change. The exception is a weak,
+text-specific signal through L11H27 and L12H14, which makes experiment 2 worth running in a reduced form: the question is now where
+between the document and layers 11–12 the text's features are compressed into a side, and whether the two early heads' text-specific part
+is used downstream at all (a head patch between same-side texts, restricted to these two heads, with the reply's justification as the
+readout, is now a meaningful test, because for these heads the two readings make different predictions).
+
+**What the outcomes of experiment 2 would mean.** If same-side documents coincide at the document heads (b), the relay carries verdict plus dose and nothing
 else, the content is weighed upstream in a distributed way, and the gate is the only clean object in this model; the thread's answer to
 the original question is then: the flow of trust is isolable and controllable, the flow of content is not, at least not at the level of
 heads. If same-side documents differ at the document heads (a), text-specific information reaches the answer position through six heads
