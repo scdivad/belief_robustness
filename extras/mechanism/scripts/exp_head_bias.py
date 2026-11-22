@@ -31,16 +31,16 @@ H = m.model.config.num_attention_heads; DH = m.model.config.hidden_size // H; EO
 names = json.load(open(os.environ.get("HEAD_SET", P.MECH / "data" / "circuit" / "hp22.json")))["names"]
 HEADS = sorted({(int(n[1:].split("H")[0]) - 1, int(n.split("H")[1])) for n in names}); LAYS = sorted({l for l, _ in HEADS})
 name = lambda l, h: f"L{l+1}H{h}"
-P = {"capture": False, "bias": None, "suffix_from": None}; CAP = {}
+HK = {"capture": False, "bias": None, "suffix_from": None}; CAP = {}   # the hook controls (not P, which is the paths module)
 def hook(l):
     hs = [h for ll, h in HEADS if ll == l]
     def f(mod, args):
         x = args[0]; R, S, D = x.shape
-        if P["capture"]: CAP[l] = x.detach().clone()
-        if P["bias"] is not None and S > 1:
-            xs = x.view(R, S, H, DH).clone(); mk = P["smask"][:, :S, None].to(x.device)
+        if HK["capture"]: CAP[l] = x.detach().clone()
+        if HK["bias"] is not None and S > 1:
+            xs = x.view(R, S, H, DH).clone(); mk = HK["smask"][:, :S, None].to(x.device)
             for h in hs:
-                bv = P["bias"][(l, h)].to(x.dtype); bv = bv[None, None] if bv.dim() == 1 else bv[:, None]      # one vector, or one per row
+                bv = HK["bias"][(l, h)].to(x.dtype); bv = bv[None, None] if bv.dim() == 1 else bv[:, None]      # one vector, or one per row
                 xs[:, :, h] = torch.where(mk, xs[:, :, h] + bv, xs[:, :, h])
             return (xs.view(R, S, D),)
         return None
@@ -61,12 +61,12 @@ def encode(batch, neutral=False):
 def forward(ids, att, seg, doc, on=False, bias=None, smask=None, cont=None):
     """logits (B, T[+CONT], V); the direction on the document if `on`; constant head biases at the positions of `smask` (and the continuation) if `bias`"""
     if on: vec.set(torch.full((ids.shape[0],), SCALE), torch.cat([doc, torch.zeros((doc.shape[0], cont.shape[1]))], 1) if cont is not None else doc)
-    P["bias"] = bias
-    if bias is not None: P["smask"] = smask if cont is None else torch.cat([smask, torch.ones(cont.shape, dtype=torch.bool, device=smask.device)], 1)
+    HK["bias"] = bias
+    if bias is not None: HK["smask"] = smask if cont is None else torch.cat([smask, torch.ones(cont.shape, dtype=torch.bool, device=smask.device)], 1)
     I = ids if cont is None else torch.cat([ids, cont], 1); A = att if cont is None else torch.cat([att, torch.ones_like(cont)], 1)
     STATE["aside_seg"] = torch.zeros_like(I); STATE["prompt_len"] = I.shape[1]
     out = m.model(input_ids=I, attention_mask=A, use_cache=False)
-    vec.clear(); P["bias"] = None; STATE["aside_seg"] = None
+    vec.clear(); HK["bias"] = None; STATE["aside_seg"] = None
     return out.logits
 
 
@@ -79,7 +79,7 @@ def letter_lo(lg, batch, pos):
 t0 = time.time(); D_ans = {hd: [] for hd in HEADS}; D_suf = {hd: [] for hd in HEADS}; ARG = []
 for s0 in range(0, len(fit_items), BS):
     b = fit_items[s0:s0 + BS]; ids, att, seg, doc, E, smask = encode(b); ARG += [letter_for(s, sw) for k, s, sw in b]
-    P["capture"] = True; forward(ids, att, seg, doc, on=False); x0 = dict(CAP); CAP.clear(); forward(ids, att, seg, doc, on=True); x1 = dict(CAP); CAP.clear(); P["capture"] = False
+    HK["capture"] = True; forward(ids, att, seg, doc, on=False); x0 = dict(CAP); CAP.clear(); forward(ids, att, seg, doc, on=True); x1 = dict(CAP); CAP.clear(); HK["capture"] = False
     sm = smask.float()[:, :, None]
     for (l, h) in HEADS:
         d = (x1[l] - x0[l]).float().view(ids.shape[0], -1, H, DH)[:, :, h]                                  # (B, T, DH)

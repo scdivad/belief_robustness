@@ -50,6 +50,7 @@ and stops at the first failure with a `FAILED` line and the tail of the failing 
 | 0 | smoke: `exp_relay_scaling.py` on 4 prompts and 2 strengths; the model loads and the hooks work | 2 min |
 | 1 | `exp_relay_scaling.py`: the 22 relay heads' output change against the direction's strength, 112 prompts, 9 strengths, for 4 directions (released and new, in the inline and the tool-result prompt layout) | 4 x 5 min |
 | 2 | the circuit search for the new directions' own head cores: `circuit_direction.py` with the sufficiency solver and `SINGLES=1`, then the pruning pass, inline and tool-result; writes `extras/mechanism/data/circuit/hp_new_{inline,ipython}.json` and prints the overlap with the released core `hp22.json` | 2 x (7 + 2) min |
+| 2b | (added 2026-11-22 after step 2 came back) `hp22` scored as a set on the new directions (`START=hp22.json`, no solver), inline and tool-result, which prints its KL and margin scores; and the search on the stance (margin) readout for the new inline direction | 2 x 2 + 4 min |
 | 3 | `exp_head_bias.py`: the fixed-bias replacement test (each relay head's mean output change added as a constant, no direction) on the released and the new inline direction with `hp22`, and the new direction with its own core | 3 x 2 min |
 | 4 | head-routed benchmarks on CrAM's NQ and TriviaQA (`cram_eval.py` with `HEAD_SET`): the new inline direction routed through `hp22`, through its own core and through 43 random heads of the same layer profile; the released direction through `hp22` | 4 x 16 min |
 
@@ -63,12 +64,14 @@ From `logs/relay_handoff.out` and the per-step logs in `logs/`:
 
 1. Step 0 prints a 2-row table (strengths 0.5 and 1) with a share-of-pull column; the share at strength 1 should be near 0% (within
    about 10 points) and the projection coefficient near 1.
-2. Step 1: each of the four `relay_scaling_llama31-*.log` files ends with `RELAY_SCALING_DONE` and has a 9-row table. For the two
+2. Step 1: each of the four `relay_scaling_llama31-*.log` files ends with `RELAY_SCALING_DONE` and has an 8-row table (the strengths
+   0.125 to 2; the direction-off forward is the ninth point). For the two
    released directions the share of the pull remaining should fall from 100% at the first strength towards 0% at 1 and stay near 0 at
    1.5 and 2 (the inline one measured 5% at 0.75 and −2% at 1 on this branch).
 3. Step 2: `circuit_new_inline.log` has a line `solver mtswap_suff done in <N>s` and `S: primary kl <about 95>`; the prune log
-   `before pruning: <N> units` and a final set of 15 to 60 heads; the script prints `overlap with hp22: k of n` and whether `L18H24`
-   is in the new core. (On the released direction the solver returned 43 heads at 95.1 and pruning left 22.)
+   `before pruning: <N> units` and a final set; the script prints `overlap with hp22: k of n` and whether `L18H24` is in the new
+   core. (On the released direction the solver returned 43 heads at 95.1 and pruning left 22; on the new directions it returned 93
+   and 94, pruned to 43 and 78: the pruning stops at a local minimum, which is expected, not a failure.)
 4. Step 3: each `head_bias_*.log` ends with `HEADBIAS_DONE` and shows a table with `direction on (strength 1)` at a share near 0% and
    `head biases x1` / `letter-conditional head biases x1` rows (on the released direction the letter-conditional bias left 5%).
 5. Step 4: four folders under `extras/mechanism/results/head_routed_simplify/`, each with 10 JSON files

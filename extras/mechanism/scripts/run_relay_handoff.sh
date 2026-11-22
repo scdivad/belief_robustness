@@ -52,6 +52,13 @@ import json, sys
 a, b = (set(json.load(open(f))["names"]) for f in sys.argv[1:3]); print(f"overlap with hp22: {len(a & b)} of {len(b)} ({sorted(a & b)}); L18H24 in the new core: {'L18H24' in b}")
 EOF
   done
+  echo "== 2b. the released core hp22 scored as a set on the new directions, and the search on the stance (margin) readout $(date -u +%H:%M:%S)"
+  for cell in inline ipython; do   # f_kl and f_margin of hp22 for the new direction: does the letter decision still pass through the released relay?
+    run CIRCUIT_DONE logs/circuit_new_${cell}_hp22score.log env PROMPT_FMT=$cell VEC=${VEC[$cell-new]} UNITS=heads READOUT=kl SOLVER=none PRUNE=0 START=$SETS/hp22.json LABEL=_new_${cell}_hp22score $PY -u $SC/circuit_direction.py
+    grep -E "start set|S: primary|random sets" logs/circuit_new_${cell}_hp22score.log | cut -c1-220
+  done
+  run CIRCUIT_DONE logs/circuit_new_inline_margin.log env PROMPT_FMT=inline VEC=${VEC[inline-new]} UNITS=heads READOUT=margin SOLVER=mtswap_suff SINGLES=1 LABEL=_new_inline_heads_margin_suff $PY -u $SC/circuit_direction.py
+  grep -E "solver mtswap_suff done|S: primary|layer profile|random sets" logs/circuit_new_inline_margin.log | cut -c1-220
 else
   echo "circuit_search not cloned at extras/mechanism/external/circuit_search: step 2 skipped (and the own-core parts of steps 3 and 4)"
 fi
