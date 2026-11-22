@@ -1,0 +1,56 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 97/291 [00:00<00:00, 965.32it/s]Loading weights:  90%|█████████ | 262/291 [00:00<00:00, 1366.79it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1442.53it/s]
+8/112 prompts (8s)
+16/112 prompts (15s)
+24/112 prompts (23s)
+32/112 prompts (29s)
+40/112 prompts (36s)
+48/112 prompts (42s)
+56/112 prompts (48s)
+64/112 prompts (56s)
+72/112 prompts (63s)
+80/112 prompts (69s)
+88/112 prompts (75s)
+96/112 prompts (82s)
+104/112 prompts (88s)
+112/112 prompts (95s)
+
+### 22 heads, 112 prompts, direction direction/results/models/direction_llama31-inline-simple2/vectors.pt
+
+| strength | share of the pull remaining (law) | mean projection coefficient on d(1) over heads (linear = the strength) | mean cosine to d(1) |
+|---|---|---|---|
+| 0.125 | 83% | 0.13 | 0.62 |
+| 0.25 | 64% | 0.29 | 0.75 |
+| 0.375 | 46% | 0.45 | 0.84 |
+| 0.5 | 29% | 0.61 | 0.91 |
+| 0.75 | 7% | 0.86 | 0.98 |
+| 1 | 1% | 1.00 | 1.00 |
+| 1.5 | -0% | 1.08 | 0.97 |
+| 2 | -0% | 1.06 | 0.92 |
+
+### Per head at strength 1: change relative to the head's own output norm; projection coefficient at strengths 0.5 and 2 (linear = 0.5 and 2); cosine at 0.5 and 2
+
+| head | rel. change at 1 | coef at 0.5 | coef at 2 | cos at 0.5 | cos at 2 |
+|---|---|---|---|---|---|
+| L11H27 | 0.32 | 0.51 | 1.10 | 0.90 | 0.88 |
+| L12H14 | 0.19 | 0.50 | 1.16 | 0.92 | 0.91 |
+| L13H4 | 0.28 | 0.57 | 1.12 | 0.87 | 0.87 |
+| L15H4 | 0.81 | 0.69 | 1.02 | 0.93 | 0.98 |
+| L15H24 | 0.61 | 0.71 | 1.10 | 0.93 | 0.94 |
+| L16H4 | 0.43 | 0.72 | 0.96 | 0.91 | 0.92 |
+| L16H9 | 0.50 | 0.52 | 1.19 | 0.90 | 0.89 |
+| L16H11 | 0.62 | 0.62 | 1.03 | 0.93 | 0.93 |
+| L17H1 | 0.39 | 0.60 | 1.06 | 0.91 | 0.92 |
+| L17H3 | 0.28 | 0.61 | 1.09 | 0.93 | 0.92 |
+| L17H13 | 0.28 | 0.67 | 1.02 | 0.93 | 0.91 |
+| L17H14 | 0.29 | 0.67 | 1.14 | 0.93 | 0.93 |
+| L18H21 | 0.34 | 0.68 | 0.89 | 0.94 | 0.92 |
+| L18H24 | 0.60 | 0.55 | 1.05 | 0.91 | 0.97 |
+| L18H25 | 0.24 | 0.59 | 1.05 | 0.88 | 0.91 |
+| L18H26 | 0.60 | 0.56 | 1.08 | 0.89 | 0.96 |
+| L18H27 | 0.28 | 0.62 | 1.10 | 0.94 | 0.96 |
+| L19H16 | 0.54 | 0.63 | 1.17 | 0.89 | 0.91 |
+| L19H20 | 0.32 | 0.61 | 1.05 | 0.89 | 0.92 |
+| L19H23 | 0.35 | 0.56 | 1.07 | 0.90 | 0.91 |
+| L19H28 | 0.26 | 0.60 | 1.05 | 0.88 | 0.92 |
+| L24H28 | 0.64 | 0.75 | 0.93 | 0.83 | 0.93 |
+RELAY_SCALING_DONE
