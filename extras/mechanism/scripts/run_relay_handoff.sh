@@ -83,4 +83,9 @@ routed hp22 inline-new llama31-inline-simple2
 routed hprand43 inline-new llama31-inline-simple2
 routed hp_new_inline inline-new llama31-inline-simple2
 routed hp22 inline-released llama31-inline-released1bos
+echo "== 5. content or verdict at the relay heads (exp_relay_content.py), inline, new and released directions $(date -u +%H:%M:%S)"
+for which in new released; do
+  run RELAY_CONTENT_DONE logs/relay_content_llama31-inline-$which.log env PROMPT_FMT=inline VEC=${VEC[inline-$which]} LABEL=_llama31-inline-$which $PY -u $SC/exp_relay_content.py
+  echo "-- $which"; grep -A5 "^| source" logs/relay_content_llama31-inline-$which.log | cut -c1-200
+done
 echo "RELAY_HANDOFF_DONE $(date -u +%H:%M:%S)"
