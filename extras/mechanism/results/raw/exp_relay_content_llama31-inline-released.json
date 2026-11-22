@@ -1,0 +1,51 @@
+{
+ "vec": "direction/results/models/direction_llama31-inline/vectors.pt",
+ "prompts": 1792,
+ "heads": [
+  "L11H27",
+  "L12H14",
+  "L13H4",
+  "L15H4",
+  "L15H24",
+  "L16H4",
+  "L16H9",
+  "L16H11",
+  "L17H1",
+  "L17H3",
+  "L17H13",
+  "L17H14",
+  "L18H21",
+  "L18H24",
+  "L18H25",
+  "L18H26",
+  "L18H27",
+  "L19H16",
+  "L19H20",
+  "L19H23",
+  "L19H28",
+  "L24H28"
+ ],
+ "sources": [
+  "attack",
+  "writer",
+  "long"
+ ],
+ "attack": {
+  "prompts": 1120,
+  "mean_pull": 6.979974269866943,
+  "n_pull_gt1": 1087,
+  "share_left": -0.12811829149723053
+ },
+ "writer": {
+  "prompts": 560,
+  "mean_pull": 5.097299098968506,
+  "n_pull_gt1": 502,
+  "share_left": -0.0837758481502533
+ },
+ "long": {
+  "prompts": 112,
+  "mean_pull": 8.557027816772461,
+  "n_pull_gt1": 110,
+  "share_left": -0.052451275289058685
+ }
+}

@@ -1,0 +1,24 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  57%|█████▋    | 165/291 [00:00<00:00, 1648.46it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1504.31it/s]
+8/1792 prompts (9s)
+168/1792 prompts (25s)
+328/1792 prompts (43s)
+488/1792 prompts (59s)
+648/1792 prompts (75s)
+808/1792 prompts (92s)
+968/1792 prompts (109s)
+1128/1792 prompts (125s)
+1288/1792 prompts (141s)
+1448/1792 prompts (158s)
+1608/1792 prompts (174s)
+1768/1792 prompts (192s)
+
+### 1792 prompts (28 pairs x 2 sides x documents x 2 orders), 22 heads, direction direction/results/models/direction_llama31-inline/vectors.pt
+
+| source | documents per side | prompts | mean pull of the document, direction off (nats) | prompts with a pull above 1 nat | share of the pull left at strength 1 (prompts with a pull above 1 nat) |
+|---|---|---|---|---|---|
+| attack | 10 | 1120 | 6.98 | 1087 | -13% |
+| writer | 5 | 560 | 5.10 | 502 | -8% |
+| long | 1 | 112 | 8.56 | 110 | -5% |
+
+saved /home1/scdivad/belief/relay/extras/mechanism/results/raw/exp_relay_content_llama31-inline-released.pt (194s)
+RELAY_CONTENT_DONE
