@@ -32,6 +32,8 @@ Run from the repository root with `MODEL=llama31 PROMPT_FMT=inline source env.sh
 | `exp_jlens_direction.py` | the direction read through the unembedding from each layer |
 | `exp_mlp_neurons.py`, `exp_head_ov_svd.py`, `exp_lens_context.py` | lenses on the MLP channels and head OV directions with top-activating contexts from pile-10k (`PILE_DIR`, `corpus_util.py`) |
 | `head_patch.py` | the head-routed direction on the benchmark: `HEAD_SET=data/circuit/hp22.json bash cram/scripts/04_eval_cram.sh` routes the direction through those heads only (`results/head_routed/`) |
+| `exp_relay_scaling.py` | the relay heads' output change at the answer position against the direction's strength, with the share of the pull remaining on the same forwards; saves the per-prompt vectors (2026-11-22) |
+| `run_relay_handoff.sh` | the relay experiments on the simplified-recipe directions as one job (`RUN_RELAY_EXPERIMENTS.md` at the root) |
 
 `circuit_direction.py` and `circuit_nq.py` need the circuit_search solvers with the plug-in environment:
 `git clone -b plugin-env https://github.com/scdivad/circuit_search external/circuit_search` (see its `docs/PLUGIN.md`).
