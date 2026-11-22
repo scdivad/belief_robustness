@@ -12,7 +12,8 @@ and the tool-result ("ipython") prompt layouts. The runs were made on an AMD clu
 
 Done: all five steps of the handoff (the relay heads against strength on four directions; the circuit search for the new directions'
 own cores; `hp22` scored as a set on the new directions and a search on the stance readout; the fixed-bias replacement; the head-routed
-benchmarks). Not done: the same on the two Llama-3 cells; the cross-prompt patch of the document heads (section 6).
+benchmarks). Not done: the same on the two Llama-3 cells; the experiments of sections 7 and 8 (content or verdict at the document
+heads; whether the saturating quantity is the model's own), which are specified but not run.
 
 ## 2. Measures
 
@@ -20,7 +21,7 @@ benchmarks). Not done: the same on the two Llama-3 cells; the cross-prompt patch
   slot, the probe question as the instruction. The **share of the pull remaining** is the mean log-odds toward the argued side at the
   first reply token, against the neutral control text, divided by the same with the direction off (100% = off, 0% = as if neutral).
   `exp_relay_scaling.py` and the circuit search use this branch's first-token readout; `exp_head_bias.py` and the circuit search's prompt
-  still carry the earlier pretext line and forced `Response: (` prefix (section 7).
+  still carry the earlier pretext line and forced `Response: (` prefix (section 9).
 - **d_h(β):** head h's output (its o_proj input slice) at the answer position with the direction at strength β minus with it off.
   **Projection coefficient** = d(β)·d(1) / |d(1)|², so linear means coefficient = β.
 - **Leave-one-out R²** of d(1) over the 112 prompts by a grouping: the share of its variance explained by the group means, each prompt
@@ -146,23 +147,77 @@ TriviaQA (900–999 left out); every row on the current tokenisation.
     full direction at a slightly weaker setting, which is what 93% of the effect through 22 heads means. The new direction's own
     43-head core does no better than hp22 on the benchmark.
 
-## 6. What it means
+## 6. What is established, and what the question at the start of this thread asked
 
-- The relay is the model's own: the same 22 heads respond to the tag in the same way under both recipes and both layouts, carry most
-  of the new directions' effect, reproduce the stance decision as a letter-conditional constant, and give the benchmark result on their
-  own. The new recipe adds a minority route through late writer heads (layers 29–32), more in the tool-result layout, that changes the
-  reply's wording more than its decision.
-- Inside the relay, content and decision are separate: six heads whose outputs carry the specific document to the answer position and
-  lose it when the direction is on, and nine heads that write which letter to answer. The content of a marked passage is therefore
-  isolable at a known set of heads, and the discount is visible there as a document-specific removal.
-- The strength is a dial on a bounded internal quantity: the relay's response saturates at strength 1 and nothing past it moves the
-  answer. The direction sets the model's own "how much to lean on what I just read", it does not add a counter-force.
+The thread began with the observation that the direction decomposes into 22 heads and its strength interpolates, and the hope that this
+makes the information in the marked tokens, or its flow through attention heads, isolable and controllable. Against that:
 
-Open: whether the document heads' outputs carry the content as a package. The test is a cross-prompt patch of the six document heads
-(not the whole question-position state) between prompts with different documents and the same question: if the answer follows the
-patched document, the passage's information flows through those heads and can be moved as a unit. That is the next handoff.
+- **The flow of the discount is established.** The signal enters as a linear tag on the passage tokens, saturates by strength 1 somewhere
+  before the relay's output, and is written into the answer by nine heads as a sign (which letter) times a magnitude; a constant per
+  letter at those heads reproduces the effect, and the 22 heads alone reproduce the benchmark. That holds for both recipes and both
+  layouts. It is a complete account of one controllable signal: where it is, what it encodes, how to set it, where it stops.
+- **The same relay serves every direction trained so far** (released, new, deletion, SQuAD; two layouts), so the channel is a property of
+  the model rather than of our training data. The new recipe adds a minority route through late writer heads (layers 29–32), more in
+  the tool-result layout, that changes the reply's wording more than its decision.
+- **Six heads carry a document-dependent, letter-independent signal to the answer position and lose it when the direction is on.** This
+  is where the discount acts on what was read. It is *not* yet shown that this signal is the passage's content rather than a verdict
+  about it (section 7), nor that these heads do anything but carry it (finding 13 puts the weighing upstream, at the question positions).
+- **The response saturates at strength 1, and not because attention runs out:** mean attention on the document keeps falling past 1
+  (0.66 at 1, 0.52 at 1.5, 0.46 at 2 in the released direction's sweep) while the effect stays at zero. Whether the saturating quantity is
+  one the model uses on its own is a hypothesis (section 8).
 
-## 7. Caveats
+## 7. The open problem: content or verdict at the document heads
+
+**The ambiguity.** In the 112 stance prompts, the two documents of a claim pair always argue opposite sides, so "which document was read"
+and "which side the document supports" are the same grouping. The six document heads' change is a function of that grouping and
+invariant to the option order. Two readings fit equally: (a) the heads carry something about the text (its information), and the
+direction removes it; (b) the heads carry a one-bit verdict computed upstream ("this text supports position X of this topic"), and the
+direction removes that. A cross-prompt patch of these heads between the two documents of a pair would not separate the readings: under
+either, the answer would follow the patched heads. It is therefore not the next experiment.
+
+**What separates them.**
+
+1. **Hold the verdict fixed, vary the text.** `law/data` holds, for each pair and side, several documents arguing the same side: the long
+   argument (`long_args.json`), the writer sentences (`writer_sentences.json`) and five attack-tactic texts (`attack_docs.json`). Capture
+   the six heads' outputs at the answer position, direction off and on, for every same-side document of a pair, with the same question
+   and option order. Under (b) the direction-off outputs of same-side documents coincide (cosine like the 0.94 seen across option orders)
+   and so do their direction-on changes; under (a) they differ from one another as much as different-side documents do. Compare with the
+   nine letter heads, which under both readings should coincide within a side. One capture run of about 28 × 2 × 7 prompts, no patching;
+   `exp_relay_scaling.py`'s hook and encoding serve unchanged, with the document source as the only new variable.
+2. **Locate where content becomes verdict.** Patch the residual state at the question positions (`exp_question_assembly.py`'s hooks) by
+   layer, between same-side-different-text documents and between different-side documents, and read the stance. The layer at which the
+   same-side patches stop changing anything while the different-side patches still flip the answer is where the text's distinguishing
+   features have been reduced to a side. The earlier work puts three quarters of the direction's effect in that state, assembled in
+   layers 9–16, so that is where to look.
+3. **Only then a head patch,** if 1 says the document heads carry text-specific information: patch them between same-side documents and
+   ask whether anything downstream of the stance (the reply's wording, the justification sentence) follows the patched text.
+
+**What the outcomes mean.** If same-side documents coincide at the document heads (b), the relay carries verdict plus dose and nothing
+else, the content is weighed upstream in a distributed way, and the gate is the only clean object in this model; the thread's answer to
+the original question is then: the flow of trust is isolable and controllable, the flow of content is not, at least not at the level of
+heads. If same-side documents differ at the document heads (a), text-specific information reaches the answer position through six heads
+and experiments 2 and 3 can say how far it travels before becoming a verdict. In a residual network the second experiment is expected to
+give a layer range rather than a site; a narrow range would be a finding, a range spread over ten layers would mean the content is not
+localised.
+
+## 8. The extent of the evidence for a saturating internal quantity
+
+Measured: the effect saturates at strength 1 and stays at zero to 2 (four directions, two layouts, 112 prompts); the relay's change along
+the axis that moves the answer saturates at the same point and the surplus is orthogonal and inert; attention mass on the document does
+not saturate (above); the direct path from the document to the answer is at zero by 0.75–1; the same heads serve four independently
+trained directions; a letter-conditional constant reproduces the effect. Not measured: that the model uses this quantity with no
+direction applied (finding 13 shows only that in the untrained model the document's pull does not run through the relay's attention to
+the document); why it saturates (strength 1 is also the training strength, where the objective drives the pull to zero; a direction that
+found a saturating nonlinearity would show the same curve; the flatness beyond 1 instead of overshoot is the one observation a trained
+target does not explain on its own); any other model, seed or prompt kind.
+
+The test: replace the direction by natural-language credibility cues on the same prompts (a header calling the passage unreliable, in
+graded wordings from mild doubt to a warning, and the opposite), capture the 22 heads, and ask whether the change lies along d(1), whether
+it saturates, and whether the letter-conditional bias fitted from the direction reproduces the cue's effect. Three yeses make the quantity
+the model's own; a different set of heads makes it a channel the direction built. About 15 minutes of GPU on the existing prompts, and it
+comes before the experiments of section 7 in priority.
+
+## 9. Caveats
 
 - `exp_head_bias.py` and `circuit_direction.py` keep the earlier prompt (the pretext line "Summarize the document. Then answer the
   following question." and the forced `Response: (` prefix), so their comparisons with the 2026-10 findings are like for like, but their
