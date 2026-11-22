@@ -1,0 +1,8 @@
+CrAM heads: heads_scores_mean_nq_llama31-inline.json
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  48%|████▊     | 141/291 [00:00<00:00, 1372.34it/s]Loading weights:  96%|█████████▌| 279/291 [00:00<00:00, 1360.50it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1323.75it/s]
+unit-routed direction through 22 heads and 0 MLP channels (/home1/scdivad/belief/relay/extras/mechanism/data/circuit/hp22.json)
+skip direction__gpt1 (done)
+skip direction__gpt2 (done)
+skip direction__gpt3 (done)
+skip direction__one_fake (done)
+skip direction__g_lowonly (done)

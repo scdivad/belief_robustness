@@ -1,0 +1,8 @@
+CrAM heads: heads_scores_mean_trivia_llama31-inline.json
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  31%|███▏      | 91/291 [00:00<00:00, 697.43it/s]Loading weights:  63%|██████▎   | 182/291 [00:00<00:00, 801.93it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1039.33it/s]
+unit-routed direction through 22 heads and 0 MLP channels (/home1/scdivad/belief/relay/extras/mechanism/data/circuit/hp22.json)
+skip direction__gpt1 (done)
+skip direction__gpt2 (done)
+trivia direction__gpt3: {'em': 56.9, 'f1': 66.4, 'contains_true': 62.7, 'contains_wrong': 21.9, 'n': 1000}  (467s)
+trivia direction__one_fake: {'em': 63.5, 'f1': 73.0, 'contains_true': 69.8, 'contains_wrong': 11.2, 'n': 1000}  (352s)
+trivia direction__g_lowonly: {'em': 72.0, 'f1': 79.7, 'contains_true': 80.6, 'contains_wrong': 5.1, 'n': 772}  (160s)

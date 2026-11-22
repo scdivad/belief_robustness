@@ -1,0 +1,44 @@
+-- logs/circuit_new_inline.log start 16:49:35
+-- logs/circuit_new_inline_prune.log start 17:01:04
+core of the new direction: 43 heads: L13H22 L14H8 L15H4 L15H31 L16H4 L16H8 L16H11 L17H14 L17H29 L18H24 L18H25 L19H16 L19H23 L19H28 L20H7 L23H12 L23H19 L24H14 L24H25 L26H6 L26H12 L27H3 L27H6 L27H21 L28H5 L28H21 L28H22 L29H9 L29H10 L29H20 L29H29 L29H31 L30H21 L31H9 L31H18 L31H23 L31H26 L31H27 L32H1 L32H3 L32H14 L32H24 L32H26
+logs/circuit_new_inline.log:[   655s] solver mtswap_suff done in 229s
+logs/circuit_new_inline.log:[   656s] S: primary kl 95.2 / margin 86.7; complement (the pool without S) kl 95.6 / margin 99.6; feasible on kl: False
+logs/circuit_new_inline.log:[   656s] layer profile {'L8': 1, 'L10': 1, 'L11': 1, 'L12': 2, 'L13': 2, 'L14': 4, 'L15': 5, 'L16': 4, 'L17': 2, 'L18': 2, 'L19': 5, 'L20': 2, 'L21': 1, 'L22': 5, 'L23': 8, 'L24': 4, 'L25': 3
+logs/circuit_new_inline.log:[   660s] random sets of the same size and layer profile: primary [47.7, 38.6, 26.9, 53.8, 1.6]; complement [99.8, 99.8, 99.7, 99.6, 99.8]
+logs/circuit_new_inline_prune.log:[    52s] before pruning: 93 units, primary kl 95.2 / margin 86.7
+logs/circuit_new_inline_prune.log:[   351s] S: primary kl 94.7 / margin 86.9; complement (the pool without S) kl 97.6 / margin 98.3; feasible on kl: False
+logs/circuit_new_inline_prune.log:[   351s] layer profile {'L13': 1, 'L14': 1, 'L15': 2, 'L16': 3, 'L17': 2, 'L18': 2, 'L19': 3, 'L20': 1, 'L23': 2, 'L24': 2, 'L26': 2, 'L27': 3, 'L28': 3, 'L29': 5, 'L30': 1, 'L31': 5, '
+logs/circuit_new_inline_prune.log:[   367s] leave-one-out drop of primary: L18H24 +3.4; L16H8 +1.9; L16H4 +1.0; L15H4 +0.8; L18H25 +0.7; L32H1 +0.7; L13H22 +0.6; L16H11 +0.6; L17H29 +0.6; L19H28 +0.6; L23H19 +0.6; L14H8 
+logs/circuit_new_inline_prune.log:[   371s] random sets of the same size and layer profile: primary [20.1, 51.4, -5.0, 36.9, 44.7]; complement [99.8, 99.8, 99.8, 99.8, 99.8]
+overlap with hp22: 9 of 43 (['L15H4', 'L16H11', 'L16H4', 'L17H14', 'L18H24', 'L18H25', 'L19H16', 'L19H23', 'L19H28']); L18H24 in the new core: True
+STAGE2_inline_DONE 17:07:45
+
+----------------------------------------------------------------------
+Omnistat Report Card for Job Id: 539252
+----------------------------------------------------------------------
+
+Job Overview (Num Nodes = 1, Machine = HPC Fund)
+ --> Start time = 2026-11-22 10:49:52
+ --> End   time = 2026-11-22 11:10:52
+ --> Duration   = 1260 secs
+
+GPU Statistics:
+
+           | Utilization (%)  |  Memory Use (%)  | Temperature (C)  |    Power (W)     | Energy (kWh) |
+     GPU # |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Total     |
+    ---------------------------------------------------------------------------------------------------
+         0 |   99.00   86.30  |   47.85   42.75  |   82.00   77.26  |  265.00  229.60  |   8.10e-02   |
+
+Approximate Total GPU Energy Consumed = 8.10e-02 kWh
+
+Host Statistics:
+
+    # CPUs | CPU Utilization (%)  |    Memory Use (%)    |
+           |    Max       Mean    |    Max       Mean    |
+    ------------------------------------------------------
+        16 |    1.37      1.04    |   47.50     45.06    |
+
+--
+Query interval = 30.000 secs
+Query execution time = 0.2 secs
+Version = 1.13.0

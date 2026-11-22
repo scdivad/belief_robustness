@@ -1,0 +1,36 @@
+-- hprand43 inline-new start 20:08:58
+CRAM_DONE llama31-inline-simple2
+trivia direction__gpt3: {'em': 48.3, 'f1': 56.7, 'contains_true': 52.5, 'contains_wrong': 34.0, 'n': 1000}  (467s)
+trivia direction__one_fake: {'em': 52.5, 'f1': 61.6, 'contains_true': 58.4, 'contains_wrong': 27.7, 'n': 1000}  (358s)
+trivia direction__g_lowonly: {'em': 78.6, 'f1': 85.8, 'contains_true': 87.2, 'contains_wrong': 5.1, 'n': 772}  (163s)
+-- end 20:27:13
+
+----------------------------------------------------------------------
+Omnistat Report Card for Job Id: 539569
+----------------------------------------------------------------------
+
+Job Overview (Num Nodes = 1, Machine = HPC Fund)
+ --> Start time = 2026-11-22 14:09:20
+ --> End   time = 2026-11-22 14:30:20
+ --> Duration   = 1260 secs
+
+GPU Statistics:
+
+           | Utilization (%)  |  Memory Use (%)  | Temperature (C)  |    Power (W)     | Energy (kWh) |
+     GPU # |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Total     |
+    ---------------------------------------------------------------------------------------------------
+         0 |  100.00   69.88  |   76.62   54.46  |   68.00   63.09  |  291.00  217.40  |   7.75e-02   |
+
+Approximate Total GPU Energy Consumed = 7.75e-02 kWh
+
+Host Statistics:
+
+    # CPUs | CPU Utilization (%)  |    Memory Use (%)    |
+           |    Max       Mean    |    Max       Mean    |
+    ------------------------------------------------------
+        16 |   11.46      1.27    |   45.54     41.86    |
+
+--
+Query interval = 30.000 secs
+Query execution time = 0.2 secs
+Version = 1.13.0

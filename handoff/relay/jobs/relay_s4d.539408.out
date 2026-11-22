@@ -1,0 +1,32 @@
+-- hp22 inline-new start 18:47:23
+slurmstepd-k006-005-v2: error: *** JOB 539408 ON k006-005-v2 CANCELLED AT 2026-11-22T13:17:41 DUE TO TIME LIMIT ***
+
+----------------------------------------------------------------------
+Omnistat Report Card for Job Id: 539408
+----------------------------------------------------------------------
+
+Job Overview (Num Nodes = 1, Machine = HPC Fund)
+ --> Start time = 2026-11-22 12:47:50
+ --> End   time = 2026-11-22 13:20:50
+ --> Duration   = 1980 secs
+
+GPU Statistics:
+
+           | Utilization (%)  |  Memory Use (%)  | Temperature (C)  |    Power (W)     | Energy (kWh) |
+     GPU # |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Total     |
+    ---------------------------------------------------------------------------------------------------
+         0 |  100.00   79.55  |   87.06   52.75  |   69.00   65.25  |  291.00  241.49  |   1.34e-01   |
+
+Approximate Total GPU Energy Consumed = 1.34e-01 kWh
+
+Host Statistics:
+
+    # CPUs | CPU Utilization (%)  |    Memory Use (%)    |
+           |    Max       Mean    |    Max       Mean    |
+    ------------------------------------------------------
+        16 |    1.93      0.99    |   46.56     42.38    |
+
+--
+Query interval = 30.000 secs
+Query execution time = 0.2 secs
+Version = 1.13.0

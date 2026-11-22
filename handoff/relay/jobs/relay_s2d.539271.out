@@ -1,0 +1,43 @@
+-- logs/circuit_new_ipython.log start 17:08:36
+-- logs/circuit_new_ipython_prune.log start 17:13:35
+core of the new direction: 78 heads: L10H23 L10H28 L12H16 L12H26 L13H0 L13H6 L13H9 L14H3 L14H21 L15H5 L15H25 L16H4 L16H5 L16H8 L16H11 L16H12 L16H24 L16H30 L18H20 L18H24 L18H25 L18H26 L18H27 L20H11 L20H13 L21H8 L22H0 L22H2 L22H23 L22H29 L24H6 L24H7 L27H3 L27H13 L27H21 L27H23 L28H4 L28H6 L28H8 L28H10 L28H14 L28H21 L28H22 L28H31 L29H5 L29H8 L29H9 L29H10 L29H13 L29H20 L29H26 L30H8 L30H11 L30H20 L30H23 L30H24 L30H26 L30H30 L30H31 L31H6 L31H8 L31H10 L31H11 L31H12 L31H16 L31H17 L31H18 L31H23 L31H26 L31H27 L31H29 L31H30 L32H1 L32H3 L32H6 L32H16 L32H24 L32H26
+logs/circuit_new_ipython.log:[   271s] solver mtswap_suff done in 119s
+logs/circuit_new_ipython.log:[   272s] S: primary kl 95.2 / margin 91.1; complement (the pool without S) kl 24.5 / margin 13.8; feasible on kl: False
+logs/circuit_new_ipython.log:[   272s] layer profile {'L7': 1, 'L10': 2, 'L11': 1, 'L12': 4, 'L13': 3, 'L14': 2, 'L15': 4, 'L16': 7, 'L18': 5, 'L20': 2, 'L21': 2, 'L22': 6, 'L24': 3, 'L27': 5, 'L28': 8, 'L29': 8, 'L30': 
+logs/circuit_new_ipython.log:[   273s] random sets of the same size and layer profile: primary [59.8, 28.2, 36.9, 33.6, 29.8]; complement [99.0, 99.4, 99.4, 99.4, 99.5]
+logs/circuit_new_ipython_prune.log:[    44s] before pruning: 94 units, primary kl 95.2 / margin 91.1
+logs/circuit_new_ipython_prune.log:[    79s] S: primary kl 94.9 / margin 90.2; complement (the pool without S) kl 28.7 / margin 17.4; feasible on kl: False
+logs/circuit_new_ipython_prune.log:[    79s] layer profile {'L10': 2, 'L12': 2, 'L13': 3, 'L14': 2, 'L15': 2, 'L16': 7, 'L18': 5, 'L20': 2, 'L21': 1, 'L22': 4, 'L24': 2, 'L27': 4, 'L28': 8, 'L29': 7, 'L30': 8, 'L31': 13,
+logs/circuit_new_ipython_prune.log:[    80s] random sets of the same size and layer profile: primary [37.3, 7.7, 51.2, 2.5, 67.9]; complement [99.4, 99.5, 99.2, 99.7, 98.9]
+overlap with hp22: 6 of 78 (['L16H11', 'L16H4', 'L18H24', 'L18H25', 'L18H26', 'L18H27']); L18H24 in the new core: True
+STAGE2_ipython_DONE 17:15:27
+
+----------------------------------------------------------------------
+Omnistat Report Card for Job Id: 539271
+----------------------------------------------------------------------
+
+Job Overview (Num Nodes = 1, Machine = HPC Fund)
+ --> Start time = 2026-11-22 11:09:04
+ --> End   time = 2026-11-22 11:18:34
+ --> Duration   = 570 secs
+
+GPU Statistics:
+
+           | Utilization (%)  |  Memory Use (%)  | Temperature (C)  |    Power (W)     | Energy (kWh) |
+     GPU # |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Total     |
+    ---------------------------------------------------------------------------------------------------
+         0 |   99.00   69.40  |   57.78   45.05  |   81.00   74.95  |  270.00  203.05  |   3.25e-02   |
+
+Approximate Total GPU Energy Consumed = 3.25e-02 kWh
+
+Host Statistics:
+
+    # CPUs | CPU Utilization (%)  |    Memory Use (%)    |
+           |    Max       Mean    |    Max       Mean    |
+    ------------------------------------------------------
+        16 |    1.19      0.96    |   45.99     41.89    |
+
+--
+Query interval = 30.000 secs
+Query execution time = 0.2 secs
+Version = 1.13.0

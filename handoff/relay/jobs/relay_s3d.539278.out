@@ -1,0 +1,17 @@
+-- logs/head_bias_llama31-inline-released_hp22.log start 17:20:29
+FAILED: logs/head_bias_llama31-inline-released_hp22.log
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  42%|████▏     | 123/291 [00:00<00:00, 1226.45it/s]Loading weights:  85%|████████▍ | 246/291 [00:00<00:00, 1155.44it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1200.60it/s]
+fit on 56 prompts (13s)
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+held out 8/56 (25s)
+held out 16/56 (36s)
+held out 24/56 (45s)
+held out 32/56 (56s)
+held out 40/56 (66s)
+held out 48/56 (76s)
+held out 56/56 (87s)
+Traceback (most recent call last):
+  File "/home1/scdivad/belief/relay/extras/mechanism/scripts/exp_head_bias.py", line 127, in <module>
+    json.dump(res, open(P.MECH / "results" / "raw" / f"exp_head_bias{LABEL}.json", "w"), indent=1)
+                        ^^^^^^
+AttributeError: 'dict' object has no attribute 'MECH'
