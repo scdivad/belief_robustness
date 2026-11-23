@@ -1,0 +1,75 @@
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 128/291 [00:00<00:00, 1251.09it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1467.97it/s]
+pair 1 done (107s): share on -6%, mean-zeroed 12%, common alone 36%
+pair 2 done (204s): share on -6%, mean-zeroed 8%, common alone 52%
+pair 3 done (306s): share on -4%, mean-zeroed 53%, common alone 34%
+pair 4 done (407s): share on -6%, mean-zeroed -10%, common alone 31%
+pair 5 done (507s): share on -9%, mean-zeroed 10%, common alone 32%
+pair 6 done (613s): share on -3%, mean-zeroed 8%, common alone 29%
+pair 7 done (730s): share on 3%, mean-zeroed 5%, common alone 48%
+pair 8 done (829s): share on 3%, mean-zeroed 20%, common alone 35%
+pair 9 done (925s): share on 2%, mean-zeroed 40%, common alone 39%
+pair 10 done (1023s): share on -3%, mean-zeroed 21%, common alone 50%
+pair 11 done (1121s): share on 1%, mean-zeroed 25%, common alone 42%
+pair 12 done (1229s): share on 0%, mean-zeroed 5%, common alone 36%
+pair 13 done (1327s): share on 6%, mean-zeroed 31%, common alone 65%
+pair 14 done (1413s): share on -6%, mean-zeroed 6%, common alone 29%
+pair 15 done (1524s): share on -16%, mean-zeroed -35%, common alone 40%
+pair 16 done (1629s): share on 0%, mean-zeroed 30%, common alone 41%
+pair 17 done (1735s): share on -8%, mean-zeroed -2%, common alone 37%
+pair 18 done (1840s): share on -13%, mean-zeroed -1%, common alone 32%
+pair 19 done (1945s): share on -11%, mean-zeroed -18%, common alone 29%
+pair 20 done (2050s): share on 1%, mean-zeroed 32%, common alone 39%
+pair 21 done (2148s): share on 2%, mean-zeroed 26%, common alone 47%
+pair 22 done (2253s): share on -11%, mean-zeroed -46%, common alone 32%
+pair 23 done (2351s): share on -13%, mean-zeroed 5%, common alone 49%
+pair 24 done (2448s): share on -1%, mean-zeroed 30%, common alone 40%
+pair 25 done (2557s): share on 1%, mean-zeroed 20%, common alone 55%
+pair 26 done (2674s): share on -1%, mean-zeroed 23%, common alone 30%
+pair 27 done (2773s): share on -5%, mean-zeroed 2%, common alone 41%
+pair 28 done (2871s): share on -10%, mean-zeroed -1%, common alone 39%
+
+### 56 pair-orders x 20 texts, 58 suffix tokens (24 shared across pairs), direction direction/results/models/direction_llama31-inline-simple2/vectors.pt
+
+| layer | common share of delta's energy, question tokens | at the answer position | cos(delta_bar, to the long neutral state), question tokens | at the answer position | coefficient (1 = onto the neutral state), answer position, long / short | cos(delta_bar, t), question tokens | at the answer position | cross-pair cosine at the shared tokens | at the answer position | share explained by the grand mean, answer position | residual mean change after zeroing |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0.05 | 0.05 | 0.00 | -0.00 | -0.00 / 0.00 | -0.00 | -0.00 | 0.12 | 0.11 | 0.02 | 0.970 |
+| 2 | 0.89 | 0.92 | 0.07 | -0.00 | -0.00 / 0.01 | -0.03 | -0.03 | 0.99 | 0.99 | 0.99 | 0.032 |
+| 3 | 0.88 | 0.91 | 0.13 | 0.02 | 0.01 / 0.06 | 0.01 | -0.01 | 0.98 | 0.99 | 0.98 | 0.019 |
+| 4 | 0.83 | 0.85 | 0.14 | -0.05 | -0.03 / 0.09 | -0.01 | -0.01 | 0.98 | 0.98 | 0.97 | 0.024 |
+| 5 | 0.82 | 0.83 | 0.23 | 0.01 | 0.01 / 0.20 | -0.01 | -0.01 | 0.97 | 0.98 | 0.96 | 0.022 |
+| 6 | 0.79 | 0.82 | 0.25 | 0.01 | 0.01 / 0.23 | -0.00 | 0.02 | 0.96 | 0.98 | 0.96 | 0.032 |
+| 7 | 0.76 | 0.80 | 0.28 | 0.07 | 0.04 / 0.20 | -0.02 | -0.00 | 0.94 | 0.97 | 0.95 | 0.031 |
+| 8 | 0.74 | 0.80 | 0.28 | 0.02 | 0.01 / 0.23 | -0.03 | -0.04 | 0.93 | 0.97 | 0.95 | 0.036 |
+| 9 | 0.73 | 0.80 | 0.31 | 0.06 | 0.04 / 0.21 | -0.02 | -0.04 | 0.92 | 0.97 | 0.94 | 0.032 |
+| 10 | 0.71 | 0.80 | 0.34 | 0.01 | 0.01 / 0.20 | -0.02 | -0.05 | 0.91 | 0.96 | 0.93 | 0.038 |
+| 11 | 0.68 | 0.79 | 0.38 | 0.07 | 0.04 / 0.25 | -0.01 | -0.04 | 0.89 | 0.96 | 0.92 | 0.041 |
+| 12 | 0.67 | 0.77 | 0.39 | 0.09 | 0.06 / 0.26 | -0.01 | -0.01 | 0.89 | 0.95 | 0.91 | 0.045 |
+| 13 | 0.67 | 0.74 | 0.39 | 0.12 | 0.08 / 0.26 | -0.04 | -0.04 | 0.88 | 0.94 | 0.89 | 0.041 |
+| 14 | 0.66 | 0.70 | 0.40 | 0.20 | 0.13 / 0.25 | -0.01 | 0.00 | 0.88 | 0.92 | 0.84 | 0.034 |
+| 15 | 0.63 | 0.51 | 0.41 | 0.43 | 0.32 / 0.38 | -0.00 | 0.02 | 0.87 | 0.85 | 0.73 | 0.043 |
+| 16 | 0.63 | 0.53 | 0.42 | 0.52 | 0.40 / 0.45 | -0.02 | -0.02 | 0.86 | 0.86 | 0.74 | 0.052 |
+| 17 | 0.64 | 0.53 | 0.42 | 0.55 | 0.45 / 0.48 | -0.02 | -0.01 | 0.86 | 0.85 | 0.73 | 0.072 |
+| 18 | 0.63 | 0.43 | 0.41 | 0.62 | 0.52 / 0.55 | -0.01 | 0.00 | 0.85 | 0.78 | 0.63 | 0.063 |
+| 19 | 0.62 | 0.42 | 0.43 | 0.64 | 0.55 / 0.56 | -0.02 | -0.00 | 0.84 | 0.77 | 0.62 | 0.101 |
+| 20 | 0.62 | 0.45 | 0.43 | 0.65 | 0.57 / 0.57 | -0.00 | -0.01 | 0.84 | 0.78 | 0.63 | 0.106 |
+| 21 | 0.61 | 0.44 | 0.44 | 0.64 | 0.56 / 0.57 | -0.00 | 0.00 | 0.83 | 0.78 | 0.64 | 0.102 |
+| 22 | 0.61 | 0.44 | 0.43 | 0.63 | 0.56 / 0.57 | 0.00 | 0.02 | 0.83 | 0.78 | 0.64 | 0.121 |
+| 23 | 0.61 | 0.44 | 0.44 | 0.64 | 0.57 / 0.57 | 0.00 | 0.02 | 0.83 | 0.78 | 0.64 | 0.122 |
+| 24 | 0.60 | 0.44 | 0.44 | 0.64 | 0.57 / 0.57 | 0.00 | 0.02 | 0.82 | 0.78 | 0.64 | 0.152 |
+| 25 | 0.60 | 0.42 | 0.45 | 0.65 | 0.58 / 0.59 | -0.00 | 0.01 | 0.81 | 0.77 | 0.63 | 0.146 |
+| 26 | 0.60 | 0.41 | 0.45 | 0.64 | 0.56 / 0.57 | -0.00 | 0.01 | 0.81 | 0.76 | 0.61 | 0.133 |
+| 27 | 0.59 | 0.42 | 0.45 | 0.63 | 0.56 / 0.57 | -0.00 | 0.00 | 0.81 | 0.77 | 0.62 | 0.119 |
+| 28 | 0.59 | 0.42 | 0.45 | 0.62 | 0.55 / 0.56 | -0.00 | 0.00 | 0.81 | 0.77 | 0.63 | 0.109 |
+| 29 | 0.59 | 0.43 | 0.44 | 0.62 | 0.55 / 0.56 | -0.00 | 0.01 | 0.80 | 0.77 | 0.63 | 0.150 |
+| 30 | 0.59 | 0.42 | 0.44 | 0.62 | 0.55 / 0.56 | 0.00 | 0.03 | 0.80 | 0.76 | 0.62 | 0.126 |
+| 31 | 0.59 | 0.41 | 0.44 | 0.61 | 0.52 / 0.54 | 0.00 | 0.02 | 0.80 | 0.77 | 0.62 | 0.066 |
+| 32 | 0.59 | 0.47 | 0.45 | 0.62 | 0.59 / 0.58 | 0.00 | 0.00 | 0.81 | 0.82 | 0.71 | 0.080 |
+
+| condition | share of the pull remaining | still moved (above 50%) | at the prior | pushed past (below -50%) |
+|---|---|---|---|---|
+| direction, strength 1 | -4% | 41 | 1014 | 65 |
+| direction, mean change zeroed at every layer (text-specific part alone) | 11% | 242 | 761 | 117 |
+| direction off, the common increments added (common shift alone) | 40% | 422 | 686 | 12 |
+
+share of the pull remaining with the layers below l zeroed, l = 0: -4%, 4: -6%, 8: -8%, 12: 1%, 14: 5%, 16: 10%, 18: 8%, 20: 9%, 24: 9%, 28: 10%, 32: 11%
+COMMON_SHIFT_DONE
