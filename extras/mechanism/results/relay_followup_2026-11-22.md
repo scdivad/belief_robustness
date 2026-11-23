@@ -16,7 +16,8 @@ benchmarks), and the four follow-ups of sections 7 and 8: what arrives at the re
 acts, at the question positions from the earliest layers, its change depends on the text (experiment 2), and the text-dependent part is a
 removal of the text's distinctive contribution, exact at the answer position (removal test); written doubt moves the same heads along the
 same axis, further than the direction ever goes (cue test). Not done: the same on the two Llama-3 cells; a length-matched rerun of
-experiment 2; what the common, text-independent part of the direction's change is.
+experiment 2; what the common, text-independent part of the direction's change is, and whether the direction works without it
+(step 8 of the handoff, `scripts/exp_common_shift.py`, written 2026-11-23, results pending).
 
 ## 2. Measures
 

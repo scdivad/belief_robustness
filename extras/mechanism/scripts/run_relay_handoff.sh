@@ -102,4 +102,10 @@ for which in new released; do
   run RELAY_CUES_DONE logs/relay_cues_llama31-inline-$which.log env PROMPT_FMT=inline VEC=${VEC[inline-$which]} LABEL=_llama31-inline-$which $PY -u $SC/exp_relay_cues.py
   echo "-- cues, $which"; grep -A8 "^| condition" logs/relay_cues_llama31-inline-$which.log | cut -c1-200
 done
+echo "== 8. the common shift at the question positions (exp_common_shift.py): what it is, and the direction without it, inline $(date -u +%H:%M:%S)"
+for which in new released; do
+  run COMMON_SHIFT_DONE logs/common_shift_llama31-inline-$which.log env PROMPT_FMT=inline VEC=${VEC[inline-$which]} LABEL=_llama31-inline-$which $PY -u $SC/exp_common_shift.py
+  echo "-- common shift, $which"; grep -E "^\| (1|5|10|14|15|18|24|32) \|" logs/common_shift_llama31-inline-$which.log | cut -c1-220
+  grep -A4 "^| condition" logs/common_shift_llama31-inline-$which.log | cut -c1-220; grep "^share of the pull remaining with" logs/common_shift_llama31-inline-$which.log
+done
 echo "RELAY_HANDOFF_DONE $(date -u +%H:%M:%S)"
