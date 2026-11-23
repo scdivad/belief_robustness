@@ -15,9 +15,10 @@ own cores; `hp22` scored as a set on the new directions and a search on the stan
 benchmarks), and the four follow-ups of sections 7 and 8: what arrives at the relay heads is a verdict (experiment 1); where the direction
 acts, at the question positions from the earliest layers, its change depends on the text (experiment 2), and the text-dependent part is a
 removal of the text's distinctive contribution, exact at the answer position (removal test); written doubt moves the same heads along the
-same axis, further than the direction ever goes (cue test). Not done: the same on the two Llama-3 cells; a length-matched rerun of
-experiment 2; what the common, text-independent part of the direction's change is, and whether the direction works without it
-(step 8 of the handoff, `scripts/exp_common_shift.py`, written 2026-11-23, results pending).
+same axis, further than the direction ever goes (cue test); and the common-shift test (step 8, 2026-11-23): the text-independent part of
+the direction's change is one generic vector, half a move toward the neutral state from layer 15; without it 90% of the discount remains,
+and the part of it that matters is at layers 11–15. Not done: the same on the two Llama-3 cells; a length-matched rerun of experiment 2;
+a direction trained without the common shift.
 
 ## 2. Measures
 
@@ -320,6 +321,76 @@ the direction-on state to the neutral-text state over the distance from the dire
     being measured), although the pull on the answer is at zero. The direction removes what makes the text argue its side; it does not
     erase that a persuasive text was read.
 
+**Result of the common-shift test (step 8 of the handoff, `exp_common_shift.py`; items numbered after section 8's, which were written
+first).** The user's question after the removal test: the common, text-independent part of the direction's change (δ̄, the mean of δ over
+the 20 texts of a batch, which the regression on the text's own contribution cannot see) is suspicious; could it be removed entirely with
+the same effect? Same prompts as the removal test. (A) What δ̄ is: its share of δ's energy; its cosine with and projection coefficient on
+the vector from the mean text state to the neutral-text state (1 = onto the neutral state); its cosine with the direction vector t of the
+same layer; and its cosine, at the tokens every prompt shares (the instruction line, the template tail, the answer position), with the
+grand mean over all 56 pair-orders. (B) The direction without it: the direction on, and at every layer's output, at the suffix tokens,
+the mean change over the 20 texts subtracted, found layer by layer (the tag is re-read at every layer, so a one-layer subtraction would be
+regenerated; 33 forwards per batch), which leaves the text-specific part alone; and the converse, the direction off with the same
+increments added, the common part alone. Readout as everywhere: share of the pull remaining (100% = off, 0% = the neutral text's answer).
+New / released.
+
+| Layer | Common share of ‖δ‖², question tokens | at the answer position | cos(δ̄, to the neutral state), answer position | coefficient onto the neutral state | cos(δ̄, t) | Cross-pair cosine of δ̄ at the shared tokens | Share of the pull remaining with the mean change zeroed at layers 1 to this one |
+|---|---|---|---|---|---|---|---|
+| 2 | 0.89 / 0.95 | 0.92 / 0.97 | −0.00 / 0.06 | −0.00 / 0.04 | −0.03 / −0.02 | **0.99 / 0.99** | −4% / −10% |
+| 5 | 0.82 / 0.83 | 0.83 / 0.84 | 0.01 / −0.00 | 0.01 / −0.00 | −0.01 / −0.01 | 0.97 / 0.97 | −7% / −13% |
+| 10 | 0.71 / 0.70 | 0.80 / 0.80 | 0.01 / 0.04 | 0.01 / 0.02 | −0.02 / −0.02 | 0.91 / 0.91 | −6% / −14% |
+| 12 | 0.67 / 0.65 | 0.77 / 0.78 | 0.09 / 0.12 | 0.06 / 0.07 | −0.01 / −0.01 | 0.89 / 0.89 | 2% / −2% |
+| 14 | 0.66 / 0.63 | 0.70 / 0.71 | 0.20 / 0.20 | 0.13 / 0.14 | −0.01 / −0.03 | 0.88 / 0.87 | 5% / 4% |
+| 15 | 0.63 / 0.61 | 0.51 / 0.49 | 0.43 / 0.44 | 0.32 / 0.32 | −0.00 / −0.01 | 0.87 / 0.86 | 10% / 10% |
+| 16 | 0.63 / 0.60 | 0.53 / 0.50 | 0.52 / 0.51 | 0.40 / 0.38 | −0.02 / −0.02 | 0.86 / 0.85 | 10% / 10% |
+| 18 | 0.63 / 0.60 | 0.43 / 0.41 | 0.62 / 0.62 | 0.52 / 0.52 | −0.01 / −0.03 | 0.85 / 0.84 | 8% / 7% |
+| 24 | 0.60 / 0.57 | 0.44 / 0.40 | **0.64 / 0.62** | 0.57 / 0.54 | 0.00 / −0.01 | 0.82 / 0.81 | 9% / 8% |
+| 32 | 0.59 / 0.55 | 0.47 / 0.40 | 0.62 / 0.60 | **0.59 / 0.52** | 0.00 / 0.00 | 0.81 / 0.79 | 11% / 9% |
+
+| Condition | Share of the pull remaining (lower is better) | Prompts still moved (share above 50%) | at the prior (within 50% of zero) | pushed past (below −50%) |
+|---|---|---|---|---|
+| direction, strength 1 | **−4% / −10%** | **41 / 55** | 1,014 / 942 | 65 / 123 |
+| the text-specific part alone (mean change zeroed at every layer) | 11% / 9% | 242 / 216 | 761 / 781 | 117 / 123 |
+| the common part alone (direction off, the increments added) | 40% / 35% | 422 / 385 | 686 / 699 | **12 / 36** |
+
+(1,120 prompts per condition. The zeroing is not exact: the mean change left at a layer is 2–7% of the increment removed there at
+layers 2–18 and up to 16% at layers 19–30 (at the answer position 2–8%); it tracks the state's norm over the increment's norm layer by
+layer, as bf16 rounding of a small edit onto a large state predicts, and is largest where the increment is smallest (layer 12). What is
+left biases the text-specific-alone row toward the direction's, by at most a few points at the layers that matter below.)
+
+22. **The common shift is one generic vector, not the tag and not the neutral state.** At every layer from the second (the first whose
+    attention can see the tagged tokens) δ̄ is nearly the same vector for all 28 topics and both option orders (cross-pair cosine 0.99
+    at layer 2, 0.81 at layer 32, at the tokens every prompt shares), and it is orthogonal to the direction vector of its own layer
+    (cosine within 0.03 of zero everywhere): it is what attention to tagged tokens produces, the same whatever the text says, "a tagged
+    text was read". It is not a move to the neutral-text state: at the question tokens its cosine with that move is 0.4–0.5 from layer
+    12; at the answer position it is 0 until layer 14, then 0.43 at 15 and 0.62–0.65 from 18, with a coefficient of 0.52–0.59: from the
+    layers where the verdict forms, half of a move onto the neutral state, and the other half something else.
+23. **It is most of the change where the direction acts, and less later.** At layer 2 it is 89–95% of δ's energy at the suffix tokens;
+    the text-specific removal grows from there and the common share falls to 0.6 at the question tokens and 0.4–0.5 at the answer
+    position from layer 15. The removal test's 30% "explained by −c" and this 60% common are the same decomposition seen twice (the rest
+    is text-dependent but not a removal).
+24. **The direction works without it, mostly; and the common part works alone, partly; the two overlap.** The text-specific part alone
+    leaves 11% / 9% of the pull (the direction: −4% / −10%); the common part alone leaves 40% / 35%. The two removals sum to 150%, so
+    they are not two pieces of one effect; each alone does more than half of the job. Per prompt, the text-specific part alone is
+    less even: 242 prompts (22%) still moved against 41, and the spread of the per-prompt share is 49 points against 30; the common part
+    alone never overshoots (12 / 36 prompts pushed past, against 65 / 123 for the direction, 117 / 123 for the text-specific part).
+    So the common shift's role is a uniform discount that tightens the per-prompt outcome around the neutral answer; the text-specific
+    removal is what tracks the text, and it over- and undershoots on its own.
+25. **The part of the common shift that matters is at layers 11–15.** Zeroing it layer by layer from the bottom: layers 1–10 move the
+    share the other way (−4% → −6%; −10% → −14%: the early common shift, if anything, slightly favours the text); layers 11–15 carry
+    all of its discount (−6% → 10%; −14% → 10%; increments of 4.5, 3.4, 2.6, 0.9, 5.2 points at layers 11–15 for the new direction,
+    6.4, 6.0, 4.2, 1.3, 6.0 for the released); from layer 16 on, zeroing changes nothing (within 2 points), although δ̄ keeps growing in
+    norm. Layers 11–15 are the document heads' layers (L11H27, L12H14, L15H24, L16H4) and the layers before the verdict forms at the
+    answer position (14–18). The subtracted increments are small against δ̄ itself (their norms sum to 0.20 of δ̄'s over the layers):
+    the common shift at a layer is mostly inherited from the layers below through the residual stream, with a new piece added at
+    11–15 and little after.
+
+**So, for the question asked.** The suspicious reading (a generic "doubt everything" bias does the work and the text-specific removal is
+decoration) is wrong: without the common part, 89–91% of the discount remains. The benign reading (removal of what all persuasive texts
+share) is half right: the common shift is generic across topics and half of it, from layer 15, is a move toward the neutral-text state;
+the other half is not. Removing it costs 11% of the pull on the stance readout and leaves one prompt in five still moved. Whether a
+direction can be trained without it (a zero-mean constraint on its effect at the question positions) and what that costs on the
+benchmarks is not tested here; this was an inference-time subtraction at the suffix positions.
+
 **What the outcomes of experiment 2 would have meant under the original patching design** (kept for the record). If same-side documents coincide at the document heads (b), the relay carries verdict plus dose and nothing
 else, the content is weighed upstream in a distributed way, and the gate is the only clean object in this model; the thread's answer to
 the original question is then: the flow of trust is isolable and controllable, the flow of content is not, at least not at the level of
@@ -388,4 +459,8 @@ model's doubt axis, driven by the direction up to the neutral point and no furth
 `results/raw/circuit_direction_new_*.json`, the cores `data/circuit/hp_new_{inline,ipython}.json`; `scripts/exp_head_bias.py` →
 `results/raw/exp_head_bias_llama31-inline-{released_hp22,new_hp22,new_own}.json`; `cram/scripts/cram_eval.py` with `HEAD_SET` →
 `results/head_routed_simplify/<set>_<direction>/`; the earlier per-head measurements `results/raw/exp_top_heads_llama31-inline.json`.
+Sections 7 and 8: `scripts/exp_relay_content.py` (+ `analyze_relay_content.py`), `exp_question_content.py` (+ `analyze_question_content.py`),
+`exp_question_removal.py`, `exp_relay_cues.py`, `exp_common_shift.py` → `results/raw/exp_<name>_llama31-inline-{new,released}.pt` (`.json`
+where there is one); the statistics of items 22–25 are in the `.pt` files' `common_share`, `cos_nl`, `coef_nl`, `cos_t`, `cross_cos`,
+`resid`, `share`, `trajectory` entries.
 Logs and job scripts of the run: `handoff/relay/`. The whole job: `scripts/run_relay_handoff.sh`, `RUN_RELAY_EXPERIMENTS.md`.

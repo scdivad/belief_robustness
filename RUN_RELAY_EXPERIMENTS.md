@@ -98,6 +98,8 @@ Commit on this branch and push it (or send the files another way):
 - `extras/mechanism/results/raw/exp_relay_scaling_*.json` and `.pt` (4 + 4 files, about 6 MB each `.pt`; the smoke's `_smoke` files
   can be left out), `circuit_direction_new_*.json`, `exp_head_bias_llama31-inline-*.json`.
 - `extras/mechanism/data/circuit/hp_new_inline.json` and `hp_new_ipython.json`.
+- Steps 5–8: `extras/mechanism/results/raw/exp_{relay_content,question_content,question_removal,relay_cues,common_shift}_llama31-inline-{new,released}.pt`
+  (and `.json` where written), with their logs.
 - `extras/mechanism/results/head_routed_simplify/` (four folders, 40 JSON files, about 15 MB).
 - The logs, which are gitignored where they land: copy `logs/relay_handoff.out`, `logs/relay_*.log`, `logs/circuit_new_*.log`,
   `logs/head_bias_*.log` and `logs/llama31-inline-*_cram_*_hp*.log` into `handoff/relay/logs/`, and the two package lists
