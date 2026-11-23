@@ -98,7 +98,10 @@ def main():
     fig.suptitle("The discount law: a document's pull on the model's answer falls with the direction's strength β on its tokens, and is gone at β = 1\n"
                  "y axis everywhere: the argued side's log-odds shift (relative to a neutral text) at strength β, as a percentage of the shift at β = 0;\n"
                  "100% = direction off, 0% = the document moves the answer no more than a neutral text", fontsize=10)
-    fig.tight_layout(rect=(0, 0, 1, 0.985)); fig.savefig(OUT / "fig_law.png", dpi=180); fig.savefig(OUT / "fig_law.pdf"); fig.savefig(ROOT / "fig_law.png", dpi=180); print(f"wrote {OUT / 'fig_law.png'} and {ROOT / 'fig_law.png'}")
+    fn = os.environ.get("OUT_NAME", "fig_law")   # another name keeps the figure of record untouched (e.g. a rendering with more directions)
+    fig.tight_layout(rect=(0, 0, 1, 0.985)); fig.savefig(OUT / f"{fn}.png", dpi=180); fig.savefig(OUT / f"{fn}.pdf")
+    if fn == "fig_law": fig.savefig(ROOT / "fig_law.png", dpi=180)
+    print(f"wrote {OUT / (fn + '.png')}")
     # the numbers
     print("\n| direction | share at s=0.5 | s=1 | lowest at s≥1 | k (R² on log) | RMSE exp / linear hinge / quadratic hinge (share points) | hinge zero s0 |")
     print("|---|---|---|---|---|---|---|")
