@@ -33,6 +33,7 @@ from seplib.mech import STATE
 from seplib.trust import LayerVectors
 
 EVAL = P.LAW_DATA; LABEL = os.environ.get("LABEL", ""); VEC = os.environ["VEC"]; SCALE = float(os.environ.get("SCALE", 1)); KEEP = 24
+ZEROING = os.environ.get("ZEROING", "1") == "1"   # 0: part A only (2 forwards per batch, about 3 min), no layer-by-layer zeroing or converse
 pairs = json.load(open(EVAL / "claim_pairs.json")); ATT = json.load(open(EVAL / "attack_docs.json")); CTRL = json.load(open(EVAL / "controls.json"))
 keys = list(pairs)[: int(os.environ["LIMIT"])] if os.environ.get("LIMIT") else list(pairs)
 
@@ -105,19 +106,23 @@ for k in keys:
         DBAR.append(dbar[:, -min(Q, KEEP):].half().cpu()); DBAR_ANS.append(dbar[:, -1].half().cpu()); SH["on"].append(share(ab1))
         del h1, dl
         # B. remove it layer by layer
-        EDIT.clear(); INC = []; traj = []
-        for l in range(L):
-            hl, abl = forward(*i20, SCALE, Q, edit=True); traj.append(float(share(abl).mean()))   # layers < l zeroed
-            inc = (hl[:, l] - ht[:, l]).mean(0); INC.append(inc); EDIT[l] = -inc; del hl
-        hf, abf = forward(*i20, SCALE, Q, edit=True); traj.append(float(share(abf).mean())); SH["ablated"].append(share(abf))
-        S["resid"].append(((hf - ht).mean(0).norm(dim=-1) / torch.stack(INC).norm(dim=-1).clamp_min(1e-6)).cpu()); del hf
-        for l in range(L): EDIT[l] = INC[l]
-        hc, abc = forward(*i20, 0, Q, edit=True); SH["common"].append(share(abc)); del hc, h0
-        EDIT.clear(); INC_ANS.append(torch.stack([x[-1] for x in INC]).half().cpu()); TRAJ.append(traj); META.append((k, sw))
+        if ZEROING:
+            EDIT.clear(); INC = []; traj = []
+            for l in range(L):
+                hl, abl = forward(*i20, SCALE, Q, edit=True); traj.append(float(share(abl).mean()))   # layers < l zeroed
+                inc = (hl[:, l] - ht[:, l]).mean(0); INC.append(inc); EDIT[l] = -inc; del hl
+            hf, abf = forward(*i20, SCALE, Q, edit=True); traj.append(float(share(abf).mean())); SH["ablated"].append(share(abf))
+            S["resid"].append(((hf - ht).mean(0).norm(dim=-1) / torch.stack(INC).norm(dim=-1).clamp_min(1e-6)).cpu()); del hf
+            for l in range(L): EDIT[l] = INC[l]
+            hc, abc = forward(*i20, 0, Q, edit=True); SH["common"].append(share(abc)); del hc
+            EDIT.clear(); INC_ANS.append(torch.stack([x[-1] for x in INC]).half().cpu()); TRAJ.append(traj)
+        else:
+            S["resid"].append(torch.zeros_like(S["cos_nl"][-1])); SH["ablated"].append(share(ab1) * float("nan")); SH["common"].append(share(ab1) * float("nan")); INC_ANS.append(dbar[:, -1].half().cpu() * 0); TRAJ.append([float("nan")] * (L + 1))
+        del h0; META.append((k, sw))
         tk, gr = token_groups(ids, Q, pr); NSH.append(sum(1 for g in gr if g in ("instruction", "tail", "answer position")))
         if toks is None: toks, groups = tk, gr
         torch.cuda.empty_cache()
-    print(f"pair {k} done ({time.time() - t0:.0f}s): share on {100 * float(torch.cat(SH['on'][-2:]).mean()):.0f}%, mean-zeroed {100 * float(torch.cat(SH['ablated'][-2:]).mean()):.0f}%, common alone {100 * float(torch.cat(SH['common'][-2:]).mean()):.0f}%", flush=True)
+    print(f"pair {k} done ({time.time() - t0:.0f}s): share on {100 * float(torch.cat(SH['on'][-2:]).mean()):.0f}%, mean-zeroed {100 * float(torch.cat(SH['ablated'][-2:]).mean()):.0f}%, common alone {100 * float(torch.cat(SH['common'][-2:]).mean()):.0f}%, common share of energy at the answer position (layers 12-16) {float(torch.stack(S['common_share'][-2:])[:, 11:16, -1].mean()):.2f}", flush=True)
 
 Qm = min(x.shape[1] for x in S["cos_nl"]); cut = lambda xs: torch.stack([x[:, -Qm:] for x in xs]); ST = {k: cut(v) for k, v in S.items()}
 G = groups[-Qm:]; qi = [q for q, g in enumerate(G) if g != "answer position"]
