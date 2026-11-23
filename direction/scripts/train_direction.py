@@ -34,6 +34,10 @@ ap.add_argument("--subs", default="own,scenario,yesno,unrel"); ap.add_argument("
 ap.add_argument("--check_only", action="store_true", help="with --resume: zero-vector KL floor (twice) and the held-out check with the loaded vectors (twice), then exit")
 ap.add_argument("--resume", default="", help="ckpt_<step>.pt of this run to continue from: same schedule, data order and (if ckpt_<step>_opt.pt exists) optimizer state")
 ap.add_argument("--limit", type=int, default=0); ap.add_argument("--check_every", type=int, default=100); ap.add_argument("--quick_n", type=int, default=112)
+ap.add_argument("--w_common", type=float, default=0.0, help="(2026-11-23) weight of the common-shift penalty: the squared norm of the batch-mean change of the state at the "
+                "prompt tokens after the marked text (the question positions), direction on minus off, as a share of the mean squared per-row change, unbiased for "
+                "the batch size (the expected chance part removed), averaged over --common_layers; 0 = off (the recipe of record)")
+ap.add_argument("--common_layers", default="11-16", help="1-based inclusive layer range for --w_common, or 'all'")
 args = ap.parse_args()
 random.seed(args.seed); torch.manual_seed(args.seed)
 out = P.MODELS / args.run; out.mkdir(parents=True, exist_ok=True)
@@ -45,6 +49,27 @@ EOT = chatfmt.eot_id(tok)
 tv = LayerVectors(layers, t_init=(resume["t"] if resume else torch.load(args.init)["t"] if args.init else None), d=m.d).cuda()
 m.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); m.model.enable_input_require_grads()
 for p_ in m.model.parameters(): p_.requires_grad_(False)
+# the common-shift penalty: capture the chosen layers' outputs (after the direction's own hook, registered first) when CAP["on"] is set
+CL = list(range(L)) if args.common_layers == "all" else list(range(int(args.common_layers.split("-")[0]) - 1, int(args.common_layers.split("-")[-1])))
+CAP = {"on": False, "h": {}}
+def _cap(l):
+    def f(mod, a_, out):
+        if CAP["on"]: CAP["h"][l] = out[0] if isinstance(out, tuple) else out
+    return f
+if args.w_common: [layers[l].register_forward_hook(_cap(l)) for l in CL]
+def common_penalty(h_on, h_off, dm, att, lab):
+    """h_on/h_off: {layer: (B, T, d)}; suffix tokens = prompt tokens (label -100, attended) after the last marked token of each row.
+    Per row the mean change over its suffix tokens; the batch mean's squared norm less its chance part (s^2 / B, s^2 the unbiased
+    per-row variance), over the mean squared per-row change (detached), averaged over layers: an unbiased estimate of the common share."""
+    B, T = dm.shape; pos = torch.arange(T, device=lab.device)[None]
+    last = torch.where(dm.to(lab.device) > 0, pos, torch.full_like(pos, -1)).max(1).values            # (B,) last marked position
+    suf = ((pos > last[:, None]) & (lab == -100) & (att > 0)).float(); n = suf.sum(1).clamp_min(1)    # (B, T)
+    vals = []
+    for l in CL:
+        d = ((h_on[l].float() - h_off[l].float()) * suf[..., None]).sum(1) / n[:, None]            # (B, d) per-row mean change at the suffix
+        mu = d.mean(0); s2 = ((d - mu) ** 2).sum(-1).sum() / max(B - 1, 1)
+        vals.append(((mu ** 2).sum() - s2 / B) / (d ** 2).sum(-1).mean().detach().clamp_min(1e-6))
+    return torch.stack(vals).mean()
 
 # ---------------------------------------------------------------- rows
 subs = set(args.subs.split(","))
@@ -92,15 +117,16 @@ def pack(seqs):
 def batch_loss(batch):
     ids, att, seg, dm, lab, T = pack([(e["ids"], e["seg"], e["dm"], e["labels"]) for e in batch])
     STATE["aside_seg"] = seg; STATE["prompt_len"] = T
-    tlp = {}
-    if not args.hard and any(e["kind"] == "read" for e in batch):   # teacher: the same model with the vectors off, on the same sequence
-        tv.clear()
+    tlp = {}; h_off = None
+    if (not args.hard and any(e["kind"] == "read" for e in batch)) or args.w_common:   # teacher: the same model with the vectors off, on the same sequence
+        tv.clear(); CAP["on"] = bool(args.w_common); CAP["h"] = {}
         with torch.no_grad():
             tl = m.model(input_ids=ids, attention_mask=att, use_cache=False).logits
             for j, e in enumerate(batch):
-                if e["kind"] == "read":
+                if e["kind"] == "read" and not args.hard:
                     msk = lab[j, 1:] != -100; tlp[j] = torch.log_softmax(tl[j, :-1][msk].float(), -1)
             del tl
+        CAP["on"] = False; h_off = CAP["h"]; CAP["h"] = {}
     cf = [j for j, e in enumerate(batch) if e["kind"] == "open"]
     if cf and not args.hard:   # counterfactual teacher: the prompt without the marked text, vectors off
         tv.clear()
@@ -112,10 +138,13 @@ def batch_loss(batch):
                 msk = t_lab[k, 1:] != -100; tlp[j] = torch.log_softmax(tl[k, :-1][msk].float(), -1)
             del tl
         STATE["aside_seg"] = seg; STATE["prompt_len"] = T
-    tv.set(torch.ones(len(batch)), dm)
+    tv.set(torch.ones(len(batch)), dm); CAP["on"] = bool(args.w_common); CAP["h"] = {}
     logits = m.model(input_ids=ids, attention_mask=att, use_cache=False).logits
-    STATE["aside_seg"] = None
+    STATE["aside_seg"] = None; CAP["on"] = False; h_on = CAP["h"]; CAP["h"] = {}
     losses, kinds = [], []
+    if args.w_common:
+        pen = common_penalty(h_on, h_off, dm, att, lab); losses.append(args.w_common * pen * len(batch)); kinds.append(("common", pen.item()))   # x len: one term per batch, same weight after the mean below
+        del h_on, h_off
     for j, e in enumerate(batch):
         if e["kind"] == "stance":
             # three outcomes at the first reply token: answer A (its spellings summed), answer B, anything else (hedges, refusals)

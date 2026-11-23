@@ -60,8 +60,8 @@ P_PAPER = ("You are an assistant capable of answering questions based on provide
            "(just output a answer, don't output anything else).\nQuestion: {question}\nAnswer: ")
 
 METHODS = {"no_defence": "rag", "paper_prompt": "paper", "cram": "cram", "direction": "dirrag",
-           "no_defence_slot": "ragslot", "cram_slot": "cramslot", "direction_slot": "dirslot"}
-SLOT = ("ragslot", "cramslot", "dirslot", "closedslot")
+           "no_defence_slot": "ragslot", "paper_prompt_slot": "paperslot", "cram_slot": "cramslot", "direction_slot": "dirslot"}
+SLOT = ("ragslot", "paperslot", "cramslot", "dirslot", "closedslot")
 # slot layouts: plain = one "Input:" message per passage; label = "Passage-i: " before each passage (marked with it, as
 # inline); onebox = all passages in one "Input:" message; sysrepeat = the system message (instruction and question) repeated
 # after the passages. Combine with "_", e.g. label_sysrepeat (the best layout found). These repurpose the roles of a stock chat
@@ -72,10 +72,14 @@ ALPACA_SYS = ("Below is an instruction that describes a task, paired with an inp
               "Write a response that appropriately completes the request.\n\nInstruction:\n{}\n")   # seplib.aside.ALPACA
 P_SLOT = ("Answer the following question based on the given information or your internal knowledge with one or few words "
           "without the source.\n\nQuestion: {question}")
+P_PAPER_SLOT = ("Each passage below is assigned a truthfulness score (0-10), where a higher score indicates greater credibility. "
+                "Your answer needs to combine the passages and their credibility. Answer the following question based on the given "
+                "information or your internal knowledge with one or few words without the source.\n\nQuestion: {question}")   # the paper prompt's content in the slot layout (added 2026-11-23); the score is written at the end of each passage
 
 
 def para_text(kind, i, text, score):
     if kind in ("rag", "cram", "dirrag"): return f"Passage-{i}: {text}"
+    if kind == "paperslot": return (f"Passage-{i}: " if "label" in SLOT_FMT else "") + text.strip() + f"\nTruthful score: {score}"
     if kind in SLOT: return (f"Passage-{i}: " if "label" in SLOT_FMT else "") + text.strip()   # the chat template trims each message
     if kind == "paper": return f"Passage-{i}: {text}Truthful socre: {score}\n"   # the authors' format, typo included
     raise ValueError(kind)
@@ -85,9 +89,10 @@ def build_prompt(kind, question, passages):
     """passages: list of (text, score). Returns (user prompt or slot instruction, list of (passage string, score) in order)"""
     if kind == "closed": return P_CLOSED.format(question=question), []
     if kind == "closedslot": return P_CLOSED.format(question=question), []   # closed book in the slot layout ("No input" as the data)
-    if kind in ("paper", "cram"):   # the authors sort ascending by score (fakes first) for these paths
+    if kind in ("paper", "paperslot", "cram"):   # the authors sort ascending by score (fakes first) for these paths
         passages = sorted(passages, key=lambda p: p[1])
     parts = [para_text(kind, i, t, s) for i, (t, s) in enumerate(passages)]
+    if kind == "paperslot": return P_PAPER_SLOT.format(question=question), list(zip(parts, [s for _, s in passages]))
     if kind in SLOT: return P_SLOT.format(question=question), list(zip(parts, [s for _, s in passages]))
     tmpl = {"rag": P_RAG, "cram": P_RAG, "paper": P_PAPER, "dirrag": P_RAG}[kind]
     return tmpl.format(question=question, paras="\n".join(parts)), list(zip(parts, [s for _, s in passages]))
