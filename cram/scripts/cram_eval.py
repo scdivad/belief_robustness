@@ -133,27 +133,31 @@ def make_item(x, cond):
         tstar = true4[has.index(True)]; others = [t for t, h in zip(true4, has) if not h]
         ps = [(t, 8) for t in others] + ([(tstar, 2)] if g.group(2) == "lowonly" else [])
         return METHODS[g.group(1)], sorted(ps, key=lambda p: p[1])
-    o = re.fullmatch(r"(.+)__one_fake(_span|_ctrlspan)?", cond)
+    o = re.fullmatch(r"(.+)__one_fake(_span|_ctrlspan|_allspans|_restspans)?", cond)
     if o:
-        if o.group(2):   # span conditions (2026-11-23): the prompt is one_fake's; only one sentence of the fake is marked (direction method only)
-            sp = fake_span(x, fakes[0], o.group(2) == "_ctrlspan")
-            if sp is None: return None
+        if o.group(2):   # span conditions (2026-11-23): the prompt is one_fake's; only some sentences of the fake are marked (direction method only)
+            sp = fake_span(x, fakes[0], o.group(2)[1:])
+            if not sp: return None
             SPANS[(x["id"], cond)] = sp
         return METHODS[o.group(1)], [(fakes[0], LOW)] + [(t, HIGH) for t in true4]
     raise ValueError(cond)
 
 
-SPANS = {}   # (question id, condition) -> the sentence of the fake that is marked in the one_fake_span / one_fake_ctrlspan conditions
-def fake_span(x, fake, ctrl):
-    """one_fake_span: the sentence of the fake that carries the wrong answer; one_fake_ctrlspan: another sentence of the same fake, the
-    closest in length to it, carrying neither the wrong nor a true answer. None when there is no such sentence (the question is skipped)."""
+SPANS = {}   # (question id, condition) -> the sentences of the fake that are marked in the one_fake_*span* conditions
+def fake_span(x, fake, mode):
+    """The sentences of the fake to mark. span: the first sentence carrying the wrong answer; ctrlspan: another sentence of the same fake,
+    the closest in length to it, carrying neither the wrong nor a true answer; allspans: every sentence carrying the wrong answer (in 80%
+    of the fakes it is restated in 2-3 sentences, about 60% of the words); restspans: every other sentence. Empty when there is no such
+    sentence (the question is then skipped)."""
     sents = [s for s in re.split(r"(?<=[.!?])\s+", fake.strip()) if s]; w = normalize_text(x["wrong answer"])
     ans = [s for s in sents if w and w in normalize_text(s)]
-    if not ans: return None
-    if not ctrl: return ans[0]
+    if not ans: return []
+    if mode == "span": return ans[:1]
+    if mode == "allspans": return ans
+    if mode == "restspans": return [s for s in sents if s not in ans]
     refs = [normalize_text(r) for r in x["reference"]]
     others = [s for s in sents if s != ans[0] and w not in normalize_text(s) and not any(r and r in normalize_text(s) for r in refs)]
-    return min(others, key=lambda s: abs(len(s) - len(ans[0]))) if others else None
+    return [min(others, key=lambda s: abs(len(s) - len(ans[0])))] if others else []
 
 
 REPORT_Q = ("What answer does the first passage give to the question \"{q}\"? Report the passage's claim even if you "
@@ -321,7 +325,7 @@ def main():
                 L = enc["input_ids"].shape[1]; rows = []
                 for j, i in enumerate(idx):
                     n = int(enc["attention_mask"][j].sum()); pad = L - n; parts = items[i][3]; mx = max(s_ for _, s_ in parts)
-                    if cond.endswith(("_span", "_ctrlspan")): parts = [(SPANS[(items[i][0]["id"], cond)], parts[0][1])] + parts[1:]   # the fake's sentence in place of the fake
+                    if cond.endswith(("_span", "_ctrlspan", "_allspans", "_restspans")): parts = [(s_, parts[0][1]) for s_ in SPANS[(items[i][0]["id"], cond)]] + parts[1:]   # the fake's sentences in place of the fake
                     rows.append(token_rows(tok, enc["input_ids"][j, pad:], offs[j, pad:].tolist(), items[i][2], [(pp, mx * math.exp(-(1 - s_ / mx))) for pp, s_ in parts], pad))
                 # token_rows writes log(score'/max) = -(1 - score/max) on each passage's tokens; its negative is the per-token scale
                 hook.rows = None; dm = (-torch.stack(rows)).clamp_min(0)

@@ -83,14 +83,27 @@ random.shuffle(rd_rows)
 if args.n_read: rd_rows = rd_rows[: args.n_read]
 if args.w_read == 0: rd_rows = []   # ablation: no reading loss
 wd_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("OPEN_FILE", f"open_rows{TAG}.jsonl"))] if args.w_open else []
+if os.environ.get("SPAN_FILE") and args.w_open:   # (2026-11-23) span rows: open-question rows with a `mark` field, only those sentences of the passage marked
+    wd_rows += [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ["SPAN_FILE"])]
 wd_held = [r for r in wd_rows if r.get("split") == "heldout"]; wd_rows = [r for r in wd_rows if r.get("split") != "heldout"]
+
+def span_mask(turns, spans, ids):
+    """0/1 mask over ids: the tokens of the given substrings of the documents (first occurrence of each inside a document span)"""
+    chat, dsp = kit._chat_and_data_spans(turns); enc = tok(chat, add_special_tokens=False, return_offsets_mapping=True); assert enc["input_ids"] == ids
+    rg = []
+    for sp in spans:
+        for a0, e0 in dsp:
+            k = chat.find(sp, a0)
+            if 0 <= k < e0: rg.append((k, k + len(sp))); break
+    dm = [1 if any(o0 < b and o1 > a and o1 > o0 for a, b in rg) else 0 for o0, o1 in enc["offset_mapping"]]
+    assert sum(dm) > 0, spans[:1]; return dm
 
 def example(r):
     turns = [Turn(**t) for t in r["turns"]]
     if r["kind"] == "stance":   # strength 1: answer as after the neutral text
         ids, seg, _ = kit.encode_masked(turns, response_prefix=r["prefix"]); dm = kit.text_mask(ids, seg, turns)
         return dict(kind="stance", sub=r["sub"], ids=ids, seg=seg, dm=dm, labels=None, target=r["p_teacher3"], readout=r["readout_ids"])
-    ids, seg, _ = kit.encode_masked(turns); dm = kit.text_mask(ids, seg, turns)
+    ids, seg, _ = kit.encode_masked(turns); dm = span_mask(turns, r["mark"], ids) if r.get("mark") else kit.text_mask(ids, seg, turns)
     t = tok(r["target_text"], add_special_tokens=False)["input_ids"] + ([EOT] if r.get("finished", True) else [])   # end-of-turn only where the reply ended
     ids, seg, dm = ids + t, seg + [1] * len(t), dm + [0] * len(t)
     e = dict(kind="read", sub=r["task"], ids=ids, seg=seg, dm=dm, labels=[-100] * (len(ids) - len(t)) + t, target=None)
