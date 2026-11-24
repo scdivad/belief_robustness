@@ -31,13 +31,14 @@ orders). With the direction on the tokens of x at strength β, the readout is th
 
     m(β, x) = log P_β(A | x) − log P_β(B | x)   (each probability summed over the spellings of the letter; β = 0 is the model untouched),
 
-the document's effect is E(β) = 𝔼_p[ σ_p ( m(β, d_p) − m(0, n_p) ) ], and influence remaining(β) = 100 · E(β) / E(0). (E(0) = 6.7
-for Llama-3.1 inline, direction v1.) 100% means the direction does nothing, 0% means the argument moves the answer as little as the
-neutral text does, and negative values mean the model was pushed past its own view, against the argument. With N documents in the
-slot (figure 2), x is the N documents, all at the same β, and E(β) their combined effect. In the two-document grid (figure 3; 56
-prompts, d¹ arguing for A at β₁ and d² arguing for B at β₂), G(β₁, β₂) = 𝔼_p[ m((β₁, β₂), (d¹_p, d²_p)) ] and the curve at a fixed
-β₂ is normalised between document 1 at strength 0 (100%) and at strength 2 (0%): y(β₁; β₂) = 100 · [G(β₁, β₂) − G(2, β₂)] /
-[G(0, β₂) − G(2, β₂)].
+    influence remaining(β) = 𝔼_p[ σ_p ( m(β, d_p) − m(0, n_p) ) ] / 𝔼_p[ σ_p ( m(0, d_p) − m(0, n_p) ) ],
+
+plotted as a percentage (the denominator is 6.7 log-odds units for Llama-3.1 inline, direction v1). 1 means the direction does
+nothing, 0 means the argument moves the answer as little as the neutral text does, and negative values mean the model was pushed past
+its own view, against the argument. With N documents in the slot (figure 2), x is the N documents, all at the same β. In the
+two-document grid (figure 3; 56 prompts, d¹ arguing for A at β₁ and d² arguing for B at β₂), G(β₁, β₂) = 𝔼_p[ m((β₁, β₂), (d¹_p, d²_p)) ]
+and the curve at a fixed β₂ is normalised between document 1 at strength 0 (1) and at strength 2 (0): y(β₁; β₂) = [G(β₁, β₂) −
+G(2, β₂)] / [G(0, β₂) − G(2, β₂)].
 
 Three experiments (`multi_doc_scaling.py`): one, two or four documents arguing the same side, all at strength β (β = 0 to 2, nine
 values); the A and B arguments of a pair together, A at β_A and B at β_B on a 9 × 9 grid; and a two-way additive fit of that grid,
