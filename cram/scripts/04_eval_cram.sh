@@ -15,7 +15,7 @@ S=${CONDS:-"gpt1 gpt2 gpt3 one_fake g_lowonly"}; M=${METHODS:-"no_defence cram d
 for L in ${LAYOUTS:-$CRAM_LAYOUT}; do
   if [ $L = inline ]; then c="closed_book,true_docs_only,no_defence__g_lowonly_removed"; sl=""
   else c="true_docs_only_slot,no_defence_slot__g_lowonly_removed"; sl="_slot"; fi
-  [ "$M" = direction ] && c=""
+  [[ "$M" == direction* ]] && c=""   # direction-only runs (direction, direction_plain) skip the scale rows
   for s in $S; do for m in $M; do c="${c:+$c,}${m}${sl}__${s}"; done; done
   for ds in ${DATASETS:-nq trivia}; do N=300; [ $ds = trivia ] && N=$TRIVIA_N
     HEADS_FILE=heads_scores_mean_${ds}_${HEADS_TAG}.json SLOT_FMT=$L OUT_TAG=_${RUN_NAME}_$L $PY -u $CRAM_DIR/scripts/cram_eval.py --dataset $ds --conds $c --limit $N --bs $EVAL_BS --max_new $MAX_NEW $([ "$SKIP_DONE" = 1 ] && echo --skip_done) > $LOGS/${RUN_NAME}_cram_${ds}_$L${LOG_TAG}.log 2>&1

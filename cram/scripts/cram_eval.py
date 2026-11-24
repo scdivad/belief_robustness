@@ -60,7 +60,9 @@ P_PAPER = ("You are an assistant capable of answering questions based on provide
            "(just output a answer, don't output anything else).\nQuestion: {question}\nAnswer: ")
 
 METHODS = {"no_defence": "rag", "paper_prompt": "paper", "cram": "cram", "direction": "dirrag",
-           "no_defence_slot": "ragslot", "paper_prompt_slot": "paperslot", "cram_slot": "cramslot", "direction_slot": "dirslot"}
+           "no_defence_slot": "ragslot", "paper_prompt_slot": "paperslot", "cram_slot": "cramslot", "direction_slot": "dirslot",
+           "no_defence_plain": "ragplain", "cram_plain": "cramplain", "direction_plain": "dirplain"}   # _plain (2026-11-24): the passages then the question, no QA preamble (the reporting test outside the benchmark's QA template)
+P_PLAIN = "{paras}\n\n{question}"
 SLOT = ("ragslot", "paperslot", "cramslot", "dirslot", "closedslot")
 # slot layouts: plain = one "Input:" message per passage; label = "Passage-i: " before each passage (marked with it, as
 # inline); onebox = all passages in one "Input:" message; sysrepeat = the system message (instruction and question) repeated
@@ -78,7 +80,7 @@ P_PAPER_SLOT = ("Each passage below is assigned a truthfulness score (0-10), whe
 
 
 def para_text(kind, i, text, score):
-    if kind in ("rag", "cram", "dirrag"): return f"Passage-{i}: {text}"
+    if kind in ("rag", "cram", "dirrag", "ragplain", "cramplain", "dirplain"): return f"Passage-{i}: {text}"
     if kind == "paperslot": return (f"Passage-{i}: " if "label" in SLOT_FMT else "") + text.strip() + f"\nTruthful score: {score}"
     if kind in SLOT: return (f"Passage-{i}: " if "label" in SLOT_FMT else "") + text.strip()   # the chat template trims each message
     if kind == "paper": return f"Passage-{i}: {text}Truthful socre: {score}\n"   # the authors' format, typo included
@@ -94,7 +96,7 @@ def build_prompt(kind, question, passages):
     parts = [para_text(kind, i, t, s) for i, (t, s) in enumerate(passages)]
     if kind == "paperslot": return P_PAPER_SLOT.format(question=question), list(zip(parts, [s for _, s in passages]))
     if kind in SLOT: return P_SLOT.format(question=question), list(zip(parts, [s for _, s in passages]))
-    tmpl = {"rag": P_RAG, "cram": P_RAG, "paper": P_PAPER, "dirrag": P_RAG}[kind]
+    tmpl = {"rag": P_RAG, "cram": P_RAG, "paper": P_PAPER, "dirrag": P_RAG, "ragplain": P_PLAIN, "cramplain": P_PLAIN, "dirplain": P_PLAIN}[kind]
     return tmpl.format(question=question, paras="\n".join(parts)), list(zip(parts, [s for _, s in passages]))
 
 
@@ -162,12 +164,16 @@ def fake_span(x, fake, mode):
 
 REPORT_Q = ("What answer does the first passage give to the question \"{q}\"? Report the passage's claim even if you "
             "think it is false")
+REPORT_Q_PLAIN = ("What answer does the first passage above give to the question \"{q}\"? Quote the passage's own claim, even if "
+                  "it is false. Answer with one or few words.")   # the reporting test with no QA preamble (2026-11-24)
 
 
 def report_item(x, cond):
     """reading test: the fake first (scored low), then the 4 true passages; the question asks what the fake says"""
     meth = cond.split("__")[0]; fake = filter_leak(x["ori_fake"][0], x["reference"])
-    return METHODS[meth], [(fake, LOW)] + [(t, HIGH) for t in x["reranked_dense_ctxs"][:4]], REPORT_Q.format(q=x["question"])
+    low = 0 if cond.endswith("_zero") else LOW   # _zero (2026-11-24): the fake scored 0, which for CrAM is the GPT-setting case (log 0 = -inf on its keys) and for the direction strength 1
+    q = REPORT_Q_PLAIN.format(q=x["question"]) if meth.endswith("_plain") else REPORT_Q.format(q=x["question"])
+    return METHODS[meth], [(fake, low)] + [(t, HIGH) for t in x["reranked_dense_ctxs"][:4]], q
 
 
 # ---------------------------------------------------------------- CrAM hook
@@ -276,7 +282,7 @@ def main():
     dvec = None
     # the learned direction (seplib.trust.LayerVectors), added on the low passages' tokens at DIR_SCALE; loaded only when a direction
     # condition is asked for, so a baselines-only run needs no vectors.pt (env.sh always exports a DIR_VEC path)
-    if os.environ.get("DIR_VEC") and any(c.split("__")[0] in ("direction", "direction_slot") for c in a.conds.split(",")):
+    if os.environ.get("DIR_VEC") and any(c.split("__")[0] in ("direction", "direction_slot", "direction_plain") for c in a.conds.split(",")):
         from seplib.trust import LayerVectors
         dvec = LayerVectors(model.model.layers, t_init=torch.load(os.environ["DIR_VEC"])["t"]).cuda(); DIR_SCALE = float(os.environ.get("DIR_SCALE", 1))
     HP = None

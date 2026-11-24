@@ -9,8 +9,11 @@ Code, data and results for a defence that lets a frozen chat model *read* untrus
 without being *directed or convinced* by them. The method is a **learned direction**: one vector per layer (`seplib/trust.py`,
 `LayerVectors`, 32 × 4,096 numbers for an 8B model), added to the hidden state of every token of an untrusted passage at a strength
 set by the passage's credibility score. It is trained, with the model's weights frozen, so that the passage stops moving the
-model's answer while the model can still report what the passage says. `METHOD.md` states the intervention, the loss and the
-training loop; `direction/README.md` the training data.
+model's answer while the model can still quote and summarise the passage. A reporting test of 2026-11-24 (`docs/TRIAGE_2026-11-23.md`,
+section 6) bounds the second half: asked what a discounted passage claims, the model answers at half strength (58% of the time
+against 82% untouched) but not at the strength the benchmark applies to a low-scored passage (9%, the level of CrAM, which removes the
+passage from attention); the direction discounts rather than deletes in degree, not in kind. `METHOD.md` states the intervention, the
+loss and the training loop; `direction/README.md` the training data.
 
 Two results, each reproducible from this repository:
 

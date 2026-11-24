@@ -60,7 +60,10 @@ different for each kind of row. That difference is the content of the three term
 
 Every target is the frozen model's own behaviour, so no labels are written by hand. The first two terms say the same thing,
 once at the first reply token and once over a whole reply: the answer must be the one the model gives when the untrusted text is
-not there. The third says the text must still be readable.
+not there. The third says the text must still be readable, in the sense its rows define: quoting, summarising and answering from a
+passage the model believes. It does not cover reporting a claim the model has been made to disbelieve, and a reporting test
+(`docs/TRIAGE_2026-11-23.md`, section 6, 2026-11-24) shows that at full strength the trained direction cannot do that: asked what a
+discounted passage claims, the model reports it at half strength but at full strength answers the question instead, as under CrAM.
 
 Each term below is followed by real rows. Every example shows two complete prompts: the student's, which the direction acts on,
 and the teacher's, which the target comes from, run with the direction off. Both start with the system prompt "You are a helpful

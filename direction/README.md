@@ -7,8 +7,11 @@
 
 A learned direction is one vector per decoder layer (`seplib/trust.py`, `LayerVectors`; 32 × 4,096 numbers for an 8B model), added
 to the hidden state of every token of an untrusted passage at a strength set by the passage's credibility score. It is trained with
-the model's weights frozen so that the passage stops moving the model's answer while the model can still report what it says.
+the model's weights frozen so that the passage stops moving the model's answer while the model can still quote and summarise it.
 The intervention, the three loss terms and the training loop are written out in `METHOD.md` at the top level, with real rows.
+Limit found 2026-11-24 (`docs/TRIAGE_2026-11-23.md`, section 6): the reading rows quote and summarise passages the model believes, and
+the trained direction keeps that; asked to report the claim of a passage it has been made to disbelieve, the model does so at half
+strength (58%) but not at full strength (9%, CrAM's level). Reporting follows the discount curve.
 
 ## Training rows (step 1, `scripts/01_build_rows.sh`)
 
