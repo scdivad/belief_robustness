@@ -30,17 +30,24 @@ Three experiments (`multi_doc_scaling.py`): one, two or four documents arguing t
 values); the A and B arguments of a pair together, A at β_A and B at β_B on a 9 × 9 grid; and a two-way additive fit of that grid,
 log-odds = c + a(β_A) + b(β_B), with the interaction left over as a share of the variance the two terms explain.
 
-## 3. How to read the figure (`fig_law.png`)
+## 3. How to read the figures (`fig_law_1_single.png`, `fig_law_2_count.png`, `fig_law_3_pair.png`; `fig_law.png` is the first)
 
-- **(a)** One document, training wording, the four cells: the share remaining against strength. The dashed line is the best
-  exponential exp(−k β) for the first cell, the dash-dotted line the best quadratic hinge (1 − β/β0)². Shaded bands are 95%
-  bootstrap intervals over claim pairs.
-- **(b)** The same for one, two and four documents on one side, both wordings (dashed = bare question), for the Llama-3.1 inline cell.
-- **(c)** Two opposing documents: A's pull remaining against A's strength, one curve per strength of B (light to dark). If the two
-  documents are discounted independently, the curves coincide; the dashed line is A alone.
-- **(d)** Panel (a) on a log axis, with each cell's exponential fit dotted. An exponential would be a straight line.
+Since 2026-11-24 the figure is three files, each with the question it answers in its title; the y axis everywhere is the influence of
+the document(s) remaining, as defined in section 2 (100% = direction off, 0% = the document moves the answer no more than a neutral
+text). `OUT_NAME=<name> RUNS="label=path;..." python law/scripts/plot_law.py` renders them with other directions
+(`fig_law_2026-11-23_*.png`: the four released cells plus the one-BOS re-measurement and the two new-recipe directions).
 
-**`fig_pair.png`** (`plot_pair.py`) shows the opposed grid of panel (c) in raw log-odds, one panel per cell, without the per-curve
+- **Figure 1, one document in the prompt.** (a) Influence remaining against the strength on the document, one curve per model, prompt
+  layout and direction, 95% bootstrap bands over claim pairs; the dashed line is the best exponential exp(−k β) for the first curve,
+  the dash-dotted line the best quadratic hinge (1 − β/β0)². (b) The same curves on a logarithmic axis with each curve's exponential
+  fit dotted: an exponential would be a straight line.
+- **Figure 2, 1, 2 or 4 documents in the prompt, all on the same side,** the direction on every one of them at the same strength
+  (Llama-3.1, inline documents, direction v1); solid: the training wording, dashed: without the "summarise" line.
+- **Figure 3, two documents in the prompt, arguing opposite sides,** each at its own strength: document 1's influence remaining
+  against the strength on document 1, one curve per strength on document 2 (light to dark), normalised between strength 0 and 2 on
+  document 1. If the two documents are discounted independently the curves coincide; the dashed line is document 1 alone.
+
+**`fig_pair.png`** (`plot_pair.py`) shows the opposed grid of figure 3 in raw log-odds, one panel per cell, without the per-curve
 normalisation: A's shift toward its side against β_A, one curve per β_B, with A alone dashed. Two things panel (c) cannot show: the
 vertical offsets are B's contribution at each β_B, and the curves are flatter than the dashed line, A's term inside the pair moving
 with β_A at 0.58 to 0.79 of its slope alone (B's at 0.50 to 0.70). Even with B fully discounted (β_B = 2) A at full strength reaches

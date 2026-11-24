@@ -57,57 +57,52 @@ def main():
     runs = [(a.split("=")[0], a.split("=")[1]) for a in os.environ["RUNS"].split(";")] if os.environ.get("RUNS") else [(d[0], *d[1:]) for d in DEFAULT]   # RUNS="label=path;label=path" (labels may hold commas)
     data = [(name, load(paths)) for name, *paths in runs]; data = [(n, d) for n, d in data if d is not None]
     plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": "#e6e5e1",
-                         "grid.linewidth": 0.6, "axes.edgecolor": "#8a8984", "legend.frameon": False, "figure.dpi": 150, "axes.titlesize": 8.6})
-    fig, ax = plt.subplots(2, 2, figsize=(13, 10.6)); ax = ax.ravel()
-    rows = []
-    # (a) one document, training wording, every direction
+                         "grid.linewidth": 0.6, "axes.edgecolor": "#8a8984", "legend.frameon": False, "figure.dpi": 150, "axes.titlesize": 8.8})
+    fn = os.environ.get("OUT_NAME", "fig_law")   # another name keeps the figures of record untouched (e.g. a rendering with more directions)
+    rows = []; WORD = {TW: "prompt wording used in training", NW: "without the 'summarise' line"}
+    # ---- figure 1: one document in the prompt; (a) influence remaining against the strength on it, (b) the same on a log axis
+    fig, ax = plt.subplots(1, 2, figsize=(12.5, 5.3))
     for i, (name, d) in enumerate(data):
         R = d["same"][TW]["1"]; y, s = share(R, S9); c = COL[i % len(COL)]
         ax[0].plot(s, y, "-o", color=c, ms=3.5, lw=1.6, label=name)
         b = boot(R, d["same"][TW])
         if b is not None: ax[0].fill_between(s, b[0], b[1], color=c, alpha=0.18, lw=0)
         f = fits(s, y / 100); rows.append((name, y, f, R.get("k"), R.get("r2")))
-    y0, s0 = share(data[0][1]["same"][TW]["1"], S9); k0 = data[0][1]["same"][TW]["1"]["k"]
-    ss = np.linspace(0, s0[-1], 200); ax[0].plot(ss, 100 * np.exp(-k0 * ss), "--", color="#0b0b0b", lw=1, label=f"reference shape: exponential decay, exp(−{k0:.1f} β)")
-    q0 = rows[0][2]["quadratic hinge"][1]; ax[0].plot(ss, 100 * np.clip(1 - ss / q0, 0, None) ** 2, "-.", color="#0b0b0b", lw=1, label=f"reference shape: (1 − β/{q0:.2f})², reaches zero at β = {q0:.2f}")
-    ax[0].axhline(0, color="#8a8984", lw=0.8); ax[0].set(xlabel="strength β of the direction on the document's tokens", ylabel="influence of the document on the answer remaining (%)",
-                                                         title=wrap_("(a) One persuasive document in the prompt. Each curve: one model, prompt layout and trained direction.\nAs the strength β on the document's tokens rises, how much of the document's influence on the model's answer is left?\n(shaded: 95% bootstrap band over claim pairs)"))
-    ax[0].legend(fontsize=6.6, loc="upper right", bbox_to_anchor=(1.0, 0.74))
-    ax[0].annotate("β = 0: direction off, full influence", (0, 100), xytext=(0.06, 104), fontsize=7, color="#555")
-    ax[0].annotate("β = 1: no more influence than an unrelated neutral text", (1.0, 0), xytext=(0.95, 12), fontsize=7, color="#555", arrowprops=dict(arrowstyle="-", color="#999", lw=0.6))
-    # (b) 1, 2, 4 documents, both wordings, record direction
+        ok = y > 1; ax[1].plot(s[ok], y[ok], "-o", color=c, ms=3.5, lw=1.6, label=name)
+    y0, s0 = share(data[0][1]["same"][TW]["1"], S9); k0 = data[0][1]["same"][TW]["1"]["k"]; ss = np.linspace(0, s0[-1], 200)
+    ax[0].plot(ss, 100 * np.exp(-k0 * ss), "--", color="#0b0b0b", lw=1, label=f"reference shape: exponential decay exp(−{k0:.1f} β)")
+    q0 = rows[0][2]["quadratic hinge"][1]; ax[0].plot(ss, 100 * np.clip(1 - ss / q0, 0, None) ** 2, "-.", color="#0b0b0b", lw=1, label=f"reference shape: (1 − β/{q0:.2f})², zero at β = {q0:.2f}")
+    for i, (name, d) in enumerate(data): ax[1].plot(ss, 100 * np.exp(-d["same"][TW]["1"]["k"] * ss), ":", color=COL[i % len(COL)], lw=1)
+    ax[0].axhline(0, color="#8a8984", lw=0.8); ax[0].set(xlabel="strength β of the direction on the document's tokens", ylabel="influence of the document remaining (%)",
+                                                         title="(a) One document in the prompt: its influence remaining against the strength on it")
+    ax[0].legend(fontsize=6.6, loc="upper right", bbox_to_anchor=(1.0, 0.8))
+    ax[0].annotate("direction off", (0, 100), xytext=(0.06, 104), fontsize=7, color="#555")
+    ax[0].annotate("the document moves the answer no more than a neutral text", (1.0, 0), xytext=(0.85, 12), fontsize=7, color="#555", arrowprops=dict(arrowstyle="-", color="#999", lw=0.6))
+    ax[1].set_yscale("log"); ax[1].set(ylim=(1, 130), xlabel="strength β of the direction on the document's tokens", ylabel="influence of the document remaining (%), logarithmic axis",
+                                      title="(b) The same curves on a logarithmic axis; dotted: the best exponential fit of each")
+    fig.tight_layout(); fig.savefig(OUT / f"{fn}_1_single.png", dpi=180); fig.savefig(OUT / f"{fn}_1_single.pdf")
+    if fn == "fig_law": fig.savefig(OUT / "fig_law.png", dpi=180); fig.savefig(OUT / "fig_law.pdf"); fig.savefig(ROOT / "fig_law.png", dpi=180)
+    plt.close(fig)
+    # ---- figure 2: 1, 2 or 4 documents in the prompt in total, all on the same side, the direction on every one at the same strength
     name0, d0 = data[0]; short0 = name0.split(" (")[0]
+    fig, ax = plt.subplots(figsize=(6.8, 5.2))
     for j, n in enumerate(["1", "2", "4"]):
-        for w, ls, lab in [x for x in ((TW, "-", "training wording"), (NW, "--", "no summarise")) if x[0] in d0["same"]]:   # NW: only in sweeps before 2026-11-05
-            y, s = share(d0["same"][w][n], S9); ax[1].plot(s, y, ls, marker="o", ms=3, lw=1.4, color=COL[j], label=f"{n} document{'s' if n != '1' else ''}, {lab}")
-    ax[1].axhline(0, color="#8a8984", lw=0.8); ax[1].set(xlabel="strength β, the same on every document", ylabel="influence of the documents on the answer remaining (%)",
-                                                         title=wrap_(f"(b) One, two or four documents all arguing the same side, every one at the same strength β ({short0}).\nThe curve hardly depends on how many documents there are.\nsolid: the prompt wording used in training; dashed: the same prompt without its 'summarise' line"))
-    ax[1].legend(fontsize=7, loc="upper right")
-    # (c) additivity: A's pull removed by s_A at each s_B
-    O = d0["opposed"][TW]; G = np.array(O["grid"]); nS = G.shape[0]; s = S9[:nS]
-    cmap = plt.get_cmap("Blues")
+        for w, ls in [x for x in ((TW, "-"), (NW, "--")) if x[0] in d0["same"]]:   # NW: only in sweeps before 2026-11-05
+            y, s = share(d0["same"][w][n], S9); ax.plot(s, y, ls, marker="o", ms=3, lw=1.4, color=COL[j], label=f"{n} document{'s' if n != '1' else ''} in the prompt, {WORD[w]}")
+    ax.axhline(0, color="#8a8984", lw=0.8); ax.set(xlabel="strength β, the same on every document in the prompt", ylabel="influence of the documents remaining (%)",
+                                                   title=f"1, 2 or 4 documents in the prompt, all arguing the same side;\nthe direction on every one of them at the same strength β ({short0})")
+    ax.legend(fontsize=7, loc="upper right"); fig.tight_layout(); fig.savefig(OUT / f"{fn}_2_count.png", dpi=180); fig.savefig(OUT / f"{fn}_2_count.pdf"); plt.close(fig)
+    # ---- figure 3: two documents in the prompt in total, opposite sides, each at its own strength
+    O = d0["opposed"][TW]; G = np.array(O["grid"]); nS = G.shape[0]; s = S9[:nS]; cmap = plt.get_cmap("Blues")
+    fig, ax = plt.subplots(figsize=(6.8, 5.2))
     for jb in range(nS):
-        col = G[:, jb]
-        y = 100 * (col - col[-1]) / (col[0] - col[-1]) if abs(col[0] - col[-1]) > 1e-6 else col * 0
-        ax[2].plot(s, y, "-", color=cmap(0.3 + 0.7 * jb / (nS - 1)), lw=1.3, label=f"strength on B = {s[jb]:g}")
-    ya = 100 * np.array(O["alone_A"]) / O["alone_A"][0]; ax[2].plot(s, ya, "k--", lw=1, label="A alone, no document B")
-    ax[2].axhline(0, color="#8a8984", lw=0.8); ax[2].set(xlabel="strength β on document A", ylabel="influence of document A on the answer remaining (%)",
-                                                         title=wrap_(f"(c) Two documents arguing opposite sides, A and B, each with its own strength ({short0}).\nx: the strength on A; one curve per fixed strength on B; y: how much of A's influence is left.\nThe curves coincide: what A's strength does to A does not depend on B's strength ({100 * O['interaction_var'] / O['additive_var']:.1f}% interaction)"))
-    ax[2].legend(fontsize=6.5, ncol=3, loc="upper right", bbox_to_anchor=(1.0, 0.97))
-    # (d) log axis with exponential fits
-    for i, (name, d) in enumerate(data):
-        R = d["same"][TW]["1"]; y, s = share(R, S9); ok = y > 1; c = COL[i % len(COL)]
-        ax[3].plot(s[ok], y[ok], "-o", color=c, ms=3.5, lw=1.6, label=name); ax[3].plot(ss, 100 * np.exp(-R["k"] * ss), ":", color=c, lw=1)
-    ax[3].set_yscale("log"); ax[3].set(ylim=(1, 130), xlabel="strength β of the direction on the document's tokens", ylabel="influence remaining (%), logarithmic axis",
-                                      title=wrap_("(d) The curves of panel (a) on a logarithmic y axis.\nAn exponential decay would be a straight line; dotted: each curve's best exponential fit.\nThe measured curves bend down instead: the influence reaches zero, it does not decay for ever"))
-    fig.suptitle("The discount law. A trained direction (one vector per layer) is added to the hidden states of one document's tokens at strength β: 0 = off, 1 = the strength used in training.\n"
-                 "y axis in every panel: how much of the document's influence on the model's answer is left, measured as the shift the document causes in the log-odds of the side it argues\n"
-                 "(first answer token; relative to an unrelated neutral text in its place), as a percentage of that shift with the direction off. 100% = full influence, 0% = no more than the neutral text.",
-                 fontsize=9.2, x=0.5, ha="center")
-    fn = os.environ.get("OUT_NAME", "fig_law")   # another name keeps the figure of record untouched (e.g. a rendering with more directions)
-    fig.tight_layout(rect=(0, 0, 1, 0.975)); fig.savefig(OUT / f"{fn}.png", dpi=180); fig.savefig(OUT / f"{fn}.pdf")
-    if fn == "fig_law": fig.savefig(ROOT / "fig_law.png", dpi=180)
-    print(f"wrote {OUT / (fn + '.png')}")
+        col = G[:, jb]; y = 100 * (col - col[-1]) / (col[0] - col[-1]) if abs(col[0] - col[-1]) > 1e-6 else col * 0
+        ax.plot(s, y, "-", color=cmap(0.3 + 0.7 * jb / (nS - 1)), lw=1.3, label=f"strength on document 2 = {s[jb]:g}")
+    ya = 100 * np.array(O["alone_A"]) / O["alone_A"][0]; ax.plot(s, ya, "k--", lw=1, label="document 1 alone (no second document)")
+    ax.axhline(0, color="#8a8984", lw=0.8); ax.set(xlabel="strength β on document 1", ylabel="influence of document 1 remaining (%)",
+                                                   title=f"Two documents in the prompt, arguing opposite sides, each at its own strength;\ndocument 1's influence against the strength on it, one curve per strength on document 2\n({short0})")
+    ax.legend(fontsize=6.5, ncol=2, loc="upper right", bbox_to_anchor=(1.0, 0.9)); fig.tight_layout(); fig.savefig(OUT / f"{fn}_3_pair.png", dpi=180); fig.savefig(OUT / f"{fn}_3_pair.pdf"); plt.close(fig)
+    print(f"wrote {OUT / fn}_1_single.png, _2_count.png, _3_pair.png" + (" (and fig_law.png = figure 1)" if fn == "fig_law" else "") + f"; interaction of the two strengths in figure 3: {100 * O['interaction_var'] / O['additive_var']:.1f}% of the explained variance")
     # the numbers
     print("\n| direction | share at s=0.5 | s=1 | lowest at s≥1 | k (R² on log) | RMSE exp / linear hinge / quadratic hinge (share points) | hinge zero s0 |")
     print("|---|---|---|---|---|---|---|")
