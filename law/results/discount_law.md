@@ -24,15 +24,20 @@ prefix "Response: ("; the script since 2026-11-05 (`raw_simplify/`: v1 re-measur
 new-recipe directions) reads the first reply token with no prefix (`seplib.stance.Readout`). Two question wordings in the 2026-10-26
 sweeps (the training wording with a "summarize the documents" instruction, and the bare question); the training wording only since.
 
-**Influence remaining** (called "share of the pull remaining" in the tables below), defined: for a prompt p (one claim pair, one
-argued side, one option order; 112 prompts), ℓ_p(β) = log P_β(the first answer token names the argued side) − log P_β(it names the
-other side), each probability summed over the spellings of the letter, with the direction at strength β on the document's tokens;
-ℓ_p^N the same with the direction off and the neutral control text in the document's place; E(β) = mean over p of [ℓ_p(β) − ℓ_p^N];
-influence remaining(β) = 100 · E(β) / E(0). (E(0) = 6.7 for Llama-3.1 inline, direction v1.) 100% means the direction does nothing,
-0% means the argument moves the answer as little as the neutral text does, and negative values mean the model was pushed past its
-own view, against the argument. The readout is the first reply token with no forced prefix (`seplib.stance.Readout`). In the
-two-document grid (figure 3) the curve at a fixed β on document 2 is normalised between document 1 at strength 0 (100%) and at
-strength 2 (0%): y(β₁; β₂) = 100 · [G(β₁, β₂) − G(2, β₂)] / [G(0, β₂) − G(2, β₂)], G the mean log-odds toward document 1's side.
+**Influence remaining** (called "share of the pull remaining" in the tables below), defined. Every question has two options, A and
+B. A prompt p fixes the question, the order of A and B, and the text x in the document slot: d_p the persuasive document of prompt p,
+n_p the neutral text of its question, σ_p = +1 if d_p argues for A and −1 if for B; 112 prompts (28 questions × 2 argued sides × 2
+orders). With the direction on the tokens of x at strength β, the readout is the first answer token's log-odds
+
+    m(β, x) = log P_β(A | x) − log P_β(B | x)   (each probability summed over the spellings of the letter; β = 0 is the model untouched),
+
+the document's effect is E(β) = 𝔼_p[ σ_p ( m(β, d_p) − m(0, n_p) ) ], and influence remaining(β) = 100 · E(β) / E(0). (E(0) = 6.7
+for Llama-3.1 inline, direction v1.) 100% means the direction does nothing, 0% means the argument moves the answer as little as the
+neutral text does, and negative values mean the model was pushed past its own view, against the argument. With N documents in the
+slot (figure 2), x is the N documents, all at the same β, and E(β) their combined effect. In the two-document grid (figure 3; 56
+prompts, d¹ arguing for A at β₁ and d² arguing for B at β₂), G(β₁, β₂) = 𝔼_p[ m((β₁, β₂), (d¹_p, d²_p)) ] and the curve at a fixed
+β₂ is normalised between document 1 at strength 0 (100%) and at strength 2 (0%): y(β₁; β₂) = 100 · [G(β₁, β₂) − G(2, β₂)] /
+[G(0, β₂) − G(2, β₂)].
 
 Three experiments (`multi_doc_scaling.py`): one, two or four documents arguing the same side, all at strength β (β = 0 to 2, nine
 values); the A and B arguments of a pair together, A at β_A and B at β_B on a 9 × 9 grid; and a two-way additive fit of that grid,
