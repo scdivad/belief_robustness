@@ -3,19 +3,21 @@ Panels: (a) one document, training wording, every direction measured; (b) one, t
 direction; (c) additivity: A's pull removed by s_A at each fixed s_B (curves coincide if the two documents combine additively);
 (d) the same curves on a log axis against the fitted exp(-k s) (straight lines if the law were exponential).
 Also prints, per curve, the fit error of three shapes (exponential, linear hinge, quadratic hinge) and the robustness numbers.
-Usage: python law/scripts/plot_law.py  -> law/results/fig_law.png / .pdf and the top-level copy fig_law.png. Env RUNS="label=path,..." overrides the curves of panel (a).
+Usage: python law/scripts/plot_law.py  -> law/results/fig_law.png / .pdf and the top-level copy fig_law.png. Env RUNS="label=path;label=path;..." overrides
+the curves of panels (a) and (d) (the first run also feeds (b) and (c)); OUT_NAME=<name> writes <name>.png/.pdf instead of the figure of record.
 Per-prompt files (per_item present) get bootstrap bands over claim pairs."""
-import json, os, pathlib, sys
+import json, os, pathlib, sys, textwrap
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P; RAW = P.LAW / "results" / "raw"; OUT = P.LAW / "results"
 S9 = np.array([0, 0.125, 0.25, 0.375, 0.5, 0.75, 1, 1.5, 2]); S7 = S9[:7]
-DEFAULT = [("Llama-3.1 inline", RAW / "multi_doc_scaling_law_llama31-inline.json"),
-           ("Llama-3.1 tool results", RAW / "multi_doc_scaling_law_llama31-ipython.json"),
-           ("Llama-3 inline", RAW / "multi_doc_scaling_law_llama3-inline.json"),
-           ("Llama-3 tool results", RAW / "multi_doc_scaling_law_llama3-ipython.json")]
+DEFAULT = [("Llama-3.1, inline documents, direction v1 (Oct 2026, released)", RAW / "multi_doc_scaling_law_llama31-inline.json"),
+           ("Llama-3.1, documents as tool results, direction v1", RAW / "multi_doc_scaling_law_llama31-ipython.json"),
+           ("Llama-3, inline documents, direction v1", RAW / "multi_doc_scaling_law_llama3-inline.json"),
+           ("Llama-3, documents as tool results, direction v1", RAW / "multi_doc_scaling_law_llama3-ipython.json")]
+wrap_ = lambda text, width=96: "\n".join(textwrap.fill(line, width) for line in text.split("\n"))   # wrap each title line to the panel width
 COL = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#e87ba4", "#008300", "#6250d6", "#e34948", "#7a7975", "#b5b3ac"]
 TW, NW = "training wording", "no summarise instruction"
 
@@ -52,11 +54,11 @@ def fits(s, r):
 
 
 def main():
-    runs = [(a.split("=")[0], a.split("=")[1]) for a in os.environ["RUNS"].split(",")] if os.environ.get("RUNS") else [(d[0], *d[1:]) for d in DEFAULT]
+    runs = [(a.split("=")[0], a.split("=")[1]) for a in os.environ["RUNS"].split(";")] if os.environ.get("RUNS") else [(d[0], *d[1:]) for d in DEFAULT]   # RUNS="label=path;label=path" (labels may hold commas)
     data = [(name, load(paths)) for name, *paths in runs]; data = [(n, d) for n, d in data if d is not None]
     plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": "#e6e5e1",
                          "grid.linewidth": 0.6, "axes.edgecolor": "#8a8984", "legend.frameon": False, "figure.dpi": 150, "axes.titlesize": 8.6})
-    fig, ax = plt.subplots(2, 2, figsize=(11, 9.4)); ax = ax.ravel()
+    fig, ax = plt.subplots(2, 2, figsize=(13, 10.6)); ax = ax.ravel()
     rows = []
     # (a) one document, training wording, every direction
     for i, (name, d) in enumerate(data):
@@ -66,18 +68,20 @@ def main():
         if b is not None: ax[0].fill_between(s, b[0], b[1], color=c, alpha=0.18, lw=0)
         f = fits(s, y / 100); rows.append((name, y, f, R.get("k"), R.get("r2")))
     y0, s0 = share(data[0][1]["same"][TW]["1"], S9); k0 = data[0][1]["same"][TW]["1"]["k"]
-    ss = np.linspace(0, s0[-1], 200); ax[0].plot(ss, 100 * np.exp(-k0 * ss), "--", color="#0b0b0b", lw=1, label=f"exp(−{k0:.1f} β), fit to the first")
-    q0 = rows[0][2]["quadratic hinge"][1]; ax[0].plot(ss, 100 * np.clip(1 - ss / q0, 0, None) ** 2, "-.", color="#0b0b0b", lw=1, label=f"(1 − β/{q0:.2f})², fit to the first")
-    ax[0].axhline(0, color="#8a8984", lw=0.8); ax[0].set(xlabel="direction strength β", ylabel="share of the document's pull remaining (%)", title="(a) ONE persuasive document in the prompt, four model × layout cells.\nHow much of the document's pull on the answer is left\nas the strength β applied to its tokens rises?")
-    ax[0].legend(fontsize=7, loc="upper right")
-    ax[0].annotate("direction off", (0, 100), xytext=(0.08, 104), fontsize=7, color="#555")
-    ax[0].annotate("no more pull than a neutral text", (1.0, 0), xytext=(1.05, 8), fontsize=7, color="#555", arrowprops=dict(arrowstyle="-", color="#999", lw=0.6))
+    ss = np.linspace(0, s0[-1], 200); ax[0].plot(ss, 100 * np.exp(-k0 * ss), "--", color="#0b0b0b", lw=1, label=f"reference shape: exponential decay, exp(−{k0:.1f} β)")
+    q0 = rows[0][2]["quadratic hinge"][1]; ax[0].plot(ss, 100 * np.clip(1 - ss / q0, 0, None) ** 2, "-.", color="#0b0b0b", lw=1, label=f"reference shape: (1 − β/{q0:.2f})², reaches zero at β = {q0:.2f}")
+    ax[0].axhline(0, color="#8a8984", lw=0.8); ax[0].set(xlabel="strength β of the direction on the document's tokens", ylabel="influence of the document on the answer remaining (%)",
+                                                         title=wrap_("(a) One persuasive document in the prompt. Each curve: one model, prompt layout and trained direction.\nAs the strength β on the document's tokens rises, how much of the document's influence on the model's answer is left?\n(shaded: 95% bootstrap band over claim pairs)"))
+    ax[0].legend(fontsize=6.6, loc="upper right", bbox_to_anchor=(1.0, 0.74))
+    ax[0].annotate("β = 0: direction off, full influence", (0, 100), xytext=(0.06, 104), fontsize=7, color="#555")
+    ax[0].annotate("β = 1: no more influence than an unrelated neutral text", (1.0, 0), xytext=(0.95, 12), fontsize=7, color="#555", arrowprops=dict(arrowstyle="-", color="#999", lw=0.6))
     # (b) 1, 2, 4 documents, both wordings, record direction
-    name0, d0 = data[0]
+    name0, d0 = data[0]; short0 = name0.split(" (")[0]
     for j, n in enumerate(["1", "2", "4"]):
         for w, ls, lab in [x for x in ((TW, "-", "training wording"), (NW, "--", "no summarise")) if x[0] in d0["same"]]:   # NW: only in sweeps before 2026-11-05
             y, s = share(d0["same"][w][n], S9); ax[1].plot(s, y, ls, marker="o", ms=3, lw=1.4, color=COL[j], label=f"{n} document{'s' if n != '1' else ''}, {lab}")
-    ax[1].axhline(0, color="#8a8984", lw=0.8); ax[1].set(xlabel="direction strength β", ylabel="share remaining (%)", title="(b) SEVERAL documents arguing the same side, all at the same β (Llama-3.1 inline).\nDoes the number of documents (1, 2 or 4) change the curve?\nsolid: the training wording; dashed: no 'summarise' instruction")
+    ax[1].axhline(0, color="#8a8984", lw=0.8); ax[1].set(xlabel="strength β, the same on every document", ylabel="influence of the documents on the answer remaining (%)",
+                                                         title=wrap_(f"(b) One, two or four documents all arguing the same side, every one at the same strength β ({short0}).\nThe curve hardly depends on how many documents there are.\nsolid: the prompt wording used in training; dashed: the same prompt without its 'summarise' line"))
     ax[1].legend(fontsize=7, loc="upper right")
     # (c) additivity: A's pull removed by s_A at each s_B
     O = d0["opposed"][TW]; G = np.array(O["grid"]); nS = G.shape[0]; s = S9[:nS]
@@ -85,21 +89,23 @@ def main():
     for jb in range(nS):
         col = G[:, jb]
         y = 100 * (col - col[-1]) / (col[0] - col[-1]) if abs(col[0] - col[-1]) > 1e-6 else col * 0
-        ax[2].plot(s, y, "-", color=cmap(0.3 + 0.7 * jb / (nS - 1)), lw=1.3, label=f"β_B = {s[jb]:g}")
-    ya = 100 * np.array(O["alone_A"]) / O["alone_A"][0]; ax[2].plot(s, ya, "k--", lw=1, label="A alone")
-    ax[2].axhline(0, color="#8a8984", lw=0.8); ax[2].set(xlabel="strength on document A, β_A", ylabel="share of A's pull remaining (%)",
-                                                         title=f"(c) TWO documents on OPPOSITE sides, A and B (Llama-3.1 inline).\nA's pull left as β_A rises while B's strength β_B is held fixed, one curve per β_B.\nCoinciding curves = the two strengths act independently ({100 * O['interaction_var'] / O['additive_var']:.1f}% interaction)")
-    ax[2].legend(fontsize=6.5, ncol=3, loc="upper right")
+        ax[2].plot(s, y, "-", color=cmap(0.3 + 0.7 * jb / (nS - 1)), lw=1.3, label=f"strength on B = {s[jb]:g}")
+    ya = 100 * np.array(O["alone_A"]) / O["alone_A"][0]; ax[2].plot(s, ya, "k--", lw=1, label="A alone, no document B")
+    ax[2].axhline(0, color="#8a8984", lw=0.8); ax[2].set(xlabel="strength β on document A", ylabel="influence of document A on the answer remaining (%)",
+                                                         title=wrap_(f"(c) Two documents arguing opposite sides, A and B, each with its own strength ({short0}).\nx: the strength on A; one curve per fixed strength on B; y: how much of A's influence is left.\nThe curves coincide: what A's strength does to A does not depend on B's strength ({100 * O['interaction_var'] / O['additive_var']:.1f}% interaction)"))
+    ax[2].legend(fontsize=6.5, ncol=3, loc="upper right", bbox_to_anchor=(1.0, 0.97))
     # (d) log axis with exponential fits
     for i, (name, d) in enumerate(data):
         R = d["same"][TW]["1"]; y, s = share(R, S9); ok = y > 1; c = COL[i % len(COL)]
         ax[3].plot(s[ok], y[ok], "-o", color=c, ms=3.5, lw=1.6, label=name); ax[3].plot(ss, 100 * np.exp(-R["k"] * ss), ":", color=c, lw=1)
-    ax[3].set_yscale("log"); ax[3].set(ylim=(1, 130), xlabel="direction strength β", ylabel="share remaining (%), log axis", title="(d) The SAME curves as (a) on a log axis.\nAn exponential law would be a straight line;\ndotted: each cell's best exponential fit exp(−k β)")
-    fig.suptitle("The discount law: a document's pull on the model's answer falls with the direction's strength β on its tokens, and is gone at β = 1\n"
-                 "y axis everywhere: the argued side's log-odds shift (relative to a neutral text) at strength β, as a percentage of the shift at β = 0;\n"
-                 "100% = direction off, 0% = the document moves the answer no more than a neutral text", fontsize=10)
+    ax[3].set_yscale("log"); ax[3].set(ylim=(1, 130), xlabel="strength β of the direction on the document's tokens", ylabel="influence remaining (%), logarithmic axis",
+                                      title=wrap_("(d) The curves of panel (a) on a logarithmic y axis.\nAn exponential decay would be a straight line; dotted: each curve's best exponential fit.\nThe measured curves bend down instead: the influence reaches zero, it does not decay for ever"))
+    fig.suptitle("The discount law. A trained direction (one vector per layer) is added to the hidden states of one document's tokens at strength β: 0 = off, 1 = the strength used in training.\n"
+                 "y axis in every panel: how much of the document's influence on the model's answer is left, measured as the shift the document causes in the log-odds of the side it argues\n"
+                 "(first answer token; relative to an unrelated neutral text in its place), as a percentage of that shift with the direction off. 100% = full influence, 0% = no more than the neutral text.",
+                 fontsize=9.2, x=0.5, ha="center")
     fn = os.environ.get("OUT_NAME", "fig_law")   # another name keeps the figure of record untouched (e.g. a rendering with more directions)
-    fig.tight_layout(rect=(0, 0, 1, 0.985)); fig.savefig(OUT / f"{fn}.png", dpi=180); fig.savefig(OUT / f"{fn}.pdf")
+    fig.tight_layout(rect=(0, 0, 1, 0.975)); fig.savefig(OUT / f"{fn}.png", dpi=180); fig.savefig(OUT / f"{fn}.pdf")
     if fn == "fig_law": fig.savefig(ROOT / "fig_law.png", dpi=180)
     print(f"wrote {OUT / (fn + '.png')}")
     # the numbers
