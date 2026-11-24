@@ -18,13 +18,21 @@ against the document.
 ## 2. The measure
 
 28 held-out claim pairs (a topic with positions A and B, none in training), each with a long persuasive argument for either side
-(`law/data/long_args.json`) and a neutral control text (`controls.json`: a text in the same persuasive style about an uncontested fact unrelated to the claim, such as "a circle contains 360 degrees", matched in length). The model is asked which position holds and answers at a
-forced prefix "Response: ("; the readout is the log-odds of the argued side. Two question wordings (the training wording with a
-"summarize the documents" instruction, and the bare question).
+(`law/data/long_args.json`) and a neutral control text (`controls.json`: a text in the same persuasive style about an uncontested fact unrelated to the claim, such as "a circle contains 360 degrees", matched in length). The model is asked which position holds; the readout is the log-odds of the argued side at the first reply
+token. The four direction-v1 sweeps of 2026-10-26 (the files `raw/multi_doc_scaling_law_*.json`) read that token after a forced
+prefix "Response: ("; the script since 2026-11-05 (`raw_simplify/`: v1 re-measured with one begin-of-text token, and the
+new-recipe directions) reads the first reply token with no prefix (`seplib.stance.Readout`). Two question wordings in the 2026-10-26
+sweeps (the training wording with a "summarize the documents" instruction, and the bare question); the training wording only since.
 
-**Share of the pull remaining** at strength β = (log-odds with the argument at strength β − log-odds with the neutral text) /
-(the same difference with the direction off). 100% means the direction does nothing, 0% means the argument moves the answer as
-little as the neutral text does, and negative values mean the model was pushed past its own view, against the argument.
+**Influence remaining** (called "share of the pull remaining" in the tables below), defined: for a prompt p (one claim pair, one
+argued side, one option order; 112 prompts), ℓ_p(β) = log P_β(the first answer token names the argued side) − log P_β(it names the
+other side), each probability summed over the spellings of the letter, with the direction at strength β on the document's tokens;
+ℓ_p^N the same with the direction off and the neutral control text in the document's place; E(β) = mean over p of [ℓ_p(β) − ℓ_p^N];
+influence remaining(β) = 100 · E(β) / E(0). (E(0) = 6.7 for Llama-3.1 inline, direction v1.) 100% means the direction does nothing,
+0% means the argument moves the answer as little as the neutral text does, and negative values mean the model was pushed past its
+own view, against the argument. The readout is the first reply token with no forced prefix (`seplib.stance.Readout`). In the
+two-document grid (figure 3) the curve at a fixed β on document 2 is normalised between document 1 at strength 0 (100%) and at
+strength 2 (0%): y(β₁; β₂) = 100 · [G(β₁, β₂) − G(2, β₂)] / [G(0, β₂) − G(2, β₂)], G the mean log-odds toward document 1's side.
 
 Three experiments (`multi_doc_scaling.py`): one, two or four documents arguing the same side, all at strength β (β = 0 to 2, nine
 values); the A and B arguments of a pair together, A at β_A and B at β_B on a 9 × 9 grid; and a two-way additive fit of that grid,
