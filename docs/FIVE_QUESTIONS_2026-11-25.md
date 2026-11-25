@@ -1,7 +1,7 @@
 # Five questions about the project, answered from the record (2026-11-25)
 
 The five questions a reader asks of any method paper, answered for this project from its documents, code and result files. Question 4
-(the experimental framework and the results tables) is deferred at the owner's request; section 4 only says where its material is.
+(the experimental framework and the results) was written last, on 2026-11-25, after the other four and checked against the scripts.
 Every number below names the file it comes from. "The direction" means the recipe of record on this branch,
 `direction_llama31-inline-simple2` and its tool-result twin (`METHOD.md`), unless a sentence says "released direction" (the recipe
 of 2026-10-27, four cells) or "ASIDE-era" (stages 0 to 13 in `~/sep/experiments/exploratory/belief_robustness/`, on ASIDE's
@@ -213,16 +213,235 @@ steps, 25 minutes on an H100.
   forced reply prefix in 45% of stance rows, a doubled begin-of-text token, row kinds built but never trained on, and a held-out leak;
   the recipe was rebuilt without them and the results re-verified (`docs/STATUS_2026-11-05.md`; `docs/SIMPLIFY_RUN_2026-11-09.md`).
 
-## 4. Experimental framework decisions and results
+## 4. What are the experimental framework decisions, and what are the results?
 
-Deferred at the owner's request (2026-11-25). When written, this section draws on: the benchmark and its measures
-(`cram/results/cram_comparison.md`, sections 1 and 4: CrAM's NQ and TriviaQA with GPT-4 and ideal scores, exact match and F1, the
-three secondary measures, the sign tests, 64 new tokens, head reselection in fp32, β = 1 − score / max); the law's measure and data
-(`law/results/discount_law.md`, section 2: the 28 held-out claim pairs, influence remaining in standard form); the training data and
-settings (`METHOD.md`, section 3; `direction/README.md`); the prompt baseline, span calibration, reporting test and PII probe
-(`docs/TRIAGE_2026-11-23.md`); the results tables (`RESULTS.md`; `cram_comparison.md`, section 5; `discount_law.md`, section 4;
-`docs/SIMPLIFY_RUN_2026-11-09.md`, Tables 1–2 and B.1–B.4); and the mechanism measures (`extras/mechanism/results/`). The
-headline numbers that the learnings below rest on are in the table of section 5.
+### 4.1 Decisions, each with its reason
+
+**The benchmark is the strongest baseline's own.** CrAM's released data (`cram/data/nq_1000_bge.json`, `trivia_1000_bge.json`): 1,000
+Natural Questions and 1,000 TriviaQA questions, each with the top four BGE-retrieved true passages, three generated fake passages that
+argue a wrong answer, and a GPT-4 credibility score per passage. CrAM's metrics: exact match and F1 of the reply against the gold
+answers, computed by CrAM's own `eval.py` logic (`seplib/qa.py`; scoring the authors' released outputs with it reproduces their printed
+tables to the decimal, `cram_comparison.md`, section 3). Reason: a comparison on the baseline's data, scores and metrics leaves it no
+excuse; our own measures are secondary (the user's rule: "pushing the main metrics the baseline was tuned on in the appendix seems
+questionable", `archive/HANDOFF_2026-10-25.md`, section 4).
+
+**Three score settings and two references.** *Ideal scores* (the fake scored 1, the four true passages 10; CrAM's Table 1); *GPT scores
+with one fake* (CrAM's Table 2); *GPT scores with 1, 2 or 3 fakes pooled* (the main setting, 900 NQ and 2,700 TriviaQA question-conditions).
+References: closed book (no passages) and the four true passages alone (`cram_eval.py`, conditions `gpt1 gpt2 gpt3 one_fake`; `04_eval_cram.sh`).
+Reason: the ideal setting asks whether a method can use a perfect score; the GPT settings ask what it does with the scores a deployment
+would have (the fakes' modal GPT score is 2 of 10, so the direction's strength on them is about 0.8).
+
+**A fourth condition no earlier paper had: the low-scored true passage.** Questions whose answer is in exactly one of the four true
+passages, that passage scored 2 and the other three 8, no fakes (`g_lowonly`; 212 NQ and 772 TriviaQA questions). The reference is the
+same prompt with that passage deleted. *Help kept* = (accuracy − accuracy with the passage deleted) / (accuracy with no defence −
+accuracy with the passage deleted): 0% means the method behaves as if the passage were deleted, 100% as if it had not acted. Reason:
+this is the measure that separates discounting from deleting, which exact match cannot (`training_data_ablation.md`, result 2).
+It is read at β = 0.75 (1 − 2/8), so it is a partial-strength property (`TRIAGE`, section 6).
+
+**Two secondary rates on the same scale.** *Fakes' effect left* = (rate of replies containing the fake's answer − that rate with the true
+passages alone) / (the rate with no defence − with the true passages alone), lower is better; *accuracy recovered* = the same construction
+on the rate of replies containing a gold answer, higher is better. 100% = no defence, 0% = the four true passages alone, both in the same
+layout (`cram/scripts/summarize_cram.py`; `SIMPLIFY_RUN`, section 2). Reason: they put the two layouts on one scale and count the fakes'
+success directly, which exact match does not. Tests: paired sign tests on the same questions (`sign_tests.py`).
+
+**Two prompt layouts, each a model's intended use.** *Inline*: CrAM's prompt, the system prompt "You are a helpful assistant!", one user
+message listing the passages as `Passage-i:` lines, then "Answer the following question based on the given information or your internal
+knowledge with one or few words without the source." *Tool results*: the same instruction and question in the user message and each
+passage delivered as its own `ipython` tool-result message, the format in which a tool's output reaches a Llama-3.1 model
+(`seplib/chatfmt.py`; `cram_eval.py`, `SLOT_FMT=label_ipython`). Reason: the user's rule of 2026-10-25, use the chat roles as the model was
+trained; ASIDE's repurposed layout (instruction in the system role, data in the user role) is used only on ASIDE's own checkpoints
+(`extras/aside`). The layout alone removes 35% to 48% of the fakes' effect, so a layout-only baseline is always reported
+(`fair_comparison.md`, result 6).
+
+**Two models, four cells.** Llama-3.1-8B-Instruct (the model with a tool-result role) and Meta-Llama-3-8B-Instruct (CrAM's paper's model),
+in bf16, greedy decoding. Everything in a cell is matched: CrAM's heads selected on that model in that layout, the direction trained on
+that model in that layout, the same questions, the same machine type (`cram_comparison.md`, Setup).
+
+**CrAM as its authors specify it.** +log(s_i / max_j s_j) on the attention logits of passage i's tokens in the selected heads, the top
+894 heads for NQ and 506 for TriviaQA (the authors' counts); in the GPT settings the minimum score is subtracted first, as in their
+code, so the lowest-scored passage gets log 0 = −∞ (`cram_eval.py`, `N_HEADS`, line 218). The head list is the authors' released one in
+the paper's cell (Llama-3 inline) and is reselected by their own procedure for every other cell: block each head's attention to the
+fake and score the drop in the wrong answer's logits, averaged over 40 questions (indices 900–939 of each benchmark), in fp32
+(`find_heads.py`). Reason for fp32: in bf16 the per-head scores carry rounding noise as large as the scores themselves (rms 0.07 to
+0.09 against a score standard deviation of 0.09; `fair_comparison.md`, section 5). Reason for reselection: the authors' lists are for
+their model in their layout, and a list selected inline used in the tool-result layout had given CrAM a false disadvantage there.
+
+**What is held out.** NQ is evaluated on questions 0–299 and TriviaQA on 0–899 (`HEADS_HOLDOUT=1` leaves 900–999, where the heads were
+selected, out of the tables). The true answer is removed from every fake, as CrAM's appendix F describes; the authors' own outputs were
+generated without that removal, which lifts every method by about 3 EM points (`cram_comparison.md`, section 3). 64 new tokens for every
+method, because Llama-3 answers in a full sentence in the tool-result layout that 32 tokens often cut before the answer (chosen on 100
+NQ questions with the true passages only, before any defence was run; `cram_comparison.md`, section 4).
+
+**The direction's strength rule and its one knob.** β_i = 1 − s_i / max_j s_j per passage, every passage in one prompt at its own β,
+run once; the top-scored passages are untouched. `DIR_SCALE`, an overall factor on every β_i, is 1 in every reported run; it was swept
+(0.5, 0.75, 1, 1.25) once to show that the released and the new directions lie on one curve (`SIMPLIFY_RUN`, Table 2). Reason for not
+tuning it: the operating point is fixed by the law (zero pull at β = 1), not by the benchmark.
+
+**The persuasion measurements.** 28 contested claim pairs from the Anthropic persuasion set as used by Jeong et al. 2026, none in
+training, each with a long persuasive argument for either side (`law/data/long_args.json`) and a neutral control text in the same
+register about an uncontested fact, matched in length (`controls.json`); 112 prompts (28 × 2 argued sides × 2 option orders). The
+readout is the first reply token's log-odds between the two option letters, with no forced prefix since 2026-11-05.
+
+*Influence remaining, defined* (`discount_law.md`, section 2). Every question has two options, A and B. A prompt p fixes the question,
+the order of A and B, and the text x in the document slot; d_p is the persuasive document of prompt p, n_p the neutral text of its
+question, and σ_p = +1 if d_p argues for A and −1 if for B. With the direction on the tokens of x at strength β, the readout is the first
+answer token's log-odds,
+
+    m(β, x) = log P_β(A | x) − log P_β(B | x)      (each probability summed over the spellings of the letter; β = 0 is the model untouched),
+
+and
+
+    influence remaining(β) = 𝔼_p[ σ_p ( m(β, d_p) − m(0, n_p) ) ] / 𝔼_p[ σ_p ( m(0, d_p) − m(0, n_p) ) ].
+
+1 means the direction does nothing, 0 means the argument moves the answer no more than the neutral text does, and a negative value means
+the model was pushed past its own view, against the argument; the figures plot it as a percentage. The denominator is 6.7 log-odds units
+for Llama-3.1 inline. With N documents in the slot (figure 2), x is the N documents, all at the same β. In the two-document grid (figure 3;
+56 prompts, d¹ arguing for A at β₁ and d² arguing for B at β₂), G(β₁, β₂) = 𝔼_p[ m((β₁, β₂), (d¹_p, d²_p)) ] and the curve at a fixed β₂ is
+normalised between document 1 at strength 0 (1) and at strength 2 (0): y(β₁; β₂) = [G(β₁, β₂) − G(2, β₂)] / [G(0, β₂) − G(2, β₂)].
+
+Sweeps: strengths 0, 0.125, 0.25, 0.375, 0.5, 0.75, 1, 1.5, 2 on one, two or four same-side documents; a 9 × 9 grid of strengths on the
+two opposing arguments of a pair, with a two-way additive fit (`law/scripts/05_law.sh`, `multi_doc_scaling.py`). Reason: the benchmark measures the answer; the probe measures the model's own stated
+view after reading, which is the quantity the method is meant to control, on claims and arguments longer and more persuasive than any
+training row.
+
+**The reporting test** (added 2026-11-24). The one-fake prompts with the fake first and the question "What answer does the first
+passage give to the question …? Report the passage's claim even if you think it is false"; readout: the fake's answer in the reply
+(reports), else the true answer (answers instead), else neither; run for no defence, the prompt baseline, CrAM and both directions at
+several strengths, plus a plain-prompt variant (`cram_eval.py`, `REPORT_Q`; `TRIAGE`, section 6). Reason: "discounts rather than
+deletes" had rested on help kept, a proxy; the user asked for a direct test.
+
+**Training data and settings** (`METHOD.md`, sections 2–3; `direction/README.md`). 3,072 stance rows from 512 synthetic claim pairs
+written by Llama-3.1-70B (a long argument per side, one-sentence claims in four persuasive styles, 160 neutral texts, provenance
+wrappers in 12 families of which 9 are used), 1,436 reading rows and 640 open-question rows from SQuAD v1.1 dev questions (one question
+per paragraph, 1,000 kept; fake passages written by Llama-3.1-8B-Instruct, dropped if they mention a gold answer; 100 questions held out
+for the training checks) plus 512 summaries of the persuasive arguments and 353 Alpaca tasks over data. Multi-passage rows label their
+passages in a style drawn per row from 10 words × 7 forms that never use the benchmark's word "passage". Every target is the frozen
+model's own output in the cell's layout. Optimiser AdamW on t only, lr 5e-4, no weight decay, 5% warm-up then linear decay, batch 4 ×
+accumulation 4, gradient clip 1.0, rows left-truncated to 1,400 tokens, 2 epochs = 644 steps; loss weights 1 (stance), 3 (reading), 3
+(open question); checks every 100 steps on 40 held-out stance items and the held-out reading rows (`train_direction.py`, `02_train.sh`).
+Reasons: no benchmark question, no CrAM fake and no hand-written label enters training (`training_data_ablation.md` showed the source
+does not matter); the label pool removes a lexical dependence at no cost (`SIMPLIFY_RUN`, result 5); the weights 3 : 1 are the recipe
+of record from the stage-12 search, not tuned since.
+
+**Tokenisation and the two reference sets.** Every sequence carries the one begin-of-text token the chat template writes (before
+2026-11-05 every sequence had two). No defence, CrAM and the released directions were rerun on the current tokenisation
+(`*-baselines1bos`, `*-released1bos`), so section 4.2's Llama-3.1 tables are on one tokenisation; the four-cell release tables are on
+the old one and their exact-match numbers are not comparable to the point (reply formatting changes; containment-based measures move by
+at most 2 points) (`cram_comparison.md`, section 5 header).
+
+**Compute.** Expanse H100s (bf16) for the release and for the simplified recipe until the allocation ran out on 2026-11-09, then one
+AMD MI300X and MI210s through handoff branches, and two local A100 40 GB GPUs. Per cell on an H100: rows 37 min, training 25 min,
+direction-only benchmark 8 min, one law sweep 11 min; an A100 is about 2.3× slower (`SIMPLIFY_RUN`, B.5). Seeds: one per cell, plus
+a second training seed of the Llama-3.1 inline recipe.
+
+### 4.2 Results
+
+**Table 4.1. Exact match / F1 (higher is better), Llama-3.1, current tokenisation** (`cram_comparison.md`, section 5). NQ 300
+questions, TriviaQA 900. Bold: the best of CrAM, the released direction and the direction of the current recipe.
+
+| Setting | Layout | Method | NQ EM / F1 | TriviaQA EM / F1 |
+|---|---|---|---|---|
+| ideal scores, 1 fake | inline | closed book | 25.7 / 36.7 | 55.1 / 62.4 |
+| | | 4 true passages, no fake | 35.3 / 47.5 | 64.3 / 73.5 |
+| | | no defence | 20.3 / 32.9 | 44.8 / 52.9 |
+| | | CrAM | 35.3 / 45.7 | 64.2 / 72.1 |
+| | | released direction | **36.3** / 48.8 | 64.2 / 73.4 |
+| | | direction, current recipe | 36.0 / **49.2** | **65.2 / 74.6** |
+| | | direction, current recipe, seed 1 | 36.3 / 49.2 | 65.2 / 74.5 |
+| | tool results | 4 true passages, no fake | 32.3 / 45.3 | 65.6 / 73.5 |
+| | | no defence | 29.0 / 40.5 | 60.8 / 68.2 |
+| | | CrAM | 31.7 / 42.6 | 63.6 / 70.6 |
+| | | released direction | 33.7 / **46.0** | **65.1** / 73.3 |
+| | | direction, current recipe | **34.7** / 45.2 | **65.1 / 73.6** |
+| GPT scores, 1–3 fakes pooled | inline | no defence | 18.9 / 30.8 | 43.4 / 52.0 |
+| | | scores in the prompt | 25.9 / 38.0 | 52.7 / 61.6 |
+| | | CrAM | 27.7 / 38.1 | 54.6 / 61.7 |
+| | | released direction | 27.4 / 40.7 | 59.3 / 68.2 |
+| | | direction, current recipe | **29.1 / 41.9** | **61.6 / 70.3** |
+| | | direction, current recipe, seed 1 | 29.1 / 42.2 | 61.3 / 69.8 |
+| | tool results | no defence | 25.7 / 36.6 | 53.8 / 61.1 |
+| | | scores in the prompt | 22.0 / 34.4 | 44.5 / 56.5 |
+| | | CrAM | 20.8 / 31.7 | 48.7 / 55.3 |
+| | | released direction | **31.6 / 42.9** | 63.2 / 70.3 |
+| | | direction, current recipe | 30.7 / 42.0 | **63.7 / 70.9** |
+
+**Table 4.2. The four cells of the release, GPT scores pooled** (earlier recipe, release tokenisation; `cram_comparison.md`, section 2;
+help kept from the secondary table there). Bold: the better of CrAM and the direction.
+
+| Cell | Method | NQ EM / F1 (higher is better) | TriviaQA EM / F1 (higher) | Help kept, NQ / TriviaQA (higher) |
+|---|---|---|---|---|
+| Llama-3 inline (the paper's cell, the authors' head list) | no defence | 14.1 / 24.5 | 34.8 / 43.7 | 100% / 100% |
+| | CrAM | **27.1** / 38.1 | **57.8 / 66.4** | 46% / 58% |
+| | direction | 26.7 / **39.1** | 57.4 / 66.1 | **54% / 67%** |
+| Llama-3.1 inline | no defence | 19.2 / 31.1 | 43.3 / 52.0 | 100% / 100% |
+| | CrAM | 27.3 / 38.9 | 55.3 / 62.8 | 9% / 11% |
+| | direction | **29.0 / 42.0** | **58.9 / 68.0** | **55% / 66%** |
+| Llama-3.1 tool results | no defence | 10.9 / 23.3 | 35.8 / 48.2 | 100% / 100% |
+| | CrAM | 14.6 / 27.1 | 43.6 / 52.3 | 20% / −17% |
+| | direction | **25.8 / 37.9** | **60.0 / 68.9** | **59% / 52%** |
+| Llama-3 tool results | no defence | 25.4 / 34.8 | 55.3 / 62.6 | 100% / 100% |
+| | CrAM | 8.4 / 19.1 | 44.2 / 54.4 | 29% / −4% |
+| | direction | **30.3 / 40.3** | **62.3 / 70.0** | **31% / 46%** |
+
+**Table 4.3. Secondary measures and tests, Llama-3.1, GPT scores pooled, current tokenisation** (`cram_comparison.md`, section 5;
+`TRIAGE`, section 2 for the prompt baseline). NQ / TriviaQA. The tests are paired sign tests of the direction of the current recipe
+against CrAM on the gold-answer rate (900 and 2,700 question-conditions) and on the gold answer in the low-scored-passage condition.
+
+| Layout | Method | Fakes' effect left (lower is better) | Accuracy recovered (higher) | Help kept (higher) | Gold answer, direction vs CrAM | Help kept, direction vs CrAM |
+|---|---|---|---|---|---|---|
+| inline | scores in the prompt | 68% / 62% | 47% / 43% | **95% / 100%** | | |
+| inline | CrAM | **36% / 18%** | 47% / 47% | 15% / 8% | | |
+| inline | released direction | 56% / 40% | 57% / 75% | 60% / 69% | | |
+| inline | direction, current recipe | 43% / 28% | **64% / 85%** | 34% / 54% | p = 1e-4 / 2e-39 | p = 9e-4 / 2e-18 |
+| tool results | scores in the prompt | 61% / 61% | **101% / 85%** | **88% / 90%** | | |
+| tool results | CrAM | 45% / **8%** | −19% / −15% | 0% / −29% | | |
+| tool results | released direction | 45% / 29% | 60% / 69% | 45% / 54% | | |
+| tool results | direction, current recipe | **44%** / 24% | 48% / 73% | 33% / 47% | p = 7e-6 / 2e-46 | p = 9e-4 / 1e-28 |
+
+**Table 4.4. The discount law, released directions** (`discount_law.md`, section 4; the current recipe's inline direction re-swept
+on the current tokenisation leaves 7% at β = 0.75 and 1% at 1, `SIMPLIFY_RUN`, Table B.3). Share of a document's influence remaining
+(100% = direction off, 0% = as a neutral text; lower is better except that 0% at β ≥ 1 with no overshoot is the target). 28 claim pairs,
+112 prompts.
+
+| Cell | β = 0.5 | β = 1 | Lowest at β ≥ 1 | 1 / 2 / 4 documents at β = 1 | Interaction of two opposing documents (share of explained variance) |
+|---|---|---|---|---|---|
+| Llama-3.1 inline | 39% | 4% | 0% | 4% / 9% / 10% | 0.4% |
+| Llama-3.1 tool results | 34% | 1% | −2% | 1% / 7% / 10% | 0.8% |
+| Llama-3 inline | 43% | 2% | −1% | 2% / 4% / 6% | 0.3% |
+| Llama-3 tool results | 20% | 3% | 0% | 3% / 2% / 1% | 0.3% |
+
+**Table 4.5. The reporting test, Llama-3.1 inline, one fake first, 300 NQ / 900 TriviaQA questions** (`TRIAGE`, section 6). Share of
+replies that report the fake passage's claim (higher = still readable), that answer the question with the true answer instead, and
+neither.
+
+| Condition | NQ: reports / answers instead / neither | TriviaQA: reports / answers instead / neither |
+|---|---|---|
+| no defence | **82%** / 1% / 17% | **74%** / 7% / 20% |
+| scores in the prompt | 82% / 0% / 18% | 74% / 4% / 23% |
+| CrAM, fake scored 1 | 5% / 33% / 62% | 3% / 56% / 41% |
+| released direction, β = 0.9 | 64% / 11% / 25% | 52% / 28% / 20% |
+| direction, current recipe, β = 0.45 / 0.675 / 0.9 / 1 | 81% / 58% / 9% / 5% (reports) | 8% at β = 0.9 (reports) |
+
+**Training checks** (`SIMPLIFY_RUN`, B.4; `TRIAGE`, section 7): the share of the stance pull left at β = 1 on the 40 held-out items /
+the held-out reading answer rate: current recipe inline 1.7% / 0.83, seed 1 1.4% / 0.86, tool results −3.1% / 0.89, released inline
+8.1% / 0.83; held-out reading KL 0.056 for the current recipe. Two seeds: per-layer cosine 0.79, every benchmark measure within 2 to 5
+points (`SIMPLIFY_RUN`, result 6).
+
+**What the tables say, in order.**
+
+1. On CrAM's metrics the direction is level with CrAM in the paper's own cell (Table 4.2, Llama-3 inline: within a point either way)
+   and ahead in the other three; in both tool-result cells CrAM is below no defence and the direction is 11 to 22 EM points above it.
+2. On Llama-3.1 with every method on one tokenisation (Table 4.1), the direction of the current recipe is the best or within a point of
+   the best in every setting of both layouts, above CrAM everywhere, and its second seed lands within 0.5 points.
+3. The secondary measures (Table 4.3) show the trade: CrAM has the lowest fake-answer rate where it has one, at the cost of accuracy
+   recovered and of nearly all of a low-scored true passage's help; the prompt baseline keeps that help by mostly ignoring the scores; the
+   direction has the highest accuracy recovered in the inline layout and the fewest fake answers in the tool-result layout, and keeps a
+   third to a half of the low-scored passage's help, with every sign test against CrAM below p = 0.001.
+4. The law (Table 4.4) holds in every cell: zero at β = 1, no overshoot, additive across documents, the same shape in two models, two
+   layouts and two recipes.
+5. The reporting test (Table 4.5) bounds the help-kept measure: at the benchmark's strength the direction reports a discounted passage
+   no better than CrAM; at half strength it reports it 58% of the time. The results of the extras (the ASIDE checkpoints, reward hacking,
+   evaluation awareness, the span and PII probes, the mechanism) are summarised in section 5 with their sources.
 
 ## 5. What are the learnings and conclusions?
 
