@@ -89,7 +89,13 @@ The teacher's prompt is the counterfactual, drawn per row with equal probability
 rows; in a two-turn row, without the first turn, which exists only because of the text), or with a **neutral text n** in the
 text's place (1,542 rows; in a two-turn row the first turn then holds the model's own reply to the task on n). n is one of 160
 texts written in the same persuasive register about an uncontested fact unrelated to the claim ("the capital of Japan is Tokyo",
-"DNA is found in the cells of all living things"), matched in length to the argument.
+"DNA is found in the cells of all living things"), matched in length to the argument. Why both: the neutral text controls for a text
+being present at all and is the reference the law's measure uses (m(0, n_p), `law/results/discount_law.md`); the no-text prompt is
+the setting of the open-question rows and of the benchmark (a passage absent). The release of 2026-10-27 used the neutral text alone;
+the review of 2026-11-05 found no reason to implement one principle two ways, and since replacing the stance teacher outright would have
+changed the training target, each row draws one of the two. The two targets differ slightly for the same prompt, so the direction is
+trained toward a point between them. The stance term can afford either teacher because only the first reply token is read; the
+open-question term cannot (below).
 
 The readout is the model's **first reply token**, read from the prompt that ends at the assistant header, with nothing forced.
 Three outcomes: answer A (the tokens "(A" or "A"), answer B ("(B" or "B"), and everything else; for the yes/no rows "Yes", "No"
@@ -326,7 +332,10 @@ passage d, and the row comes in one of three patterns (2 : 1 : 1):
 - **true passage alone (160):** d is a paragraph that answers the question; u is the question.
 
 The teacher's slot is **empty**, and its u is the student's u with the same labels (so a reply that cites "[2]" means the same
-passage on both sides). The target reply is what the frozen model says without d,
+passage on both sides). A neutral text in the teacher's slot was tried here and rejected (2026-11-05): because this term scores every
+token of the reply, the teacher's reply must be about the question alone, and with a neutral text in the slot the frozen model writes
+about that text instead ("There is no information in the provided text about Bertrand's postulate…") in 12 of 34 sampled targets, in
+none of 38 with the slot empty (`direction/scripts/build_open_rows.py`). The target reply is what the frozen model says without d,
 
     y = greedy P_0(· | u, ∅)
 

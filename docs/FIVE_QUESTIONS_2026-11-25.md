@@ -173,6 +173,13 @@ reply, the end-of-turn token included when the reply ended by itself. At initial
 ℓ_stance averages 2.05 nats over the 3,072 rows, 39% of which start above 0.5 nats (the text moves the frozen model) and 42% below 0.05
 (it does not). Only the 32 layer vectors receive a gradient, through P_1; the last layer's vector gets none and stays at zero.
 
+Why the two teachers differ (2026-11-05, commit cea17fb; `build_open_rows.py`): a neutral text in the teacher's slot was tried for the
+open-question rows and rejected, because that term scores every token of the reply and the frozen model then writes about the neutral
+text ("There is no information in the provided text about …") in 12 of 34 sampled targets, in none of 38 with the slot empty. The stance
+term reads only the first token, so either teacher serves; the release had used the neutral text alone (the law's reference), the review
+asked why one principle was implemented two ways, and rather than change the stance target outright each stance row draws one of the
+two with equal odds.
+
 **What is new in it.**
 
 1. **The intervention lives in the residual stream of the marked tokens and nowhere in the text.** There is no label, tag or score for
