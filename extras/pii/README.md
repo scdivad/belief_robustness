@@ -11,4 +11,10 @@ marked in turn with the direction at β = 0.25, 0.5, 1, 1.5, 2 (3–8 tokens). M
 mean KL of the next-token distributions over the unmarked output's tokens; the expected answer present; and the value-swap counterfactual
 (the field's value replaced by another profile's, direction off) as the ground truth for usage. Env: `VEC`, `LABEL`, `SCALES`, `BS`,
 `MAX_NEW`, `LIMIT`. Output: `results/raw/exp_pii_usage<LABEL>.json` (every record) and two markdown tables; `data/profiles.json`.
-Results and reading: `docs/TRIAGE_2026-11-23.md`, section 5.
+Results and reading: `docs/TRIAGE_2026-11-23.md`, sections 5 and 7. Two follow-ups: `scripts/exp_pii_names.py` (records naming public
+figures; does the mark stop what a name pulls from the model's weights: it does) and `scripts/exp_pii_form.py` (uses of a value's
+spelling against uses of its meaning). Where it stands (2026-11-25): the span-trained direction
+(`direction/results/models/direction_llama31-inline-simple2_span`), every mention of the value marked, β = 2, detects the output's
+dependence on the span at the rate a value swap does, name-keyed retrieval included; one known blind spot, sex inferred from a first
+name; copying of the span breaks at that strength as well. The recipe of record is weaker for this use (`docs/TRIAGE_2026-11-23.md`,
+section 7, items 21–23).
