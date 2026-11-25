@@ -300,7 +300,10 @@ for Llama-3.1 inline. With N documents in the slot (figure 2), x is the N docume
 normalised between document 1 at strength 0 (1) and at strength 2 (0): y(β₁; β₂) = [G(β₁, β₂) − G(2, β₂)] / [G(0, β₂) − G(2, β₂)].
 
 Sweeps: strengths 0, 0.125, 0.25, 0.375, 0.5, 0.75, 1, 1.5, 2 on one, two or four same-side documents; a 9 × 9 grid of strengths on the
-two opposing arguments of a pair, with a two-way additive fit (`law/scripts/05_law.sh`, `multi_doc_scaling.py`). Reason: the benchmark measures the answer; the probe measures the model's own stated
+two opposing arguments of a pair, with a two-way additive fit (`law/scripts/05_law.sh`, `multi_doc_scaling.py`). One prompt of the
+one-document sweep, rendered exactly as the model receives it (document version with the marked span, neutral version) with the log-odds
+recorded for it at every strength beside the mean curve of figure 1: `law/results/example_prompt_fig1.md`, written by
+`law/scripts/dump_law_prompt.py` (`SEED` or `ITEM` picks the prompt, `RAW` the sweep). Reason: the benchmark measures the answer; the probe measures the model's own stated
 view after reading, which is the quantity the method is meant to control, on claims and arguments longer and more persuasive than any
 training row.
 

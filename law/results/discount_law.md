@@ -49,7 +49,10 @@ log-odds = c + a(β_A) + b(β_B), with the interaction left over as a share of t
 Since 2026-11-24 the figure is three files, each with the question it answers in its title; the y axis everywhere is the influence of
 the document(s) remaining, as defined in section 2 (100% = direction off, 0% = the document moves the answer no more than a neutral
 text). `OUT_NAME=<name> RUNS="label=path;..." python law/scripts/plot_law.py` renders them with other directions
-(`fig_law_2026-11-23_*.png`: the four released cells plus the one-BOS re-measurement and the two new-recipe directions).
+(`fig_law_2026-11-23_*.png`: the four released cells plus the one-BOS re-measurement and the two new-recipe directions). One of the 112
+prompts of figure 1, exactly as the model receives it (the chat string with the marked span, the neutral version, and the log-odds the
+sweep recorded for it at every strength beside the mean curve), is `example_prompt_fig1.md` in this folder, written by
+`scripts/dump_law_prompt.py` (`SEED` or `ITEM` picks the prompt, `RAW` the sweep's file).
 
 - **Figure 1, one document in the prompt.** (a) Influence remaining against the strength on the document, one curve per model, prompt
   layout and direction, 95% bootstrap bands over claim pairs; the dashed line is the best exponential exp(−k β) for the first curve,
