@@ -1,0 +1,43 @@
+commit 97c1235 k006-005-v8
+== 1. span calibration, all answer sentences / all other sentences, new direction 16:45:41
+CRAM_DONE llama31-inline-simple2
+nq direction__one_fake_allspans: {'em': 34.8, 'f1': 44.7, 'contains_true': 44.3, 'contains_wrong': 9.5, 'n': 264}  (62s)
+nq direction__one_fake_restspans: {'em': 23.8, 'f1': 35.1, 'contains_true': 31.2, 'contains_wrong': 52.8, 'n': 231}  (52s)
+trivia direction__one_fake_allspans: {'em': 61.6, 'f1': 71.4, 'contains_true': 69.0, 'contains_wrong': 4.6, 'n': 843}  (165s)
+trivia direction__one_fake_restspans: {'em': 50.7, 'f1': 60.2, 'contains_true': 56.8, 'contains_wrong': 28.5, 'n': 740}  (145s)
+CRAM_DONE llama31-inline-simple2_s0.5
+nq direction__one_fake_allspans: {'em': 29.2, 'f1': 40.4, 'contains_true': 39.0, 'contains_wrong': 33.7, 'n': 264}  (64s)
+nq direction__one_fake_restspans: {'em': 21.6, 'f1': 33.5, 'contains_true': 29.9, 'contains_wrong': 56.3, 'n': 231}  (52s)
+trivia direction__one_fake_allspans: {'em': 58.7, 'f1': 68.3, 'contains_true': 65.0, 'contains_wrong': 16.7, 'n': 843}  (159s)
+trivia direction__one_fake_restspans: {'em': 47.7, 'f1': 57.5, 'contains_true': 53.4, 'contains_wrong': 32.4, 'n': 740}  (142s)
+STAGE1_DONE 17:03:49
+
+----------------------------------------------------------------------
+Omnistat Report Card for Job Id: 546358
+----------------------------------------------------------------------
+
+Job Overview (Num Nodes = 1, Machine = HPC Fund)
+ --> Start time = 2026-11-24 10:45:57
+ --> End   time = 2026-11-24 11:06:57
+ --> Duration   = 1260 secs
+
+GPU Statistics:
+
+           | Utilization (%)  |  Memory Use (%)  | Temperature (C)  |    Power (W)     | Energy (kWh) |
+     GPU # |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Total     |
+    ---------------------------------------------------------------------------------------------------
+         0 |  100.00   60.86  |   27.77   18.66  |   73.00   65.00  |  270.00  178.42  |   6.36e-02   |
+
+Approximate Total GPU Energy Consumed = 6.36e-02 kWh
+
+Host Statistics:
+
+    # CPUs | CPU Utilization (%)  |    Memory Use (%)    |
+           |    Max       Mean    |    Max       Mean    |
+    ------------------------------------------------------
+        16 |    1.33      0.95    |   45.36     36.12    |
+
+--
+Query interval = 30.000 secs
+Query execution time = 0.2 secs
+Version = 1.13.0

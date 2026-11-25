@@ -1,0 +1,45 @@
+commit 97c1235 k006-006-v8
+== 2. span rows 01:23:53
+rows {('span fake', 'train'): 213, ('span true', 'train'): 213, ('span fake+true', 'train'): 214, ('span fake+true', 'heldout'): 20, ('span true', 'heldout'): 20, ('span fake', 'heldout'): 20}; marked sentences per row mean 1.46, marked share of the 
+replies cut off at 128 tokens: {'span fake': 17, 'span fake+true': 8, 'span true': 17}
+the wrong answer appears in 19 teacher replies of the fake rows; the true answer in 51 of the 233 true rows (the teacher never saw the answer sentence)
+== 3. training with the span rows 01:33:29
+{'check': 100, 'p_argued': 0.5057, 'share_remaining': 0.014, 'read_kl': 0.1553, 'read_hit': 0.722, 'norms': [0.29, 0.28,
+{'check': 200, 'p_argued': 0.4978, 'share_remaining': -0.003, 'read_kl': 0.0987, 'read_hit': 0.833, 'norms': [0.37, 0.36
+{'check': 300, 'p_argued': 0.51, 'share_remaining': 0.022, 'read_kl': 0.1251, 'read_hit': 0.75, 'norms': [0.41, 0.39, 0.
+{'check': 400, 'p_argued': 0.4926, 'share_remaining': -0.013, 'read_kl': 0.1079, 'read_hit': 0.833, 'norms': [0.44, 0.42
+{'check': 500, 'p_argued': 0.5001, 'share_remaining': 0.002, 'read_kl': 0.0892, 'read_hit': 0.861, 'norms': [0.45, 0.42,
+{'check': 600, 'p_argued': 0.497, 'share_remaining': -0.004, 'read_kl': 0.1024, 'read_hit': 0.778, 'norms': [0.45, 0.43,
+{'check': 700, 'p_argued': 0.5017, 'share_remaining': 0.005, 'read_kl': 0.0896, 'read_hit': 0.833, 'norms': [0.45, 0.43,
+{'check': 724, 'p_argued': 0.5016, 'share_remaining': 0.005, 'read_kl': 0.0906, 'read_hit': 0.806, 'norms': [0.45, 0.43,
+STAGE23_DONE 03:11:17
+
+----------------------------------------------------------------------
+Omnistat Report Card for Job Id: 548284
+----------------------------------------------------------------------
+
+Job Overview (Num Nodes = 1, Machine = HPC Fund)
+ --> Start time = 2026-11-24 19:24:24
+ --> End   time = 2026-11-24 21:14:24
+ --> Duration   = 6600 secs
+
+GPU Statistics:
+
+           | Utilization (%)  |  Memory Use (%)  | Temperature (C)  |    Power (W)     | Energy (kWh) |
+     GPU # |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Total     |
+    ---------------------------------------------------------------------------------------------------
+         0 |  100.00   94.26  |   41.50   34.17  |   65.00   61.76  |  289.00  263.86  |   4.85e-01   |
+
+Approximate Total GPU Energy Consumed = 4.85e-01 kWh
+
+Host Statistics:
+
+    # CPUs | CPU Utilization (%)  |    Memory Use (%)    |
+           |    Max       Mean    |    Max       Mean    |
+    ------------------------------------------------------
+        16 |    2.17      1.14    |   52.02     48.27    |
+
+--
+Query interval = 30.000 secs
+Query execution time = 0.3 secs
+Version = 1.13.0

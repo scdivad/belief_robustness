@@ -1,0 +1,37 @@
+start 14:55:58 k006-005-v8 commit 97c1235
+ROWS_DONE llama31-inline
+     700 direction/data/train/open_rows_l31i_inline.jsonl
+    1536 direction/data/train/reading_rows_l31i_inline.jsonl
+    3072 direction/data/train/stance_rows_l31i_inline.jsonl
+    5308 total
+end 16:43:19
+
+----------------------------------------------------------------------
+Omnistat Report Card for Job Id: 546231
+----------------------------------------------------------------------
+
+Job Overview (Num Nodes = 1, Machine = HPC Fund)
+ --> Start time = 2026-11-24 08:56:27
+ --> End   time = 2026-11-24 10:46:27
+ --> Duration   = 6600 secs
+
+GPU Statistics:
+
+           | Utilization (%)  |  Memory Use (%)  | Temperature (C)  |    Power (W)     | Energy (kWh) |
+     GPU # |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Total     |
+    ---------------------------------------------------------------------------------------------------
+         0 |  100.00   87.01  |   65.24   40.04  |   72.00   61.95  |  269.00  175.24  |   3.22e-01   |
+
+Approximate Total GPU Energy Consumed = 3.22e-01 kWh
+
+Host Statistics:
+
+    # CPUs | CPU Utilization (%)  |    Memory Use (%)    |
+           |    Max       Mean    |    Max       Mean    |
+    ------------------------------------------------------
+        16 |    2.17      1.09    |   45.70     42.16    |
+
+--
+Query interval = 30.000 secs
+Query execution time = 0.3 secs
+Version = 1.13.0
