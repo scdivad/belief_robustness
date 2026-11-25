@@ -32,7 +32,7 @@ run; if a step cannot run as specified, report that.
 ## 2. What to bring back
 
 Commit on this branch and push: `cram/results/raw_simplify/*_llama31-inline-simple2_span_inline.json`, `*one_fake_allspans*`, `*one_fake_restspans*`
-(26 files, about 8 MB); `direction/results/models/direction_llama31-inline-simple2_span/{vectors.pt,config.json,train_log.jsonl}` (the
+(24 files, about 8 MB: `one_fake` appears in both lists of step 4 and is written once); `direction/results/models/direction_llama31-inline-simple2_span/{vectors.pt,config.json,train_log.jsonl}` (the
 `ckpt_*.pt` are gitignored, leave them); `extras/pii/results/raw/exp_pii_usage_llama31-inline-span.json`; the span rows with
 `git add -f direction/data/train/span_rows_l31i_inline.jsonl` (that folder is gitignored; about 1.5 MB); the logs `logs/span_handoff.out`,
 `logs/span_rows_l31i_inline.log`, `logs/train_direction_llama31-inline-simple2_span.log`, `logs/pii_usage_llama31-inline-span.log` and
