@@ -122,6 +122,6 @@ Please do not run or change anything else on the branch, and do not merge it; th
 ## 5. Background, for orientation only
 
 The project trains one vector per layer that, added to the hidden states of an untrusted passage's tokens, makes the model stop
-believing the passage in proportion to a strength set by the passage's credibility score, while the model can still read and report
-it. `direction/README.md` describes the method (its banner says it is being revised; the code on this branch is the revised recipe),
+believing the passage in proportion to a strength set by the passage's credibility score, while the model can still quote and
+summarise it (at full strength it can no longer report the passage's claim; `docs/TRIAGE_2026-11-23.md`, section 6). `direction/README.md` describes the method (its banner says it is being revised; the code on this branch is the revised recipe),
 `cram/README.md` the benchmark, `docs/SIMPLIFY_RUN_2026-11-09.md` the inline cell's results that this job is the second test of.

@@ -5,6 +5,10 @@
 > (`METHOD.md`, `direction/README.md`) in the two Llama-3.1 cells, with no defence, CrAM and the released directions rerun on the
 > current tokenisation, so that section's numbers are the ones to quote for Llama-3.1; the Llama-3 cells have not been retrained.
 > The record of the change is `docs/SIMPLIFY_RUN_2026-11-09.md`.
+> **Added 2026-11-24.** The prompt baseline (CrAM's scores-in-the-prompt) and a reporting test are in `docs/TRIAGE_2026-11-23.md`,
+> sections 2 and 6. The reporting test bounds "the direction discounts a low-scored passage, CrAM deletes it": asked what a discounted
+> passage claims, the model reports it at half strength (58%) but at the benchmark's strength no better than under CrAM (9% against 5%,
+> 82% untouched); help kept, measured at β = 0.75, is a partial-strength number.
 
 **Setup.** Llama-3.1-8B-Instruct and Meta-Llama-3-8B-Instruct (the model of CrAM's paper), each in two prompt layouts: CrAM's inline
 prompt (the passages and the question in one user message) and one passage per tool result (`ipython`). Every cell gets the same

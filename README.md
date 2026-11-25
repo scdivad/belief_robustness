@@ -1,7 +1,8 @@
 # A learned discount direction for untrusted text
 
 > **Revised 2026-11-14.** The training data was simplified on this branch (`docs/STATUS_2026-11-05.md` says why,
-> `docs/SIMPLIFY_RUN_2026-11-09.md` what came of it). `METHOD.md` and `direction/README.md` describe the current recipe; the
+> `docs/SIMPLIFY_RUN_2026-11-09.md` what came of it; `docs/TRIAGE_2026-11-23.md` the experiments of 2026-11-23 to 25: the prompt
+> baseline, spans, the reporting test and the PII probe). `METHOD.md` and `direction/README.md` describe the current recipe; the
 > directions trained on it exist for the two Llama-3.1 cells (`direction_llama31-{inline,ipython}-simple2`) and reproduce the
 > released result against CrAM. The four released directions and the Llama-3 cells' numbers are from the earlier recipe.
 

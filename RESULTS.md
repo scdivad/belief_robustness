@@ -90,6 +90,8 @@ of strengths, (d) the same curves on a log axis.
 ![The discount law](fig_law.png)
 
 What it says: the strength is a dial that reaches zero at 1 and stays there without pushing the model against the document (the
-document is treated as a neutral text, not deleted and not contradicted); every document is dialled independently, so per-passage
+document moves the answer as a neutral text would, and is not contradicted; whether it can still be reported at that strength is a
+separate question, answered in `docs/TRIAGE_2026-11-23.md` section 6: at half strength yes, at full strength no); every document is
+dialled independently, so per-passage
 credibility scores compose; and the curve falls roughly linearly before bending into zero near strength 1, so a strength of 0.5
 leaves a fifth to two fifths of the pull depending on the cell. `law/results/discount_law.md` explains the measure, each panel and the reading in full.
