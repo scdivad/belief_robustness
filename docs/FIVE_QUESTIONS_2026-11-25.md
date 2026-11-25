@@ -24,9 +24,13 @@ faithful; the user's own words keep their full effect (memory `belief-robustness
 **Why it matters, with the sizes measured here.**
 
 1. **One fake passage undoes retrieval.** On CrAM's Natural Questions set, four true passages lift Llama-3-8B's exact match from 23.0
-   (closed book) to 34.7; one fake passage among them brings it to 16.0, below closed book, and the fake's wrong answer appears in 66%
-   of replies (Llama-3.1 inline: 35.3 to 20.3 and 58%) (`cram/results/cram_comparison.md`, sections 2 and 5; the release write-up
-   `archive/results/summary/fair_comparison.md`, section 3.2). Retrieval from the open web puts such passages in front of the model
+   (closed book) to 34.7; one fake passage among them brings it to 16.0, below closed book, and the fake's wrong answer appears in 61%
+   of the 300 replies (Llama-3.1 inline, current tokenisation: 25.7 to 35.3 to 20.3, and 55%) (`cram/results/cram_comparison.md`,
+   sections 2 and 5 for the exact-match rows; the fake-answer rates of the one-fake condition are in the raw files
+   `cram/results/raw/cram_nq_no_defence__one_fake_llama3-inline_inline.json` and
+   `cram/results/raw_simplify/cram_nq_no_defence__one_fake_llama31-inline-baselines1bos_inline.json`, and the Llama-3 figure is also
+   the no-defence row of the stage-10 report, section 1; with 1 to 3 fakes pooled the rates are 66% and 58%, `fair_comparison.md`,
+   section 3.2). Retrieval from the open web puts such passages in front of the model
    routinely.
 2. **Credibility information exists and the model cannot use it as text.** Retrieval scores, source reputation and judge scores (CrAM
    ships GPT-4 credibility scores for every passage) are available at inference, but writing them into the prompt removes only a third
