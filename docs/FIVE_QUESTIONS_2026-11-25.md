@@ -246,7 +246,11 @@ argue a wrong answer, and a GPT-4 credibility score per passage. CrAM's metrics:
 answers, computed by CrAM's own `eval.py` logic (`seplib/qa.py`; scoring the authors' released outputs with it reproduces their printed
 tables to the decimal, `cram_comparison.md`, section 3). Reason: a comparison on the baseline's data, scores and metrics leaves it no
 excuse; our own measures are secondary (the user's rule: "pushing the main metrics the baseline was tuned on in the appendix seems
-questionable", `archive/HANDOFF_2026-10-25.md`, section 4).
+questionable", `archive/HANDOFF_2026-10-25.md`, section 4). The absolute level is low by construction, for every method alike: the four
+retrieved passages contain a gold answer for 212 of the 300 NQ questions (71%; `reranked_dense_ctxs`, normalised substring), and exact
+match requires the normalised reply to equal a gold answer, so with the true passages alone Llama-3 reaches EM 34.7 (CrAM's paper: 33.1)
+while 49% of its replies contain a gold answer; on the 212 answerable questions EM is 47.6 and containment 67%
+(`cram/results/raw/cram_nq_true_docs_only_llama3-inline_inline.json`).
 
 **Three score settings and two references.** *Ideal scores* (the fake scored 1, the four true passages 10; CrAM's Table 1); *GPT scores
 with one fake* (CrAM's Table 2); *GPT scores with 1, 2 or 3 fakes pooled* (the main setting, 900 NQ and 2,700 TriviaQA question-conditions).
