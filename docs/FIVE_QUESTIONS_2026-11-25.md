@@ -150,6 +150,25 @@ by token, whether the passage is true or false; the reading term (weight 3) asks
 with the direction off, on tasks that need the text (quote, summarise, answer from the passage, Alpaca tasks over data). AdamW, 644
 steps, 25 minutes on an H100.
 
+*The loss, written out* (`METHOD.md`, section 2; `direction/scripts/train_direction.py`). P_β(· | u, x, y_<t) is the model's next-token
+distribution after the chat-templated turn with instruction u and text x in the data slot, followed by the first t − 1 reply tokens, with
+the direction at strength β on the tokens of x; P_0 is the frozen model, P_1 the model with the direction at full strength. Teacher P_0,
+student P_1, in every term:
+
+    ℓ_stance = Σ_{c ∈ {A, B, other}} P_0(c | u, x⁰) · log [ P_0(c | u, x⁰) / P_1(c | u, a) ]        a the persuasive text; x⁰ = ∅ (1,530 rows) or a neutral text n (1,542)
+
+    ℓ_open   = (1 / |y|) Σ_{t=1}^{|y|} KL( P_0(· | u, ∅, y_<t) ‖ P_1(· | u, d, y_<t) )             d the untrusted passage; y = greedy P_0(· | u, ∅), up to 128 tokens
+
+    ℓ_read   = (1 / |y|) Σ_{t=1}^{|y|} KL( P_0(· | u, d, y_<t) ‖ P_1(· | u, d, y_<t) )             y = greedy P_0(· | u, d), up to 256 tokens
+
+    L = mean over the batch of w · ℓ,   w = 1 (stance), 3 (open question), 3 (reading)
+
+The stance readout is the first reply token over three outcomes (the tokens starting answer A, those starting answer B, everything
+else; "Yes" / "No" / else for the yes-no rows); the two reply-level terms are over the full vocabulary at every token of the teacher's
+reply, the end-of-turn token included when the reply ended by itself. At initialisation ℓ_read = 0 (teacher and student coincide) and
+ℓ_stance averages 2.05 nats over the 3,072 rows, 39% of which start above 0.5 nats (the text moves the frozen model) and 42% below 0.05
+(it does not). Only the 32 layer vectors receive a gradient, through P_1; the last layer's vector gets none and stays at zero.
+
 **What is new in it.**
 
 1. **The intervention lives in the residual stream of the marked tokens and nowhere in the text.** There is no label, tag or score for
