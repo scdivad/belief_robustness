@@ -22,3 +22,9 @@ extras/mechanism/external/
 extras/reward_hacking/data/raw/
 extras/reward_hacking/results/raw/
 extras/eval_awareness/results/raw/
+
+# ablation 3: raw QA trees, logs and resume checkpoints stay local
+ablation3/qa/
+ablation3/logs/
+*/results/models/*/resume.pt
+*/results/models/*/resume.tmp

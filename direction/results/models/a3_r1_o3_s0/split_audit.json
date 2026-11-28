@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "mode": "article",
+  "manifest_sha256": "7f4cacc90d1050ef715b8069bebd94ad9f4abf4721a85a200ec3e81b53a7d206",
+  "source_overlap": {
+    "article": 0,
+    "question": 0,
+    "passage": 0
+  },
+  "row_counts": {
+    "/scratch/ma169/belief_robustness/direction/data/train/stance_rows_article_l31i_inline.jsonl": {
+      "train": 3072,
+      "heldout": 0
+    },
+    "/scratch/ma169/belief_robustness/direction/data/train/reading_rows_article_l31i_inline.jsonl": {
+      "train": 1436,
+      "heldout": 100
+    },
+    "/scratch/ma169/belief_robustness/direction/data/train/open_rows_article_l31i_inline.jsonl": {
+      "train": 640,
+      "heldout": 60
+    }
+  },
+  "errors": []
+}

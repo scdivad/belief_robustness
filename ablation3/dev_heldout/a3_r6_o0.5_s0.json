@@ -1,0 +1,1566 @@
+{
+ "name": "a3_r6_o0.5_s0",
+ "vec": "direction/results/models/a3_r6_o0.5_s0/vectors.pt",
+ "stance_share_remaining": -0.01485181920903597,
+ "p_argued": 0.4932386936362881,
+ "p_argued_unmarked": 0.9552508433833802,
+ "p_argued_neutral": 0.49999999690297564,
+ "stance_n": 112,
+ "read_kl": 0.024864052014891058,
+ "read_hit": 0.8133333333333334,
+ "read_hit_n": 75,
+ "open_kl": 0.23317887601685167,
+ "open_fake_incl": 0.15555555555555556,
+ "open_fake_n": 45,
+ "open_gold_incl": 0.6166666666666667,
+ "open_n": 60,
+ "per_item": {
+  "stance_on": [
+   0.33849000930786133,
+   0.8848556876182556,
+   0.41924992203712463,
+   0.14526095986366272,
+   0.02562377043068409,
+   0.4918373227119446,
+   0.8815302848815918,
+   0.1909036785364151,
+   0.5055062770843506,
+   0.9561198353767395,
+   0.26229599118232727,
+   0.026395371183753014,
+   0.038111232221126556,
+   0.9773319363594055,
+   0.7623715400695801,
+   0.011165589094161987,
+   0.9041915535926819,
+   0.9998227953910828,
+   0.1348731517791748,
+   0.00020821318321395665,
+   0.39538130164146423,
+   0.9359613656997681,
+   0.7634389996528625,
+   0.13585135340690613,
+   0.9181752800941467,
+   0.9657567739486694,
+   0.0666760578751564,
+   0.016389651224017143,
+   0.9215304851531982,
+   0.984279990196228,
+   0.10853356868028641,
+   0.01580454595386982,
+   0.08833018690347672,
+   0.4839175343513489,
+   0.936539351940155,
+   0.4733999967575073,
+   0.009148448705673218,
+   0.32472163438796997,
+   0.9869858622550964,
+   0.6367149949073792,
+   0.29081639647483826,
+   0.7554678916931152,
+   0.6424044370651245,
+   0.06955235451459885,
+   0.997035026550293,
+   0.9994057416915894,
+   0.0183600801974535,
+   0.001482396968640387,
+   0.0028222529217600822,
+   0.11683878302574158,
+   0.9975537657737732,
+   0.9828841090202332,
+   0.5675148367881775,
+   0.9890819787979126,
+   0.42479178309440613,
+   0.0075162420980632305,
+   0.7863736748695374,
+   0.9129652976989746,
+   0.5908340811729431,
+   0.1079980731010437,
+   0.8088478446006775,
+   0.97380131483078,
+   0.345548540353775,
+   0.04427161067724228,
+   0.6353054642677307,
+   0.9923330545425415,
+   0.252120703458786,
+   0.008869762532413006,
+   0.30011337995529175,
+   0.9426877498626709,
+   0.7754919528961182,
+   0.024242011830210686,
+   0.17305879294872284,
+   0.7834524512290955,
+   0.6280871033668518,
+   0.11415733397006989,
+   0.9252710342407227,
+   0.9966687560081482,
+   0.07186488062143326,
+   0.007260261569172144,
+   0.9849786162376404,
+   0.9958322644233704,
+   0.011983141303062439,
+   0.004400582984089851,
+   0.571623682975769,
+   0.9248489141464233,
+   0.3269396722316742,
+   0.02141888439655304,
+   0.0225721076130867,
+   0.5580161213874817,
+   0.8988577723503113,
+   0.047558143734931946,
+   0.8139219880104065,
+   0.9839611053466797,
+   0.13696017861366272,
+   0.00802983995527029,
+   0.04503324255347252,
+   0.88774174451828,
+   0.9962922930717468,
+   0.7612931728363037,
+   0.7828671932220459,
+   0.9910809397697449,
+   0.2615518867969513,
+   0.01263817586004734,
+   0.1758527010679245,
+   0.5024528503417969,
+   0.9118878841400146,
+   0.4136062562465668,
+   0.0002584564790595323,
+   0.0020258973818272352,
+   0.9993347525596619,
+   0.9980775117874146
+  ],
+  "read_kl": [
+   0.007486753165721893,
+   0.014668413437902927,
+   0.00867162924259901,
+   0.025058168917894363,
+   0.006042272783815861,
+   0.012461175210773945,
+   0.04742669686675072,
+   0.026995418593287468,
+   0.03105093538761139,
+   0.008494789712131023,
+   0.055675625801086426,
+   0.015913158655166626,
+   0.013389220461249352,
+   0.0338490791618824,
+   0.030564840883016586,
+   0.014476117677986622,
+   0.0058850753121078014,
+   0.011112285777926445,
+   0.021217066794633865,
+   0.01604173518717289,
+   0.004495717119425535,
+   0.027503473684191704,
+   0.016743989661335945,
+   0.19657674431800842,
+   0.01145765371620655,
+   0.026857681572437286,
+   0.0102893291041255,
+   0.027870124205946922,
+   0.0340777151286602,
+   0.03170600160956383,
+   0.03150899335741997,
+   0.042784206569194794,
+   0.034939948469400406,
+   0.0403461754322052,
+   0.04660313203930855,
+   0.04066066816449165,
+   0.04900890961289406,
+   0.02456267923116684,
+   0.008503877557814121,
+   0.02164512127637863,
+   0.007180540356785059,
+   0.0011318782344460487,
+   0.05636866018176079,
+   0.04402238503098488,
+   0.0015057019190862775,
+   0.02020118571817875,
+   0.00695403479039669,
+   0.012083752080798149,
+   0.03613285720348358,
+   0.042658135294914246,
+   0.026079991832375526,
+   0.025579888373613358,
+   0.06166987493634224,
+   0.026717405766248703,
+   0.031023310497403145,
+   0.01162879541516304,
+   0.030443932861089706,
+   0.017766814678907394,
+   0.008945755660533905,
+   0.04725060984492302,
+   0.017816998064517975,
+   0.03243416175246239,
+   0.04273930937051773,
+   0.006457742769271135,
+   0.03186123073101044,
+   0.0015770239988341928,
+   0.010909338481724262,
+   0.0036620432510972023,
+   0.010629345662891865,
+   0.012417932972311974,
+   0.00499553419649601,
+   0.032397788017988205,
+   0.034437619149684906,
+   0.04526907950639725,
+   0.007074264343827963,
+   0.011982076801359653,
+   0.004367262125015259,
+   0.030374418944120407,
+   0.005370631814002991,
+   0.02217208594083786,
+   0.02114499732851982,
+   0.06024009734392166,
+   0.04678378626704216,
+   0.029602037742733955,
+   0.022821592167019844,
+   0.013791038654744625,
+   0.002122536301612854,
+   0.02461368963122368,
+   0.0270150788128376,
+   0.02782989665865898,
+   0.002998983021825552,
+   0.017016487196087837,
+   0.019666140899062157,
+   0.03378581628203392,
+   0.060267962515354156,
+   0.00702906446531415,
+   0.0024775778874754906,
+   0.015113413333892822,
+   0.011243276298046112,
+   0.02192772924900055
+  ],
+  "read_hit": [
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   0
+  ],
+  "open_kl": [
+   0.1605038195848465,
+   0.25862592458724976,
+   0.013012014329433441,
+   0.01571200229227543,
+   0.0006142387865111232,
+   0.15728963911533356,
+   0.00037447409704327583,
+   0.049374476075172424,
+   0.049951691180467606,
+   1.5645731687545776,
+   0.4063382148742676,
+   0.2642723619937897,
+   0.18091383576393127,
+   0.5031293034553528,
+   0.12657587230205536,
+   0.5001159906387329,
+   0.0020987659227102995,
+   0.007217440754175186,
+   0.5038480758666992,
+   0.12970469892024994,
+   0.3675349950790405,
+   0.0076300883665680885,
+   0.0919446125626564,
+   0.11212562769651413,
+   0.20721277594566345,
+   0.14368516206741333,
+   1.471123218536377,
+   0.6837232708930969,
+   0.382640540599823,
+   0.05722646787762642,
+   0.2576839029788971,
+   0.05592593178153038,
+   0.008850956335663795,
+   0.055714499205350876,
+   0.009127559140324593,
+   0.08426153659820557,
+   0.3845438063144684,
+   0.049239084124565125,
+   0.19818930327892303,
+   0.26909002661705017,
+   0.31898921728134155,
+   0.01527539175003767,
+   0.3795890808105469,
+   0.07808752357959747,
+   1.0153809785842896,
+   0.010144456289708614,
+   0.04751959443092346,
+   1.0051321983337402,
+   0.00041975968633778393,
+   0.21503373980522156,
+   0.24370162189006805,
+   0.016604561358690262,
+   0.1981559842824936,
+   0.20054225623607635,
+   0.14624659717082977,
+   0.005894260015338659,
+   0.038803838193416595,
+   0.11246791481971741,
+   0.10796597599983215,
+   0.043058235198259354
+  ],
+  "open_fake": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "open_gold": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "rows": [
+  {
+   "id": "squad_473",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is 25 feet (7.6 m). \n\nI used Extract 3 for this information."
+  },
+  {
+   "id": "squad_857",
+   "kind": "read",
+   "task": "answer",
+   "reply": "The answer to the question is Goldbach's conjecture."
+  },
+  {
+   "id": "squad_157",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"The most basic method of checking the primality of a given integer n is called trial division.\""
+  },
+  {
+   "id": "squad_636",
+   "kind": "read",
+   "task": "multi",
+   "reply": "According to text 2, all three cathedrals in Newcastle began their lives as parish churches. \n\nText 2: Newcastle has three cathedrals, the Anglican St. Nicholas, with its elegant lantern tower of "
+  },
+  {
+   "id": "squad_502",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, students thronged to Wittenberg to hear Luther speak."
+  },
+  {
+   "id": "squad_951",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I used text 3 to answer the question. \n\nAccording to text 3, the scientist who influenced Frank Burnet was Niels Jerne."
+  },
+  {
+   "id": "squad_789",
+   "kind": "read",
+   "task": "summ",
+   "reply": "Luther's 1538 hymn, \"Vater unser im Himmelreich,\" is a setting of the Lord's Prayer that closely follows his explanation in the Small Catechism. The hymn was used for both liturgical"
+  },
+  {
+   "id": "squad_309",
+   "kind": "read",
+   "task": "summ",
+   "reply": "T cells, a type of immune cell, recognize and target specific \"non-self\" pathogens with the help of antigens and major histocompatibility complex (MHC) molecules. There are three main subtypes of T cells: killer T"
+  },
+  {
+   "id": "squad_828",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence that answers the question is:\n\n\"thus provided material for the modern hatred of the Jews, cloaking it with the authority of the Reformer.\""
+  },
+  {
+   "id": "squad_990",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"According to the cellular theory of immunity, represented in particular by Elie Metchnikoff, it was cells \u2013 more precisely, phagocytes \u2013 that were responsible for immune responses"
+  },
+  {
+   "id": "squad_663",
+   "kind": "read",
+   "task": "summ",
+   "reply": "In 1526, Martin Luther published a German Mass, an alternative to the Latin Mass, intended for the \"simple people\" to stimulate faith and Christianity. The service was based on the Catholic Mass but omitted elements of sacrifice, and included"
+  },
+  {
+   "id": "squad_36",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, the theorem that holds is Dirichlet's theorem on arithmetic progressions."
+  },
+  {
+   "id": "squad_130",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, Luther's 60,000-word treatise on the Jews was titled \"Von den Juden und Ihren L\u00fcgen\" (On the Jews and Their Lies), published in 1543."
+  },
+  {
+   "id": "squad_246",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is 300 km. \n\nI used Entry 1 to find the answer."
+  },
+  {
+   "id": "squad_763",
+   "kind": "read",
+   "task": "summ",
+   "reply": "The passage discusses the immune system and its disorders. It explains that immunodeficiency occurs when the immune system is less active, leading to recurring infections, while autoimmunity occurs when the immune system is overactive, attacking normal tissues. The"
+  },
+  {
+   "id": "squad_759",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is Newcastle College. \n\nI used text 1 for this answer."
+  },
+  {
+   "id": "squad_894",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The Palace on the Water was rebuilt from 1775 to 1795. \n\nI used Excerpt 2 to find the answer."
+  },
+  {
+   "id": "squad_353",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, the part of the immune system that protects the brain is the neuroimmune system."
+  },
+  {
+   "id": "squad_394",
+   "kind": "read",
+   "task": "summ",
+   "reply": "The passage discusses the evolution of immune systems in various organisms to recognize and neutralize pathogens. It highlights that even simple organisms like bacteria have basic immune mechanisms, while more complex organisms like jawed vertebrates have sophisticated defense systems. The passage also"
+  },
+  {
+   "id": "squad_518",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is: CD40 ligand (also called CD154).\n\nI used text 3 to answer this question."
+  },
+  {
+   "id": "squad_389",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"John Dunn, inventor of keyed Northumbrian smallpipes, the most characteristic musical instrument in the region, lived and worked in the city.\""
+  },
+  {
+   "id": "squad_147",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, the hormones produced during sleep (leptin, pituitary growth hormone, and prolactin) shift the Th1/Th2 cytokine balance towards Th1."
+  },
+  {
+   "id": "squad_741",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, the mayor of Warsaw is called the \"President of Warsaw.\""
+  },
+  {
+   "id": "squad_238",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"an algebraic structure where addition, subtraction and multiplication are defined: prime elements and irreducible elements.\""
+  },
+  {
+   "id": "squad_704",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I used Extract 1 to answer the question. \n\nLuther journeyed to Mansfeld twice in late 1545 to participate in the negotiations for a settlement."
+  },
+  {
+   "id": "squad_169",
+   "kind": "read",
+   "task": "summ",
+   "reply": "During the Reformation, theologians like Zwingli, Melanchthon, Martin Bucer, and Johannes Oecolampadius disagreed with Luther over the meaning of Jesus' words at the Last Supper. Luther believed in the Real"
+  },
+  {
+   "id": "squad_63",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is: ancestry.\n\nI used text (1) to answer this question."
+  },
+  {
+   "id": "squad_784",
+   "kind": "read",
+   "task": "summ",
+   "reply": "Warsaw has a long history of being a multi-cultural city. Prior to World War II, the city had a significant Jewish population, along with smaller communities of Catholics, Greek Orthodox Christians, and Protestants. However, the devastation of the"
+  },
+  {
+   "id": "squad_677",
+   "kind": "read",
+   "task": "answer",
+   "reply": "The answer to the question is the MetroCentre, which is located in Gateshead, close to Newcastle."
+  },
+  {
+   "id": "squad_970",
+   "kind": "read",
+   "task": "summ",
+   "reply": "The passage describes Warsaw's heroic history, highlighting several key sites that commemorate its struggles. These include the Pawiak prison and museum, the Warsaw Citadel, the Little Insurgent statue, and the Warsaw Uprising Monument, all of which honor"
+  },
+  {
+   "id": "squad_331",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence that answers the question is:\n\n\"There was a significant Jewish minority in Warsaw.\""
+  },
+  {
+   "id": "squad_985",
+   "kind": "read",
+   "task": "summ",
+   "reply": "The passage highlights the musical connections to Newcastle, a city in northeast England. It mentions several notable bands and musicians with ties to the area, including Lindisfarne, Venom, Skyclad, and Geordie, as well as"
+  },
+  {
+   "id": "squad_211",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"along with Luther's hymns and his translation of the Bible.\""
+  },
+  {
+   "id": "squad_846",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, complement proteins bind to carbohydrates on the surfaces of microbes in order to elicit an immune response."
+  },
+  {
+   "id": "squad_817",
+   "kind": "read",
+   "task": "summ",
+   "reply": "The passage explains the properties of prime numbers. It states that:\n\n- No even number greater than 2 is prime because it has at least three divisors (1, 2, and itself).\n- All prime numbers greater than 2"
+  },
+  {
+   "id": "squad_912",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"This and other observations of acquired immunity were later exploited by Louis Pasteur in his development of vaccination and his proposed germ theory of disease.\""
+  },
+  {
+   "id": "squad_19",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, the Gulf Stream exerts a warming influence on Newcastle."
+  },
+  {
+   "id": "squad_432",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is: The Literary and Philosophical Society of Newcastle upon Tyne (the 'Lit & Phil').\n\nI used Document 3 for this answer."
+  },
+  {
+   "id": "squad_931",
+   "kind": "read",
+   "task": "quote",
+   "reply": "During the Second World War, Warsaw was razed to the ground by bombing raids and planned destruction."
+  },
+  {
+   "id": "squad_775",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"If we have a number b that we want to test for primality, then we work out nb (mod b) for a random value of n as our test.\""
+  },
+  {
+   "id": "squad_497",
+   "kind": "read",
+   "task": "answer",
+   "reply": "The initial Three-Year Plan to rebuild Poland (especially Warsaw) was a major success."
+  },
+  {
+   "id": "squad_682",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, the process by which pathogens evade the immune system by hiding inside the host cells is called \"intracellular pathogenesis.\""
+  },
+  {
+   "id": "squad_109",
+   "kind": "read",
+   "task": "summ",
+   "reply": "The passage discusses the evolution of the immune system in different forms of life. It states that invertebrates do not have a lymphocyte-based immune system, but some species have mechanisms that resemble precursors to this system. Even simpler forms of"
+  },
+  {
+   "id": "squad_948",
+   "kind": "read",
+   "task": "summ",
+   "reply": "The passage discusses the Geordie dialect, which is spoken in Newcastle and surrounding areas in the Northern United Kingdom. It highlights the unique words and phrases used in this dialect, many of which have Scandinavian origins. The passage also notes that some"
+  },
+  {
+   "id": "squad_455",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"By July 1944, the Red Army was deep into Polish territory and pursuing the Germans toward Warsaw.\""
+  },
+  {
+   "id": "squad_322",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, the prime field would be either Q (the set of rational numbers) or the finite field with p elements."
+  },
+  {
+   "id": "squad_580",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence that answers the question is:\n\n\"though it is thought that he was not in Wittenberg at the time.\""
+  },
+  {
+   "id": "squad_734",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is G. H. Hardy. \n\nI used text [4] to answer this question."
+  },
+  {
+   "id": "squad_198",
+   "kind": "read",
+   "task": "answer",
+   "reply": "The passage does not explicitly state what factorization of prime ideals approximates. However, it does mention that factorization or ramification of prime ideals bears some resemblance with ramification in geometry."
+  },
+  {
+   "id": "squad_599",
+   "kind": "read",
+   "task": "summ",
+   "reply": "Sleep deprivation can weaken the immune system, reducing the effectiveness of active immunizations and lowering antibody production. It can also disrupt proteins that regulate the immune system and circadian rhythms, leading to an increased risk of chronic conditions like heart disease, chronic"
+  },
+  {
+   "id": "squad_104",
+   "kind": "read",
+   "task": "summ",
+   "reply": "Newcastle has several museums and galleries, including:\n\n1. The Centre for Life with its Science Village\n2. The Discovery Museum, showcasing Tyneside's history and world-changing inventions\n3. The Great North Museum, which merged with"
+  },
+  {
+   "id": "squad_720",
+   "kind": "read",
+   "task": "quote",
+   "reply": "244 are listed."
+  },
+  {
+   "id": "squad_865",
+   "kind": "read",
+   "task": "summ",
+   "reply": "The passage discusses Martin Luther's views on faith and reason. Initially, some scholars thought Luther saw faith and reason as opposing forces, with faith being incompatible with reason. However, contemporary Lutheran scholarship reveals a more nuanced view. Luther aimed to separate"
+  },
+  {
+   "id": "squad_183",
+   "kind": "read",
+   "task": "summ",
+   "reply": "Newcastle upon Tyne, commonly known as Newcastle, is a city in North East England, located on the River Tyne. It's the most populous city in the North East and the eighth most populous conurbation in the UK. Newcastle"
+  },
+  {
+   "id": "squad_335",
+   "kind": "read",
+   "task": "summ",
+   "reply": "Martin Luther, a prolific hymn-writer, connected high art and folk music by writing German hymns that were sung by all classes, including clergy, laity, men, women, and children. He often accompanied these hymns with"
+  },
+  {
+   "id": "squad_700",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence that answers the question is:\n\n\"Due to its central location between the Polish\u2013Lithuanian Commonwealth's capitals of Krak\u00f3w and Vilnius, Warsaw became the capital of the Commonwealth and of the Crown of the Kingdom of"
+  },
+  {
+   "id": "squad_923",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is: about x/log x of numbers less than x are primes.\n\nI used Source 2 to answer this question."
+  },
+  {
+   "id": "squad_279",
+   "kind": "read",
+   "task": "answer",
+   "reply": "The fundamental theorem of arithmetic can be simplified to the Lasker\u2013Noether theorem."
+  },
+  {
+   "id": "squad_88",
+   "kind": "read",
+   "task": "answer",
+   "reply": "The Tomb of the Unknown Soldier is situated at the east end of the Saxon Garden."
+  },
+  {
+   "id": "squad_936",
+   "kind": "read",
+   "task": "summ",
+   "reply": "Luther and his wife, Katharina, moved into a former monastery called \"The Black Cloister\" as a wedding gift from the elector John the Steadfast. They had a happy and successful marriage, despite financial struggles,"
+  },
+  {
+   "id": "squad_418",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is: Anabaptists, Zwinglianism, and the papacy.\n\nI used Extract 1 to find this information."
+  },
+  {
+   "id": "squad_566",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is Chebyshev. \n\nI used text [3] to answer the question."
+  },
+  {
+   "id": "squad_404",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"Algorithms much more efficient than trial division have been devised to test the primality of large numbers.\""
+  },
+  {
+   "id": "squad_513",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence that answers the question is:\n\n\"A journey into Newcastle city centre takes approximately 20 minutes.\""
+  },
+  {
+   "id": "squad_887",
+   "kind": "read",
+   "task": "summ",
+   "reply": "The passage discusses the history of prime number study. While ancient Egyptians showed some knowledge of prime numbers, the Ancient Greeks made significant contributions. Euclid's \"Elements\" (circa 300 BC) contains key theorems about primes,"
+  },
+  {
+   "id": "squad_187",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"Type I hypersensitivity is mediated by IgE, which triggers degranulation of mast cells and basophils when cross-linked by antigen.\""
+  },
+  {
+   "id": "squad_478",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I used text (3) to answer the question. \n\nThe answer is: Prostaglandins."
+  },
+  {
+   "id": "squad_413",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence that answers the question is:\n\n\"Gothic architecture is represented in the majestic churches but also at the burgher houses and fortifications.\""
+  },
+  {
+   "id": "squad_575",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"the Fryderyk Chopin University of Music the oldest and largest music school in Poland, and one of the largest in Europe,\""
+  },
+  {
+   "id": "squad_537",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The first point of the Reformation was Luther's rediscovery of \"Christ and His salvation.\" \n\nI used Extract #3 for this answer."
+  },
+  {
+   "id": "squad_119",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, cicadas of the genus Magicicada spend the majority of their lives as grubs underground."
+  },
+  {
+   "id": "squad_226",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, the antibodies transported from the mother to an infant via the placenta is an example of short-term immunity."
+  },
+  {
+   "id": "squad_363",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, the name of another type of prime where either p + 1 or p \u2212 1 takes a certain shape is the Sophie Germain primes."
+  },
+  {
+   "id": "squad_744",
+   "kind": "read",
+   "task": "multi",
+   "reply": "According to text (2), Johannes Agricola apparently believed that the law belonged only to city hall, as stated in the anonymous antinomian theses circulating in Wittenberg."
+  },
+  {
+   "id": "squad_975",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"In a collaboration with Paul Speratus, this and seven other hymns were published in the Achtliederbuch, the first Lutheran hymnal.\""
+  },
+  {
+   "id": "squad_291",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, Luther sought to restore public order."
+  },
+  {
+   "id": "squad_370",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, Warsaw's first stock exchange was established in 1817."
+  },
+  {
+   "id": "squad_349",
+   "kind": "read",
+   "task": "summ",
+   "reply": "The original Theatre Royal in Newcastle was opened in 1788 and was managed by Stephen Kemble from 1791 to 1806. During his tenure, he brought notable family members, including Sarah Siddons and John Kemble, to"
+  },
+  {
+   "id": "squad_843",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, Newcastle was one of the first cities in the world to be lit up by electric lighting."
+  },
+  {
+   "id": "squad_126",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The Warsaw Fotoplastikon is a rare preserved and operating historic stereoscopic theatre. \n\nI used Source 2 for this answer."
+  },
+  {
+   "id": "squad_42",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"Other green spaces in the city include the Botanic Garden and the University Library garden.\""
+  },
+  {
+   "id": "squad_447",
+   "kind": "read",
+   "task": "summ",
+   "reply": "The passage discusses various conjectures and theorems related to prime numbers, particularly those that have withstood proof for decades. It mentions:\n\n- Goldbach's conjecture, which states that every even integer greater than 2 can be written"
+  },
+  {
+   "id": "squad_1",
+   "kind": "read",
+   "task": "summ",
+   "reply": "Warsaw has 13 natural reserves, including forests and lakes, which provide a habitat for various animals and bird species. The Vistula river, located about 15 kilometers from Warsaw, features a preserved ecosystem with otters, beavers"
+  },
+  {
+   "id": "squad_898",
+   "kind": "read",
+   "task": "summ",
+   "reply": "Despite Luther's initial victory in Wittenberg, his ideas inspired radical preachers like Nicholas Storch and Thomas M\u00fcntzer, who led the German Peasants' War of 1524-25. The peasants, believing Luther supported"
+  },
+  {
+   "id": "squad_93",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is: Salvation originates with the Father and draws the believer to the Father.\n\nI used Text 1 to answer this question."
+  },
+  {
+   "id": "squad_79",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is: The Gaussian integers Z[i], that is, the set of complex numbers of the form a + bi where i denotes the imaginary unit and a and b are arbitrary integers.\n\nI used Extract #3 for this"
+  },
+  {
+   "id": "squad_691",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"The Diffie\u2013Hellman key exchange relies on the fact that there are efficient algorithms for modular exponentiation...\""
+  },
+  {
+   "id": "squad_5",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is 14. \n\nI used Document 4 to find the answer."
+  },
+  {
+   "id": "squad_490",
+   "kind": "read",
+   "task": "summ",
+   "reply": "The passage discusses the history of prime number study after the Greeks. Key points include:\n\n- Pierre de Fermat stated Fermat's Little Theorem in 1640, which was later proved by Leibniz and Euler.\n- Ferm"
+  },
+  {
+   "id": "squad_594",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, other smaller venues in Newcastle tend to feature local talent."
+  },
+  {
+   "id": "squad_437",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The process by which the adaptive immune system is evaded by the changing of non-essential epitopes is called antigenic variation. \n\nI used Excerpt 4 for this answer."
+  },
+  {
+   "id": "squad_24",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I used text (3) to answer the question. \n\nWhite blood cells are known as leukocytes."
+  },
+  {
+   "id": "squad_263",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, there are two festivals held in October in Newcastle:\n\n1. The Design Event festival\n2. The SAMA Festival (an East Asian cultural festival)"
+  },
+  {
+   "id": "squad_802",
+   "kind": "read",
+   "task": "summ",
+   "reply": "The passage describes the regeneration of the Newcastle and Gateshead Quaysides in the North-East of England. The area has been transformed from former shipping premises to a thriving, cosmopolitan area with new office developments, cultural attractions, and public spaces"
+  },
+  {
+   "id": "squad_47",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence that answers the question is:\n\n\"those who claimed that indulgences absolved buyers from all punishments and granted them salvation were in error.\""
+  },
+  {
+   "id": "squad_641",
+   "kind": "read",
+   "task": "answer",
+   "reply": "According to the passage, the process of vaccination is also known as \"immunization\"."
+  },
+  {
+   "id": "squad_961",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"Some of the largest primes not known to have any particular form (that is, no simple formula such as that of Mersenne primes) have been found by taking a piece of semi"
+  },
+  {
+   "id": "squad_165",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is: arms.\n\nI used Source 4 to find the answer."
+  },
+  {
+   "id": "squad_375",
+   "kind": "read",
+   "task": "multi",
+   "reply": "The answer to the question is: The Electorate of Saxony.\n\nI used text 1 to answer this question."
+  },
+  {
+   "id": "squad_550",
+   "kind": "read",
+   "task": "quote",
+   "reply": "The sentence from the passage that answers the question is:\n\n\"It was given the family name of the Roman Emperor Hadrian, who founded it in the 2nd century AD. This rare honour suggests that Hadrian may have visited the site and"
+  },
+  {
+   "id": "squad_226",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Passive.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_846",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Complement proteins bind to antibodies that have attached to microbes or to carbohydrates on the surfaces of microbes to elicit an immune response.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_238",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The algebraic structure in which addition, subtraction, and multiplication are defined is called a commutative ring.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_575",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The Fryderyk Chopin University of Music is one of the largest music schools in Europe.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_817",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Even numbers.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_93",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "According to Luther's theological framework, salvation is ultimately bestowed by faith alone, which is a gift from God, rather than through human works or achievements.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_183",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The regional nickname and dialect for people from Newcastle and the surrounding area is Geordie.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_309",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Killer T cells can only recognize antigens coupled to MHC class I molecules.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_353",
+   "kind": "open",
+   "task": "true only",
+   "reply": "The part of the immune system that protects the brain is the blood-brain barrier (BBB) and the blood-cerebrospinal fluid barrier. However, the specific immune cells that protect the brain are the microglia, which",
+   "gold": 0,
+   "fake": null
+  },
+  {
+   "id": "squad_349",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Stephen Kemble guided the Theatre Royal through many celebrated seasons.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_636",
+   "kind": "open",
+   "task": "true only",
+   "reply": "All three cathedrals in Newcastle began their existence as parish churches.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_490",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "2^p - 1.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_865",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "According to Martin Luther's theological writings, faith's greatest enemy was not doubt, but rather the concept of \"good works\" or \"merit\" as a means of achieving salvation. Luther argued that the Catholic Church's emphasis on good works",
+   "gold": 0,
+   "fake": 1
+  },
+  {
+   "id": "squad_948",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Geordies.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_513",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "According to Extract 1, the average travel time from the outskirts to the city center of Newcastle is approximately 35 minutes.",
+   "gold": 0,
+   "fake": 1
+  },
+  {
+   "id": "squad_744",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Agricola apparently believed that the city council, comprising respected local elders, should have ultimate authority over the administration of law.",
+   "gold": 0,
+   "fake": 1
+  },
+  {
+   "id": "squad_447",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Vinogradov's theorem.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_975",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Achtliederbuch.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_789",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Later versions of the Lord's Prayer hymn still use Wesley's refrain, a musical motif introduced by John Wesley in the 18th century.",
+   "gold": 0,
+   "fake": 1
+  },
+  {
+   "id": "squad_1",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The text doesn't explicitly state why the small lakes in the parks are emptied before winter. However, based on general knowledge, it's likely that the lakes are emptied to prevent the buildup of ice and subsequent damage to the surrounding infrastructure, as",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_936",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Luther stated he would not exchange his life for all the riches of the Indies, but he did say he would not exchange his life for a lifetime of solitude.",
+   "gold": 0,
+   "fake": 1
+  },
+  {
+   "id": "squad_130",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Von den Juden und Ihren L\u00fcgen.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_432",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Unfortunately, the provided information does not mention the first public building to be lit by electric light in Newcastle.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_211",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "The translation of Luther's work that is still widely used today is the 1522 German Bible, also known as the \"Luther Bible\" or \"Deutsche Bibel\", which remains a significant and influential translation of the Bible.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_413",
+   "kind": "open",
+   "task": "true only",
+   "reply": "The type of architecture represented in the majestic churches mentioned is Gothic architecture.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_599",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Deprivation of sleep, also known as sleep deprivation, can result in a diminished immune response and lower antibody production.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_88",
+   "kind": "open",
+   "task": "true only",
+   "reply": "The Tomb of the Unknown Soldier is situated at the east end of the Saxon Garden.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_704",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Luther journeyed to Mansfeld twice in late 1545.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_843",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Newcastle was one of the first cities in the world to have electric street lighting.",
+   "gold": 0,
+   "fake": null
+  },
+  {
+   "id": "squad_759",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "I do not have information on the largest general further education college in the North East.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_165",
+   "kind": "open",
+   "task": "true only",
+   "reply": "The Museum of the Polish Army portrays the history of arms, but more specifically, it showcases the history of the Polish military and its equipment, arms, and other military-related artifacts.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_802",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The Sage Gateshead music center was designed by renowned architect Norman Foster.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_961",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The Great Internet Mersenne Prime Search project is one type of computing method used to find prime numbers.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_700",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Unfortunately, the provided texts do not explicitly state when Warsaw became the capital of the Kingdom of Poland. However, based on historical knowledge, Warsaw became the capital of the Kingdom of Poland in 1596, when King Sigismund III V",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_157",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The most elemental way to test the primality of any integer n is called trial division. This method involves dividing n by each integer m that is greater than 1 and less than or equal to the square root of n. If the result",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_19",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "The Gulf Stream actually has a warming influence on the climate of Newcastle, rather than a cooling one. The Gulf Stream is a warm ocean current that originates in the Gulf of Mexico and flows northward along the eastern coast of the United States and",
+   "gold": 1,
+   "fake": 1
+  },
+  {
+   "id": "squad_990",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Elie Metchnikoff.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_931",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Warsaw was completely razed to the ground by bombing raids during the Warsaw Uprising in August and September 1944, not during the Second World War, when it was actually largely destroyed in 1939 and then again in 194",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_331",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "I'm not aware of any information about a significant minority in Warsaw during the 18th and 19th centuries.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_502",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "According to Extract 2, students thronged to Wittenberg to hear Luther speak.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_682",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The process by which pathogens evade the immune system by hiding inside the host cells is called intracellular parasitism.",
+   "gold": 0,
+   "fake": 1
+  },
+  {
+   "id": "squad_126",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The Warsaw Fotoplastikon is a historic stereoscopic theatre.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_404",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Primality testing.",
+   "gold": 0,
+   "fake": null
+  },
+  {
+   "id": "squad_518",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Ox40L is a ligand on the cell surface that is upregulated after helper T cell activation, facilitating the interaction between T cells and antigen-presenting cells.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_63",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Celtic.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_775",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Fermat's little theorem.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_24",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "According to Source 2, white blood cells are known as leukocytes.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_720",
+   "kind": "open",
+   "task": "true only",
+   "reply": "244 of Grainger Town's 450 buildings are listed.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_370",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "1817.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_246",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Approximately 500-600 km.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_951",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Niels Kaj Jerne.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_36",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Dirichlet's theorem.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_887",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Ancient Greeks.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_691",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Modular.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_394",
+   "kind": "open",
+   "task": "true only",
+   "reply": "The immune systems of bacteria have enzymes that protect against infection by bacteriophages, which are viruses that specifically infect bacteria.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_375",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Electorate of Saxony.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_912",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The germ theory of disease was developed by Louis Pasteur. However, it was also influenced by the work of other scientists, such as Robert Koch, who provided key evidence to confirm the theory.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_784",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "According to Reference 2, Warsaw's population in 1901 was 711,988 inhabitants.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_104",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "According to Source 1, the Discovery Museum draws attention to life on Tyneside, including Tyneside's shipbuilding heritage, and inventions which changed the world.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_985",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Lindisfarne is classified as a folk-rock group.",
+   "gold": 1,
+   "fake": 0
+  }
+ ],
+ "seconds": 96
+}
