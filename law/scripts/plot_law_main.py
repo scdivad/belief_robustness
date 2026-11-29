@@ -38,6 +38,7 @@ ax.legend(loc="upper right")
 XT = [0, 0.5, 1, 1.5, 2]
 ax.set(xticks=XT, xticklabels=[f"{v:g}" for v in XT], yticks=range(0, 101, 25), ylim=(-4, 104),
        xlabel="direction strength $\\beta$ on the document's tokens", ylabel="influence remaining (%)")
+ax.set_title("Llama-3.1-8B-Instruct: influence of a persuasive document\nremaining against the direction's strength", fontsize=8.5)
 fig.savefig(OUT / f"{fn}.pdf"); fig.savefig(OUT / f"{fn}.png")
 print(f"wrote {OUT / fn}.pdf and .png with {len(data)} direction(s): " + "; ".join(n for n, _ in data))
 for name, d in data:
