@@ -29,7 +29,6 @@ for i, (name, d) in enumerate(data):
 y0, s0 = share(data[0][1]["same"][TW]["1"], S9); k0 = data[0][1]["same"][TW]["1"]["k"]; f0 = fits(s0, y0 / 100); q0 = f0["quadratic hinge"][1]
 ss = np.linspace(0, s0[-1], 200)
 ax.plot(ss, 100 * np.exp(-k0 * ss), "--", color="#0b0b0b", lw=1, label=f"reference shape: exponential decay exp(−{k0:.1f} β)")
-ax.plot(ss, 100 * np.clip(1 - ss / q0, 0, None) ** 2, "-.", color="#0b0b0b", lw=1, label=f"reference shape: quadratic hinge (1 − β/{q0:.2f})², zero at β = {q0:.2f}")
 ax.axhline(0, color="#8a8984", lw=0.8)
 ax.set(xlabel="strength β of the direction on the document's tokens (trained at β = 0 and 1 only)", ylabel="influence of the document remaining (%)",
        xticks=S9, xticklabels=[f"{v:g}" for v in S9], ylim=(-8, 106))
