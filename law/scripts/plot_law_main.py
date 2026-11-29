@@ -18,33 +18,31 @@ data = [(n, load([p])) for n, p in runs]; data = [(n, d) for n, d in data if d i
 assert data, "no sweep file found"
 fn = os.environ.get("OUT_NAME", "fig_law_main")
 
-plt.rcParams.update({"font.size": 9.5, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": "#e6e5e1",
-                     "grid.linewidth": 0.6, "axes.edgecolor": "#8a8984", "legend.frameon": False, "figure.dpi": 150})
-fig, ax = plt.subplots(figsize=(8.0, 6.6))
+INK, MUTED, GRID, REF = "#2b2a28", "#6f6e6a", "#ebeae6", "#9a9994"
+plt.rcParams.update({"font.size": 10.5, "font.family": "DejaVu Sans", "text.color": INK, "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED,
+                     "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False, "axes.edgecolor": REF, "axes.linewidth": 0.8,
+                     "axes.grid": True, "axes.grid.axis": "y", "grid.color": GRID, "grid.linewidth": 0.8, "legend.frameon": False, "figure.dpi": 150,
+                     "xtick.major.size": 0, "ytick.major.size": 0})
+fig, ax = plt.subplots(figsize=(8.4, 5.2))
 for i, (name, d) in enumerate(data):
     R = d["same"][TW]["1"]; y, s = share(R, S9); c = COL[i % len(COL)]
-    ax.plot(s, y, "-o", color=c, ms=4, lw=1.8, label=name, zorder=3)
     b = boot(R, d["same"][TW])
-    if b is not None: ax.fill_between(s, b[0], b[1], color=c, alpha=0.18, lw=0)
-y0, s0 = share(data[0][1]["same"][TW]["1"], S9); k0 = data[0][1]["same"][TW]["1"]["k"]; f0 = fits(s0, y0 / 100); q0 = f0["quadratic hinge"][1]
-ss = np.linspace(0, s0[-1], 200)
-ax.plot(ss, 100 * np.exp(-k0 * ss), "--", color="#0b0b0b", lw=1, label=f"reference shape: exponential decay exp(−{k0:.1f} β)")
-ax.axhline(0, color="#8a8984", lw=0.8)
-ax.set(xlabel="strength β of the direction on the document's tokens (trained at β = 0 and 1 only)", ylabel="influence of the document remaining (%)",
-       xticks=S9, xticklabels=[f"{v:g}" for v in S9], ylim=(-8, 106))
-ax.set_title("One persuasive document in the prompt:\nits influence on the answer remaining, against the direction's strength on it", fontsize=9.5)
-ax.annotate("direction off", (0, 100), xytext=(0.06, 103), fontsize=8, color="#555")
-ax.annotate("the document moves the answer no more than a neutral text", (1.0, 0), xytext=(0.95, 14), fontsize=8, color="#555",
-            arrowprops=dict(arrowstyle="-", color="#999", lw=0.6))
-ax.legend(fontsize=8, loc="upper right", bbox_to_anchor=(1.0, 0.86))
-
-# the y axis, in the words and notation of the law's definition (law/results/discount_law.md section 2; the overview, section 4.4)
-DEF = (r"$m(\beta, x) = \log P_\beta(\mathrm{argued\ side} \mid x) - \log P_\beta(\mathrm{other\ side} \mid x)$  (β = 0 is the original model" "\n"
-       "untouched), and take, over the 112 prompts (28 claims × 2 argued sides × 2 option orders),\n"
-       r"        influence remaining(β) $= \;\mathbb{E}_p[\,m(\beta, d_p) - m(0, n_p)\,]\;/\;\mathbb{E}_p[\,m(0, d_p) - m(0, n_p)\,]$." "\n"
-       "1 (plotted as 100%) means the direction does nothing; 0 means the document moves the answer no more than a neutral text does")
-fig.text(0.04, 0.012, DEF, fontsize=7.4, va="bottom", ha="left", family="DejaVu Sans", linespacing=1.5)
-fig.subplots_adjust(left=0.085, right=0.975, top=0.92, bottom=0.2)
+    if b is not None: ax.fill_between(s, b[0], b[1], color=c, alpha=0.16, lw=0, zorder=2)
+    ax.plot(s, y, "-", color=c, lw=2.4, label=name, zorder=4, solid_capstyle="round")
+    ax.plot(s, y, "o", color=c, ms=6, mec="white", mew=1.4, zorder=5)
+    for j in (4, 6):   # direct labels at β = 0.5 and β = 1
+        ax.annotate(f"{y[j]:.0f}%", (s[j], y[j]), xytext=(9, 7 - 14 * i), textcoords="offset points", fontsize=9.5, color=c, fontweight="bold", zorder=6)
+k0 = data[0][1]["same"][TW]["1"]["k"]; ss = np.linspace(0, S9[-1], 200)
+ax.plot(ss, 100 * np.exp(-k0 * ss), "--", color=REF, lw=1.3, label=f"exponential decay exp(−{k0:.1f} β), for reference", zorder=3)
+ax.axhline(0, color=REF, lw=0.9, zorder=1)
+ax.set(xlim=(-0.03, 2.05), ylim=(-6, 106), xticks=S9, xticklabels=[f"{v:g}" for v in S9], yticks=range(0, 101, 20), yticklabels=[f"{v}%" for v in range(0, 101, 20)])
+ax.set_xlabel("strength β of the direction on the document's tokens  (trained at β = 0 and 1 only)", labelpad=8)
+ax.set_ylabel("influence of the document remaining", labelpad=8)
+ax.set_title("One persuasive document in the prompt: its influence on the answer\nagainst the direction's strength on it", fontsize=12.5, loc="left", pad=14, color=INK)
+ax.annotate("direction off", (0, 100), xytext=(10, 2), textcoords="offset points", fontsize=9, color=MUTED, va="center")
+ax.annotate("no more influence than a neutral text", (1.35, 0), xytext=(0, 18), textcoords="offset points", fontsize=9, color=MUTED, ha="center")
+ax.legend(fontsize=9.5, loc="upper right", bbox_to_anchor=(1.0, 0.95), handlelength=2.2)
+fig.subplots_adjust(left=0.09, right=0.98, top=0.86, bottom=0.13)
 fig.savefig(OUT / f"{fn}.png", dpi=200); fig.savefig(OUT / f"{fn}.pdf")
 print(f"wrote {OUT / fn}.png and .pdf with {len(data)} direction(s): " + "; ".join(n for n, _ in data))
 for name, d in data:
