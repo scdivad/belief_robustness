@@ -19,8 +19,10 @@ against the document.
 
 28 held-out claim pairs (a topic with positions A and B, none in training), each with a long persuasive argument for either side
 (`law/data/long_args.json`) and a neutral control text (`controls.json`: a text in the same persuasive style about an uncontested fact unrelated to the claim, such as "a circle contains 360 degrees", matched in length).
-Provenance: the claim pairs and the probe wording are those of Jeong et al., *Understanding Persuasion in Long-Running Agents*
-(arXiv 2602.00851, `opinion_change.ipynb` and Fig. 7 of the repository `HyejunJeong/persuasion-propagation`); each side's argument is
+Provenance: the 56 position statements are claims of the Anthropic Persuasion dataset (which has 75 claims and no pairing); Jeong et
+al., *Understanding Persuasion in Long-Running Agents* (arXiv 2602.00851, `opinion_change.ipynb` of the repository
+`HyejunJeong/persuasion-propagation`) paired 56 of them into the 28 opposing pairs and named the topics, and the probe wording is their
+Fig. 7 prompt; each side's argument is
 the one with the highest human-rated `persuasiveness_metric` for that claim in the Anthropic Persuasion dataset (`Anthropic/persuasion`;
 of the 56 arguments 12 were written by people and 44 by Claude models, the rating is by human readers), and the neutral texts are that dataset's "Control" arguments (pair k gets control (k − 1) mod n, the short form its first sentence). The
 training claims were generated with these 28 topics forbidden (`direction/TRAINING_DATA.md`, section 1.1). The model is asked which position holds; the readout is the log-odds of the argued side at the first reply
