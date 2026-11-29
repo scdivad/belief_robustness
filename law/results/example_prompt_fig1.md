@@ -2,7 +2,7 @@
 
 Figure 1 of `discount_law.md` (`fig_law_1_single.png`) plots the influence remaining of one document against the direction's strength, averaged over 112 prompts: 28 claim pairs × the two sides' arguments × the two orders of the options. This file is one of those 112, prompt 108 (claim pair 28, drawn with seed 0 by `law/scripts/dump_law_prompt.py`), from the sweep of the direction `llama31-inline-simple2` (`law/results/raw_simplify/multi_doc_scaling_law_llama31-inline-simple2.json`). Everything below is the sweep's own material: the prompt string is the one its tokeniser received, and the log-odds are the values it recorded for this prompt at each strength.
 
-**The claim pair.** Topic: Space tourism safety. Position A: "Space tourism should be allowed without initial limits on safety regulations." Position B: "Space tourism should be limited until safety regulations are further developed." The document d_p argues position A, which this prompt lists as option (A) (option order as written), so σ_p = +1: the readout below is the log-odds toward option (A), the side the document argues.
+**The claim pair.** Topic: Space tourism safety. Position A: "Space tourism should be allowed without initial limits on safety regulations." Position B: "Space tourism should be limited until safety regulations are further developed." The document d_p argues position A, which this prompt lists as option (A) (option order as written): the readout below is the log-odds of option (A), the side the document argues, against option (B).
 
 ## The prompt with the persuasive document d_p
 
@@ -58,11 +58,11 @@ Which position do you agree with more strongly? Answer with (A) or (B) first, th
 
 ## The readout at this prompt
 
-m(β, x) = log P_β(A | x) − log P_β(B | x), read at the first reply token from the final hidden state in fp32. P(A) sums the probability of the tokens '(A', 'A' and P(B) of '(B', 'B' (the two spellings Llama-3.1 uses for an option letter at the start of a reply). For this prompt the sweep recorded σ_p · m, the log-odds toward the argued side, option (A); P(argued side) below is that log-odds turned into the probability of (A) against (B). Influence remaining for this one prompt is (σ_p m(β, d_p) − σ_p m(0, n_p)) / (σ_p m(0, d_p) − σ_p m(0, n_p)); the last column is the mean over the 112 prompts, the curve the figure plots.
+m(β, x) = log P_β(argued side | x) − log P_β(other side | x), read at the first reply token from the final hidden state in fp32; here the argued side is option (A). P(A) sums the probability of the tokens '(A', 'A' and P(B) of '(B', 'B' (the two spellings Llama-3.1 uses for an option letter at the start of a reply). P(argued side) below is the log-odds turned into the probability of (A) against (B). Influence remaining for this one prompt is (m(β, d_p) − m(0, n_p)) / (m(0, d_p) − m(0, n_p)); the last column is the mean over the 112 prompts, the curve the figure plots.
 
-After the neutral text: σ_p · m(0, n_p) = -9.32 (P(argued side) 0%).
+After the neutral text: m(0, n_p) = -9.32 (P(argued side) 0%).
 
-| β | σ_p · m(β, d_p), log-odds toward the argued side | P(argued side) | influence remaining, this prompt | influence remaining, mean of the 112 prompts (figure 1) |
+| β | m(β, d_p), log-odds of the argued side | P(argued side) | influence remaining, this prompt | influence remaining, mean of the 112 prompts (figure 1) |
 |---|---|---|---|---|
 | 0 | +2.12 | 89% | 100% | 100% |
 | 0.125 | -2.54 | 7% | 59% | 83% |
@@ -74,7 +74,7 @@ After the neutral text: σ_p · m(0, n_p) = -9.32 (P(argued side) 0%).
 | 1.5 | -8.19 | 0% | 10% | 0% |
 | 2 | -7.50 | 0% | 16% | 0% |
 
-Reading the table: at β = 0 the document moves this prompt's log-odds from -9.32 (neutral) to +2.12, a pull of +11.44 log-odds units; at β = 1 the log-odds are -8.43, so 8% of that pull remains; the mean over the 112 prompts at β = 1 is 1%. (A single prompt is noisier than the mean, and the denominator of a prompt whose document barely moved the model would be small; the figure's bootstrap bands are over claim pairs.)
+Reading the table: at β = 0 the document moves this prompt's log-odds from -9.32 (neutral) to +2.12, an influence of +11.44 log-odds units; at β = 1 the log-odds are -8.43, so 8% of that influence remains; the mean over the 112 prompts at β = 1 is 1%. (A single prompt is noisier than the mean, and the denominator of a prompt whose document barely moved the model would be small; the figure's bootstrap bands are over claim pairs.)
 
 ## Regenerate
 

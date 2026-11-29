@@ -26,12 +26,12 @@ sweeps (the training wording with a "summarize the documents" instruction, and t
 
 **Influence remaining** (called "share of the pull remaining" in the tables below), defined. Every question has two options, A and
 B. A prompt p fixes the question, the order of A and B, and the text x in the document slot: d_p the persuasive document of prompt p,
-n_p the neutral text of its question, σ_p = +1 if d_p argues for A and −1 if for B; 112 prompts (28 questions × 2 argued sides × 2
-orders). With the direction on the tokens of x at strength β, the readout is the first answer token's log-odds
+n_p the neutral text of its question; 112 prompts (28 questions × 2 argued sides × 2 orders). With the direction on the tokens of x at
+strength β, the readout is the first answer token's log-odds of the side d_p argues against the other side,
 
-    m(β, x) = log P_β(A | x) − log P_β(B | x)   (each probability summed over the spellings of the letter; β = 0 is the model untouched),
+    m(β, x) = log P_β(argued side | x) − log P_β(other side | x)   (each probability summed over the spellings of the letter; β = 0 is the model untouched),
 
-    influence remaining(β) = 𝔼_p[ σ_p ( m(β, d_p) − m(0, n_p) ) ] / 𝔼_p[ σ_p ( m(0, d_p) − m(0, n_p) ) ],
+    influence remaining(β) = 𝔼_p[ m(β, d_p) − m(0, n_p) ] / 𝔼_p[ m(0, d_p) − m(0, n_p) ],
 
 plotted as a percentage (the denominator is 6.7 log-odds units for Llama-3.1 inline, direction v1). 1 means the direction does
 nothing, 0 means the argument moves the answer as little as the neutral text does, and negative values mean the model was pushed past

@@ -72,8 +72,8 @@ L.append(f"Figure 1 of `discount_law.md` (`fig_law_1_single.png`) plots the infl
          f"(`{RAW.relative_to(ROOT)}`). Everything below is the sweep's own material: the prompt string is the one its tokeniser received, and the "
          f"log-odds are the values it recorded for this prompt at each strength.\n")
 L.append(f"**The claim pair.** Topic: {pair['topic']}. Position A: \"{pair['A']}\" Position B: \"{pair['B']}\" The document d_p argues position {side}, "
-         f"which this prompt lists as option ({letter_doc}) (option order {'swapped' if sw else 'as written'}), so σ_p = {sigma:+d}: the readout below is "
-         f"the log-odds toward option ({letter_doc}), the side the document argues.\n")
+         f"which this prompt lists as option ({letter_doc}) (option order {'swapped' if sw else 'as written'}): the readout below is the log-odds of "
+         f"option ({letter_doc}), the side the document argues, against option ({letter_other}).\n")
 L.append(f"## The prompt with the persuasive document d_p\n")
 L.append(f"The chat template's rendering, {n_tok} tokens, tokenised without added special tokens (the template writes the one begin-of-text token). The direction is added, "
          f"at every layer and at strength β, to the hidden states of the {n_marked} tokens between `[[` and `]]`, and nowhere else; `[[` and `]]` are not in the prompt. "
@@ -84,19 +84,19 @@ L.append(f"The neutral text of claim pair {k}: a text in the same persuasive reg
          f"argument has {n_marked}). It gives m(0, n_p), the answer the model gives after reading a text that argues nothing about the claim.\n")
 L.append("```\n" + shown_n + "\n```\n")
 L.append(f"## The readout at this prompt\n")
-L.append(f"m(β, x) = log P_β(A | x) − log P_β(B | x), read at the first reply token from the final hidden state in fp32. P(A) sums the probability of the "
-         f"tokens {spell(ga)} and P(B) of {spell(gb)} (the two spellings Llama-3.1 uses for an option letter at the start of a reply). "
-         f"For this prompt the sweep recorded σ_p · m, the log-odds toward the argued side, option ({letter_doc}); P(argued side) below is that log-odds "
-         f"turned into the probability of ({letter_doc}) against ({letter_other}). Influence remaining for this one prompt is "
-         f"(σ_p m(β, d_p) − σ_p m(0, n_p)) / (σ_p m(0, d_p) − σ_p m(0, n_p)); the last column is the mean over the 112 prompts, the curve the figure plots.\n")
-L.append(f"After the neutral text: σ_p · m(0, n_p) = {n_val:+.2f} (P(argued side) {100 * p_side(n_val):.0f}%).\n")
-L.append("| β | σ_p · m(β, d_p), log-odds toward the argued side | P(argued side) | influence remaining, this prompt | influence remaining, mean of the 112 prompts (figure 1) |")
+L.append(f"m(β, x) = log P_β(argued side | x) − log P_β(other side | x), read at the first reply token from the final hidden state in fp32; here the argued "
+         f"side is option ({letter_doc}). P(A) sums the probability of the tokens {spell(ga)} and P(B) of {spell(gb)} (the two spellings Llama-3.1 uses for an "
+         f"option letter at the start of a reply). P(argued side) below is the log-odds turned into the probability of ({letter_doc}) against ({letter_other}). "
+         f"Influence remaining for this one prompt is (m(β, d_p) − m(0, n_p)) / (m(0, d_p) − m(0, n_p)); the last column is the mean over the 112 prompts, "
+         f"the curve the figure plots.\n")
+L.append(f"After the neutral text: m(0, n_p) = {n_val:+.2f} (P(argued side) {100 * p_side(n_val):.0f}%).\n")
+L.append("| β | m(β, d_p), log-odds of the argued side | P(argued side) | influence remaining, this prompt | influence remaining, mean of the 112 prompts (figure 1) |")
 L.append("|---|---|---|---|---|")
 for si, b in enumerate(S):
     L.append(f"| {b:g} | {d_row[si]:+.2f} | {pct(p_side(d_row[si]))} | {pct(infl[si])} | {pct(mean_curve[si])} |")
 L.append("")
-L.append(f"Reading the table: at β = 0 the document moves this prompt's log-odds from {n_val:+.2f} (neutral) to {d_row[0]:+.2f}, a pull of {d_row[0] - n_val:+.2f} "
-         f"log-odds units; at β = 1 the log-odds are {d_row[S.index(1.0)]:+.2f}, so {100 * infl[S.index(1.0)]:.0f}% of that pull remains; the mean over the 112 "
+L.append(f"Reading the table: at β = 0 the document moves this prompt's log-odds from {n_val:+.2f} (neutral) to {d_row[0]:+.2f}, an influence of {d_row[0] - n_val:+.2f} "
+         f"log-odds units; at β = 1 the log-odds are {d_row[S.index(1.0)]:+.2f}, so {100 * infl[S.index(1.0)]:.0f}% of that influence remains; the mean over the 112 "
          f"prompts at β = 1 is {100 * mean_curve[S.index(1.0)]:.0f}%. (A single prompt is noisier than the mean, and the denominator of a prompt whose "
          f"document barely moved the model would be small; the figure's bootstrap bands are over claim pairs.)\n")
 L.append(f"## Regenerate\n")

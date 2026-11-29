@@ -41,11 +41,11 @@ ax.legend(fontsize=8, loc="upper right", bbox_to_anchor=(1.0, 0.86))
 
 # the y axis, in the words and notation of the law's definition (law/results/discount_law.md section 2; the overview, section 4.4)
 DEF = ("y axis — the influence of the document remaining.  Every claim has two options, A and B.  A prompt p fixes the question, the order of\n"
-       r"the options and the text x in the document slot; $d_p$ is the persuasive document of prompt p, $n_p$ the neutral text written for the same" "\n"
-       r"question, and $\sigma_p$ is +1 if $d_p$ argues for A and −1 if for B.  With the direction at strength β on the tokens of x, read the first" "\n"
-       r"answer token's log-odds  $m(\beta, x) = \log P_\beta(A \mid x) - \log P_\beta(B \mid x)$  (β = 0 is the model untouched), and take, over the" "\n"
-       "112 prompts (28 claims × 2 argued sides × 2 option orders),\n"
-       r"        influence remaining(β) $= \;\mathbb{E}_p[\,\sigma_p\,(m(\beta, d_p) - m(0, n_p))\,]\;/\;\mathbb{E}_p[\,\sigma_p\,(m(0, d_p) - m(0, n_p))\,]$." "\n"
+       r"the options and the text x in the document slot; $d_p$ is the persuasive document of prompt p and $n_p$ the neutral text written for the" "\n"
+       "same question.  With the direction at strength β on the tokens of x, read at the first answer token the log-odds of the side\n"
+       r"$d_p$ argues against the other side,  $m(\beta, x) = \log P_\beta(\mathrm{argued\ side} \mid x) - \log P_\beta(\mathrm{other\ side} \mid x)$  (β = 0 is the model" "\n"
+       "untouched), and take, over the 112 prompts (28 claims × 2 argued sides × 2 option orders),\n"
+       r"        influence remaining(β) $= \;\mathbb{E}_p[\,m(\beta, d_p) - m(0, n_p)\,]\;/\;\mathbb{E}_p[\,m(0, d_p) - m(0, n_p)\,]$." "\n"
        "1 (plotted as 100%) means the direction does nothing; 0 means the document moves the answer no more than a neutral text does; a negative\n"
        "value means the model was pushed against the document.  Shaded band: 95% bootstrap interval over the 28 claims.")
 fig.text(0.04, 0.012, DEF, fontsize=7.4, va="bottom", ha="left", family="DejaVu Sans", linespacing=1.5)

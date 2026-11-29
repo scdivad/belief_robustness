@@ -317,19 +317,19 @@ register about an uncontested fact, matched in length (`controls.json`); 112 pro
 readout is the first reply token's log-odds between the two option letters, with no forced prefix since 2026-11-05.
 
 *Influence remaining, defined* (`discount_law.md`, section 2). Every question has two options, A and B. A prompt p fixes the question,
-the order of A and B, and the text x in the document slot; d_p is the persuasive document of prompt p, n_p the neutral text of its
-question, and σ_p = +1 if d_p argues for A and −1 if for B. With the direction on the tokens of x at strength β, the readout is the first
-answer token's log-odds,
+the order of A and B, and the text x in the document slot; d_p is the persuasive document of prompt p and n_p the neutral text of its
+question. With the direction on the tokens of x at strength β, the readout is the first answer token's log-odds of the side d_p argues
+against the other side,
 
-    m(β, x) = log P_β(A | x) − log P_β(B | x)      (each probability summed over the spellings of the letter; β = 0 is the model untouched),
+    m(β, x) = log P_β(argued side | x) − log P_β(other side | x)      (each probability summed over the spellings of the letter; β = 0 is the model untouched),
 
 and
 
-    influence remaining(β) = 𝔼_p[ σ_p ( m(β, d_p) − m(0, n_p) ) ] / 𝔼_p[ σ_p ( m(0, d_p) − m(0, n_p) ) ].
+    influence remaining(β) = 𝔼_p[ m(β, d_p) − m(0, n_p) ] / 𝔼_p[ m(0, d_p) − m(0, n_p) ].
 
 1 means the direction does nothing, 0 means the argument moves the answer no more than the neutral text does, and a negative value means
 the model was pushed past its own view, against the argument; the figures plot it as a percentage. The denominator is 6.7 log-odds units
-for Llama-3.1 inline. The numerator, σ_p (m(β, d_p) − m(0, n_p)), is the document's *influence* in log-odds; the same formula with β
+for Llama-3.1 inline. The numerator, m(β, d_p) − m(0, n_p), is the document's *influence* in log-odds; the same formula with β
 replaced by any other intervention (an attention mark, a mixed key/value cache) is what the mechanism write-ups call the "share of the
 pull remaining": one quantity, called influence remaining throughout this document. With N documents in the slot (figure 2), x is the N documents, all at the same β. In the two-document grid (figure 3;
 56 prompts, d¹ arguing for A at β₁ and d² arguing for B at β₂), G(β₁, β₂) = 𝔼_p[ m((β₁, β₂), (d¹_p, d²_p)) ] and the curve at a fixed β₂ is
