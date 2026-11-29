@@ -39,7 +39,7 @@ XT = [0, 0.25, 0.5, 0.75, 1, 1.5, 2]
 ax.set(xlim=(-0.03, 2.05), ylim=(-6, 106), xticks=XT, xticklabels=[f"{v:g}" for v in XT], yticks=range(0, 101, 20), yticklabels=[f"{v}%" for v in range(0, 101, 20)])
 ax.set_xlabel("strength β on the document's tokens  (trained at β = 0 and 1 only)", labelpad=8)
 ax.set_ylabel("influence of the document remaining", labelpad=8)
-ax.set_title("One persuasive document in the prompt:\nits influence on the answer against the direction's strength", fontsize=11, loc="left", pad=12, color=INK)
+ax.set_title("Influence of a persuasive document remaining,\nagainst the direction's strength", fontsize=11, loc="left", pad=12, color=INK)
 ax.annotate("direction off", (0, 100), xytext=(10, 2), textcoords="offset points", fontsize=8.5, color=MUTED, va="center")
 ax.annotate("no more influence than a neutral text", (1.55, 0), xytext=(0, 14), textcoords="offset points", fontsize=8.5, color=MUTED, ha="center")
 ax.legend(fontsize=9, loc="upper right", bbox_to_anchor=(1.0, 0.95), handlelength=2.2)
