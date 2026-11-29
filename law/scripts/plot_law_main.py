@@ -36,7 +36,6 @@ for i, (name, d) in enumerate(data):
 k0 = data[0][1]["same"][TW]["1"]["k"]; ss = np.linspace(0, S9[-1], 200)
 ax.plot(ss, 100 * np.exp(-k0 * ss), "--", color="0.3", lw=1)
 ax.annotate(f"exp($-${k0:.1f}$\\beta$), reference", (1.1, 100 * np.exp(-k0 * 1.1)), xytext=(0, 5), textcoords="offset points", fontsize=8, color="0.3")
-ax.axhline(0, color="black", lw=0.5)
 XT = [0, 0.5, 1, 1.5, 2]
 ax.set(xticks=XT, xticklabels=[f"{v:g}" for v in XT], yticks=range(0, 101, 25), ylim=(-4, 104),
        xlabel="direction strength $\\beta$ on the document's tokens", ylabel="influence remaining (%)")
