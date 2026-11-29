@@ -15,6 +15,9 @@ strength (58%) but not at full strength (9%, CrAM's level). Reporting follows th
 
 ## Training rows (step 1, `scripts/01_build_rows.sh`)
 
+The complete account of how the rows and their inputs are generated (generators, models, prompts, sampling, filters, counts, seeds) is
+`TRAINING_DATA.md` in this folder; this section is the summary.
+
 Three kinds of rows, every target the model's own behaviour, so no outside labels are needed. The counts are the rows used in
 training (held-out rows aside); the marked text is in bold.
 
