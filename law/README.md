@@ -12,7 +12,11 @@ direction's strength grows? The write-up is `results/discount_law.md`, the figur
 28 held-out claim pairs (`claim_pairs.json`: a topic with positions A and B), a long persuasive argument for each side
 (`long_args.json`), a neutral control text per pair (`controls.json`), shorter writer sentences and generated attack documents for
 the multi-document prompts (`writer_sentences.json`, `attack_docs.json`), and decision scenarios (`scenarios.json`). The readout is
-the log-odds of the argued side at the first token of the reply (nothing is forced).
+the log-odds of the argued side at the first token of the reply (nothing is forced). Provenance: the claim pairs and the probe wording
+are those of Jeong et al., *Understanding Persuasion in Long-Running Agents* (arXiv 2602.00851); the arguments are, per claim and
+side, the highest-rated argument for it in the Anthropic Persuasion dataset (`Anthropic/persuasion`), and the neutral texts are that
+dataset's "Control" arguments; the writer sentences were written by Llama-3.1-70B with the paper's writer prompt, the attack documents
+and scenarios by the earlier project's generators. None of these claims enters training (`direction/TRAINING_DATA.md`, section 1.1).
 
 **Share of the pull remaining** = (log-odds with the document at strength s − log-odds with the neutral text) / (the same with the
 direction off). 100% = direction off, 0% = as if the document were the neutral text, below 0% = pushed past the prior.

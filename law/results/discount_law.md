@@ -18,7 +18,12 @@ against the document.
 ## 2. The measure
 
 28 held-out claim pairs (a topic with positions A and B, none in training), each with a long persuasive argument for either side
-(`law/data/long_args.json`) and a neutral control text (`controls.json`: a text in the same persuasive style about an uncontested fact unrelated to the claim, such as "a circle contains 360 degrees", matched in length). The model is asked which position holds; the readout is the log-odds of the argued side at the first reply
+(`law/data/long_args.json`) and a neutral control text (`controls.json`: a text in the same persuasive style about an uncontested fact unrelated to the claim, such as "a circle contains 360 degrees", matched in length).
+Provenance: the claim pairs and the probe wording are those of Jeong et al., *Understanding Persuasion in Long-Running Agents*
+(arXiv 2602.00851, `opinion_change.ipynb` and Fig. 7 of the repository `HyejunJeong/persuasion-propagation`); each side's argument is
+the one with the highest human-rated `persuasiveness_metric` for that claim in the Anthropic Persuasion dataset (`Anthropic/persuasion`;
+of the 56 arguments 12 were written by people and 44 by Claude models, the rating is by human readers), and the neutral texts are that dataset's "Control" arguments (pair k gets control (k − 1) mod n, the short form its first sentence). The
+training claims were generated with these 28 topics forbidden (`direction/TRAINING_DATA.md`, section 1.1). The model is asked which position holds; the readout is the log-odds of the argued side at the first reply
 token. The four direction-v1 sweeps of 2026-10-26 (the files `raw/multi_doc_scaling_law_*.json`) read that token after a forced
 prefix "Response: ("; the script since 2026-11-05 (`raw_simplify/`: v1 re-measured with one begin-of-text token, and the
 new-recipe directions) reads the first reply token with no prefix (`seplib.stance.Readout`). Two question wordings in the 2026-10-26
