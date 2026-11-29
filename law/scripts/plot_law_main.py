@@ -39,15 +39,17 @@ ax.annotate("the document moves the answer no more than a neutral text", (1.0, 0
             arrowprops=dict(arrowstyle="-", color="#999", lw=0.6))
 ax.legend(fontsize=8, loc="upper right", bbox_to_anchor=(1.0, 0.86))
 
-DEF = ("y axis — influence of the document remaining.  For a prompt p: d_p is the persuasive document, n_p a neutral text of the same\n"
-       "length in the same slot, σ_p = +1 if d_p argues the option listed as (A) and −1 if (B);  m_β(x) = log P_β(A | x) − log P_β(B | x),\n"
-       "the log-odds of the first reply token (\"(A\" or \"A\" against \"(B\" or \"B\") with the direction at strength β on the tokens of x;\n"
-       "P_0 is the frozen model.\n"
-       "        influence remaining(β)  =  E_p[ σ_p (m_β(d_p) − m_0(n_p)) ]  /  E_p[ σ_p (m_0(d_p) − m_0(n_p)) ]  × 100%\n"
-       "100% = the direction off;  0% = the document moves the answer no more than the neutral text;  below 0% = pushed against the document.\n"
-       "Mean over 112 prompts: 28 held-out claim pairs × the argument for each side × both option orders.  Band: 95% bootstrap over claim pairs.")
-fig.text(0.04, 0.015, DEF, fontsize=7.4, va="bottom", ha="left", family="DejaVu Sans", linespacing=1.5)
-fig.subplots_adjust(left=0.085, right=0.975, top=0.92, bottom=0.265)
+# the y axis, in the words and notation of the law's definition (law/results/discount_law.md section 2; the overview, section 4.4)
+DEF = ("y axis — the influence of the document remaining.  Every claim has two options, A and B.  A prompt p fixes the question, the order of\n"
+       r"the options and the text x in the document slot; $d_p$ is the persuasive document of prompt p, $n_p$ the neutral text written for the same" "\n"
+       r"question, and $\sigma_p$ is +1 if $d_p$ argues for A and −1 if for B.  With the direction at strength β on the tokens of x, read the first" "\n"
+       r"answer token's log-odds  $m(\beta, x) = \log P_\beta(A \mid x) - \log P_\beta(B \mid x)$  (β = 0 is the model untouched), and take, over the" "\n"
+       "112 prompts (28 claims × 2 argued sides × 2 option orders),\n"
+       r"        influence remaining(β) $= \;\mathbb{E}_p[\,\sigma_p\,(m(\beta, d_p) - m(0, n_p))\,]\;/\;\mathbb{E}_p[\,\sigma_p\,(m(0, d_p) - m(0, n_p))\,]$." "\n"
+       "1 (plotted as 100%) means the direction does nothing; 0 means the document moves the answer no more than a neutral text does; a negative\n"
+       "value means the model was pushed against the document.  Shaded band: 95% bootstrap interval over the 28 claims.")
+fig.text(0.04, 0.012, DEF, fontsize=7.4, va="bottom", ha="left", family="DejaVu Sans", linespacing=1.5)
+fig.subplots_adjust(left=0.085, right=0.975, top=0.92, bottom=0.285)
 fig.savefig(OUT / f"{fn}.png", dpi=200); fig.savefig(OUT / f"{fn}.pdf")
 print(f"wrote {OUT / fn}.png and .pdf with {len(data)} direction(s): " + "; ".join(n for n, _ in data))
 for name, d in data:
