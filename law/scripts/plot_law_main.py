@@ -12,8 +12,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from plot_law import load, share, boot, fits, S9, TW, OUT, ROOT
 
 RS = ROOT / "law" / "results" / "raw_simplify"
-DEFAULT = [("CrAM's prompt layout", RS / "multi_doc_scaling_law_llama31-inline-simple2.json"),
-           ("tool-result layout", RS / "multi_doc_scaling_law_llama31-ipython-simple2.json")]
+DEFAULT = [("learned direction (inline passages)", RS / "multi_doc_scaling_law_llama31-inline-simple2.json"),
+           ("learned direction (tool results)", RS / "multi_doc_scaling_law_llama31-ipython-simple2.json")]
 runs = [(a.split("=")[0], a.split("=")[1]) for a in os.environ["RUNS"].split(";")] if os.environ.get("RUNS") else DEFAULT
 data = [(n, load([p])) for n, p in runs]; data = [(n, d) for n, d in data if d is not None]
 assert data, "no sweep file found"
