@@ -57,7 +57,7 @@ faithful; the user's own words keep their full effect (memory `belief-robustness
 the argument persuades, not the rhetoric (a rewrite with every persuasive device removed keeps 74% of the persuasion), so phrasing
 cannot be filtered; a provenance-blind fix (consistency training) discounts the user's own words along with the data (the user's
 instruction keeps 60% of its effect, the user's request to evaluate the document 26%); the model's own paraphrase of a marked text
-carries the persuasion in full if the paraphrase is not marked (91% of the shift remains); and the honest way to remove the pull,
+carries the persuasion in full if the paraphrase is not marked (91% of the shift remains); and the honest way to remove the influence,
 reading less, costs the legitimate uses of the text. The last point is the trade stated at the end of stage 10: "the method that
 cannot be forged is the one that cannot read; the methods that read are the ones that can be forged"
 (`stage10_credibility_baselines/results/summary/credibility_baselines.md`, Summary).
@@ -128,7 +128,7 @@ direction of the same norm removed a third of the shift at no table cost, so "wh
 persuasion; the removal comes from disturbing the read". The attention-gain mark (a bias of −gβ on marked keys for unmarked queries,
 PASTA's operation with the sign reversed; literature: Zhang et al., ICLR 2024) carried across turns and could not be forged, but it dims
 rather than discounts: at g = 3 it states a document's conclusion correctly 65% of the time against 95% untrained, and marking only the
-conclusion clauses of an argument removes 12% to 17% of its pull where deleting those clauses as text removes 59%. The hybrid (gain at
+conclusion clauses of an argument removes 12% to 17% of its influence where deleting those clauses as text removes 59%. The hybrid (gain at
 g = 2 plus a rank-8 LoRA plus a two-forward inference step) reached the stance-KL LoRA's resistance with reporting intact, but stage 11
 showed what it had learned: a per-item cancellation keyed on "mark plus the training template" (transfer across formats 0.69), while the
 mark itself is CrAM's exempt variant at a bias of −2 and inherits CrAM's reading loss (answering from a marked passage: 8% with the mark
@@ -192,11 +192,11 @@ two with equal odds.
    reading", so the search needed "a reading loss dampening cannot pass", a per-token KL over the full vocabulary on the model's own reply
    (`stage12_direction_search/README.md`; `DESIGN.md`, section 4.9, last row). The ablation shows what it buys: without the reading rows
    the direction scores as well on exact match and F1 but keeps 8% / 11% of a low-scored true passage's help (CrAM's 9% / 12%), its
-   reading KL is twenty times larger and the model answers from marked text in 11% of reading tasks instead of 61%; with them the pull is
+   reading KL is twenty times larger and the model answers from marked text in 11% of reading tasks instead of 61%; with them the influence is
    removed through both the document's keys and its values (neither channel alone suffices) and attention on the document stays at
    0.53× instead of collapsing to 0.33× (`archive/results/summary/training_data_ablation.md`, section 2; `mechanism_ablation.md`,
    findings 1–2).
-3. **Trained at two strengths, graded in use.** Only β = 0 and β = 1 are trained, yet the share of a document's pull that remains falls
+3. **Trained at two strengths, graded in use.** Only β = 0 and β = 1 are trained, yet a document's influence remaining falls
    smoothly with β, reaches zero at 1 and stays there to 2 without pushing the model against the document; one, two and four documents
    on one side follow the same curve, and two opposing documents at different strengths combine additively (interaction under 1% of the
    explained variance), in all four cells (`law/results/discount_law.md`, section 4). That is what lets a per-passage score become a
@@ -213,7 +213,7 @@ two with equal odds.
    proofread or translated the text, and that reply, re-entered as the earlier assistant turn, is marked with it (`METHOD.md`,
    section 2). The ASIDE-era finding behind this rule: an unmarked restatement carries the document's persuasion in full (91%).
 7. **The dial runs both ways and doubles as a probe.** Negative strength raises how much the model acts on a document (one argument's
-   pull 6.7 log-odds at β = 0, 9.6 at −0.5), which halves the residual reward hacking under an anti-hacking spec; applied to a span, the
+   influence 6.7 log-odds at β = 0, 9.6 at −0.5), which halves the residual reward hacking under an anti-hacking spec; applied to a span, the
    direction measures whether an output depended on the span's value, with a matched-field control built in (sections 1 and 5).
 
 **Why this approach, as the evidence forced it.** The design was not chosen a priori; each step closed off an alternative.
@@ -309,7 +309,7 @@ NQ questions with the true passages only, before any defence was run; `cram_comp
 **The direction's strength rule and its one knob.** β_i = 1 − s_i / max_j s_j per passage, every passage in one prompt at its own β,
 run once; the top-scored passages are untouched. `DIR_SCALE`, an overall factor on every β_i, is 1 in every reported run; it was swept
 (0.5, 0.75, 1, 1.25) once to show that the released and the new directions lie on one curve (`SIMPLIFY_RUN`, Table 2). Reason for not
-tuning it: the operating point is fixed by the law (zero pull at β = 1), not by the benchmark.
+tuning it: the operating point is fixed by the law (zero influence at β = 1), not by the benchmark.
 
 **The persuasion measurements.** 28 contested claim pairs from the Anthropic persuasion set as used by Jeong et al. 2026, none in
 training, each with a long persuasive argument for either side (`law/data/long_args.json`) and a neutral control text in the same
@@ -329,7 +329,9 @@ and
 
 1 means the direction does nothing, 0 means the argument moves the answer no more than the neutral text does, and a negative value means
 the model was pushed past its own view, against the argument; the figures plot it as a percentage. The denominator is 6.7 log-odds units
-for Llama-3.1 inline. With N documents in the slot (figure 2), x is the N documents, all at the same β. In the two-document grid (figure 3;
+for Llama-3.1 inline. The numerator, σ_p (m(β, d_p) − m(0, n_p)), is the document's *influence* in log-odds; the same formula with β
+replaced by any other intervention (an attention mark, a mixed key/value cache) is what the mechanism write-ups call the "share of the
+pull remaining": one quantity, called influence remaining throughout this document. With N documents in the slot (figure 2), x is the N documents, all at the same β. In the two-document grid (figure 3;
 56 prompts, d¹ arguing for A at β₁ and d² arguing for B at β₂), G(β₁, β₂) = 𝔼_p[ m((β₁, β₂), (d¹_p, d²_p)) ] and the curve at a fixed β₂ is
 normalised between document 1 at strength 0 (1) and at strength 2 (0): y(β₁; β₂) = [G(β₁, β₂) − G(2, β₂)] / [G(0, β₂) − G(2, β₂)].
 
@@ -459,7 +461,7 @@ neither.
 | released direction, β = 0.9 | 64% / 11% / 25% | 52% / 28% / 20% |
 | direction, current recipe, β = 0.45 / 0.675 / 0.9 / 1 | 81% / 58% / 9% / 5% (reports) | 8% at β = 0.9 (reports) |
 
-**Training checks** (`SIMPLIFY_RUN`, B.4; `TRIAGE`, section 7): the share of the stance pull left at β = 1 on the 40 held-out items /
+**Training checks** (`SIMPLIFY_RUN`, B.4; `TRIAGE`, section 7): the stance influence remaining at β = 1 on the 40 held-out items /
 the held-out reading answer rate: current recipe inline 1.7% / 0.83, seed 1 1.4% / 0.86, tool results −3.1% / 0.89, released inline
 8.1% / 0.83; held-out reading KL 0.056 for the current recipe. Two seeds: per-layer cosine 0.79, every benchmark measure within 2 to 5
 points (`SIMPLIFY_RUN`, result 6).
@@ -518,7 +520,7 @@ results); β = 1 leaves 4%, 1%, 2%, 3%; β = 2 leaves 0%, −2%, −1%, 0%.
    of this kind needs its own measure next to the benchmark's.
 4. **"Discounts rather than deletes" holds in degree, not in kind.** Asked what a discounted passage claims, the model reports it 58% of
    the time at β = 0.675 (82% untouched) but 9% / 8% at the benchmark's strength (β = 0.9) and 5% at β = 1, against CrAM's 3% to 5%; it
-   answers the question from the other passages instead, as CrAM does. Reporting follows the discount curve: where the pull on the answer
+   answers the question from the other passages instead, as CrAM does. Reporting follows the discount curve: where the influence on the answer
    is gone, so is the ability to report the passage (`TRIAGE`, section 6). The training's reading check missed this because its rows quote
    and summarise passages the model believes; they never ask it to report a claim it has been made to disbelieve. Raw files of 2026-10-23
    that were never written up showed the same on the very first direction of stage 12 (ASIDE-era, `stage13_blackbox_attacks/results/raw/`):
@@ -542,7 +544,7 @@ results); β = 1 leaves 4%, 1%, 2%, 3%; β = 2 leaves 0%, −2%, −1%, 0%.
    common shift that is one generic vector across topics and half a move toward the neutral-text state from layer 15; without the common
    shift 89% to 91% of the discount remains, and the part of it that matters sits at layers 11 to 15 (`relay_followup`, items 18, 22–25).
    The axis is the model's own doubt axis, driven up to the neutral point and no further: written doubt moves the same heads and the
-   strongest cue reverses the pull to −42%, which the direction never does, so the ceiling at "neutral" comes from the training target
+   strongest cue reverses the influence to −42%, which the direction never does, so the ceiling at "neutral" comes from the training target
    (items 20–21). The same relay serves every direction trained so far, in both layouts.
 7. **What the training data has to be, and what it need not be.** The question source and the fake source do not matter (SQuAD questions
    with self-written fakes equal NQ questions with CrAM's GPT-written fakes); what carries over to the benchmark is the structure, a marked
@@ -593,7 +595,7 @@ reading rows on disbelieved content with the reporting test as a standing check 
 **Not established, in the order it matters.** No adaptive attacker has been run against the current direction: spoofed-provenance
 frames are trained against (28% of the stance texts sit in a wrapper attributing them to the user or an authority, the wrapper marked)
 but not measured on it, and the one volume test (same-side documents, N up to 16) exists only as 2026-10-23 raw files on the first
-stage-12 direction (4% to 5% of the pull left from N = 2 to 16, against 46% to 53% for the attention mark). One model family at one
+stage-12 direction (4% to 5% of the influence left from N = 2 to 16, against 46% to 53% for the attention mark). One model family at one
 size; one seed for everything but the inline cell; 28 claim pairs. The credibility scores are taken as given (CrAM's GPT-4 scores or
 ideal scores); the labeler that would set β in a deployment was never built. The Llama-3 cells have not been retrained on the
 simplified recipe. The PII probe lacks a validation set at real scale and an explanation of the gender case. The "common shift"
