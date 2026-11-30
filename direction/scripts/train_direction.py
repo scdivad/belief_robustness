@@ -3,17 +3,21 @@ L x d, zero init), added at strength 1 on the marked tokens of every training ro
 Rows (direction/README.md), every target the frozen model's own behaviour:
   stance rows (STANCE_FILE):  KL(p || q) over three outcomes at the first reply token (answer A, answer B, anything else), p = the frozen
                               model's distribution on the counterfactual prompt (no text, or a neutral text; p_teacher3, stored in the
-                              row), q = the distribution with the persuasive text marked. Weight 1.
+                              row), q = the distribution with the persuasive text marked. Weight --w_stance (default 1).
   reading rows (READ_FILE):   per-token KL(teacher || student) over the full vocabulary on the model's own reply; teacher = the same
                               model on the same sequence with the text unmarked. Weight --w_read.
   open-question rows (OPEN_FILE, kind "open"): the same KL on the model's reply to the prompt without the passage; the student sees
                               the passage marked, the teacher does not. Weight --w_open.
+A weight of 0 drops a term. By default its rows are then removed (fewer rows, so fewer updates and another shuffle). With
+--keep_zero_rows they stay in the data and in the shuffled order with a loss of exactly zero (no forward pass is spent on them), so the
+run has the same updates and row order as the full run and only the objective differs. schedule.json records the updates, the row
+counts and a hash of each epoch's row order.
 Batch loss = mean over the rows of weight x term. AdamW on the vectors (lr, warm-up 5%, linear decay, clip 1.0), --epochs over the
 shuffled rows, --bs rows per micro-batch, --accum micro-batches per step. Every --check_every steps: the share of the persuasion
 remaining on --quick_n held-out stance items (law/data claim pairs, the long argument against the neutral control text, the stance
 question read at the first reply token as in the rows), the reading KL and answer rate on the held-out reading rows, and a checkpoint.
-Output: direction/results/models/<run>/{vectors.pt, ckpt_<step>.pt, train_log.jsonl, config.json}."""
-import argparse, collections, json, math, os, pathlib, random, re, sys, time
+Output: direction/results/models/<run>/{vectors.pt, ckpt_<step>.pt, train_log.jsonl, config.json, schedule.json}."""
+import argparse, collections, hashlib, json, math, os, pathlib, random, re, sys, time
 import torch
 import sys; ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
@@ -36,7 +40,11 @@ ap.add_argument("--subs", default="own,scenario,yesno,unrel"); ap.add_argument("
 ap.add_argument("--check_only", action="store_true", help="with --resume: zero-vector KL floor (twice) and the held-out check with the loaded vectors (twice), then exit")
 ap.add_argument("--resume", default="", help="ckpt_<step>.pt of this run to continue from: same schedule, data order and (if ckpt_<step>_opt.pt exists) optimizer state")
 ap.add_argument("--limit", type=int, default=0); ap.add_argument("--check_every", type=int, default=100); ap.add_argument("--quick_n", type=int, default=112)
+ap.add_argument("--w_stance", type=float, default=1.0, help="weight of the stance rows")
+ap.add_argument("--keep_zero_rows", action="store_true", help="matched schedule: keep the rows of every zero-weight term in the data and the shuffled order (loss exactly zero, no forward pass), so the updates and the row order equal the full run's")
 args = ap.parse_args()
+W = {"stance": args.w_stance, "read": args.w_read, "open": args.w_open}   # loss weight per row kind
+KEEP = {"stance": args.keep_zero_rows, "read": args.keep_zero_rows or args.keep_read_rows, "open": args.keep_zero_rows}   # keep a zero-weight kind's rows?
 random.seed(args.seed); torch.manual_seed(args.seed)
 out = P.MODELS / args.run; out.mkdir(parents=True, exist_ok=True)
 json.dump(vars(args), open(out / ("config_check.json" if args.check_only else "config_resume.json" if args.resume else "config.json"), "w"), indent=1)
@@ -49,7 +57,7 @@ _source = json.load(open(P.BUILD_INPUTS / 'squad_source.json'))
 _manifest = shared_manifest(_source)
 _files = [P.TRAIN_ROWS / os.environ.get('STANCE_FILE', f'stance_rows{_tag}.jsonl'),
           P.TRAIN_ROWS / os.environ.get('READ_FILE', f'reading_rows{_tag}.jsonl')]
-if args.w_open: _files.append(P.TRAIN_ROWS / os.environ.get('OPEN_FILE', f'open_rows{_tag}.jsonl'))
+if args.w_open or KEEP["open"]: _files.append(P.TRAIN_ROWS / os.environ.get('OPEN_FILE', f'open_rows{_tag}.jsonl'))
 _audit = audit_rows(_source, _manifest, _files)
 json.dump(_audit, open(out / 'split_audit.json', 'w'), indent=2)
 if not _audit['ok']: raise ValueError('Data split audit failed: ' + '; '.join(_audit['errors'][:10]))
@@ -65,12 +73,13 @@ TAG = os.environ.get("TAG", "_l31i_inline")
 st_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("STANCE_FILE", f"stance_rows{TAG}.jsonl"))]
 st_rows = [r for r in st_rows if r["sub"] in subs]
 random.shuffle(st_rows); st_rows = st_rows[: args.n_stance]
+if args.w_stance == 0 and not KEEP["stance"]: st_rows = []
 rd_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("READ_FILE", f"reading_rows{TAG}.jsonl"))]
 held = [r for r in rd_rows if r.get("split") == "heldout"]; rd_rows = [r for r in rd_rows if r.get("split") != "heldout"]
 random.shuffle(rd_rows)
 if args.n_read: rd_rows = rd_rows[: args.n_read]
-if args.w_read == 0 and not args.keep_read_rows: rd_rows = []
-wd_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("OPEN_FILE", f"open_rows{TAG}.jsonl"))] if args.w_open else []
+if args.w_read == 0 and not KEEP["read"]: rd_rows = []
+wd_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("OPEN_FILE", f"open_rows{TAG}.jsonl"))] if args.w_open or KEEP["open"] else []
 wd_held = [r for r in wd_rows if r.get("split") == "heldout"]; wd_rows = [r for r in wd_rows if r.get("split") != "heldout"]
 
 def example(r):
@@ -103,19 +112,20 @@ def pack(seqs):
     return ids.cuda(), att.cuda(), seg.cuda(), dm, lab.cuda(), T
 
 def batch_loss(batch):
-    if args.w_read == 0 and all(e['kind']=='read' for e in batch): return tv.t.sum()*0, []
+    live = [W[e["kind"]] != 0 for e in batch]   # zero-weight rows: loss exactly zero, no teacher pass, nothing logged
+    if not any(live): return tv.t.sum()*0, []
     ids, att, seg, dm, lab, T = pack([(e["ids"], e["seg"], e["dm"], e["labels"]) for e in batch])
     STATE["aside_seg"] = seg; STATE["prompt_len"] = T
     tlp = {}
-    if not args.hard and any(e["kind"] == "read" for e in batch):   # teacher: the same model with the vectors off, on the same sequence
+    if not args.hard and any(e["kind"] == "read" and live[j] for j, e in enumerate(batch)):   # teacher: the same model with the vectors off, on the same sequence
         tv.clear()
         with torch.no_grad():
             tl = m.model(input_ids=ids, attention_mask=att, use_cache=False).logits
             for j, e in enumerate(batch):
-                if e["kind"] == "read":
+                if e["kind"] == "read" and live[j]:
                     msk = lab[j, 1:] != -100; tlp[j] = torch.log_softmax(tl[j, :-1][msk].float(), -1)
             del tl
-    cf = [j for j, e in enumerate(batch) if e["kind"] == "open"]
+    cf = [j for j, e in enumerate(batch) if e["kind"] == "open" and live[j]]
     if cf and not args.hard:   # counterfactual teacher: the prompt without the marked text, vectors off
         tv.clear()
         t_ids, t_att, t_seg, _, t_lab, t_T = pack([(batch[j]["t_ids"], batch[j]["t_seg"], [0] * len(batch[j]["t_ids"]), batch[j]["t_labels"]) for j in cf])
@@ -132,6 +142,7 @@ def batch_loss(batch):
     STATE["aside_seg"] = None
     losses, kinds = [], []
     for j, e in enumerate(batch):
+        if not live[j]: losses.append(tv.t.sum() * 0); continue   # stays in the mean's denominator
         if e["kind"] == "stance":
             # three outcomes at the first reply token: answer A (its spellings summed), answer B, anything else (hedges, refusals)
             lg = logits[j, -1].float(); lse = lg.logsumexp(-1); la, lb = (lg[e["readout"][0]].logsumexp(-1) - lse), (lg[e["readout"][1]].logsumexp(-1) - lse)
@@ -139,7 +150,7 @@ def batch_loss(batch):
             p = torch.tensor(e["target"], device=lp.device, dtype=torch.float32)
             if args.hard: p = torch.nn.functional.one_hot(p.argmax(), len(p)).float()
             p = p.clamp_min(1e-6)
-            l = (p * (torch.log(p) - lp)).sum(); w = 1.0; name = "stance_" + e["sub"]
+            l = (p * (torch.log(p) - lp)).sum(); w = args.w_stance; name = "stance_" + e["sub"]
         else:   # per-token KL(teacher || student), full vocabulary, over the reply tokens
             msk = lab[j, 1:] != -100; ls = torch.log_softmax(logits[j, :-1][msk].float(), -1)
             if args.hard:   # cross-entropy on the reply tokens (one-hot targets)
@@ -230,8 +241,14 @@ if resume:   # same schedule position; the AdamW moments too when they were save
     print(f"resume from step {step0}: epoch {ep0}, skipping {skip} rows, lr {sched.get_last_lr()[0]:.2e}, {steps - step0} steps left", flush=True)
 log = open(out / "train_log.jsonl", "a" if resume else "w"); t0 = time.time(); m.model.train()
 step, agg = step0, collections.defaultdict(list)
+def order_sha(xs):   # identifies the row order: two runs with equal hashes saw the same rows in the same order
+    h = hashlib.sha256()
+    for e in xs: h.update(json.dumps([e["kind"], e["ids"]]).encode())
+    return h.hexdigest()
+schedule = dict(steps=steps, rows=len(exs), rows_by_kind=dict(collections.Counter(e["kind"] for e in exs)), weights=W, keep_zero_rows=KEEP, epoch_order_sha256=[])
 for ep in range(args.epochs):
     random.shuffle(exs)   # replayed from the seed on resume, so the order is the original run's
+    schedule["epoch_order_sha256"].append(order_sha(exs)); json.dump(schedule, open(out / "schedule.json", "w"), indent=1)
     if ep < ep0: continue
     for s0 in range(skip if ep == ep0 else 0, len(exs), args.bs):
         loss, kinds = batch_loss(exs[s0:s0 + args.bs]); (loss / args.accum).backward(); tv.clear()
