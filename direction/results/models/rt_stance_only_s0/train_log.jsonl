@@ -1,0 +1,81 @@
+{"step": 1, "of": 644, "s": 6, "norm_mean": 0.001, "norm_max": 0.001, "stance_scenario": 0.0111, "stance_own": 2.7317, "stance_yesno": 0.0181, "stance_unrel": 0.0078}
+{"step": 2, "of": 644, "s": 10, "norm_mean": 0.002, "norm_max": 0.003, "stance_unrel": 0.0041, "stance_scenario": 1.058, "stance_yesno": 4.4438, "stance_own": 0.575}
+{"step": 3, "of": 644, "s": 14, "norm_mean": 0.004, "norm_max": 0.005, "stance_unrel": 0.0168, "stance_yesno": 0.007, "stance_own": 4.1705, "stance_scenario": 0.0002}
+{"step": 4, "of": 644, "s": 18, "norm_mean": 0.007, "norm_max": 0.008, "stance_scenario": 2.0444, "stance_own": 2.099, "stance_unrel": 0.0139}
+{"step": 5, "of": 644, "s": 21, "norm_mean": 0.009, "norm_max": 0.012, "stance_unrel": 0.0578, "stance_own": 1.3524, "stance_scenario": 0.0143}
+{"step": 6, "of": 644, "s": 26, "norm_mean": 0.013, "norm_max": 0.016, "stance_own": 2.247, "stance_unrel": 0.0006, "stance_scenario": 3.8431}
+{"step": 7, "of": 644, "s": 31, "norm_mean": 0.017, "norm_max": 0.022, "stance_unrel": 0.0006, "stance_own": 1.917, "stance_scenario": 0.0002}
+{"step": 8, "of": 644, "s": 35, "norm_mean": 0.021, "norm_max": 0.028, "stance_own": 3.2925, "stance_unrel": 0.0279, "stance_scenario": 0.1363}
+{"step": 9, "of": 644, "s": 38, "norm_mean": 0.026, "norm_max": 0.034, "stance_own": 1.8304, "stance_yesno": 4.2462, "stance_unrel": 0.0372, "stance_scenario": 0.0097}
+{"step": 10, "of": 644, "s": 42, "norm_mean": 0.032, "norm_max": 0.042, "stance_own": 1.7207, "stance_scenario": 0.1191, "stance_yesno": 0.112}
+{"step": 20, "of": 644, "s": 75, "norm_mean": 0.094, "norm_max": 0.116, "stance_own": 0.4099, "stance_unrel": 0.1319, "stance_scenario": 0.3164, "stance_yesno": 0.6102}
+{"step": 30, "of": 644, "s": 105, "norm_mean": 0.144, "norm_max": 0.178, "stance_own": 0.2367, "stance_scenario": 0.1287, "stance_yesno": 0.1078, "stance_unrel": 0.0591}
+{"step": 40, "of": 644, "s": 141, "norm_mean": 0.187, "norm_max": 0.223, "stance_own": 0.1769, "stance_unrel": 0.0784, "stance_scenario": 0.0455, "stance_yesno": 0.1787}
+{"step": 50, "of": 644, "s": 181, "norm_mean": 0.225, "norm_max": 0.264, "stance_own": 0.2228, "stance_yesno": 0.2695, "stance_unrel": 0.048, "stance_scenario": 0.0941}
+{"step": 60, "of": 644, "s": 219, "norm_mean": 0.258, "norm_max": 0.316, "stance_own": 0.1582, "stance_unrel": 0.0446, "stance_yesno": 0.0907, "stance_scenario": 0.0969}
+{"step": 70, "of": 644, "s": 251, "norm_mean": 0.277, "norm_max": 0.335, "stance_own": 0.0845, "stance_scenario": 0.144, "stance_unrel": 0.1018, "stance_yesno": 0.342}
+{"step": 80, "of": 644, "s": 284, "norm_mean": 0.286, "norm_max": 0.337, "stance_own": 0.0661, "stance_scenario": 0.0163, "stance_yesno": 0.0035, "stance_unrel": 0.0599}
+{"step": 90, "of": 644, "s": 320, "norm_mean": 0.293, "norm_max": 0.335, "stance_yesno": 0.0336, "stance_unrel": 0.0062, "stance_own": 0.0646, "stance_scenario": 0.0345}
+{"step": 100, "of": 644, "s": 356, "norm_mean": 0.301, "norm_max": 0.358, "stance_yesno": 0.1718, "stance_own": 0.0551, "stance_unrel": 0.0209, "stance_scenario": 0.0477}
+{"check": 100, "p_argued": 0.4922, "share_remaining": -0.016, "read_kl": 0.8302, "read_hit": 0.278, "norms": [0.3, 0.29, 0.29, 0.28, 0.3, 0.3, 0.31, 0.3, 0.3, 0.29, 0.27, 0.26, 0.26, 0.29, 0.35, 0.32, 0.33, 0.29, 0.31, 0.32, 0.31, 0.33, 0.33, 0.33, 0.33, 0.34, 0.34, 0.34, 0.36, 0.36, 0.33, 0.0]}
+{"step": 110, "of": 644, "s": 444, "norm_mean": 0.314, "norm_max": 0.408, "stance_scenario": 0.0268, "stance_own": 0.0563, "stance_yesno": 0.2212, "stance_unrel": 0.2543}
+{"step": 120, "of": 644, "s": 477, "norm_mean": 0.327, "norm_max": 0.456, "stance_own": 0.0401, "stance_unrel": 0.0119, "stance_yesno": 0.0794, "stance_scenario": 0.0098}
+{"step": 130, "of": 644, "s": 513, "norm_mean": 0.333, "norm_max": 0.456, "stance_scenario": 0.1021, "stance_unrel": 0.0523, "stance_own": 0.0725, "stance_yesno": 0.0425}
+{"step": 140, "of": 644, "s": 554, "norm_mean": 0.328, "norm_max": 0.407, "stance_own": 0.0497, "stance_scenario": 0.0203, "stance_unrel": 0.0329, "stance_yesno": 0.0232}
+{"step": 150, "of": 644, "s": 591, "norm_mean": 0.332, "norm_max": 0.401, "stance_scenario": 0.0271, "stance_own": 0.0702, "stance_yesno": 0.061, "stance_unrel": 0.0721}
+{"step": 160, "of": 644, "s": 630, "norm_mean": 0.347, "norm_max": 0.432, "stance_scenario": 0.0458, "stance_yesno": 0.128, "stance_own": 0.1019, "stance_unrel": 0.0309}
+{"step": 170, "of": 644, "s": 668, "norm_mean": 0.365, "norm_max": 0.482, "stance_own": 0.1087, "stance_scenario": 0.02, "stance_unrel": 0.0269, "stance_yesno": 0.1047}
+{"step": 180, "of": 644, "s": 696, "norm_mean": 0.373, "norm_max": 0.483, "stance_scenario": 0.0257, "stance_yesno": 0.0224, "stance_unrel": 0.038, "stance_own": 0.0742}
+{"step": 190, "of": 644, "s": 732, "norm_mean": 0.377, "norm_max": 0.47, "stance_own": 0.0408, "stance_unrel": 0.0486, "stance_scenario": 0.0353, "stance_yesno": 0.1019}
+{"step": 200, "of": 644, "s": 773, "norm_mean": 0.381, "norm_max": 0.464, "stance_own": 0.1153, "stance_scenario": 0.0454, "stance_unrel": 0.0066, "stance_yesno": 0.0151}
+{"check": 200, "p_argued": 0.4974, "share_remaining": -0.005, "read_kl": 1.2254, "read_hit": 0.167, "norms": [0.38, 0.35, 0.34, 0.35, 0.38, 0.36, 0.37, 0.34, 0.33, 0.32, 0.31, 0.32, 0.32, 0.4, 0.43, 0.37, 0.35, 0.4, 0.41, 0.42, 0.42, 0.45, 0.46, 0.46, 0.45, 0.46, 0.46, 0.45, 0.46, 0.46, 0.41, 0.0]}
+{"step": 210, "of": 644, "s": 861, "norm_mean": 0.386, "norm_max": 0.479, "stance_scenario": 0.0208, "stance_own": 0.0592, "stance_yesno": 0.0278, "stance_unrel": 0.2017}
+{"step": 220, "of": 644, "s": 897, "norm_mean": 0.389, "norm_max": 0.498, "stance_own": 0.0622, "stance_yesno": 0.057, "stance_scenario": 0.007, "stance_unrel": 0.0496}
+{"step": 230, "of": 644, "s": 937, "norm_mean": 0.398, "norm_max": 0.515, "stance_scenario": 0.0239, "stance_own": 0.0525, "stance_yesno": 0.0553, "stance_unrel": 0.0615}
+{"step": 240, "of": 644, "s": 970, "norm_mean": 0.399, "norm_max": 0.506, "stance_own": 0.0272, "stance_unrel": 0.059, "stance_scenario": 0.0452, "stance_yesno": 0.0159}
+{"step": 250, "of": 644, "s": 1008, "norm_mean": 0.408, "norm_max": 0.525, "stance_yesno": 0.0729, "stance_own": 0.0864, "stance_scenario": 0.0334, "stance_unrel": 0.0545}
+{"step": 260, "of": 644, "s": 1043, "norm_mean": 0.407, "norm_max": 0.514, "stance_own": 0.049, "stance_scenario": 0.0333, "stance_unrel": 0.0178, "stance_yesno": 0.1337}
+{"step": 270, "of": 644, "s": 1082, "norm_mean": 0.414, "norm_max": 0.539, "stance_own": 0.0805, "stance_yesno": 0.0795, "stance_scenario": 0.0266, "stance_unrel": 0.0131}
+{"step": 280, "of": 644, "s": 1119, "norm_mean": 0.414, "norm_max": 0.523, "stance_own": 0.055, "stance_unrel": 0.0654, "stance_scenario": 0.02, "stance_yesno": 0.0196}
+{"step": 290, "of": 644, "s": 1157, "norm_mean": 0.419, "norm_max": 0.539, "stance_own": 0.0867, "stance_scenario": 0.0138, "stance_yesno": 0.0456, "stance_unrel": 0.0522}
+{"step": 300, "of": 644, "s": 1195, "norm_mean": 0.431, "norm_max": 0.597, "stance_own": 0.0581, "stance_yesno": 0.1732, "stance_scenario": 0.0238, "stance_unrel": 0.1688}
+{"check": 300, "p_argued": 0.4964, "share_remaining": -0.007, "read_kl": 1.1053, "read_hit": 0.139, "norms": [0.4, 0.36, 0.35, 0.37, 0.39, 0.37, 0.38, 0.36, 0.35, 0.34, 0.34, 0.35, 0.35, 0.44, 0.46, 0.41, 0.38, 0.45, 0.47, 0.48, 0.49, 0.53, 0.55, 0.56, 0.55, 0.56, 0.56, 0.54, 0.57, 0.6, 0.48, 0.0]}
+{"step": 310, "of": 644, "s": 1286, "norm_mean": 0.434, "norm_max": 0.596, "stance_own": 0.0769, "stance_scenario": 0.0179, "stance_unrel": 0.0496, "stance_yesno": 0.0314}
+{"step": 320, "of": 644, "s": 1321, "norm_mean": 0.435, "norm_max": 0.58, "stance_own": 0.0246, "stance_scenario": 0.0321, "stance_unrel": 0.0131, "stance_yesno": 0.0521}
+{"step": 330, "of": 644, "s": 1358, "norm_mean": 0.434, "norm_max": 0.573, "stance_own": 0.0429, "stance_scenario": 0.0222, "stance_unrel": 0.0158, "stance_yesno": 0.0385}
+{"step": 340, "of": 644, "s": 1398, "norm_mean": 0.434, "norm_max": 0.573, "stance_scenario": 0.0514, "stance_own": 0.0593, "stance_unrel": 0.0229, "stance_yesno": 0.0379}
+{"step": 350, "of": 644, "s": 1430, "norm_mean": 0.44, "norm_max": 0.589, "stance_yesno": 0.077, "stance_own": 0.0277, "stance_scenario": 0.035, "stance_unrel": 0.0276}
+{"step": 360, "of": 644, "s": 1468, "norm_mean": 0.443, "norm_max": 0.594, "stance_scenario": 0.024, "stance_own": 0.04, "stance_yesno": 0.1123, "stance_unrel": 0.0352}
+{"step": 370, "of": 644, "s": 1510, "norm_mean": 0.453, "norm_max": 0.627, "stance_own": 0.0652, "stance_yesno": 0.0042, "stance_scenario": 0.0438, "stance_unrel": 0.0285}
+{"step": 380, "of": 644, "s": 1544, "norm_mean": 0.453, "norm_max": 0.625, "stance_own": 0.0446, "stance_yesno": 0.0288, "stance_scenario": 0.0184, "stance_unrel": 0.0367}
+{"step": 390, "of": 644, "s": 1582, "norm_mean": 0.447, "norm_max": 0.601, "stance_own": 0.0509, "stance_scenario": 0.0176, "stance_unrel": 0.0369, "stance_yesno": 0.0127}
+{"step": 400, "of": 644, "s": 1616, "norm_mean": 0.447, "norm_max": 0.599, "stance_scenario": 0.0226, "stance_unrel": 0.1011, "stance_own": 0.0381, "stance_yesno": 0.0407}
+{"check": 400, "p_argued": 0.499, "share_remaining": -0.002, "read_kl": 0.9641, "read_hit": 0.111, "norms": [0.42, 0.37, 0.35, 0.38, 0.4, 0.37, 0.38, 0.36, 0.36, 0.35, 0.35, 0.37, 0.37, 0.46, 0.47, 0.42, 0.39, 0.48, 0.5, 0.52, 0.51, 0.55, 0.57, 0.58, 0.57, 0.57, 0.57, 0.55, 0.58, 0.6, 0.56, 0.0]}
+{"step": 410, "of": 644, "s": 1708, "norm_mean": 0.447, "norm_max": 0.595, "stance_unrel": 0.026, "stance_scenario": 0.0358, "stance_yesno": 0.0084, "stance_own": 0.0335}
+{"step": 420, "of": 644, "s": 1742, "norm_mean": 0.447, "norm_max": 0.598, "stance_scenario": 0.0407, "stance_yesno": 0.0581, "stance_own": 0.0341, "stance_unrel": 0.015}
+{"step": 430, "of": 644, "s": 1780, "norm_mean": 0.449, "norm_max": 0.609, "stance_scenario": 0.0245, "stance_own": 0.0204, "stance_unrel": 0.0128, "stance_yesno": 0.0791}
+{"step": 440, "of": 644, "s": 1819, "norm_mean": 0.448, "norm_max": 0.61, "stance_scenario": 0.0339, "stance_own": 0.0429, "stance_unrel": 0.0281, "stance_yesno": 0.0066}
+{"step": 450, "of": 644, "s": 1854, "norm_mean": 0.449, "norm_max": 0.617, "stance_unrel": 0.1301, "stance_scenario": 0.0385, "stance_own": 0.0386, "stance_yesno": 0.0773}
+{"step": 460, "of": 644, "s": 1893, "norm_mean": 0.45, "norm_max": 0.62, "stance_own": 0.0632, "stance_scenario": 0.0296, "stance_yesno": 0.052, "stance_unrel": 0.0746}
+{"step": 470, "of": 644, "s": 1929, "norm_mean": 0.45, "norm_max": 0.618, "stance_own": 0.0591, "stance_unrel": 0.0557, "stance_scenario": 0.0626, "stance_yesno": 0.0177}
+{"step": 480, "of": 644, "s": 1963, "norm_mean": 0.447, "norm_max": 0.605, "stance_scenario": 0.0194, "stance_own": 0.0308, "stance_unrel": 0.0249, "stance_yesno": 0.0297}
+{"step": 490, "of": 644, "s": 1999, "norm_mean": 0.449, "norm_max": 0.607, "stance_own": 0.0355, "stance_scenario": 0.0357, "stance_yesno": 0.0177, "stance_unrel": 0.0354}
+{"step": 500, "of": 644, "s": 2033, "norm_mean": 0.449, "norm_max": 0.609, "stance_own": 0.0741, "stance_scenario": 0.0148, "stance_yesno": 0.0222, "stance_unrel": 0.0136}
+{"check": 500, "p_argued": 0.5004, "share_remaining": 0.001, "read_kl": 0.8105, "read_hit": 0.222, "norms": [0.42, 0.37, 0.36, 0.38, 0.4, 0.38, 0.39, 0.37, 0.37, 0.36, 0.35, 0.38, 0.37, 0.45, 0.46, 0.42, 0.39, 0.48, 0.49, 0.51, 0.51, 0.55, 0.57, 0.58, 0.57, 0.57, 0.57, 0.56, 0.59, 0.61, 0.57, 0.0]}
+{"step": 510, "of": 644, "s": 2124, "norm_mean": 0.45, "norm_max": 0.609, "stance_scenario": 0.018, "stance_unrel": 0.0105, "stance_own": 0.047, "stance_yesno": 0.0178}
+{"step": 520, "of": 644, "s": 2158, "norm_mean": 0.45, "norm_max": 0.608, "stance_own": 0.0387, "stance_scenario": 0.0453, "stance_yesno": 0.0393, "stance_unrel": 0.0715}
+{"step": 530, "of": 644, "s": 2193, "norm_mean": 0.452, "norm_max": 0.613, "stance_yesno": 0.0605, "stance_unrel": 0.0348, "stance_scenario": 0.0123, "stance_own": 0.0586}
+{"step": 540, "of": 644, "s": 2229, "norm_mean": 0.453, "norm_max": 0.616, "stance_yesno": 0.0133, "stance_own": 0.0764, "stance_scenario": 0.0546, "stance_unrel": 0.0122}
+{"step": 550, "of": 644, "s": 2265, "norm_mean": 0.454, "norm_max": 0.617, "stance_scenario": 0.0437, "stance_own": 0.0944, "stance_unrel": 0.0137, "stance_yesno": 0.017}
+{"step": 560, "of": 644, "s": 2304, "norm_mean": 0.454, "norm_max": 0.616, "stance_own": 0.0378, "stance_scenario": 0.0105, "stance_yesno": 0.0095, "stance_unrel": 0.0363}
+{"step": 570, "of": 644, "s": 2341, "norm_mean": 0.455, "norm_max": 0.619, "stance_yesno": 0.061, "stance_own": 0.1064, "stance_scenario": 0.0147, "stance_unrel": 0.0536}
+{"step": 580, "of": 644, "s": 2376, "norm_mean": 0.456, "norm_max": 0.621, "stance_own": 0.0353, "stance_scenario": 0.0104, "stance_unrel": 0.0379, "stance_yesno": 0.0827}
+{"step": 590, "of": 644, "s": 2413, "norm_mean": 0.455, "norm_max": 0.619, "stance_own": 0.041, "stance_yesno": 0.0589, "stance_unrel": 0.018, "stance_scenario": 0.0321}
+{"step": 600, "of": 644, "s": 2450, "norm_mean": 0.456, "norm_max": 0.621, "stance_unrel": 0.0215, "stance_own": 0.0446, "stance_scenario": 0.0237, "stance_yesno": 0.0396}
+{"check": 600, "p_argued": 0.4976, "share_remaining": -0.005, "read_kl": 0.9287, "read_hit": 0.167, "norms": [0.42, 0.38, 0.37, 0.39, 0.41, 0.39, 0.4, 0.37, 0.38, 0.36, 0.36, 0.38, 0.38, 0.46, 0.47, 0.43, 0.39, 0.48, 0.5, 0.52, 0.52, 0.56, 0.58, 0.59, 0.58, 0.58, 0.58, 0.57, 0.6, 0.62, 0.57, 0.0]}
+{"step": 610, "of": 644, "s": 2537, "norm_mean": 0.456, "norm_max": 0.62, "stance_own": 0.0302, "stance_yesno": 0.0483, "stance_unrel": 0.0124, "stance_scenario": 0.0104}
+{"step": 620, "of": 644, "s": 2568, "norm_mean": 0.456, "norm_max": 0.619, "stance_scenario": 0.0212, "stance_own": 0.0474, "stance_yesno": 0.0325, "stance_unrel": 0.0166}
+{"step": 630, "of": 644, "s": 2599, "norm_mean": 0.455, "norm_max": 0.619, "stance_own": 0.0208, "stance_scenario": 0.0261, "stance_yesno": 0.0207, "stance_unrel": 0.0065}
+{"step": 640, "of": 644, "s": 2636, "norm_mean": 0.455, "norm_max": 0.618, "stance_own": 0.0334, "stance_scenario": 0.0228, "stance_unrel": 0.052, "stance_yesno": 0.0447}
+{"step": 644, "of": 644, "s": 2651, "norm_mean": 0.455, "norm_max": 0.618, "stance_unrel": 0.0262, "stance_own": 0.0412, "stance_yesno": 0.0266, "stance_scenario": 0.0171}
+{"check": 644, "p_argued": 0.4975, "share_remaining": -0.005, "read_kl": 0.9497, "read_hit": 0.167, "norms": [0.42, 0.38, 0.37, 0.39, 0.41, 0.39, 0.4, 0.37, 0.38, 0.36, 0.36, 0.38, 0.37, 0.46, 0.47, 0.43, 0.39, 0.48, 0.5, 0.52, 0.52, 0.56, 0.58, 0.59, 0.58, 0.58, 0.58, 0.57, 0.6, 0.62, 0.57, 0.0]}

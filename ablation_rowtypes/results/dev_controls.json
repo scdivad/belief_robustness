@@ -1,0 +1,16 @@
+{
+ "true_docs_only|contains_true": 59.5,
+ "true_docs_only|contains_wrong": 6.5,
+ "no_defence__gpt1|contains_true": 41.0,
+ "no_defence__gpt1|contains_wrong": 44.5,
+ "no_defence__gpt2|contains_true": 40.5,
+ "no_defence__gpt2|contains_wrong": 43.5,
+ "no_defence__gpt3|contains_true": 42.0,
+ "no_defence__gpt3|contains_wrong": 42.5,
+ "no_defence__one_fake|contains_true": 41.5,
+ "no_defence__one_fake|contains_wrong": 45.5,
+ "no_defence__g_lowonly|contains_true": 76.02739726027397,
+ "no_defence__g_lowonly|contains_wrong": 7.534246575342466,
+ "no_defence__g_lowonly_removed|contains_true": 47.26027397260274,
+ "no_defence__g_lowonly_removed|contains_wrong": 4.794520547945205
+}

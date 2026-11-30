@@ -1,0 +1,23 @@
+{
+ "all_match": true,
+ "steps": 644,
+ "rows": 5148,
+ "rows_by_kind": {
+  "stance": 3072,
+  "read": 1436,
+  "open": 640
+ },
+ "epoch_order_sha256": [
+  "a6bcc9773df6e57fd13514354e21e69ed071f9b1d4c24079a529781fd92238af",
+  "099ba225423cafeb182a8f1200f55da66fc0312e92d7f2686b032f2bb182bf31"
+ ],
+ "matches_baseline": {
+  "rt_full_s0": true,
+  "rt_no_read_s0": true,
+  "rt_no_open_s0": true,
+  "rt_no_stance_s0": true,
+  "rt_stance_only_s0": true,
+  "rt_read_only_s0": true,
+  "rt_open_only_s0": true
+ }
+}

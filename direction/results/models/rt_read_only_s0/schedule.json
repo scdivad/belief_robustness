@@ -1,0 +1,23 @@
+{
+ "steps": 644,
+ "rows": 5148,
+ "rows_by_kind": {
+  "stance": 3072,
+  "read": 1436,
+  "open": 640
+ },
+ "weights": {
+  "stance": 0.0,
+  "read": 3.0,
+  "open": 0.0
+ },
+ "keep_zero_rows": {
+  "stance": true,
+  "read": true,
+  "open": true
+ },
+ "epoch_order_sha256": [
+  "a6bcc9773df6e57fd13514354e21e69ed071f9b1d4c24079a529781fd92238af",
+  "099ba225423cafeb182a8f1200f55da66fc0312e92d7f2686b032f2bb182bf31"
+ ]
+}

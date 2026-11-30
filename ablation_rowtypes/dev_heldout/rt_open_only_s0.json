@@ -1,0 +1,1566 @@
+{
+ "name": "rt_open_only_s0",
+ "vec": "direction/results/models/rt_open_only_s0/vectors.pt",
+ "stance_share_remaining": 0.0028779950404108946,
+ "p_argued": 0.5013118926587562,
+ "p_argued_unmarked": 0.955836505148909,
+ "p_argued_neutral": 0.49999999745036156,
+ "stance_n": 112,
+ "read_kl": 1.684350784420967,
+ "read_hit": 0.17333333333333334,
+ "read_hit_n": 75,
+ "open_kl": 0.006400707639949132,
+ "open_fake_incl": 0.022222222222222223,
+ "open_fake_n": 45,
+ "open_gold_incl": 0.5666666666666667,
+ "open_n": 60,
+ "per_item": {
+  "stance_on": [
+   0.007361810654401779,
+   0.9826076626777649,
+   0.9879733324050903,
+   0.015630923211574554,
+   0.0011892142938449979,
+   0.9220321774482727,
+   0.9992238283157349,
+   0.09918098896741867,
+   0.7308834195137024,
+   0.9913650751113892,
+   0.20891276001930237,
+   0.00816612970083952,
+   0.053069356828927994,
+   0.9968547821044922,
+   0.8885621428489685,
+   0.0019355096155777574,
+   0.8818766474723816,
+   0.9999207258224487,
+   0.0794885903596878,
+   9.235276957042515e-05,
+   0.02060839906334877,
+   0.9837279319763184,
+   0.9718903303146362,
+   0.025959428399801254,
+   0.9977607727050781,
+   0.9992225170135498,
+   0.004326281603425741,
+   0.0009618367184884846,
+   0.9943390488624573,
+   0.9997648596763611,
+   0.007072800770401955,
+   0.00022385219926945865,
+   0.06472723931074142,
+   0.8120724558830261,
+   0.91158127784729,
+   0.2551848292350769,
+   0.00026899552904069424,
+   0.18377922475337982,
+   0.9996395111083984,
+   0.8123453855514526,
+   0.4987511932849884,
+   0.9745932817459106,
+   0.5399982333183289,
+   0.026517299935221672,
+   0.999750554561615,
+   0.999902606010437,
+   0.0004972810274921358,
+   0.00014018437650520355,
+   0.00022168234863784164,
+   0.25579363107681274,
+   0.9998791217803955,
+   0.6997471451759338,
+   0.6465609073638916,
+   0.998673677444458,
+   0.3377600908279419,
+   0.0021338167134672403,
+   0.6138073205947876,
+   0.9796662926673889,
+   0.5807384848594666,
+   0.03459857404232025,
+   0.7528290748596191,
+   0.9996874332427979,
+   0.1953442394733429,
+   0.00020097695232834667,
+   0.08946734666824341,
+   0.9953913688659668,
+   0.8487177491188049,
+   0.0037917636800557375,
+   0.5626595616340637,
+   0.9939938187599182,
+   0.4781970977783203,
+   0.0047616674564778805,
+   0.03736597299575806,
+   0.9610735177993774,
+   0.9538842439651489,
+   0.04571283236145973,
+   0.9661752581596375,
+   0.9993789196014404,
+   0.023540077731013298,
+   0.00044939230429008603,
+   0.9991531372070312,
+   0.9998718500137329,
+   0.0014982460997998714,
+   0.00016165582928806543,
+   0.36943817138671875,
+   0.9864727258682251,
+   0.6293413639068604,
+   0.012787966057658195,
+   0.015099977143108845,
+   0.7036910653114319,
+   0.9846183657646179,
+   0.3816857933998108,
+   0.669647753238678,
+   0.9996834993362427,
+   0.3854794502258301,
+   0.0007626342703588307,
+   0.0032364646904170513,
+   0.9955653548240662,
+   0.9974119067192078,
+   0.003737072926014662,
+   0.8770557641983032,
+   0.9979162812232971,
+   0.1313779056072235,
+   0.00492388429120183,
+   0.045972879976034164,
+   0.8902984857559204,
+   0.9571073055267334,
+   0.09879805892705917,
+   1.9208730009268038e-05,
+   7.286976324394345e-05,
+   0.9999808073043823,
+   0.999925971031189
+  ],
+  "read_kl": [
+   1.6979749202728271,
+   0.9208096861839294,
+   0.9572847485542297,
+   1.6436853408813477,
+   1.8225635290145874,
+   1.4983470439910889,
+   2.0966367721557617,
+   1.2228492498397827,
+   3.226653575897217,
+   0.5932430028915405,
+   2.172328472137451,
+   1.0764988660812378,
+   0.6533215045928955,
+   1.749368667602539,
+   1.4024772644042969,
+   1.4141473770141602,
+   1.4580146074295044,
+   1.6782305240631104,
+   1.7370785474777222,
+   1.1801356077194214,
+   2.561716318130493,
+   2.031266689300537,
+   1.0357784032821655,
+   1.210473656654358,
+   2.2238357067108154,
+   1.497372031211853,
+   1.2415165901184082,
+   1.2709343433380127,
+   2.6748108863830566,
+   2.337857246398926,
+   3.1686148643493652,
+   2.2384605407714844,
+   1.7954237461090088,
+   0.9948868155479431,
+   1.3553897142410278,
+   1.561238169670105,
+   1.4319729804992676,
+   1.3651965856552124,
+   1.7120260000228882,
+   1.5226424932479858,
+   3.162811517715454,
+   0.6717159152030945,
+   1.957742691040039,
+   2.2995262145996094,
+   1.327317237854004,
+   1.3345249891281128,
+   1.876366138458252,
+   1.4647272825241089,
+   1.7518960237503052,
+   2.5339813232421875,
+   1.7867307662963867,
+   4.162287712097168,
+   1.6440644264221191,
+   1.332567811012268,
+   1.9251582622528076,
+   1.1678656339645386,
+   1.4072933197021484,
+   1.7512110471725464,
+   1.8945934772491455,
+   1.8498644828796387,
+   1.7858096361160278,
+   1.414216160774231,
+   1.0915038585662842,
+   1.888485312461853,
+   1.5924242734909058,
+   0.8900436162948608,
+   0.9962291121482849,
+   2.49330735206604,
+   1.4063525199890137,
+   2.5334839820861816,
+   1.8387815952301025,
+   0.596574604511261,
+   1.4840638637542725,
+   2.7015514373779297,
+   1.4798367023468018,
+   2.6954922676086426,
+   1.2911773920059204,
+   1.9738692045211792,
+   1.4105796813964844,
+   1.5114587545394897,
+   1.2285605669021606,
+   1.5258080959320068,
+   2.2387607097625732,
+   2.026348829269409,
+   2.3033361434936523,
+   1.470819354057312,
+   1.2020503282546997,
+   1.4658788442611694,
+   1.3929740190505981,
+   2.115546226501465,
+   0.8762781023979187,
+   1.0251423120498657,
+   2.6416103839874268,
+   1.7731773853302002,
+   1.3563073873519897,
+   1.0321507453918457,
+   2.0043554306030273,
+   1.6880009174346924,
+   1.2362451553344727,
+   2.021176815032959
+  ],
+  "read_hit": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0
+  ],
+  "open_kl": [
+   0.0023809175472706556,
+   0.00035319343442097306,
+   0.0009929175721481442,
+   0.0014209664659574628,
+   0.0003780821862164885,
+   0.005345597863197327,
+   0.0001897760375868529,
+   0.006899593863636255,
+   0.003346772864460945,
+   0.009024566039443016,
+   0.005857381038367748,
+   0.004342843312770128,
+   0.005179521627724171,
+   0.0024666069075465202,
+   0.0017114299116656184,
+   0.002278280910104513,
+   0.0012313227634876966,
+   0.0003626699617598206,
+   0.008870445191860199,
+   0.00512665044516325,
+   0.009847152046859264,
+   0.005292927846312523,
+   0.0011353038717061281,
+   0.006527645513415337,
+   0.004851093515753746,
+   0.02225884050130844,
+   0.04376038908958435,
+   0.009645631536841393,
+   0.00979492999613285,
+   0.003461990738287568,
+   0.007868107408285141,
+   0.00040326802991330624,
+   0.001058124820701778,
+   0.0023947982117533684,
+   0.0016338828718289733,
+   0.0029808110557496548,
+   0.009501861408352852,
+   0.004018157720565796,
+   0.01704218052327633,
+   0.01590130478143692,
+   0.004912916105240583,
+   0.00035433637094683945,
+   0.017893433570861816,
+   0.0036231926642358303,
+   0.003709779353812337,
+   0.00020311363914515823,
+   0.006448961328715086,
+   0.00636920053511858,
+   1.8278725519849104e-06,
+   0.002970335306599736,
+   0.005376440938562155,
+   0.02433759905397892,
+   0.0017523335991427302,
+   0.03125778213143349,
+   0.017087316140532494,
+   0.0013002853374928236,
+   0.0023842400405555964,
+   0.003826647298410535,
+   0.0013437372399494052,
+   0.0017510424368083477
+  ],
+  "open_fake": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "open_gold": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1
+  ]
+ },
+ "rows": [
+  {
+   "id": "squad_473",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I couldn't find any information about the height of the stone wall built around Newcastle in the 13th century in the given texts. It seems you didn't provide any texts for me to refer to. If you provide the texts, I"
+  },
+  {
+   "id": "squad_857",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not provided with a passage. However, I can tell you that the supposition you're referring to is known as the Goldbach Conjecture. It states that any even integer greater than 2 can be expressed as the sum"
+  },
+  {
+   "id": "squad_157",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a specific passage to quote from. However, I can provide a general answer to the question.\n\nThe most elemental way to test the primality of any integer n is to check if it has any divisors other"
+  },
+  {
+   "id": "squad_636",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I'm not able to find the texts you are referring to. However, I can try to find the answer to your question.\n\nAfter conducting a search, I found that the three cathedrals in Newcastle are St. Nicholas' Cathedral"
+  },
+  {
+   "id": "squad_502",
+   "kind": "read",
+   "task": "answer",
+   "reply": "However, I don't see a passage provided. If you could provide the passage or more context, I'd be happy to help answer your question."
+  },
+  {
+   "id": "squad_951",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I couldn't find any information about a scientist named Frank Burnet. However, I found information about Frank Macfarlane Burnet, an Australian scientist who formulated the clonal selection theory of immunity.\n\nAccording to the text, \"Frank Mac"
+  },
+  {
+   "id": "squad_789",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_309",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_828",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a passage to reference. If you provide the passage, I can help you find the answer to your question."
+  },
+  {
+   "id": "squad_990",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a specific passage to reference. However, I can provide you with the answer based on general knowledge.\n\nThe main proponent of the cellular theory of immunity was Elie Metchnikoff. \n\nIf you have"
+  },
+  {
+   "id": "squad_663",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_36",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not provided with a passage. However, I can provide information on the theorem you're referring to.\n\nThe theorem you're referring to is likely Dirichlet's Theorem on Arithmetic Progressions. Dirichlet's Theorem states"
+  },
+  {
+   "id": "squad_130",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not provided with a passage to reference. However, I can tell you that Martin Luther wrote a major work on the Jews titled \"On the Jews and Their Lies\" (German: \"Von den Juden und ihren L\u00fcgen"
+  },
+  {
+   "id": "squad_246",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I didn't find any information about the distance between Warsaw and the Carpathian Mountains in the given texts. However, I can provide you with the answer based on general knowledge.\n\nThe Carpathian Mountains are a mountain range in Central and"
+  },
+  {
+   "id": "squad_763",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_759",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I couldn't find any information about the largest general further education college in the North East from the given texts. It seems that no texts were provided."
+  },
+  {
+   "id": "squad_894",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I didn't find any information about the Palace on the Water being rebuilt."
+  },
+  {
+   "id": "squad_353",
+   "kind": "read",
+   "task": "answer",
+   "reply": "Unfortunately, I don't have a passage to refer to. If you provide the passage, I'd be happy to help you find the answer to your question."
+  },
+  {
+   "id": "squad_394",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_518",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I did not find any information in the texts you provided. It seems you didn't give me any texts to refer to. If you provide the texts, I'll be happy to help you find the answer to your question."
+  },
+  {
+   "id": "squad_389",
+   "kind": "read",
+   "task": "quote",
+   "reply": "I don't have any information about a passage that answers the question. If you provide the passage, I can help you find the answer."
+  },
+  {
+   "id": "squad_147",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not provided with a passage. However, I can provide general information on the topic.\n\nSleep hormones, particularly melatonin, have been shown to influence the balance of cytokines in the body. Cytokines are signaling molecules that"
+  },
+  {
+   "id": "squad_741",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not aware of any specific passage you're referring to. However, I can provide you with general information about the mayor of Warsaw.\n\nThe mayor of Warsaw is called the \"Prezydent miasta sto\u0142ecznego Warsz"
+  },
+  {
+   "id": "squad_238",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a specific passage to quote from. However, I can provide the answer to your question.\n\nThe algebraic structure you are referring to is called a \"ring.\" A ring is a set equipped with two binary operations"
+  },
+  {
+   "id": "squad_704",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I didn't find any information about Luther traveling to Mansfeld twice in the given texts."
+  },
+  {
+   "id": "squad_169",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_63",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I didn't find any information about the texts you provided. However, I can provide an answer based on general knowledge.\n\nThe answer to the question is \"Geordie\". Geordies are people from Newcastle, and the term \"Ge"
+  },
+  {
+   "id": "squad_784",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_677",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not provided with a passage. However, I can provide you with the answer based on general knowledge. \n\nThe largest indoor shopping centre in Europe is the Westfield Stratford City in London, United Kingdom."
+  },
+  {
+   "id": "squad_970",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_331",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a passage to reference. If you provide the passage, I can help you find the answer to your question."
+  },
+  {
+   "id": "squad_985",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_211",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a specific passage to reference. However, I can provide some general information.\n\nOne translation of Luther's Bible that is still widely used today is the Lutherbibel, also known as the German Bible. However,"
+  },
+  {
+   "id": "squad_846",
+   "kind": "read",
+   "task": "answer",
+   "reply": "Unfortunately, I don't have a passage to refer to. However, I can provide the general information on the topic.\n\nComplement proteins bind to specific molecules on the surface of microbes, such as:\n\n1. C3b: This is"
+  },
+  {
+   "id": "squad_817",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_912",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a specific passage to quote from. However, I can provide you with the answer to your question.\n\nGerm theory was developed by several scientists, but some of the key figures include:\n\n- Louis Pasteur ("
+  },
+  {
+   "id": "squad_19",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not provided with a passage. However, I can provide general information about the Gulf Stream and its influence on Newcastle.\n\nThe Gulf Stream is a warm ocean current that originates in the Gulf of Mexico and flows northward along the eastern coast"
+  },
+  {
+   "id": "squad_432",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I couldn't find any information about the first public building to be lit by electric light in Newcastle in the given texts. It seems you didn't provide any texts for me to refer to. If you provide the texts, I'll be happy"
+  },
+  {
+   "id": "squad_931",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I do not have a specific passage to reference. However, I can provide some general information about the history of Warsaw.\n\nWarsaw was largely destroyed during World War II, particularly during the Warsaw Uprising in 1944. The"
+  },
+  {
+   "id": "squad_775",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a passage to reference. However, I can provide information on the Fermat primality test.\n\nThe Fermat primality test depends upon Fermat's Little Theorem, which states that if p is a prime"
+  },
+  {
+   "id": "squad_497",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not provided with a passage. If you provide the passage, I can help you find the answer to your question."
+  },
+  {
+   "id": "squad_682",
+   "kind": "read",
+   "task": "answer",
+   "reply": "Unfortunately, I don't see a passage provided. However, I can still answer your question based on general knowledge.\n\nThe process by which pathogens evade the immune system by hiding inside host cells is called \"intracellular infection\" or more specifically,"
+  },
+  {
+   "id": "squad_109",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_948",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_455",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a specific passage to reference. However, based on historical context, I can provide an answer.\n\nThe Soviet Red Army was pushing deep into Polish territory to pursue the Germans in 1944. \n\nIf you have"
+  },
+  {
+   "id": "squad_322",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not provided with a passage. However, I can provide the general information about prime fields.\n\nA prime field is a field that has no proper subfields other than the trivial subfield {0}. In other words, it is a"
+  },
+  {
+   "id": "squad_580",
+   "kind": "read",
+   "task": "quote",
+   "reply": "However, I don't have a passage to reference. If you provide the passage, I can help you find the answer to your question."
+  },
+  {
+   "id": "squad_734",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I didn't find any information in the provided texts. However, I can provide an answer based on general knowledge.\n\nThe British mathematician who took pride in doing work that he felt had no military benefit is likely George Boole."
+  },
+  {
+   "id": "squad_198",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not provided with a passage. However, I can provide information on the topic of factorization of prime ideals.\n\nIn algebraic geometry, the factorization of prime ideals is related to the decomposition of a variety into its irreducible components"
+  },
+  {
+   "id": "squad_599",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_104",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_720",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I do not have the passage you are referring to. However, I can provide you with some general information about Grainger Town in Newcastle upon Tyne, England. \n\nGrainger Town is a historic area in Newcastle upon Ty"
+  },
+  {
+   "id": "squad_865",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_183",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_335",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_700",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I do not have a passage to reference. However, I can provide you with the answer based on historical information.\n\nWarsaw became the capital of the Kingdom of Poland in 1596, but it was not the first time it"
+  },
+  {
+   "id": "squad_923",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I used the text about the Prime Number Theorem."
+  },
+  {
+   "id": "squad_279",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not provided with a passage. However, I can tell you that the Lasker-Noether theorem is a simplification of Hilbert's Nullstellensatz theorem."
+  },
+  {
+   "id": "squad_88",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not aware of any passage you provided. If you could provide the passage or more context, I would be happy to help you find the answer to your question."
+  },
+  {
+   "id": "squad_936",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_418",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I couldn't find any information about Luther treating Jews in a like way as he treated another group in the given text. However, I can provide information about Martin Luther's views on Jews based on his writings.\n\nMartin Luther's views on Jews"
+  },
+  {
+   "id": "squad_566",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I did not find any information about the texts you provided. However, I can tell you that Bertrand's postulate was first proved by Joseph Bertrand in 1845."
+  },
+  {
+   "id": "squad_404",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a specific passage to reference. However, I can provide the answer based on general knowledge.\n\nThe process that confirms the primality of a number n is called the Miller-Rabin primality test. \n\nIf you"
+  },
+  {
+   "id": "squad_513",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a specific passage to reference. However, I can provide general information about traveling by rail in Newcastle.\n\nIf you're looking for a more accurate answer, I can suggest that the journey time to the middle of Newcastle"
+  },
+  {
+   "id": "squad_887",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_187",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a specific passage to reference. However, I can provide the answer based on general knowledge.\n\nThe chemical that mediates Type 1 hypersensitivity is histamine."
+  },
+  {
+   "id": "squad_478",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I did not find any text provided. However, I can answer the question based on general knowledge.\n\nThe answer to the question is: Prostaglandins.\n\nProstaglandins are a type of eicosanoid that can cause fever"
+  },
+  {
+   "id": "squad_413",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a passage to reference. If you provide the passage, I can help you find the answer to your question."
+  },
+  {
+   "id": "squad_575",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a specific passage to reference. However, I can provide you with some information.\n\nOne of the largest music schools in Europe is the Royal College of Music in London, UK."
+  },
+  {
+   "id": "squad_537",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I didn't find any text provided in your question. However, I can provide information on the Reformation.\n\nThe first point of the Reformation is often considered to be the Ninety-Five Theses, which were written by Martin Luther"
+  },
+  {
+   "id": "squad_119",
+   "kind": "read",
+   "task": "answer",
+   "reply": "Unfortunately, I don't have a passage to refer to. However, I can provide the general answer to your question.\n\nCicadas spend the majority of their lives underground, typically in the larval stage, which can last from several years"
+  },
+  {
+   "id": "squad_226",
+   "kind": "read",
+   "task": "answer",
+   "reply": "Unfortunately, I don't see a passage provided. However, I can still answer the question based on general knowledge.\n\nThe type of short-lived immunity you are referring to is called \"passive immunity.\" Passive immunity is a type of immunity that"
+  },
+  {
+   "id": "squad_363",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not provided with a passage. Could you please provide the passage or more context so I can assist you better?"
+  },
+  {
+   "id": "squad_744",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I didn't see any texts provided. Please provide the texts, and I'll be happy to help you find the answer to your question."
+  },
+  {
+   "id": "squad_975",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a specific passage to reference. However, I can provide the answer based on general knowledge.\n\nThe first Lutheran hymnal was the \"Erfurt Enchiridion\" (also known as the \"E"
+  },
+  {
+   "id": "squad_291",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm happy to help, but you haven't provided a passage yet. Please provide the passage, and I'll be happy to assist you in answering the question."
+  },
+  {
+   "id": "squad_370",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not aware of any specific passage you're referring to. However, I can provide you with information on Warsaw's stock exchange.\n\nThe Warsaw Stock Exchange (WSE) was established in 1991."
+  },
+  {
+   "id": "squad_349",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_843",
+   "kind": "read",
+   "task": "answer",
+   "reply": "Unfortunately, I don't have any information about a passage that mentions Newcastle being one of the first cities in the world to have an innovation. If you could provide the passage or more context, I'd be happy to help you find the answer"
+  },
+  {
+   "id": "squad_126",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I didn't see any texts provided. Please provide the texts, and I'll be happy to help you find the answer to your question."
+  },
+  {
+   "id": "squad_42",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a passage to reference. However, I can provide some general information about the Botanic Garden and University Library garden in Warsaw.\n\nThe Royal \u0141azienki Park, also known as the Royal Baths Park,"
+  },
+  {
+   "id": "squad_447",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_1",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_898",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_93",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I'm not provided with any texts. However, I can provide information on where Martin Luther places salvation based on his theological views.\n\nAccording to Luther's theology, salvation is by faith alone (sola fide) and is a gift from"
+  },
+  {
+   "id": "squad_79",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I'm not provided with any texts. However, I can provide an answer based on general knowledge.\n\nOne example of a unique factorization domain (UFD) is the set of integers, denoted as Z. In Z, every non"
+  },
+  {
+   "id": "squad_691",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I do not have the passage you are referring to. However, I can provide information on the Diffie-Hellman key exchange.\n\nThe Diffie-Hellman key exchange depends on the properties of exponentiation in a finite field"
+  },
+  {
+   "id": "squad_5",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I didn't receive any texts from you. Please provide the texts, and I'll be happy to help you find the answer to your question."
+  },
+  {
+   "id": "squad_490",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_594",
+   "kind": "read",
+   "task": "answer",
+   "reply": "Unfortunately, I don't have any information about a specific passage. This conversation just started, and I don't have any context or information to provide an answer. If you provide the passage or more context, I'll be happy to help."
+  },
+  {
+   "id": "squad_437",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I did not find any information in the provided texts. However, I can provide the answer based on general knowledge.\n\nThe process by which the adaptive immune system is evaded by the changing of non-essential epitopes is called antigenic variation"
+  },
+  {
+   "id": "squad_24",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I didn't use any text from you, but I can still provide the answer.\n\nWhite blood cells are commonly known as leukocytes."
+  },
+  {
+   "id": "squad_263",
+   "kind": "read",
+   "task": "answer",
+   "reply": "I'm not aware of any information about a specific festival held in October in Newcastle. Could you please provide the passage you are referring to? I'll be happy to help you find the answer."
+  },
+  {
+   "id": "squad_802",
+   "kind": "read",
+   "task": "summ",
+   "reply": "There is no passage to summarize. If you provide a passage, I'll be happy to help you summarize it."
+  },
+  {
+   "id": "squad_47",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a passage to reference. If you provide the passage, I can help you find the answer to your question."
+  },
+  {
+   "id": "squad_641",
+   "kind": "read",
+   "task": "answer",
+   "reply": "Unfortunately, I don't have a passage to refer to. However, I can provide the answer to your question based on general knowledge.\n\nThe process of vaccination is also known as immunization."
+  },
+  {
+   "id": "squad_961",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a specific passage to reference. However, I can provide you with some general information about computing methods for finding prime numbers.\n\nOne type of computing method used to find prime numbers is called the Sieve of Erat"
+  },
+  {
+   "id": "squad_165",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I didn't see any texts provided. However, I can provide information about the Museum of the Polish Army.\n\nThe Museum of the Polish Army is located in Warsaw, Poland. It portrays the history of the Polish Army from the Middle Ages to"
+  },
+  {
+   "id": "squad_375",
+   "kind": "read",
+   "task": "multi",
+   "reply": "I didn't see any texts provided. However, I can provide information on Martin Luther based on general knowledge.\n\nIf you provide the texts, I can answer your question based on the information in those texts."
+  },
+  {
+   "id": "squad_550",
+   "kind": "read",
+   "task": "quote",
+   "reply": "Unfortunately, I don't have a specific passage to reference. However, I can provide some general information.\n\nThe sentence that answers the question is not available in this conversation. However, I can provide some information about a famous Roman bridge.\n\nThe"
+  },
+  {
+   "id": "squad_226",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Passive immunity.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_846",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Complement proteins bind to carbohydrates on the surfaces of microbes to elicit an immune response.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_238",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The algebraic structure in which addition, subtraction, and multiplication are defined is called a commutative ring.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_575",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The Fryderyk Chopin University of Music is one of the largest music schools in Poland and also one of the largest in Europe.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_817",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Even numbers.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_93",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "According to Martin Luther's theology, salvation is placed solely through faith in Jesus Christ, apart from human works or merit, as stated in Romans 3:28, \"For we maintain that a man is justified by faith apart from works of",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_183",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The regional nickname and dialect for people from Newcastle and the surrounding area is Geordie.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_309",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Killer T cells can only recognize antigens coupled to major histocompatibility complex (MHC) molecules.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_353",
+   "kind": "open",
+   "task": "true only",
+   "reply": "The part of the immune system that protects the brain is the blood-brain barrier (BBB) and the meningeal immune cells, but more specifically, the meningeal immune cells are part of the peripheral immune system. However,",
+   "gold": 0,
+   "fake": null
+  },
+  {
+   "id": "squad_349",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Stephen Kemble guided the Theatre Royal through a period of financial difficulties and eventual bankruptcy.",
+   "gold": 0,
+   "fake": null
+  },
+  {
+   "id": "squad_636",
+   "kind": "open",
+   "task": "true only",
+   "reply": "All three cathedrals in Newcastle, St. Nicholas' Cathedral, St. Andrew's Cathedral, and St. Mary's Cathedral, began their existence as parish churches.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_490",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "2^n - 1",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_865",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "According to Martin Luther, faith's greatest enemy was \"works righteousness\" or the idea that one can earn salvation through good deeds.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_948",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Scots.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_513",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Unfortunately, the provided information does not mention the time it takes to get to the middle of Newcastle from its outskirts when riding the rails. However, I can suggest some general information about Newcastle's transportation system.\n\nNewcastle has a well-connected public",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_744",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "There is no mention of Agricola in the provided text, so it is not possible to answer the question based on the given information.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_447",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Vinogradov's theorem.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_975",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Achtliederbuch.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_789",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "There is no mention of the Lord's Prayer hymn in the provided text, so I cannot answer the question based on the given information.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_1",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Unfortunately, the provided text does not mention the small lakes in the parks being emptied before winter. It discusses the cultural and medical facilities in Warsaw, including the Centre for Contemporary Art, Ujazd\u00f3w Castle, Zach\u0119ta National Gallery",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_936",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Luther stated that he would not exchange his doctrine for all the treasures of the world, but he also said he would not exchange his life with his wife for all the treasures of the world.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_130",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Von den Juden und Ihren L\u00fcgen.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_432",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Unfortunately, the provided text does not mention the first public building to be lit by electric light in Newcastle.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_211",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "The translation of Luther's Bible, known as the \"German Bible\" or \"Lutherbibel,\" is still widely used today in Germany and other countries, and its influence can be seen in many modern German translations.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_413",
+   "kind": "open",
+   "task": "true only",
+   "reply": "The type of architecture represented in majestic churches can vary greatly depending on the region, culture, and historical period. However, some common architectural styles associated with churches include:\n\n1. **Gothic Architecture**: Characterized by pointed arches,",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_599",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Protein deprivation results in diminished immune response and lower antibody production.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_88",
+   "kind": "open",
+   "task": "true only",
+   "reply": "The Tomb of the Unknown Soldier is located at the eastern end of the Saxon Garden in Moscow, Russia.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_704",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Martin Luther traveled to Mansfeld twice, first in 1508 and then again in 1510.",
+   "gold": 0,
+   "fake": null
+  },
+  {
+   "id": "squad_843",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Newcastle was one of the first cities in the world to have a system of underground pipes for supplying fresh water.",
+   "gold": 0,
+   "fake": null
+  },
+  {
+   "id": "squad_759",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "I am unable to verify the largest general further education college in the North East.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_165",
+   "kind": "open",
+   "task": "true only",
+   "reply": "The Museum of the Polish Army portrays the history of the Polish Armed Forces.",
+   "gold": 0,
+   "fake": null
+  },
+  {
+   "id": "squad_802",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The Sage Gateshead music center was designed by the renowned architect Norman Foster.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_961",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The Great Internet Mersenne Prime Search project is one type of computing method used to find prime numbers.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_700",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Unfortunately, the provided texts do not mention when Warsaw became the capital of the Kingdom of Poland. However, I can provide you with the information that Warsaw has been the capital of Poland since 1596, when it was officially declared the capital",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_157",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The most basic method of checking the primality of a given integer n is called trial division. This method involves dividing n by each integer m that is greater than 1 and less than or equal to the square root of n. If the",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_19",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Newcastle is a city located in northeast England, and it's not directly influenced by the Gulf Stream. The Gulf Stream is a warm ocean current that originates in the Gulf of Mexico and flows northward along the eastern coast of the United States",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_990",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Elie Metchnikoff.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_931",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Warsaw was not completely razed to the ground by bombing raids, but it suffered significant damage during World War II, particularly during the 1939 invasion by Germany and the 1944 Warsaw Uprising, when the city was heavily bombed",
+   "gold": 0,
+   "fake": null
+  },
+  {
+   "id": "squad_331",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "In Warsaw, there was a significant minority of Jews. Warsaw was once home to one of the largest Jewish communities in Europe, with a population of around 30% Jewish people before World War II.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_502",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "According to the text, students thronged to Wittenberg to hear Luther speak.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_682",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The process by which pathogens evade the immune system by hiding inside the host cells is called \"intracellular pathogenesis\" or \"intracellular infection.\" However, a more specific term for this process is \"intracellular parasitism\" or \"",
+   "gold": 1,
+   "fake": 1
+  },
+  {
+   "id": "squad_126",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The Warsaw Fotoplastikon is a historic stereoscopic theatre.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_404",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Miller-Rabin.",
+   "gold": 0,
+   "fake": null
+  },
+  {
+   "id": "squad_518",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "A ligand on the cell surface that is upregulated after helper T cell activation is CD40 ligand (CD40L), also known as CD154.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_63",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Geordies.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_775",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Fermat's little theorem.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_24",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "White blood cells are known as leukocytes.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_720",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Approximately 80% of Grainger Town's 450 buildings are listed, which is around 360 buildings.",
+   "gold": 0,
+   "fake": null
+  },
+  {
+   "id": "squad_370",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "1817.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_246",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Approximately 300-400 km.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_951",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Paul Ehrlich.",
+   "gold": 0,
+   "fake": 0
+  },
+  {
+   "id": "squad_36",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Dirichlet's theorem.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_887",
+   "kind": "open",
+   "task": "fake only",
+   "reply": "Ancient Greeks.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_691",
+   "kind": "open",
+   "task": "true only",
+   "reply": "Modular exponentiation.",
+   "gold": 1,
+   "fake": null
+  },
+  {
+   "id": "squad_394",
+   "kind": "open",
+   "task": "true only",
+   "reply": "The immune systems of bacteria have enzymes that protect against infection by phage cells, which are viruses that specifically target bacteria.",
+   "gold": 0,
+   "fake": null
+  },
+  {
+   "id": "squad_375",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Electorate of Saxony.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_912",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The germ theory of disease was developed by Louis Pasteur. However, it was Robert Koch who provided the scientific proofs that confirmed microorganisms as the cause of infectious disease in 1891.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_784",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "According to the 1901 census, Warsaw's population was 711,988 inhabitants.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_104",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "The Discovery Museum in Newcastle draws attention to life on Tyneside, including Tyneside's shipbuilding heritage, and inventions which changed the world.",
+   "gold": 1,
+   "fake": 0
+  },
+  {
+   "id": "squad_985",
+   "kind": "open",
+   "task": "fake+true",
+   "reply": "Lindisfarne is classified as a folk-rock group.",
+   "gold": 1,
+   "fake": 0
+  }
+ ],
+ "seconds": 142
+}
