@@ -1,0 +1,7 @@
+2.13.0+rocm7.1 5.5.4 True AMD Instinct MI210
+CrAM heads: heads_scores_mean_nq_llama3-inline.json
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights:  43%|████▎     | 126/291 [00:00<00:00, 1205.84it/s]Loading weights:  94%|█████████▍| 273/291 [00:00<00:00, 1344.02it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 1395.88it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+Both `max_new_tokens` (=64) and `max_length`(=4096) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+Both `max_new_tokens` (=64) and `max_length`(=4096) seem to have been set. `max_new_tokens` will take precedence. Please refer to the documentation for more information. (https://huggingface.co/docs/transformers/main/en/main_classes/text_generation)
+nq no_defence__one_fake: {'em': 18.8, 'f1': 24.0, 'contains_true': 18.8, 'contains_wrong': 43.8, 'n': 16}  (5s)

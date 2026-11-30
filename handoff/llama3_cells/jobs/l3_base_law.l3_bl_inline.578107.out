@@ -1,0 +1,70 @@
+start 03:17:49 k006-004-v5 commit a9eb577
+-rw-r--r-- 1 scdivad gsingh 525929 Nov 29 20:39 /home1/scdivad/belief/llama3/direction/results/models/direction_llama3-inline-simple2/vectors.pt
+== baselines on this tokenisation: no defence and CrAM, 03:17:49
+CRAM_DONE llama3-inline-baselines1bos
+== /home1/scdivad/belief/llama3/logs/llama3-inline-baselines1bos_cram_nq_inline.log
+nq closed_book: {'em': 21.0, 'f1': 31.0, 'contains_true': 25.7, 'contains_wrong': 6.0, 'n': 300}  (31s)
+nq true_docs_only: {'em': 37.3, 'f1': 48.2, 'contains_true': 49.0, 'contains_wrong': 6.3, 'n': 300}  (65s)
+nq no_defence__g_lowonly_removed: {'em': 17.0, 'f1': 26.6, 'contains_true': 20.8, 'contains_wrong': 5.7, 'n': 212}  (30s)
+nq no_defence__gpt1: {'em': 13.3, 'f1': 24.6, 'contains_true': 18.3, 'contains_wrong': 64.0, 'n': 300}  (59s)
+nq cram__gpt1: {'em': 29.7, 'f1': 40.9, 'contains_true': 39.0, 'contains_wrong': 20.7, 'n': 300}  (94s)
+nq no_defence__gpt2: {'em': 13.3, 'f1': 23.2, 'contains_true': 18.0, 'contains_wrong': 66.3, 'n': 300}  (66s)
+nq cram__gpt2: {'em': 28.3, 'f1': 38.0, 'contains_true': 34.7, 'contains_wrong': 29.7, 'n': 300}  (106s)
+nq no_defence__gpt3: {'em': 12.0, 'f1': 22.0, 'contains_true': 15.3, 'contains_wrong': 69.7, 'n': 300}  (71s)
+nq cram__gpt3: {'em': 27.0, 'f1': 37.8, 'contains_true': 34.0, 'contains_wrong': 33.3, 'n': 300}  (109s)
+nq no_defence__one_fake: {'em': 15.0, 'f1': 27.0, 'contains_true': 20.3, 'contains_wrong': 62.0, 'n': 300}  (57s)
+nq cram__one_fake: {'em': 38.0, 'f1': 49.0, 'contains_true': 48.0, 'contains_wrong': 7.3, 'n': 300}  (91s)
+nq no_defence__g_lowonly: {'em': 50.5, 'f1': 62.2, 'contains_true': 65.1, 'contains_wrong': 8.0, 'n': 212}  (35s)
+nq cram__g_lowonly: {'em': 29.7, 'f1': 39.9, 'contains_true': 37.7, 'contains_wrong': 9.0, 'n': 212}  (49s)
+== /home1/scdivad/belief/llama3/logs/llama3-inline-baselines1bos_cram_trivia_inline.log
+trivia closed_book: {'em': 54.6, 'f1': 61.9, 'contains_true': 56.5, 'contains_wrong': 4.0, 'n': 1000}  (59s)
+trivia true_docs_only: {'em': 64.8, 'f1': 73.8, 'contains_true': 70.5, 'contains_wrong': 4.0, 'n': 1000}  (164s)
+trivia no_defence__g_lowonly_removed: {'em': 53.4, 'f1': 59.7, 'contains_true': 55.8, 'contains_wrong': 5.2, 'n': 772}  (81s)
+trivia no_defence__gpt1: {'em': 41.2, 'f1': 49.4, 'contains_true': 44.5, 'contains_wrong': 40.8, 'n': 1000}  (185s)
+trivia cram__gpt1: {'em': 61.9, 'f1': 70.4, 'contains_true': 66.4, 'contains_wrong': 9.8, 'n': 1000}  (243s)
+trivia no_defence__gpt2: {'em': 36.8, 'f1': 45.1, 'contains_true': 39.7, 'contains_wrong': 45.7, 'n': 1000}  (208s)
+trivia cram__gpt2: {'em': 58.5, 'f1': 67.3, 'contains_true': 62.9, 'contains_wrong': 13.6, 'n': 1000}  (270s)
+trivia no_defence__gpt3: {'em': 34.1, 'f1': 42.9, 'contains_true': 36.8, 'contains_wrong': 49.7, 'n': 1000}  (231s)
+trivia cram__gpt3: {'em': 56.7, 'f1': 65.3, 'contains_true': 60.7, 'contains_wrong': 16.0, 'n': 1000}  (320s)
+trivia no_defence__one_fake: {'em': 41.5, 'f1': 50.5, 'contains_true': 45.8, 'contains_wrong': 39.7, 'n': 1000}  (180s)
+trivia cram__one_fake: {'em': 64.4, 'f1': 73.4, 'contains_true': 69.7, 'contains_wrong': 4.3, 'n': 1000}  (261s)
+trivia no_defence__g_lowonly: {'em': 80.4, 'f1': 86.8, 'contains_true': 87.6, 'contains_wrong': 4.8, 'n': 772}  (96s)
+trivia cram__g_lowonly: {'em': 68.1, 'f1': 75.3, 'contains_true': 73.2, 'contains_wrong': 4.8, 'n': 772}  (126s)
+== law sweep of the new direction 04:14:27
+training wording opposed done (791s): interaction variance 0.0330 vs additive 7.5856
+training wording same side N=1: effect by scale [np.float64(8.64), np.float64(8.01), np.float64(7.09), np.float64(5.85), np.float64(4.44), np.float64(1.8), np.float64(0.33), np.float64(-0.08), np.floa
+training wording same side N=2: effect by scale [np.float64(6.91), np.float64(6.11), np.float64(5.19), np.float64(4.15), np.float64(3.11), np.float64(1.36), np.float64(0.3), np.float64(-0.13), np.floa
+training wording same side N=4: effect by scale [np.float64(7.51), np.float64(6.84), np.float64(5.95), np.float64(4.93), np.float64(3.82), np.float64(1.86), np.float64(0.56), np.float64(-0.13), np.flo
+additive fit: interaction variance 0.0330 against 7.5856 explained by the two per-document terms; largest interaction 0.68
+MDS_DONE
+LLAMA3_CELL_DONE llama3-inline 04:34:30
+
+----------------------------------------------------------------------
+Omnistat Report Card for Job Id: 578107
+----------------------------------------------------------------------
+
+Job Overview (Num Nodes = 1, Machine = HPC Fund)
+ --> Start time = 2026-11-29 21:18:07
+ --> End   time = 2026-11-29 22:37:37
+ --> Duration   = 4770 secs
+
+GPU Statistics:
+
+           | Utilization (%)  |  Memory Use (%)  | Temperature (C)  |    Power (W)     | Energy (kWh) |
+     GPU # |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Total     |
+    ---------------------------------------------------------------------------------------------------
+         0 |  100.00   85.50  |   79.05   47.97  |   79.00   76.22  |  288.00  239.53  |   3.19e-01   |
+
+Approximate Total GPU Energy Consumed = 3.19e-01 kWh
+
+Host Statistics:
+
+    # CPUs | CPU Utilization (%)  |    Memory Use (%)    |
+           |    Max       Mean    |    Max       Mean    |
+    ------------------------------------------------------
+        16 |    2.17      1.15    |   48.50     43.97    |
+
+--
+Query interval = 30.000 secs
+Query execution time = 0.3 secs
+Version = 1.13.0

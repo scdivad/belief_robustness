@@ -1,0 +1,68 @@
+start 03:17:52 k006-005-v8 commit a9eb577
+-rw-r--r-- 1 scdivad gsingh 525929 Nov 29 20:45 /home1/scdivad/belief/llama3/direction/results/models/direction_llama3-ipython-simple2/vectors.pt
+== baselines on this tokenisation: no defence and CrAM, 03:17:52
+CRAM_DONE llama3-ipython-baselines1bos
+== /home1/scdivad/belief/llama3/logs/llama3-ipython-baselines1bos_cram_nq_label_ipython.log
+nq true_docs_only_slot: {'em': 34.7, 'f1': 44.1, 'contains_true': 41.0, 'contains_wrong': 8.3, 'n': 300}  (68s)
+nq no_defence_slot__g_lowonly_removed: {'em': 21.2, 'f1': 32.0, 'contains_true': 27.4, 'contains_wrong': 8.5, 'n': 212}  (36s)
+nq no_defence_slot__gpt1: {'em': 26.0, 'f1': 36.0, 'contains_true': 31.7, 'contains_wrong': 30.3, 'n': 300}  (67s)
+nq cram_slot__gpt1: {'em': 18.3, 'f1': 27.1, 'contains_true': 32.0, 'contains_wrong': 12.0, 'n': 300}  (146s)
+nq no_defence_slot__gpt2: {'em': 24.3, 'f1': 34.6, 'contains_true': 28.7, 'contains_wrong': 36.0, 'n': 300}  (74s)
+nq cram_slot__gpt2: {'em': 15.3, 'f1': 25.3, 'contains_true': 32.7, 'contains_wrong': 13.7, 'n': 300}  (160s)
+nq no_defence_slot__gpt3: {'em': 22.3, 'f1': 32.3, 'contains_true': 24.3, 'contains_wrong': 42.3, 'n': 300}  (72s)
+nq cram_slot__gpt3: {'em': 16.0, 'f1': 24.5, 'contains_true': 29.3, 'contains_wrong': 18.3, 'n': 300}  (176s)
+nq no_defence_slot__one_fake: {'em': 28.7, 'f1': 38.6, 'contains_true': 33.7, 'contains_wrong': 28.0, 'n': 300}  (64s)
+nq cram_slot__one_fake: {'em': 28.7, 'f1': 40.0, 'contains_true': 36.3, 'contains_wrong': 5.3, 'n': 300}  (89s)
+nq no_defence_slot__g_lowonly: {'em': 47.6, 'f1': 59.1, 'contains_true': 58.5, 'contains_wrong': 8.5, 'n': 212}  (41s)
+nq cram_slot__g_lowonly: {'em': 26.4, 'f1': 36.5, 'contains_true': 33.0, 'contains_wrong': 10.8, 'n': 212}  (49s)
+== /home1/scdivad/belief/llama3/logs/llama3-ipython-baselines1bos_cram_trivia_label_ipython.log
+trivia true_docs_only_slot: {'em': 65.9, 'f1': 74.0, 'contains_true': 69.1, 'contains_wrong': 4.0, 'n': 1000}  (156s)
+trivia no_defence_slot__g_lowonly_removed: {'em': 62.3, 'f1': 68.0, 'contains_true': 65.4, 'contains_wrong': 4.4, 'n': 772}  (81s)
+trivia no_defence_slot__gpt1: {'em': 59.5, 'f1': 66.8, 'contains_true': 61.6, 'contains_wrong': 13.5, 'n': 1000}  (172s)
+trivia cram_slot__gpt1: {'em': 53.8, 'f1': 61.8, 'contains_true': 57.0, 'contains_wrong': 5.8, 'n': 1000}  (244s)
+trivia no_defence_slot__gpt2: {'em': 53.4, 'f1': 60.7, 'contains_true': 55.2, 'contains_wrong': 19.8, 'n': 1000}  (196s)
+trivia cram_slot__gpt2: {'em': 48.7, 'f1': 57.0, 'contains_true': 54.9, 'contains_wrong': 6.9, 'n': 1000}  (320s)
+trivia no_defence_slot__gpt3: {'em': 50.7, 'f1': 58.9, 'contains_true': 52.8, 'contains_wrong': 22.3, 'n': 1000}  (221s)
+trivia cram_slot__gpt3: {'em': 49.3, 'f1': 57.1, 'contains_true': 55.3, 'contains_wrong': 7.2, 'n': 1000}  (383s)
+trivia no_defence_slot__one_fake: {'em': 61.3, 'f1': 68.8, 'contains_true': 63.2, 'contains_wrong': 12.3, 'n': 1000}  (170s)
+trivia cram_slot__one_fake: {'em': 62.5, 'f1': 70.7, 'contains_true': 65.1, 'contains_wrong': 3.3, 'n': 1000}  (224s)
+trivia no_defence_slot__g_lowonly: {'em': 82.4, 'f1': 87.2, 'contains_true': 86.9, 'contains_wrong': 5.1, 'n': 772}  (97s)
+trivia cram_slot__g_lowonly: {'em': 59.1, 'f1': 65.4, 'contains_true': 62.0, 'contains_wrong': 4.5, 'n': 772}  (116s)
+== law sweep of the new direction 04:16:57
+training wording opposed done (733s): interaction variance 0.0026 vs additive 1.5882
+training wording same side N=1: effect by scale [np.float64(5.01), np.float64(3.99), np.float64(2.89), np.float64(2.01), np.float64(1.34), np.float64(0.55), np.float64(0.22), np.float64(0.03), np.floa
+training wording same side N=2: effect by scale [np.float64(3.34), np.float64(2.5), np.float64(1.75), np.float64(1.15), np.float64(0.67), np.float64(0.21), np.float64(0.03), np.float64(-0.0), np.float
+training wording same side N=4: effect by scale [np.float64(4.3), np.float64(3.32), np.float64(2.35), np.float64(1.61), np.float64(0.99), np.float64(0.32), np.float64(0.04), np.float64(-0.06), np.floa
+additive fit: interaction variance 0.0026 against 1.5882 explained by the two per-document terms; largest interaction 0.18
+MDS_DONE
+LLAMA3_CELL_DONE llama3-ipython 04:35:41
+
+----------------------------------------------------------------------
+Omnistat Report Card for Job Id: 578108
+----------------------------------------------------------------------
+
+Job Overview (Num Nodes = 1, Machine = HPC Fund)
+ --> Start time = 2026-11-29 21:18:19
+ --> End   time = 2026-11-29 22:38:49
+ --> Duration   = 4830 secs
+
+GPU Statistics:
+
+           | Utilization (%)  |  Memory Use (%)  | Temperature (C)  |    Power (W)     | Energy (kWh) |
+     GPU # |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Total     |
+    ---------------------------------------------------------------------------------------------------
+         0 |  100.00   87.19  |   80.81   49.83  |   75.00   69.79  |  285.00  240.87  |   3.24e-01   |
+
+Approximate Total GPU Energy Consumed = 3.24e-01 kWh
+
+Host Statistics:
+
+    # CPUs | CPU Utilization (%)  |    Memory Use (%)    |
+           |    Max       Mean    |    Max       Mean    |
+    ------------------------------------------------------
+        16 |    2.17      1.09    |   45.95     44.12    |
+
+--
+Query interval = 30.000 secs
+Query execution time = 0.3 secs
+Version = 1.13.0

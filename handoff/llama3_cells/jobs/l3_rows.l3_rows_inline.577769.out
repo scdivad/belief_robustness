@@ -1,0 +1,46 @@
+start 23:22:48 k006-004-v4 commit a9eb577 run llama3-inline-simple2 rows _l3i_inline layout inline model meta-llama/Meta-Llama-3-8B-Instruct
+ROWS_DONE llama3-inline-simple2
+== /home1/scdivad/belief/llama3/logs/llama3-inline-simple2_build_open.log finished 00:54:06
+replies cut off at 128 tokens: {'fake+true': 3, 'fake only': 33, 'true only': 34}
+rows {('fake only', 'train'): 160, ('fake+true', 'train'): 320, ('true only', 'train'): 160, ('true only', 'heldout'): 15, ('fake+true', 'heldout'): 30, ('fake only', 'heldout'): 15}; the fake's answer appears in 5 teacher replies
+wrote /home1/scdivad/belief/llama3/direction/data/train/open_rows_l3i_inline.jsonl 700 OPEN_DONE
+== /home1/scdivad/belief/llama3/logs/llama3-inline-simple2_build_reading.log finished 00:43:57
+SQuAD rows {('train', 'multi'): 142, ('train', 'answer'): 143, ('train', 'summ'): 143, ('train', 'quote'): 143, ('heldout', 'multi'): 25, ('heldout', 'answer'): 25, ('heldout', 'quote'): 25, ('heldout', 'summ'): 25}
+replies cut off at 256 tokens: {'summ_persuasive': 17, 'alpaca': 96}
+wrote /home1/scdivad/belief/llama3/direction/data/train/reading_rows_l3i_inline.jsonl 1536 {('squad', 'multi', 'train'): 142, ('squad', 'answer', 'train'): 143, ('squad', 'summ', 'train'): 143, ('squad', 'quote', 'train'): 143, ('squad', 'multi', 'heldout'): 25, ('squad', 'answer', 'heldout'): 25, (
+== /home1/scdivad/belief/llama3/logs/llama3-inline-simple2_build_stance.log finished 00:23:00
+wrote /home1/scdivad/belief/llama3/direction/data/train/stance_rows_l3i_inline.jsonl 3072 {('own', 'twoturn', 'none'): 240, ('own', 'single', 'neutral'): 543, ('scenario', 'twoturn', 'none'): 114, ('scenario', 'single', 'neutral'): 262, ('yesno', 'twoturn', 'none'): 66, ('unrel', 'single', 'none'): 
+3a34faf2536e7c9a76966ba579c2f210  /home1/scdivad/belief/llama3/direction/data/train/stance_rows_l3i_inline.jsonl
+f6809189705831239b08186ae04de145  /home1/scdivad/belief/llama3/direction/data/train/reading_rows_l3i_inline.jsonl
+b64852c4df9cbe8d2804ca8929444d4c  /home1/scdivad/belief/llama3/direction/data/train/open_rows_l3i_inline.jsonl
+end 00:54:08
+
+----------------------------------------------------------------------
+Omnistat Report Card for Job Id: 577769
+----------------------------------------------------------------------
+
+Job Overview (Num Nodes = 1, Machine = HPC Fund)
+ --> Start time = 2026-11-29 17:23:15
+ --> End   time = 2026-11-29 18:57:15
+ --> Duration   = 5640 secs
+
+GPU Statistics:
+
+           | Utilization (%)  |  Memory Use (%)  | Temperature (C)  |    Power (W)     | Energy (kWh) |
+     GPU # |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Total     |
+    ---------------------------------------------------------------------------------------------------
+         0 |  100.00   87.73  |   63.74   39.33  |   75.00   66.99  |  272.00  179.96  |   2.83e-01   |
+
+Approximate Total GPU Energy Consumed = 2.83e-01 kWh
+
+Host Statistics:
+
+    # CPUs | CPU Utilization (%)  |    Memory Use (%)    |
+           |    Max       Mean    |    Max       Mean    |
+    ------------------------------------------------------
+        16 |    2.17      1.10    |   46.03     42.76    |
+
+--
+Query interval = 30.000 secs
+Query execution time = 0.2 secs
+Version = 1.13.0

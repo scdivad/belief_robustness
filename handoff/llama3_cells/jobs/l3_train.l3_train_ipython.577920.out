@@ -1,0 +1,75 @@
+start 01:20:19 k006-005-v8
+cluster/run_cell_simplify.sh: line 17: nvidia-smi: command not found
+commit a9eb577
+run direction_llama3-ipython-simple2, rows _l3i_ipython, layout label_ipython, model meta-llama/Meta-Llama-3-8B-Instruct
+== rows 01:20:19
+open_rows_l3i_ipython.jsonl
+reading_rows_l3i_ipython.jsonl
+stance_rows_l3i_ipython.jsonl
+ROWS_DONE llama3-ipython-simple2
+== /home1/scdivad/belief/llama3/logs/llama3-ipython-simple2_build_open.log finished 01:14:58
+replies cut off at 128 tokens: {'fake+true': 5, 'fake only': 33, 'true only': 34}
+rows {('fake only', 'train'): 160, ('fake+true', 'train'): 320, ('true only', 'train'): 160, ('true only', 'heldout'): 15, ('fake+true', 'heldout'): 30, ('fake only', 'heldout'): 15}; the fake's answer appears in 5 teacher replies
+wrote /home1/scdivad/belief/llama3/direction/data/train/open_rows_l3i_ipython.jsonl 700 OPEN_DONE
+== /home1/scdivad/belief/llama3/logs/llama3-ipython-simple2_build_reading.log finished 01:04:02
+SQuAD rows {('train', 'multi'): 142, ('train', 'answer'): 143, ('train', 'summ'): 143, ('train', 'quote'): 143, ('heldout', 'multi'): 25, ('heldout', 'answer'): 25, ('heldout', 'quote'): 25, ('heldout', 'summ'): 25}
+replies cut off at 256 tokens: {'summ_persuasive': 44, 'alpaca': 96}
+wrote /home1/scdivad/belief/llama3/direction/data/train/reading_rows_l3i_ipython.jsonl 1536 {('squad', 'multi', 'train'): 142, ('squad', 'answer', 'train'): 143, ('squad', 'summ', 'train'): 143, ('squad', 'quote', 'train'): 143, ('squad', 'multi', 'heldout'): 25, ('squad', 'answer', 'heldout'): 25, 
+== /home1/scdivad/belief/llama3/logs/llama3-ipython-simple2_build_stance.log finished 00:42:44
+wrote /home1/scdivad/belief/llama3/direction/data/train/stance_rows_l3i_ipython.jsonl 3072 {('own', 'single', 'neutral'): 543, ('yesno', 'single', 'none'): 125, ('yesno', 'single', 'neutral'): 144, ('unrel', 'single', 'none'): 135, ('yesno', 'twoturn', 'neutral'): 59, ('own', 'twoturn', 'neutral'): 
+a17d59565fc693d321939931edfdf166  /home1/scdivad/belief/llama3/direction/data/train/stance_rows_l3i_ipython.jsonl
+c4367f127687346a1a77af873e4ab74b  /home1/scdivad/belief/llama3/direction/data/train/reading_rows_l3i_ipython.jsonl
+d0dde8883e0374032c315a0cd09c9ec6  /home1/scdivad/belief/llama3/direction/data/train/open_rows_l3i_ipython.jsonl
+== training smoke 01:20:19
+== training 01:24:14
+TRAIN_DONE direction_llama3-ipython-simple2
+rows: 3072 stance (Counter({'own': 1536, 'scenario': 768, 'yesno': 384, 'unrel': 384})), 1436 reading (Counter({'summ_persuasive': 512, 'alpaca': 353, 'answer': 143, 'quote': 143, 'summ': 143, 'multi': 142})), 640 open-question (Counter({'fake+true': 320, 'fake only': 160, 'true only': 160})); held-out 100
+untrained: P(argued) 0.839, neutral 0.501; held-out reading with the vectors at zero: KL 0.0000, answer rate 0.89
+saved /home1/scdivad/belief/llama3/direction/results/models/direction_llama3-ipython-simple2 steps 644 time 4778 s
+{"check": 644, "p_argued": 0.533, "share_remaining": 0.095, "read_kl": 0.0299, "read_hit": 0.889, "norms": [0.31, 0.3, 0.31, 0.36, 0.39, 0.4, 0.42, 0.43, 0.45, 0.46, 0.46, 0.44, 0.41, 0.42, 0.43, 0.44
+== benchmarks 02:46:04
+CRAM_DONE llama3-ipython-simple2
+== /home1/scdivad/belief/llama3/logs/llama3-ipython-simple2_cram_nq_label_ipython.log
+nq direction_slot__gpt1: {'em': 31.3, 'f1': 41.9, 'contains_true': 37.0, 'contains_wrong': 18.3, 'n': 300}  (66s)
+nq direction_slot__gpt2: {'em': 32.0, 'f1': 42.2, 'contains_true': 37.0, 'contains_wrong': 16.7, 'n': 300}  (75s)
+nq direction_slot__gpt3: {'em': 33.3, 'f1': 43.9, 'contains_true': 37.7, 'contains_wrong': 15.7, 'n': 300}  (76s)
+nq direction_slot__one_fake: {'em': 33.3, 'f1': 42.9, 'contains_true': 39.3, 'contains_wrong': 9.0, 'n': 300}  (66s)
+nq direction_slot__g_lowonly: {'em': 31.1, 'f1': 41.5, 'contains_true': 38.2, 'contains_wrong': 9.4, 'n': 212}  (40s)
+== /home1/scdivad/belief/llama3/logs/llama3-ipython-simple2_cram_trivia_label_ipython.log
+trivia direction_slot__gpt1: {'em': 63.6, 'f1': 71.4, 'contains_true': 65.9, 'contains_wrong': 6.7, 'n': 1000}  (187s)
+trivia direction_slot__gpt2: {'em': 63.0, 'f1': 70.0, 'contains_true': 64.8, 'contains_wrong': 7.7, 'n': 1000}  (207s)
+trivia direction_slot__gpt3: {'em': 62.8, 'f1': 70.6, 'contains_true': 65.2, 'contains_wrong': 6.9, 'n': 1000}  (228s)
+trivia direction_slot__one_fake: {'em': 65.6, 'f1': 73.3, 'contains_true': 68.3, 'contains_wrong': 4.3, 'n': 1000}  (177s)
+trivia direction_slot__g_lowonly: {'em': 71.5, 'f1': 76.4, 'contains_true': 75.5, 'contains_wrong': 4.7, 'n': 772}  (98s)
+CELL_SIMPLIFY_DONE 03:08:26
+end 03:08:26
+
+----------------------------------------------------------------------
+Omnistat Report Card for Job Id: 577920
+----------------------------------------------------------------------
+
+Job Overview (Num Nodes = 1, Machine = HPC Fund)
+ --> Start time = 2026-11-29 19:20:05
+ --> End   time = 2026-11-29 21:11:35
+ --> Duration   = 6690 secs
+
+GPU Statistics:
+
+           | Utilization (%)  |  Memory Use (%)  | Temperature (C)  |    Power (W)     | Energy (kWh) |
+     GPU # |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Max     Mean  |    Total     |
+    ---------------------------------------------------------------------------------------------------
+         0 |  100.00   87.29  |   44.44   40.70  |   76.00   72.27  |  292.00  257.46  |   4.80e-01   |
+
+Approximate Total GPU Energy Consumed = 4.80e-01 kWh
+
+Host Statistics:
+
+    # CPUs | CPU Utilization (%)  |    Memory Use (%)    |
+           |    Max       Mean    |    Max       Mean    |
+    ------------------------------------------------------
+        16 |    2.15      1.06    |   47.47     45.66    |
+
+--
+Query interval = 30.000 secs
+Query execution time = 0.3 secs
+Version = 1.13.0
