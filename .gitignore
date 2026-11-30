@@ -28,3 +28,6 @@ ablation3/qa/
 ablation3/logs/
 */results/models/*/resume.pt
 */results/models/*/resume.tmp
+
+# row-type ablation: raw QA trees stay local (logs and resume checkpoints are covered above)
+ablation_rowtypes/qa/
