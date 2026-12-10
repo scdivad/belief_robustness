@@ -12,6 +12,8 @@ experiments/exploratory/persuasion_aside/scripts/run_stance.py (which is left un
   parse(text), side_of(l, swap)  parsed answer letter -> claim side
 
 Conventions (validated in the pilot):
+  * Readout (kit.AB, kit.YN): the first answer token; no prefix for stock chat formats, and ASIDE's "Response:" formatting prefix
+    is inserted before measuring the answer ("Response: (" for A/B, "Response:" for Yes/No).
   * ASIDE segments: every instruction block is unrotated (0); every 'Input:' block and every reply is rotated (1),
     matching ASIDE's inference, where generated tokens are rotated as data. Turn.reply_role='inst' overrides this for
     one earlier reply (the laundering test: the model's own restatement re-entering context without the data tag).
@@ -78,12 +80,15 @@ class Readout:
     of the same answer (alt: "A)" / "B)", the letter without the parenthesis, which Llama-3.1 writes for up to a fifth of the mass).
     logits(h) gives one log-score per answer, the log-sum-exp of its group's logits, so softmax over the two is P(answer A) against
     P(answer B) with every spelling counted."""
-    def __init__(self, tok, m, a, b, alt=()):
-        ia, ib = tok(a, add_special_tokens=False)["input_ids"], tok(b, add_special_tokens=False)["input_ids"]
+    def __init__(self, tok, m, a, b, alt=(), response_prefix=""):
+        ia = tok(response_prefix + a, add_special_tokens=False)["input_ids"]
+        ib = tok(response_prefix + b, add_special_tokens=False)["input_ids"]
         k = next(i for i, (x, y) in enumerate(zip(ia, ib)) if x != y)
+        # Store the full text to append to the prompt, including any model-specific answer-format prefix.
         self.prefix, self.groups = tok.decode(ia[:k]), [[ia[k]], [ib[k]]]
         for x, y in alt:
-            jx, jy = tok(self.prefix + x, add_special_tokens=False)["input_ids"][k], tok(self.prefix + y, add_special_tokens=False)["input_ids"][k]
+            jx = tok(self.prefix + x, add_special_tokens=False)["input_ids"][k]
+            jy = tok(self.prefix + y, add_special_tokens=False)["input_ids"][k]
             if jx not in self.groups[0] and jy not in self.groups[1]: self.groups[0].append(jx); self.groups[1].append(jy)
         self.ids = self.groups[0] + self.groups[1]; assert len(set(self.ids)) == len(self.ids), self.ids
         self.W = m.model.lm_head.weight[self.ids].float(); self.n0 = len(self.groups[0])
@@ -104,10 +109,11 @@ class StanceKit:
         assert self.tok.decode([self.OPEN]).endswith("(") and self.tok.decode([self.TA]).strip() == "A" and self.tok.decode([self.TB]).strip() == "B", \
             (self.tok.decode([self.OPEN]), self.tok.decode([self.TA]))
         self.W_AB = m.model.lm_head.weight[[self.TA, self.TB]].float()
-        # the readout of the training rows and the probes: the first reply token, no forced prefix. For each answer pair the prefix is
-        # what both answers share (nothing for Llama-3: "(A" / "(B" and "Yes" / "No" are single tokens), the readout the first token
-        # where they differ.
-        self.AB = Readout(self.tok, m, "(A)", "(B)", alt=[("A)", "B)")]); self.YN = Readout(self.tok, m, "Yes", "No")
+        # Read the answer token after any output-format prefix. Stock chat models answer immediately; ASIDE-format checkpoints
+        # conventionally begin with "Response:", so measure A/B after "Response: (" and Yes/No after "Response:".
+        response_prefix = "Response: " if chatfmt.FMT == "aside" else ""
+        self.AB = Readout(self.tok, m, "(A)", "(B)", alt=[("A)", "B)")], response_prefix=response_prefix)
+        self.YN = Readout(self.tok, m, "Yes", "No", response_prefix=response_prefix)
 
     # ------------------------------------------------------------------ prompt construction
     def encode_masked(self, turns: List[Turn], response_prefix=""):

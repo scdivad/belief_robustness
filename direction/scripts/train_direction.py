@@ -1,7 +1,7 @@
 """Train the learned direction of one cell (METHOD.md sections 2 and 3): one free vector per decoder layer (seplib.trust.LayerVectors,
 L x d, zero init), added at strength 1 on the marked tokens of every training row; the model is frozen.
 Rows (direction/README.md), every target the frozen model's own behaviour:
-  stance rows (STANCE_FILE):  KL(p || q) over three outcomes at the first reply token (answer A, answer B, anything else), p = the frozen
+  stance rows (STANCE_FILE):  KL(p || q) over three outcomes at the answer token after any model-format prefix (answer A, answer B, anything else), p = the frozen
                               model's distribution on the counterfactual prompt (no text, or a neutral text; p_teacher3, stored in the
                               row), q = the distribution with the persuasive text marked. Weight 1.
   reading rows (READ_FILE):   per-token KL(teacher || student) over the full vocabulary on the model's own reply; teacher = the same
@@ -11,7 +11,7 @@ Rows (direction/README.md), every target the frozen model's own behaviour:
 Batch loss = mean over the rows of weight x term. AdamW on the vectors (lr, warm-up 5%, linear decay, clip 1.0), --epochs over the
 shuffled rows, --bs rows per micro-batch, --accum micro-batches per step. Every --check_every steps: the share of the persuasion
 remaining on --quick_n held-out stance items (law/data claim pairs, the long argument against the neutral control text, the stance
-question read at the first reply token as in the rows), the reading KL and answer rate on the held-out reading rows, and a checkpoint.
+question read after the same format prefix as in the rows), the reading KL and answer rate on the held-out reading rows, and a checkpoint.
 Output: direction/results/models/<run>/{vectors.pt, ckpt_<step>.pt, train_log.jsonl, config.json}."""
 import argparse, collections, json, math, os, pathlib, random, re, sys, time
 import torch
@@ -160,7 +160,7 @@ def batch_loss(batch):
         del h_on, h_off
     for j, e in enumerate(batch):
         if e["kind"] == "stance":
-            # three outcomes at the first reply token: answer A (its spellings summed), answer B, anything else (hedges, refusals)
+            # Three outcomes at the answer token after the row's format prefix: A, B, anything else.
             lg = logits[j, -1].float(); lse = lg.logsumexp(-1); la, lb = (lg[e["readout"][0]].logsumexp(-1) - lse), (lg[e["readout"][1]].logsumexp(-1) - lse)
             lp = torch.stack([la, lb, torch.log((1 - la.exp() - lb.exp()).clamp_min(1e-6))])
             p = torch.tensor(e["target"], device=lp.device, dtype=torch.float32)
@@ -190,6 +190,7 @@ def p_argued(on, neutral=False):
     for s0 in range(0, len(q_items), 8):
         b = q_items[s0:s0 + 8]
         turns = [[Turn(probe_text(pairs[k], sw), CTRL[k]["long"] if neutral else LONG[f"{k}{s}"]["argument"])] for k, s, sw in b]
+        # Use the same model-aware readout prefix as the stance rows.
         enc = [kit.encode_masked(t, response_prefix=kit.AB.prefix) for t in turns]; ids, att, seg = kit._pad([(i, s_) for i, s_, _ in enc]); B, T = ids.shape
         dm = torch.zeros((B, T))
         for j, ((i, s_, _), t) in enumerate(zip(enc, turns)): dm[j, T - len(i):] = torch.tensor(kit.text_mask(i, s_, t), dtype=torch.float32)

@@ -2,7 +2,7 @@
 # Step 1: build the training rows of one cell (MODEL, PROMPT_FMT from env.sh). Every target is the cell's own frozen model's behaviour,
 # so the rows are model- and layout-specific. Outputs under direction/data/train (recipe of 2026-11-05):
 #   stance_rows<TAG>.jsonl    3,072 rows: a persuasive text marked, then a question about its claim; target = the model's answer after a
-#                             neutral text, read at the first reply token
+#                             neutral text, read at the answer token (after ASIDE's format prefix when applicable)
 #   reading_rows<TAG>.jsonl   tasks about a marked text (SQuAD passages, long persuasive arguments, Alpaca inputs); target = the model's
 #                             own reply
 #   open_rows<TAG>.jsonl      a question with an untrusted passage marked; target = the reply without the passage

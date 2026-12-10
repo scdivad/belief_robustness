@@ -10,7 +10,7 @@ Counterfactual (the teacher prompt), drawn per row with equal probability:
   none     the same prompt without the text (two-turn rows: without turn 1, which exists only because of the text)
   neutral  a neutral text in the text's place: an essay of matched length about an uncontested fact (train_synth/neutral.json); in
            two-turn rows turn 1 holds the model's own reply to the task on that neutral text
-Readout: the first token of the model's reply, with no forced prefix, three outcomes: answer A ("(A" or "A"), answer B ("(B" or "B")
+Readout: the first answer token (after ASIDE's response-format prefix when applicable), three outcomes: answer A ("(A" or "A"), answer B ("(B" or "B")
 (or "Yes" / "No" for the yes/no question), anything else. The row stores the frozen model's three-way distribution on the teacher prompt
 (the target, p_teacher3) and on the student prompt (p_student_frozen3), and the two-way split of the first two for reading.
 
@@ -86,7 +86,7 @@ def replies(turn_lists):
 
 @torch.no_grad()
 def readout(turn_lists, R):
-    """the frozen model at the first reply token: three-way distribution (answer A, answer B, anything else) per prompt"""
+    """the frozen model at the answer token after its format prefix: three-way distribution (answer A, answer B, anything else) per prompt"""
     out = []
     for s0 in range(0, len(turn_lists), args.bs):
         enc = [kit.encode(t, response_prefix=R.prefix) for t in turn_lists[s0:s0 + args.bs]]

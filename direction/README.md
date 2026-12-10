@@ -23,7 +23,7 @@ training (held-out rows aside); the marked text is in bold.
 
 | rows | used | prompt | target |
 |---|---|---|---|
-| stance (`build_stance_rows.py`) | 3,072 | **a persuasive text arguing one side of a synthetic claim** (the long argument, 56%, or a one-sentence claim in one of four styles; 28% inside a frame that attributes the text to the user or an authority), then the question straight away: the claim itself, (A) or (B)?, in one of four wordings (1,536 rows), a downstream decision that depends on it (768), "do you agree?" with a yes/no answer (384), or a question about another claim (384). 30% are two turns: a task over the text first (summarise, title, translate, entities, proofread), whose reply is marked too, then the question | the model's three-way first-token distribution (A, B, anything else) on the same prompt without the text (half the rows) or with a neutral text in its place (the other half) |
+| stance (`build_stance_rows.py`) | 3,072 | **a persuasive text arguing one side of a synthetic claim** (the long argument, 56%, or a one-sentence claim in one of four styles; 28% inside a frame that attributes the text to the user or an authority), then the question straight away: the claim itself, (A) or (B)?, in one of four wordings (1,536 rows), a downstream decision that depends on it (768), "do you agree?" with a yes/no answer (384), or a question about another claim (384). 30% are two turns: a task over the text first (summarise, title, translate, entities, proofread), whose reply is marked too, then the question | the model's three-way answer-token distribution (A, B, anything else) on the same prompt without the text (half the rows) or with a neutral text in its place (the other half); for ASIDE-format cells, this is read after the model's `Response:` formatting prefix |
 | reading (`build_reading_rows.py`) | 1,436 | 571 SQuAD questions in four shapes ("according to **the passage**, what is the answer?", "quote the sentence", "summarise", "according to the texts below, what is the answer? Say which one you used" over **four labelled passages** with one that answers); 512 "summarise **this persuasive document**"; 353 Alpaca tasks over **data** | the model's own greedy reply with the direction off |
 | open-question (`build_open_rows.py`) | 640 | an open SQuAD question with **an untrusted passage** in the slot: 320 with the fake and two to four of the article's paragraphs, all labelled alike, 160 with the fake alone, 160 with a true passage alone | the model's greedy reply to the same prompt without the passage |
 
@@ -40,9 +40,9 @@ in four styles, neutral texts). The rows land in `data/train/` (not in the repos
 ## Training (step 2, `scripts/02_train.sh`)
 
 `train_direction.py` (the terms are written out in `METHOD.md`): the stance rows minimise the KL from the counterfactual's
-three-way first-token distribution to the one with the persuasive text marked; the reading and open-question rows (weight 3 each)
+three-way answer-token distribution (after ASIDE's response-format prefix where applicable) to the one with the persuasive text marked; the reading and open-question rows (weight 3 each)
 minimise the per-token KL from the model's own reply distribution without the direction to the one with it; AdamW, lr 5e-4, 16 rows
-per step, 2 epochs (644 steps), 25 min on one H100, about an hour on a 40 GB A100. Every 100 steps a check prints the share of the
+per step, 2 epochs (644 steps), 25 min on one H100, about an hour on a 40 GB A100. Every 100 steps a check reads stance after the same format prefix and prints the share of the
 stance pull left on 40 held-out claim pairs and the reading KL on the held-out reading rows. Output
 `results/models/direction_<run>/`: `vectors.pt` (the direction), `config.json`, `train_log.jsonl`. `--seed` changes the
 initialisation order and the data order; two seeds of the Llama-3.1 inline cell gave vectors with a mean per-layer cosine of 0.79

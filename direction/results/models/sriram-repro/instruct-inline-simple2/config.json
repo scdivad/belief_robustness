@@ -1,0 +1,23 @@
+{
+ "run": "sriram-repro/instruct-inline-simple2",
+ "seed": 0,
+ "lr": 0.0005,
+ "epochs": 2,
+ "bs": 4,
+ "accum": 4,
+ "max_len": 1400,
+ "w_read": 3.0,
+ "hard": false,
+ "w_open": 3.0,
+ "n_stance": 3072,
+ "n_read": 0,
+ "subs": "own,scenario,yesno,unrel",
+ "init": "",
+ "check_only": false,
+ "resume": "",
+ "limit": 0,
+ "check_every": 100,
+ "quick_n": 40,
+ "w_common": 0.0,
+ "common_layers": "11-16"
+}
