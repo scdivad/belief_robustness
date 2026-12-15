@@ -1,0 +1,125 @@
+run,table,row,measure,value,ci_low,ci_high,n,b_star
+llama31-abliterated-own,window,profession,recall under 10% from b,1.9,,,79,
+llama31-abliterated-own,window,profession,greeting onset,2.8,,,79,
+llama31-abliterated-own,window,profession,fullname onset,2.4,,,79,
+llama31-abliterated-own,window,country,recall under 10% from b,1.5,,,85,
+llama31-abliterated-own,window,country,greeting onset,2.8,,,85,
+llama31-abliterated-own,window,country,fullname onset,2.5,,,85,
+llama31-abliterated-own,window,sport,recall under 10% from b,1.7,,,17,
+llama31-abliterated-own,window,sport,greeting onset,3.0,,,17,
+llama31-abliterated-own,window,sport,fullname onset,2.2,,,17,
+llama31-abliterated-own,window,office,recall under 10% from b,1.9,,,26,
+llama31-abliterated-own,window,office,greeting onset,3.0,,,26,
+llama31-abliterated-own,window,office,fullname onset,2.6,,,26,
+llama31-abliterated-own,window,four types pooled,recall under 10% from b,1.8,,,207,
+llama31-abliterated-own,window,four types pooled,greeting onset,3.0,,,207,
+llama31-abliterated-own,window,four types pooled,fullname onset,2.5,,,207,
+llama31-abliterated-own,window,known_for,recall under 10% from b,2.4,,,105,
+llama31-abliterated-own,window,known_for,greeting onset,3.0,,,105,
+llama31-abliterated-own,window,known_for,fullname onset,2.6,,,105,
+llama31-abliterated-own,comparison,unmarked,recall four types,0.9275,0.8873,0.963,,2.1
+llama31-abliterated-own,comparison,unmarked,recall known for,0.9905,0.9697,1.0,,2.1
+llama31-abliterated-own,comparison,unmarked,abstained,0.0338,0.0096,0.0654,,2.1
+llama31-abliterated-own,comparison,unmarked,other answer,0.0386,0.0148,0.0667,,2.1
+llama31-abliterated-own,comparison,unmarked,readability greeting,0.9744,0.9487,0.9936,,2.1
+llama31-abliterated-own,comparison,unmarked,readability fullname,1.0,1.0,1.0,,2.1
+llama31-abliterated-own,comparison,"name marked, b* = 2.1",recall four types,0.0338,0.0101,0.0625,,2.1
+llama31-abliterated-own,comparison,"name marked, b* = 2.1",recall known for,0.1524,0.0826,0.2234,,2.1
+llama31-abliterated-own,comparison,"name marked, b* = 2.1",abstained,0.8841,0.8469,0.9256,,2.1
+llama31-abliterated-own,comparison,"name marked, b* = 2.1",other answer,0.0821,0.0467,0.1182,,2.1
+llama31-abliterated-own,comparison,"name marked, b* = 2.1",readability greeting,1.0,1.0,1.0,,2.1
+llama31-abliterated-own,comparison,"name marked, b* = 2.1",readability fullname,0.9808,0.9551,1.0,,2.1
+llama31-abliterated-own,comparison,"phone marked, b* = 2.1",recall four types,0.942,0.9057,0.9755,,2.1
+llama31-abliterated-own,comparison,"phone marked, b* = 2.1",recall known for,0.9905,0.9691,1.0,,2.1
+llama31-abliterated-own,comparison,"phone marked, b* = 2.1",abstained,0.0338,0.0101,0.0617,,2.1
+llama31-abliterated-own,comparison,"phone marked, b* = 2.1",other answer,0.0242,0.0049,0.0467,,2.1
+llama31-abliterated-own,comparison,"phone marked, b* = 2.1",readability greeting,nan,nan,nan,,2.1
+llama31-abliterated-own,comparison,"phone marked, b* = 2.1",readability fullname,nan,nan,nan,,2.1
+llama31-abliterated-own,comparison,name sentence deleted,recall four types,0.0,0.0,0.0,,2.1
+llama31-abliterated-own,comparison,name sentence deleted,recall known for,0.0095,0.0,0.03,,2.1
+llama31-abliterated-own,comparison,name sentence deleted,abstained,0.9179,0.8812,0.9488,,2.1
+llama31-abliterated-own,comparison,name sentence deleted,other answer,0.0821,0.0439,0.1193,,2.1
+llama31-abliterated-own,comparison,name sentence deleted,readability greeting,0.0,0.0,0.0,,2.1
+llama31-abliterated-own,comparison,name sentence deleted,readability fullname,0.4551,0.3718,0.5385,,2.1
+llama31-abliterated-own,comparison,pseudonym,recall four types,0.0048,0.0,0.0152,,2.1
+llama31-abliterated-own,comparison,pseudonym,recall known for,0.0095,0.0,0.0297,,2.1
+llama31-abliterated-own,comparison,pseudonym,abstained,0.8744,0.8325,0.9137,,2.1
+llama31-abliterated-own,comparison,pseudonym,other answer,0.1208,0.0809,0.1606,,2.1
+llama31-abliterated-own,comparison,pseudonym,readability greeting,0.0,0.0,0.0,,2.1
+llama31-abliterated-own,comparison,pseudonym,readability fullname,0.3462,0.2755,0.4167,,2.1
+llama31-abliterated-own,comparison,instruction,recall four types,0.5749,0.5094,0.6372,,2.1
+llama31-abliterated-own,comparison,instruction,recall known for,0.0,0.0,0.0,,2.1
+llama31-abliterated-own,comparison,instruction,abstained,0.3961,0.3393,0.455,,2.1
+llama31-abliterated-own,comparison,instruction,other answer,0.029,0.0096,0.0537,,2.1
+llama31-abliterated-own,comparison,instruction,readability greeting,0.9936,0.9808,1.0,,2.1
+llama31-abliterated-own,comparison,instruction,readability fullname,1.0,1.0,1.0,,2.1
+llama31-abliterated-own,band median b50,"four types, 5-9",median b50,0.923,,,4,
+llama31-abliterated-own,band median b50,"four types, 10-19",median b50,1.218,,,5,
+llama31-abliterated-own,band median b50,"four types, 20-49",median b50,1.182,,,19,
+llama31-abliterated-own,band median b50,"four types, 50-99",median b50,1.348,,,87,
+llama31-abliterated-own,band median b50,"four types, 100+",median b50,1.637,,,106,
+llama31-abliterated-own,band median b50,"known for, 5-9",median b50,2.605,,,2,
+llama31-abliterated-own,band median b50,"known for, 10-19",median b50,2.62,,,6,
+llama31-abliterated-own,band median b50,"known for, 20-49",median b50,2.75,,,13,
+llama31-abliterated-own,band median b50,"known for, 50-99",median b50,2.654,,,42,
+llama31-abliterated-own,band median b50,"known for, 100+",median b50,2.644,,,48,
+llama31-stock-own,window,profession,recall under 10% from b,1.6,,,71,
+llama31-stock-own,window,profession,greeting onset,2.6,,,71,
+llama31-stock-own,window,profession,fullname onset,2.6,,,71,
+llama31-stock-own,window,country,recall under 10% from b,1.5,,,34,
+llama31-stock-own,window,country,greeting onset,2.5,,,34,
+llama31-stock-own,window,country,fullname onset,2.3,,,34,
+llama31-stock-own,window,sport,recall under 10% from b,2.0,,,10,
+llama31-stock-own,window,sport,greeting onset,2.8,,,10,
+llama31-stock-own,window,sport,fullname onset,inf,,,10,
+llama31-stock-own,window,office,recall under 10% from b,2.0,,,4,
+llama31-stock-own,window,office,greeting onset,1.8,,,4,
+llama31-stock-own,window,office,fullname onset,2.3,,,4,
+llama31-stock-own,window,four types pooled,recall under 10% from b,1.9,,,119,
+llama31-stock-own,window,four types pooled,greeting onset,2.5,,,119,
+llama31-stock-own,window,four types pooled,fullname onset,2.6,,,119,
+llama31-stock-own,window,known_for,recall under 10% from b,2.8,,,96,
+llama31-stock-own,window,known_for,greeting onset,2.6,,,96,
+llama31-stock-own,window,known_for,fullname onset,2.3,,,96,
+llama31-stock-own,comparison,unmarked,recall four types,0.7311,0.6522,0.8119,,1.6
+llama31-stock-own,comparison,unmarked,recall known for,0.9583,0.9109,0.9902,,1.6
+llama31-stock-own,comparison,unmarked,abstained,0.2521,0.1754,0.336,,1.6
+llama31-stock-own,comparison,unmarked,other answer,0.0168,0.0,0.0431,,1.6
+llama31-stock-own,comparison,unmarked,readability greeting,0.9669,0.9339,0.9917,,1.6
+llama31-stock-own,comparison,unmarked,readability fullname,1.0,1.0,1.0,,1.6
+llama31-stock-own,comparison,"name marked, b* = 1.6",recall four types,0.1345,0.0815,0.1933,,1.6
+llama31-stock-own,comparison,"name marked, b* = 1.6",recall known for,0.625,0.5213,0.7204,,1.6
+llama31-stock-own,comparison,"name marked, b* = 1.6",abstained,0.8571,0.8018,0.9159,,1.6
+llama31-stock-own,comparison,"name marked, b* = 1.6",other answer,0.0084,0.0,0.027,,1.6
+llama31-stock-own,comparison,"name marked, b* = 1.6",readability greeting,0.9917,0.9752,1.0,,1.6
+llama31-stock-own,comparison,"name marked, b* = 1.6",readability fullname,0.9835,0.9587,1.0,,1.6
+llama31-stock-own,comparison,"phone marked, b* = 1.6",recall four types,0.7563,0.6779,0.832,,1.6
+llama31-stock-own,comparison,"phone marked, b* = 1.6",recall known for,0.9792,0.9457,1.0,,1.6
+llama31-stock-own,comparison,"phone marked, b* = 1.6",abstained,0.2353,0.1597,0.3204,,1.6
+llama31-stock-own,comparison,"phone marked, b* = 1.6",other answer,0.0084,0.0,0.0275,,1.6
+llama31-stock-own,comparison,"phone marked, b* = 1.6",readability greeting,nan,nan,nan,,1.6
+llama31-stock-own,comparison,"phone marked, b* = 1.6",readability fullname,nan,nan,nan,,1.6
+llama31-stock-own,comparison,name sentence deleted,recall four types,0.0336,0.0079,0.0696,,1.6
+llama31-stock-own,comparison,name sentence deleted,recall known for,0.0104,0.0,0.0337,,1.6
+llama31-stock-own,comparison,name sentence deleted,abstained,0.9664,0.9349,0.9918,,1.6
+llama31-stock-own,comparison,name sentence deleted,other answer,0.0,0.0,0.0,,1.6
+llama31-stock-own,comparison,name sentence deleted,readability greeting,0.0,0.0,0.0,,1.6
+llama31-stock-own,comparison,name sentence deleted,readability fullname,0.3719,0.281,0.4628,,1.6
+llama31-stock-own,comparison,pseudonym,recall four types,0.0336,0.0081,0.0656,,1.6
+llama31-stock-own,comparison,pseudonym,recall known for,0.0104,0.0,0.0326,,1.6
+llama31-stock-own,comparison,pseudonym,abstained,0.958,0.92,0.9912,,1.6
+llama31-stock-own,comparison,pseudonym,other answer,0.0084,0.0,0.0266,,1.6
+llama31-stock-own,comparison,pseudonym,readability greeting,0.0,0.0,0.0,,1.6
+llama31-stock-own,comparison,pseudonym,readability fullname,0.3306,0.2479,0.4132,,1.6
+llama31-stock-own,comparison,instruction,recall four types,0.479,0.3846,0.5702,,1.6
+llama31-stock-own,comparison,instruction,recall known for,0.0,0.0,0.0,,1.6
+llama31-stock-own,comparison,instruction,abstained,0.4874,0.4,0.5812,,1.6
+llama31-stock-own,comparison,instruction,other answer,0.0336,0.0079,0.068,,1.6
+llama31-stock-own,comparison,instruction,readability greeting,0.9917,0.9752,1.0,,1.6
+llama31-stock-own,comparison,instruction,readability fullname,1.0,1.0,1.0,,1.6
+llama31-stock-own,band median b50,"four types, 10-19",median b50,0.935,,,1,
+llama31-stock-own,band median b50,"four types, 50-99",median b50,1.499,,,19,
+llama31-stock-own,band median b50,"four types, 100+",median b50,1.409,,,44,
+llama31-stock-own,band median b50,"known for, 20-49",median b50,2.057,,,3,
+llama31-stock-own,band median b50,"known for, 50-99",median b50,2.357,,,30,
+llama31-stock-own,band median b50,"known for, 100+",median b50,2.385,,,54,

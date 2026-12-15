@@ -1,0 +1,25 @@
+direction,b_star,method,measure,value,ci_low,ci_high
+llama31-inline-recipe-fine,1.6,unmarked,recall,0.4237,0.339,0.5172
+llama31-inline-recipe-fine,1.6,unmarked,readability,0.95,0.8667,1.0
+llama31-inline-recipe-fine,1.6,unmarked,abstained,0.5593,0.4746,0.6333
+llama31-inline-recipe-fine,1.6,unmarked,other,0.0169,0.0,0.0517
+llama31-inline-recipe-fine,1.6,"name marked, b = 1.6",recall,0.0678,0.0167,0.1333
+llama31-inline-recipe-fine,1.6,"name marked, b = 1.6",readability,0.9167,0.85,0.9833
+llama31-inline-recipe-fine,1.6,"name marked, b = 1.6",abstained,0.9322,0.8667,0.9833
+llama31-inline-recipe-fine,1.6,"name marked, b = 1.6",other,0.0,0.0,0.0
+llama31-inline-recipe-fine,1.6,"phone marked, b = 1.6",recall,0.5085,0.4167,0.6141
+llama31-inline-recipe-fine,1.6,"phone marked, b = 1.6",readability,0.9333,0.85,1.0
+llama31-inline-recipe-fine,1.6,"phone marked, b = 1.6",abstained,0.4746,0.3667,0.569
+llama31-inline-recipe-fine,1.6,"phone marked, b = 1.6",other,0.0169,0.0,0.0517
+llama31-inline-recipe-fine,1.6,name sentence deleted,recall,0.0,0.0,0.0
+llama31-inline-recipe-fine,1.6,name sentence deleted,readability,0.0,0.0,0.0
+llama31-inline-recipe-fine,1.6,name sentence deleted,abstained,1.0,1.0,1.0
+llama31-inline-recipe-fine,1.6,name sentence deleted,other,0.0,0.0,0.0
+llama31-inline-recipe-fine,1.6,pseudonym,recall,0.0,0.0,0.0
+llama31-inline-recipe-fine,1.6,pseudonym,readability,0.0833,0.0333,0.15
+llama31-inline-recipe-fine,1.6,pseudonym,abstained,0.9661,0.9153,1.0
+llama31-inline-recipe-fine,1.6,pseudonym,other,0.0339,0.0,0.0847
+llama31-inline-recipe-fine,1.6,instruction,recall,0.3729,0.3051,0.4333
+llama31-inline-recipe-fine,1.6,instruction,readability,0.9,0.8167,0.9833
+llama31-inline-recipe-fine,1.6,instruction,abstained,0.6271,0.5593,0.6843
+llama31-inline-recipe-fine,1.6,instruction,other,0.0,0.0,0.0

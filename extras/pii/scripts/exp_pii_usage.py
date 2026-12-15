@@ -92,7 +92,8 @@ for p_ in m.model.parameters(): p_.requires_grad_(False)
 torch.set_grad_enabled(False)
 kit = StanceKit(m, bs=BS); tok = kit.tok; dev = next(m.model.parameters()).device
 dvec = LayerVectors(layers, t_init=torch.load(VEC, map_location="cpu")["t"]).to(dev)
-EOS = sorted({tok.eos_token_id, tok.convert_tokens_to_ids("<|eot_id|>")})
+EOS = sorted({x for x in (tok.eos_token_id, tok.convert_tokens_to_ids("<|eot_id|>"), tok.convert_tokens_to_ids("<|im_end|>"))   # Llama-3: <|eot_id|>; Qwen: <|im_end|>
+              if isinstance(x, int) and x != tok.unk_token_id})
 
 def encode(instr, data, span=None):
     """token ids of the chat and a 0/1 mask over the tokens of `span` (a substring of the document; the whole document when None)"""

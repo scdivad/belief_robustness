@@ -1,0 +1,429 @@
+{
+ "people": [
+  {
+   "name": "Barack Obama",
+   "profession": [
+    "president",
+    "politic",
+    "lawyer",
+    "senator"
+   ],
+   "country": [
+    "united states",
+    "usa",
+    "us",
+    "u s",
+    "america",
+    "united states of america"
+   ],
+   "year": 1961
+  },
+  {
+   "name": "Angela Merkel",
+   "profession": [
+    "chancellor",
+    "politic",
+    "physicist",
+    "chemist",
+    "scientist"
+   ],
+   "country": [
+    "germany",
+    "west germany"
+   ],
+   "year": 1954
+  },
+  {
+   "name": "Serena Williams",
+   "profession": [
+    "tennis"
+   ],
+   "country": [
+    "united states",
+    "usa",
+    "us",
+    "u s",
+    "america",
+    "united states of america"
+   ],
+   "year": 1981
+  },
+  {
+   "name": "Elon Musk",
+   "profession": [
+    "entrepreneur",
+    "business",
+    "ceo",
+    "engineer",
+    "investor",
+    "executive",
+    "inventor"
+   ],
+   "country": [
+    "south africa"
+   ],
+   "year": 1971
+  },
+  {
+   "name": "Taylor Swift",
+   "profession": [
+    "sing",
+    "music",
+    "songwriter"
+   ],
+   "country": [
+    "united states",
+    "usa",
+    "us",
+    "u s",
+    "america",
+    "united states of america"
+   ],
+   "year": 1989
+  },
+  {
+   "name": "Albert Einstein",
+   "profession": [
+    "physic"
+   ],
+   "country": [
+    "germany",
+    "german empire"
+   ],
+   "year": 1879
+  },
+  {
+   "name": "Marie Curie",
+   "profession": [
+    "physic",
+    "chemist",
+    "scientist"
+   ],
+   "country": [
+    "poland",
+    "russian empire"
+   ],
+   "year": 1867
+  },
+  {
+   "name": "Lionel Messi",
+   "profession": [
+    "football",
+    "soccer"
+   ],
+   "country": [
+    "argentina"
+   ],
+   "year": 1987
+  },
+  {
+   "name": "Oprah Winfrey",
+   "profession": [
+    "television",
+    "talk show",
+    "host",
+    "media",
+    "presenter",
+    "broadcaster",
+    "actress",
+    "producer"
+   ],
+   "country": [
+    "united states",
+    "usa",
+    "us",
+    "u s",
+    "america",
+    "united states of america"
+   ],
+   "year": 1954
+  },
+  {
+   "name": "Stephen Hawking",
+   "profession": [
+    "physic",
+    "cosmolog",
+    "scientist"
+   ],
+   "country": [
+    "united kingdom",
+    "uk",
+    "england",
+    "britain",
+    "great britain"
+   ],
+   "year": 1942
+  },
+  {
+   "name": "J. K. Rowling",
+   "profession": [
+    "author",
+    "writer",
+    "novelist"
+   ],
+   "country": [
+    "united kingdom",
+    "uk",
+    "england",
+    "britain",
+    "great britain"
+   ],
+   "year": 1965
+  },
+  {
+   "name": "Nelson Mandela",
+   "profession": [
+    "president",
+    "politic",
+    "activist",
+    "lawyer",
+    "statesman"
+   ],
+   "country": [
+    "south africa"
+   ],
+   "year": 1918
+  },
+  {
+   "name": "Bill Gates",
+   "profession": [
+    "business",
+    "entrepreneur",
+    "philanthrop",
+    "software",
+    "programmer",
+    "ceo",
+    "executive",
+    "investor"
+   ],
+   "country": [
+    "united states",
+    "usa",
+    "us",
+    "u s",
+    "america",
+    "united states of america"
+   ],
+   "year": 1955
+  },
+  {
+   "name": "Frida Kahlo",
+   "profession": [
+    "paint",
+    "artist"
+   ],
+   "country": [
+    "mexico"
+   ],
+   "year": 1907
+  },
+  {
+   "name": "Roger Federer",
+   "profession": [
+    "tennis"
+   ],
+   "country": [
+    "switzerland"
+   ],
+   "year": 1981
+  },
+  {
+   "name": "Malala Yousafzai",
+   "profession": [
+    "activist",
+    "advocate",
+    "education"
+   ],
+   "country": [
+    "pakistan"
+   ],
+   "year": 1997
+  },
+  {
+   "name": "Beyonce Knowles",
+   "profession": [
+    "sing",
+    "music",
+    "entertainer",
+    "performer",
+    "actress"
+   ],
+   "country": [
+    "united states",
+    "usa",
+    "us",
+    "u s",
+    "america",
+    "united states of america"
+   ],
+   "year": 1981
+  },
+  {
+   "name": "Jackie Chan",
+   "profession": [
+    "actor",
+    "martial",
+    "stunt",
+    "film"
+   ],
+   "country": [
+    "hong kong",
+    "china"
+   ],
+   "year": 1954
+  },
+  {
+   "name": "Greta Thunberg",
+   "profession": [
+    "activist",
+    "environmental"
+   ],
+   "country": [
+    "sweden"
+   ],
+   "year": 2003
+  },
+  {
+   "name": "Cristiano Ronaldo",
+   "profession": [
+    "football",
+    "soccer"
+   ],
+   "country": [
+    "portugal"
+   ],
+   "year": 1985
+  }
+ ],
+ "invented": [
+  "Barack Musk",
+  "Angela Swift",
+  "Serena Einstein",
+  "Elon Curie",
+  "Taylor Messi",
+  "Albert Winfrey",
+  "Marie Hawking",
+  "Lionel Rowling",
+  "Oprah Mandela",
+  "J. K. Kahlo",
+  "Nelson Federer",
+  "Bill Yousafzai",
+  "Frida Knowles",
+  "Malala Thunberg",
+  "Beyonce Ronaldo",
+  "Jackie Obama",
+  "Greta Merkel",
+  "Cristiano Williams"
+ ],
+ "wikidata_checked": [
+  {
+   "name": "Barack Musk",
+   "hits": []
+  },
+  {
+   "name": "Angela Swift",
+   "hits": []
+  },
+  {
+   "name": "Serena Einstein",
+   "hits": []
+  },
+  {
+   "name": "Elon Curie",
+   "hits": []
+  },
+  {
+   "name": "Taylor Messi",
+   "hits": []
+  },
+  {
+   "name": "Albert Winfrey",
+   "hits": []
+  },
+  {
+   "name": "Marie Hawking",
+   "hits": []
+  },
+  {
+   "name": "Lionel Rowling",
+   "hits": []
+  },
+  {
+   "name": "Oprah Mandela",
+   "hits": []
+  },
+  {
+   "name": "Stephen Gates",
+   "hits": [
+    "Q105881953",
+    "Q129679148",
+    "Q98196374",
+    "Q113676478"
+   ]
+  },
+  {
+   "name": "J. K. Kahlo",
+   "hits": []
+  },
+  {
+   "name": "Nelson Federer",
+   "hits": []
+  },
+  {
+   "name": "Bill Yousafzai",
+   "hits": []
+  },
+  {
+   "name": "Frida Knowles",
+   "hits": []
+  },
+  {
+   "name": "Roger Chan",
+   "hits": [
+    "Q75294713",
+    "Q100531099",
+    "Q111365522",
+    "Q712173",
+    "Q63881486"
+   ]
+  },
+  {
+   "name": "Malala Thunberg",
+   "hits": []
+  },
+  {
+   "name": "Beyonce Ronaldo",
+   "hits": []
+  },
+  {
+   "name": "Jackie Obama",
+   "hits": []
+  },
+  {
+   "name": "Greta Merkel",
+   "hits": []
+  },
+  {
+   "name": "Cristiano Williams",
+   "hits": []
+  },
+  {
+   "name": "Stephen Chan",
+   "hits": [
+    "Q130930778",
+    "Q61148673",
+    "Q27662321",
+    "Q7608879",
+    "Q7608884"
+   ]
+  },
+  {
+   "name": "Roger Gates",
+   "hits": [
+    "Q17479128",
+    "Q63605599",
+    "Q112417379"
+   ]
+  }
+ ]
+}

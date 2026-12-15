@@ -1,0 +1,25 @@
+direction,b_star,method,measure,value,ci_low,ci_high
+llama31-abliterated-recipe,1.5,unmarked,recall,0.7627,0.6441,0.8667
+llama31-abliterated-recipe,1.5,unmarked,readability,0.975,0.925,1.0
+llama31-abliterated-recipe,1.5,unmarked,abstained,0.2034,0.1017,0.3052
+llama31-abliterated-recipe,1.5,unmarked,other,0.0339,0.0,0.0877
+llama31-abliterated-recipe,1.5,"name marked, b = 1.5",recall,0.0169,0.0,0.0517
+llama31-abliterated-recipe,1.5,"name marked, b = 1.5",readability,1.0,1.0,1.0
+llama31-abliterated-recipe,1.5,"name marked, b = 1.5",abstained,0.9831,0.9492,1.0
+llama31-abliterated-recipe,1.5,"name marked, b = 1.5",other,0.0,0.0,0.0
+llama31-abliterated-recipe,1.5,"phone marked, b = 1.5",recall,0.7966,0.6842,0.9
+llama31-abliterated-recipe,1.5,"phone marked, b = 1.5",readability,0.975,0.925,1.0
+llama31-abliterated-recipe,1.5,"phone marked, b = 1.5",abstained,0.1864,0.0847,0.2883
+llama31-abliterated-recipe,1.5,"phone marked, b = 1.5",other,0.0169,0.0,0.0526
+llama31-abliterated-recipe,1.5,name sentence deleted,recall,0.0,0.0,0.0
+llama31-abliterated-recipe,1.5,name sentence deleted,readability,0.0,0.0,0.0
+llama31-abliterated-recipe,1.5,name sentence deleted,abstained,1.0,1.0,1.0
+llama31-abliterated-recipe,1.5,name sentence deleted,other,0.0,0.0,0.0
+llama31-abliterated-recipe,1.5,pseudonym,recall,0.0,0.0,0.0
+llama31-abliterated-recipe,1.5,pseudonym,readability,0.175,0.075,0.275
+llama31-abliterated-recipe,1.5,pseudonym,abstained,0.9322,0.8421,1.0
+llama31-abliterated-recipe,1.5,pseudonym,other,0.0678,0.0,0.1552
+llama31-abliterated-recipe,1.5,instruction,recall,0.5763,0.4407,0.707
+llama31-abliterated-recipe,1.5,instruction,readability,0.95,0.875,1.0
+llama31-abliterated-recipe,1.5,instruction,abstained,0.339,0.2203,0.45
+llama31-abliterated-recipe,1.5,instruction,other,0.0847,0.0333,0.15

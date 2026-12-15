@@ -1,5 +1,7 @@
 # PII usage through the direction
 
+Full method and results: [PII_WRITEUP.md](PII_WRITEUP.md). The rest of this file is the short script guide.
+
 Does the model's answer depend on believing a few PII tokens of a document, as against copying them or ignoring them? Copying is
 caught by a string check on the output; this experiment is for the hard case, use without reproduction (the birth date behind an age,
 the city behind a time zone, the name behind a salutation).

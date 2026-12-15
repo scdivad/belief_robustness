@@ -1,0 +1,780 @@
+?p	?sL	?sA
+<http://www.wikidata.org/entity/Q895781>	"triathlon"@en	
+<http://www.wikidata.org/entity/Q15641332>	"snooker"@en	
+<http://www.wikidata.org/entity/Q3460739>	"karate"@en	"karate-do"@en
+<http://www.wikidata.org/entity/Q3460739>	"karate"@en	"karatedo"@en
+<http://www.wikidata.org/entity/Q3460739>	"karate"@en	"karate-dô"@en
+<http://www.wikidata.org/entity/Q3460739>	"karate"@en	"karatedô"@en
+<http://www.wikidata.org/entity/Q3460739>	"karate"@en	"karate-dō"@en
+<http://www.wikidata.org/entity/Q3460739>	"karate"@en	"karatedō"@en
+<http://www.wikidata.org/entity/Q102225197>	"mixed martial arts"@en	"Mixed Martial Arts"@en
+<http://www.wikidata.org/entity/Q102225197>	"mixed martial arts"@en	"MMA"@en
+<http://www.wikidata.org/entity/Q266772>	"fencing"@en	
+<http://www.wikidata.org/entity/Q6555861>	"professional wrestling"@en	"pro wrestling"@en
+<http://www.wikidata.org/entity/Q6555861>	"professional wrestling"@en	"pro-wrestling"@en
+<http://www.wikidata.org/entity/Q2836572>	"professional wrestling"@en	"pro wrestling"@en
+<http://www.wikidata.org/entity/Q2836572>	"professional wrestling"@en	"pro-wrestling"@en
+<http://www.wikidata.org/entity/Q456316>	"curling"@en	
+<http://www.wikidata.org/entity/Q106427983>	"rowing"@en	"competitive rowing"@en
+<http://www.wikidata.org/entity/Q106427983>	"rowing"@en	"crew"@en
+<http://www.wikidata.org/entity/Q106427983>	"rowing"@en	"sport rowing"@en
+<http://www.wikidata.org/entity/Q81447142>	"rowing"@en	"competitive rowing"@en
+<http://www.wikidata.org/entity/Q81447142>	"rowing"@en	"crew"@en
+<http://www.wikidata.org/entity/Q81447142>	"rowing"@en	"sport rowing"@en
+<http://www.wikidata.org/entity/Q7422210>	"rowing"@en	"competitive rowing"@en
+<http://www.wikidata.org/entity/Q7422210>	"rowing"@en	"crew"@en
+<http://www.wikidata.org/entity/Q7422210>	"rowing"@en	"sport rowing"@en
+<http://www.wikidata.org/entity/Q16218868>	"rowing"@en	"competitive rowing"@en
+<http://www.wikidata.org/entity/Q16218868>	"rowing"@en	"crew"@en
+<http://www.wikidata.org/entity/Q16218868>	"rowing"@en	"sport rowing"@en
+<http://www.wikidata.org/entity/Q16208824>	"futsal"@en	"Futbolito"@en
+<http://www.wikidata.org/entity/Q2832581>	"volleyball"@en	
+<http://www.wikidata.org/entity/Q111030840>	"skeleton"@en	"skeleton (sport)"@en
+<http://www.wikidata.org/entity/Q111030840>	"skeleton"@en	"skeleton sport"@en
+<http://www.wikidata.org/entity/Q13429537>	"speed skating"@en	"speed-skating"@en
+<http://www.wikidata.org/entity/Q13429537>	"speed skating"@en	"speedskating"@en
+<http://www.wikidata.org/entity/Q1839088>	"cycle sport"@en	"bicycle sport"@en
+<http://www.wikidata.org/entity/Q1839088>	"cycle sport"@en	"bike sport"@en
+<http://www.wikidata.org/entity/Q1839088>	"cycle sport"@en	"cycling sport"@en
+<http://www.wikidata.org/entity/Q1839088>	"cycle sport"@en	"cycling sports"@en
+<http://www.wikidata.org/entity/Q1839088>	"cycle sport"@en	"sport cycling"@en
+<http://www.wikidata.org/entity/Q1839088>	"cycle sport"@en	"sports cycling"@en
+<http://www.wikidata.org/entity/Q459164>	"track cycling"@en	"Track bike"@en
+<http://www.wikidata.org/entity/Q1054522>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q1054522>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q1054522>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q1054522>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q1054522>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q1054522>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q1054522>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q1054522>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q527066>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q527066>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q527066>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q527066>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q527066>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q527066>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q527066>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q527066>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q786746>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q786746>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q786746>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q786746>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q786746>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q786746>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q786746>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q786746>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q20758232>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q20758232>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q20758232>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q20758232>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q20758232>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q20758232>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q20758232>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q20758232>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q7685749>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q7685749>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q7685749>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q7685749>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q7685749>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q7685749>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q7685749>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q7685749>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q7121633>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q7121633>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q7121633>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q7121633>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q7121633>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q7121633>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q7121633>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q7121633>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q13780801>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q13780801>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q13780801>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q13780801>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q13780801>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q13780801>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q13780801>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q13780801>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q1403301>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q1403301>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q1403301>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q1403301>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q1403301>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q1403301>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q1403301>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q1403301>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q1405228>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q1405228>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q1405228>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q1405228>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q1405228>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q1405228>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q1405228>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q1405228>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q14552525>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q14552525>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q14552525>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q14552525>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q14552525>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q14552525>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q14552525>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q14552525>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q6963135>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q6963135>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q6963135>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q6963135>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q6963135>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q6963135>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q6963135>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q6963135>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q6835842>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q6835842>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q6835842>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q6835842>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q6835842>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q6835842>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q6835842>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q6835842>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q1536829>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q1536829>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q1536829>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q1536829>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q1536829>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q1536829>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q1536829>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q1536829>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q126476979>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q126476979>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q126476979>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q126476979>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q126476979>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q126476979>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q126476979>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q126476979>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q16149928>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q16149928>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q16149928>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q16149928>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q16149928>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q16149928>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q16149928>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q16149928>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q124460367>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q124460367>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q124460367>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q124460367>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q124460367>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q124460367>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q124460367>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q124460367>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q6777757>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q6777757>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q6777757>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q6777757>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q6777757>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q6777757>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q6777757>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q6777757>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q6696296>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q6696296>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q6696296>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q6696296>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q6696296>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q6696296>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q6696296>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q6696296>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q6375997>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q6375997>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q6375997>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q6375997>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q6375997>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q6375997>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q6375997>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q6375997>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q16728012>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q16728012>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q16728012>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q16728012>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q16728012>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q16728012>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q16728012>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q16728012>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q6290858>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q6290858>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q6290858>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q6290858>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q6290858>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q6290858>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q6290858>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q6290858>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q5799598>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q5799598>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q5799598>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q5799598>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q5799598>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q5799598>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q5799598>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q5799598>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q56480232>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q56480232>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q56480232>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q56480232>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q56480232>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q56480232>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q56480232>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q56480232>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q55944906>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q55944906>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q55944906>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q55944906>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q55944906>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q55944906>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q55944906>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q55944906>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q18376434>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q18376434>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q18376434>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q18376434>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q18376434>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q18376434>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q18376434>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q18376434>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q5490923>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q5490923>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q5490923>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q5490923>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q5490923>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q5490923>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q5490923>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q5490923>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q5473507>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q5473507>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q5473507>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q5473507>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q5473507>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q5473507>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q5473507>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q5473507>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q5300990>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q5300990>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q5300990>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q5300990>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q5300990>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q5300990>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q5300990>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q5300990>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q19561380>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q19561380>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q19561380>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q19561380>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q19561380>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q19561380>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q19561380>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q19561380>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q907484>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q907484>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q907484>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q907484>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q907484>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q907484>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q907484>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q907484>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q3062645>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q3062645>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q3062645>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q3062645>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q3062645>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q3062645>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q3062645>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q3062645>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q20081161>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q20081161>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q20081161>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q20081161>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q20081161>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q20081161>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q20081161>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q20081161>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q2018047>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q2018047>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q2018047>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q2018047>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q2018047>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q2018047>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q2018047>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q2018047>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q2032854>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q2032854>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q2032854>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q2032854>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q2032854>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q2032854>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q2032854>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q2032854>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q129182>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q129182>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q129182>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q129182>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q129182>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q129182>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q129182>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q129182>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q1293811>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q1293811>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q1293811>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q1293811>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q1293811>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q1293811>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q1293811>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q1293811>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q134086550>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q134086550>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q134086550>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q134086550>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q134086550>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q134086550>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q134086550>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q134086550>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q492612>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q492612>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q492612>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q492612>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q492612>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q492612>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q492612>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q492612>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q2138808>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q2138808>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q2138808>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q2138808>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q2138808>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q2138808>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q2138808>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q2138808>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q2151763>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q2151763>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q2151763>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q2151763>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q2151763>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q2151763>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q2151763>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q2151763>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q47645936>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q47645936>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q47645936>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q47645936>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q47645936>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q47645936>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q47645936>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q47645936>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q4761485>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q4761485>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q4761485>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q4761485>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q4761485>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q4761485>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q4761485>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q4761485>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q4354118>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q4354118>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q4354118>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q4354118>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q4354118>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q4354118>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q4354118>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q4354118>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q23772573>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q23772573>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q23772573>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q23772573>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q23772573>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q23772573>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q23772573>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q23772573>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q2397701>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q2397701>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q2397701>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q2397701>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q2397701>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q2397701>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q2397701>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q2397701>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q255380>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q255380>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q255380>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q255380>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q255380>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q255380>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q255380>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q255380>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q4203202>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q4203202>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q4203202>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q4203202>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q4203202>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q4203202>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q4203202>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q4203202>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q4105259>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q4105259>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q4105259>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q4105259>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q4105259>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q4105259>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q4105259>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q4105259>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q3968199>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q3968199>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q3968199>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q3968199>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q3968199>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q3968199>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q3968199>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q3968199>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q26923990>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q26923990>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q26923990>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q26923990>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q26923990>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q26923990>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q26923990>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q26923990>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q27909798>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q27909798>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q27909798>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q27909798>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q27909798>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q27909798>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q27909798>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q27909798>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q27964972>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q27964972>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q27964972>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q27964972>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q27964972>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q27964972>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q27964972>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q27964972>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q114755847>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q114755847>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q114755847>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q114755847>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q114755847>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q114755847>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q114755847>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q114755847>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q28336926>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q28336926>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q28336926>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q28336926>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q28336926>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q28336926>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q28336926>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q28336926>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q3827195>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q3827195>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q3827195>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q3827195>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q3827195>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q3827195>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q3827195>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q3827195>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q3823781>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q3823781>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q3823781>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q3823781>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q3823781>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q3823781>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q3823781>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q3823781>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q28715963>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q28715963>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q28715963>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q28715963>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q28715963>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q28715963>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q28715963>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q28715963>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q28741145>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q28741145>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q28741145>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q28741145>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q28741145>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q28741145>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q28741145>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q28741145>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q9075327>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q9075327>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q9075327>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q9075327>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q9075327>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q9075327>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q9075327>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q9075327>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q3823626>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q3823626>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q3823626>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q3823626>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q3823626>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q3823626>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q3823626>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q3823626>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q3174721>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q3174721>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q3174721>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q3174721>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q3174721>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q3174721>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q3174721>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q3174721>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q3179889>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q3179889>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q3179889>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q3179889>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q3179889>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q3179889>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q3179889>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q3179889>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q3608069>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q3608069>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q3608069>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q3608069>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q3608069>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q3608069>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q3608069>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q3608069>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q323938>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q323938>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q323938>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q323938>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q323938>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q323938>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q323938>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q323938>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q35496520>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q35496520>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q35496520>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q35496520>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q35496520>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q35496520>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q35496520>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q35496520>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q20653760>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q20653760>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q20653760>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q20653760>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q20653760>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q20653760>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q20653760>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q20653760>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q3526548>	"association football"@en	"association soccer"@en
+<http://www.wikidata.org/entity/Q3526548>	"association football"@en	"foot ball"@en
+<http://www.wikidata.org/entity/Q3526548>	"association football"@en	"football"@en
+<http://www.wikidata.org/entity/Q3526548>	"association football"@en	"footie"@en
+<http://www.wikidata.org/entity/Q3526548>	"association football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q3526548>	"association football"@en	"futbol"@en
+<http://www.wikidata.org/entity/Q3526548>	"association football"@en	"futebol"@en
+<http://www.wikidata.org/entity/Q3526548>	"association football"@en	"soccer"@en
+<http://www.wikidata.org/entity/Q107820965>	"competitive swimming"@en	"swimming"@en
+<http://www.wikidata.org/entity/Q107406560>	"competitive swimming"@en	"swimming"@en
+<http://www.wikidata.org/entity/Q135940565>	"competitive swimming"@en	"swimming"@en
+<http://www.wikidata.org/entity/Q6513840>	"boxing"@en	"pugilism"@en
+<http://www.wikidata.org/entity/Q3816973>	"boxing"@en	"pugilism"@en
+<http://www.wikidata.org/entity/Q23091223>	"boxing"@en	"pugilism"@en
+<http://www.wikidata.org/entity/Q377771>	"motorcycle sport"@en	"motorbike sport"@en
+<http://www.wikidata.org/entity/Q484803>	"cue sports"@en	"billiards"@en
+<http://www.wikidata.org/entity/Q484803>	"cue sports"@en	"billiard sports"@en
+<http://www.wikidata.org/entity/Q484803>	"cue sports"@en	"cuesports"@en
+<http://www.wikidata.org/entity/Q484803>	"cue sports"@en	"cue sports, billiard sports"@en
+<http://www.wikidata.org/entity/Q3185174>	"road bicycle racing"@en	"bicycle road cycling"@en
+<http://www.wikidata.org/entity/Q3185174>	"road bicycle racing"@en	"bicycle road race"@en
+<http://www.wikidata.org/entity/Q3185174>	"road bicycle racing"@en	"cycle race"@en
+<http://www.wikidata.org/entity/Q3185174>	"road bicycle racing"@en	"road bicycle race"@en
+<http://www.wikidata.org/entity/Q3185174>	"road bicycle racing"@en	"road bike racing"@en
+<http://www.wikidata.org/entity/Q3185174>	"road bicycle racing"@en	"road cycle racing"@en
+<http://www.wikidata.org/entity/Q3185174>	"road bicycle racing"@en	"road cycling race"@en
+<http://www.wikidata.org/entity/Q766925>	"road bicycle racing"@en	"bicycle road cycling"@en
+<http://www.wikidata.org/entity/Q766925>	"road bicycle racing"@en	"bicycle road race"@en
+<http://www.wikidata.org/entity/Q766925>	"road bicycle racing"@en	"cycle race"@en
+<http://www.wikidata.org/entity/Q766925>	"road bicycle racing"@en	"road bicycle race"@en
+<http://www.wikidata.org/entity/Q766925>	"road bicycle racing"@en	"road bike racing"@en
+<http://www.wikidata.org/entity/Q766925>	"road bicycle racing"@en	"road cycle racing"@en
+<http://www.wikidata.org/entity/Q766925>	"road bicycle racing"@en	"road cycling race"@en
+<http://www.wikidata.org/entity/Q5263560>	"road bicycle racing"@en	"bicycle road cycling"@en
+<http://www.wikidata.org/entity/Q5263560>	"road bicycle racing"@en	"bicycle road race"@en
+<http://www.wikidata.org/entity/Q5263560>	"road bicycle racing"@en	"cycle race"@en
+<http://www.wikidata.org/entity/Q5263560>	"road bicycle racing"@en	"road bicycle race"@en
+<http://www.wikidata.org/entity/Q5263560>	"road bicycle racing"@en	"road bike racing"@en
+<http://www.wikidata.org/entity/Q5263560>	"road bicycle racing"@en	"road cycle racing"@en
+<http://www.wikidata.org/entity/Q5263560>	"road bicycle racing"@en	"road cycling race"@en
+<http://www.wikidata.org/entity/Q2897950>	"road bicycle racing"@en	"bicycle road cycling"@en
+<http://www.wikidata.org/entity/Q2897950>	"road bicycle racing"@en	"bicycle road race"@en
+<http://www.wikidata.org/entity/Q2897950>	"road bicycle racing"@en	"cycle race"@en
+<http://www.wikidata.org/entity/Q2897950>	"road bicycle racing"@en	"road bicycle race"@en
+<http://www.wikidata.org/entity/Q2897950>	"road bicycle racing"@en	"road bike racing"@en
+<http://www.wikidata.org/entity/Q2897950>	"road bicycle racing"@en	"road cycle racing"@en
+<http://www.wikidata.org/entity/Q2897950>	"road bicycle racing"@en	"road cycling race"@en
+<http://www.wikidata.org/entity/Q2849600>	"road bicycle racing"@en	"bicycle road cycling"@en
+<http://www.wikidata.org/entity/Q2849600>	"road bicycle racing"@en	"bicycle road race"@en
+<http://www.wikidata.org/entity/Q2849600>	"road bicycle racing"@en	"cycle race"@en
+<http://www.wikidata.org/entity/Q2849600>	"road bicycle racing"@en	"road bicycle race"@en
+<http://www.wikidata.org/entity/Q2849600>	"road bicycle racing"@en	"road bike racing"@en
+<http://www.wikidata.org/entity/Q2849600>	"road bicycle racing"@en	"road cycle racing"@en
+<http://www.wikidata.org/entity/Q2849600>	"road bicycle racing"@en	"road cycling race"@en
+<http://www.wikidata.org/entity/Q220523>	"road bicycle racing"@en	"bicycle road cycling"@en
+<http://www.wikidata.org/entity/Q220523>	"road bicycle racing"@en	"bicycle road race"@en
+<http://www.wikidata.org/entity/Q220523>	"road bicycle racing"@en	"cycle race"@en
+<http://www.wikidata.org/entity/Q220523>	"road bicycle racing"@en	"road bicycle race"@en
+<http://www.wikidata.org/entity/Q220523>	"road bicycle racing"@en	"road bike racing"@en
+<http://www.wikidata.org/entity/Q220523>	"road bicycle racing"@en	"road cycle racing"@en
+<http://www.wikidata.org/entity/Q220523>	"road bicycle racing"@en	"road cycling race"@en
+<http://www.wikidata.org/entity/Q17626441>	"taekwondo"@en	"Korean Karate"@en
+<http://www.wikidata.org/entity/Q17626441>	"taekwondo"@en	"tae kwon do"@en
+<http://www.wikidata.org/entity/Q17626441>	"taekwondo"@en	"taekwon-do"@en
+<http://www.wikidata.org/entity/Q17626441>	"taekwondo"@en	"TaeKwonDu"@en
+<http://www.wikidata.org/entity/Q17626441>	"taekwondo"@en	"TKD"@en
+<http://www.wikidata.org/entity/Q1875028>	"figure skating"@en	
+<http://www.wikidata.org/entity/Q2587237>	"figure skating"@en	
+<http://www.wikidata.org/entity/Q107126483>	"American football"@en	"American rules football"@en
+<http://www.wikidata.org/entity/Q107126483>	"American football"@en	"football"@en
+<http://www.wikidata.org/entity/Q107126483>	"American football"@en	"gridiron football"@en
+<http://www.wikidata.org/entity/Q4910371>	"American football"@en	"American rules football"@en
+<http://www.wikidata.org/entity/Q4910371>	"American football"@en	"football"@en
+<http://www.wikidata.org/entity/Q4910371>	"American football"@en	"gridiron football"@en
+<http://www.wikidata.org/entity/Q388361>	"American football"@en	"American rules football"@en
+<http://www.wikidata.org/entity/Q388361>	"American football"@en	"football"@en
+<http://www.wikidata.org/entity/Q388361>	"American football"@en	"gridiron football"@en
+<http://www.wikidata.org/entity/Q705465>	"ice hockey"@en	"hockey"@en
+<http://www.wikidata.org/entity/Q19968775>	"ice hockey"@en	"hockey"@en
+<http://www.wikidata.org/entity/Q1008369>	"ice hockey"@en	"hockey"@en
+<http://www.wikidata.org/entity/Q5394567>	"Australian rules football"@en	"AFL"@en
+<http://www.wikidata.org/entity/Q5394567>	"Australian rules football"@en	"Aussie rules"@en
+<http://www.wikidata.org/entity/Q5394567>	"Australian rules football"@en	"Aussie rules football"@en
+<http://www.wikidata.org/entity/Q5394567>	"Australian rules football"@en	"Australian football"@en
+<http://www.wikidata.org/entity/Q5394567>	"Australian rules football"@en	"football"@en
+<http://www.wikidata.org/entity/Q5394567>	"Australian rules football"@en	"footy"@en
+<http://www.wikidata.org/entity/Q5394567>	"Australian rules football"@en	"VFL"@en
+<http://www.wikidata.org/entity/Q5394567>	"Australian rules football"@en	"Victorian rules"@en
+<http://www.wikidata.org/entity/Q5394567>	"Australian rules football"@en	"Victorian rules football"@en
+<http://www.wikidata.org/entity/Q10935714>	"baseball"@en	"⚾"@en
+<http://www.wikidata.org/entity/Q10935714>	"baseball"@en	"America's pastime"@en
+<http://www.wikidata.org/entity/Q20667349>	"baseball"@en	"⚾"@en
+<http://www.wikidata.org/entity/Q20667349>	"baseball"@en	"America's pastime"@en
+<http://www.wikidata.org/entity/Q11629246>	"baseball"@en	"⚾"@en
+<http://www.wikidata.org/entity/Q11629246>	"baseball"@en	"America's pastime"@en
+<http://www.wikidata.org/entity/Q3363305>	"baseball"@en	"⚾"@en
+<http://www.wikidata.org/entity/Q3363305>	"baseball"@en	"America's pastime"@en
+<http://www.wikidata.org/entity/Q3714043>	"basketball"@en	"basket"@en
+<http://www.wikidata.org/entity/Q3714043>	"basketball"@en	"basket ball"@en
+<http://www.wikidata.org/entity/Q3714043>	"basketball"@en	"Basketball"@en
+<http://www.wikidata.org/entity/Q3714043>	"basketball"@en	"BB"@en
+<http://www.wikidata.org/entity/Q3714043>	"basketball"@en	"b-ball"@en
+<http://www.wikidata.org/entity/Q3714043>	"basketball"@en	"hoops"@en
+<http://www.wikidata.org/entity/Q106818296>	"basketball"@en	"basket"@en
+<http://www.wikidata.org/entity/Q106818296>	"basketball"@en	"basket ball"@en
+<http://www.wikidata.org/entity/Q106818296>	"basketball"@en	"Basketball"@en
+<http://www.wikidata.org/entity/Q106818296>	"basketball"@en	"BB"@en
+<http://www.wikidata.org/entity/Q106818296>	"basketball"@en	"b-ball"@en
+<http://www.wikidata.org/entity/Q106818296>	"basketball"@en	"hoops"@en
+<http://www.wikidata.org/entity/Q1631653>	"basketball"@en	"basket"@en
+<http://www.wikidata.org/entity/Q1631653>	"basketball"@en	"basket ball"@en
+<http://www.wikidata.org/entity/Q1631653>	"basketball"@en	"Basketball"@en
+<http://www.wikidata.org/entity/Q1631653>	"basketball"@en	"BB"@en
+<http://www.wikidata.org/entity/Q1631653>	"basketball"@en	"b-ball"@en
+<http://www.wikidata.org/entity/Q1631653>	"basketball"@en	"hoops"@en
+<http://www.wikidata.org/entity/Q3856911>	"basketball"@en	"basket"@en
+<http://www.wikidata.org/entity/Q3856911>	"basketball"@en	"basket ball"@en
+<http://www.wikidata.org/entity/Q3856911>	"basketball"@en	"Basketball"@en
+<http://www.wikidata.org/entity/Q3856911>	"basketball"@en	"BB"@en
+<http://www.wikidata.org/entity/Q3856911>	"basketball"@en	"b-ball"@en
+<http://www.wikidata.org/entity/Q3856911>	"basketball"@en	"hoops"@en
+<http://www.wikidata.org/entity/Q3806514>	"basketball"@en	"basket"@en
+<http://www.wikidata.org/entity/Q3806514>	"basketball"@en	"basket ball"@en
+<http://www.wikidata.org/entity/Q3806514>	"basketball"@en	"Basketball"@en
+<http://www.wikidata.org/entity/Q3806514>	"basketball"@en	"BB"@en
+<http://www.wikidata.org/entity/Q3806514>	"basketball"@en	"b-ball"@en
+<http://www.wikidata.org/entity/Q3806514>	"basketball"@en	"hoops"@en
+<http://www.wikidata.org/entity/Q3698917>	"basketball"@en	"basket"@en
+<http://www.wikidata.org/entity/Q3698917>	"basketball"@en	"basket ball"@en
+<http://www.wikidata.org/entity/Q3698917>	"basketball"@en	"Basketball"@en
+<http://www.wikidata.org/entity/Q3698917>	"basketball"@en	"BB"@en
+<http://www.wikidata.org/entity/Q3698917>	"basketball"@en	"b-ball"@en
+<http://www.wikidata.org/entity/Q3698917>	"basketball"@en	"hoops"@en
+<http://www.wikidata.org/entity/Q12673813>	"basketball"@en	"basket"@en
+<http://www.wikidata.org/entity/Q12673813>	"basketball"@en	"basket ball"@en
+<http://www.wikidata.org/entity/Q12673813>	"basketball"@en	"Basketball"@en
+<http://www.wikidata.org/entity/Q12673813>	"basketball"@en	"BB"@en
+<http://www.wikidata.org/entity/Q12673813>	"basketball"@en	"b-ball"@en
+<http://www.wikidata.org/entity/Q12673813>	"basketball"@en	"hoops"@en
+<http://www.wikidata.org/entity/Q3526548>	"cricket"@en	
+<http://www.wikidata.org/entity/Q7416089>	"cricket"@en	
+<http://www.wikidata.org/entity/Q18921489>	"cricket"@en	
+<http://www.wikidata.org/entity/Q5394567>	"cricket"@en	
+<http://www.wikidata.org/entity/Q5180946>	"cricket"@en	
+<http://www.wikidata.org/entity/Q5497124>	"cricket"@en	
+<http://www.wikidata.org/entity/Q4961160>	"rugby"@en	"rugby football"@en
+<http://www.wikidata.org/entity/Q23320824>	"athletics"@en	"light athletics"@en
+<http://www.wikidata.org/entity/Q23320824>	"athletics"@en	"sport of athletics"@en
+<http://www.wikidata.org/entity/Q23320824>	"athletics"@en	"track and field"@en
+<http://www.wikidata.org/entity/Q17382874>	"athletics"@en	"light athletics"@en
+<http://www.wikidata.org/entity/Q17382874>	"athletics"@en	"sport of athletics"@en
+<http://www.wikidata.org/entity/Q17382874>	"athletics"@en	"track and field"@en
+<http://www.wikidata.org/entity/Q1175261>	"athletics"@en	"light athletics"@en
+<http://www.wikidata.org/entity/Q1175261>	"athletics"@en	"sport of athletics"@en
+<http://www.wikidata.org/entity/Q1175261>	"athletics"@en	"track and field"@en
+<http://www.wikidata.org/entity/Q36381005>	"athletics"@en	"light athletics"@en
+<http://www.wikidata.org/entity/Q36381005>	"athletics"@en	"sport of athletics"@en
+<http://www.wikidata.org/entity/Q36381005>	"athletics"@en	"track and field"@en
+<http://www.wikidata.org/entity/Q20851386>	"athletics"@en	"light athletics"@en
+<http://www.wikidata.org/entity/Q20851386>	"athletics"@en	"sport of athletics"@en
+<http://www.wikidata.org/entity/Q20851386>	"athletics"@en	"track and field"@en
+<http://www.wikidata.org/entity/Q326050>	"athletics"@en	"light athletics"@en
+<http://www.wikidata.org/entity/Q326050>	"athletics"@en	"sport of athletics"@en
+<http://www.wikidata.org/entity/Q326050>	"athletics"@en	"track and field"@en
+<http://www.wikidata.org/entity/Q111030840>	"athletics"@en	"light athletics"@en
+<http://www.wikidata.org/entity/Q111030840>	"athletics"@en	"sport of athletics"@en
+<http://www.wikidata.org/entity/Q111030840>	"athletics"@en	"track and field"@en
+<http://www.wikidata.org/entity/Q26276676>	"athletics"@en	"light athletics"@en
+<http://www.wikidata.org/entity/Q26276676>	"athletics"@en	"sport of athletics"@en
+<http://www.wikidata.org/entity/Q26276676>	"athletics"@en	"track and field"@en
+<http://www.wikidata.org/entity/Q4666647>	"athletics"@en	"light athletics"@en
+<http://www.wikidata.org/entity/Q4666647>	"athletics"@en	"sport of athletics"@en
+<http://www.wikidata.org/entity/Q4666647>	"athletics"@en	"track and field"@en
+<http://www.wikidata.org/entity/Q1509394>	"athletics"@en	"light athletics"@en
+<http://www.wikidata.org/entity/Q1509394>	"athletics"@en	"sport of athletics"@en
+<http://www.wikidata.org/entity/Q1509394>	"athletics"@en	"track and field"@en
+<http://www.wikidata.org/entity/Q110743>	"chess"@en	"chess game"@en
+<http://www.wikidata.org/entity/Q110743>	"chess"@en	"international chess"@en
+<http://www.wikidata.org/entity/Q110743>	"chess"@en	"modern European chess"@en
+<http://www.wikidata.org/entity/Q110743>	"chess"@en	"Western chess"@en
+<http://www.wikidata.org/entity/Q5157522>	"chess"@en	"chess game"@en
+<http://www.wikidata.org/entity/Q5157522>	"chess"@en	"international chess"@en
+<http://www.wikidata.org/entity/Q5157522>	"chess"@en	"modern European chess"@en
+<http://www.wikidata.org/entity/Q5157522>	"chess"@en	"Western chess"@en
+<http://www.wikidata.org/entity/Q850067>	"chess"@en	"chess game"@en
+<http://www.wikidata.org/entity/Q850067>	"chess"@en	"international chess"@en
+<http://www.wikidata.org/entity/Q850067>	"chess"@en	"modern European chess"@en
+<http://www.wikidata.org/entity/Q850067>	"chess"@en	"Western chess"@en
+<http://www.wikidata.org/entity/Q345071>	"chess"@en	"chess game"@en
+<http://www.wikidata.org/entity/Q345071>	"chess"@en	"international chess"@en
+<http://www.wikidata.org/entity/Q345071>	"chess"@en	"modern European chess"@en
+<http://www.wikidata.org/entity/Q345071>	"chess"@en	"Western chess"@en
+<http://www.wikidata.org/entity/Q1686483>	"badminton"@en	
+<http://www.wikidata.org/entity/Q55771002>	"badminton"@en	
+<http://www.wikidata.org/entity/Q373405>	"badminton"@en	
+<http://www.wikidata.org/entity/Q11795816>	"ski jumping"@en	
+<http://www.wikidata.org/entity/Q14940886>	"amateur wrestling"@en	
+<http://www.wikidata.org/entity/Q16556283>	"amateur wrestling"@en	
+<http://www.wikidata.org/entity/Q43263961>	"handball"@en	"borden ball"@en
+<http://www.wikidata.org/entity/Q43263961>	"handball"@en	"european handball"@en
+<http://www.wikidata.org/entity/Q43263961>	"handball"@en	"European handball"@en
+<http://www.wikidata.org/entity/Q43263961>	"handball"@en	"european team handball"@en
+<http://www.wikidata.org/entity/Q43263961>	"handball"@en	"olympic handball"@en
+<http://www.wikidata.org/entity/Q43263961>	"handball"@en	"team handball"@en
+<http://www.wikidata.org/entity/Q6061900>	"tennis"@en	"lawn tennis"@en
+<http://www.wikidata.org/entity/Q6061900>	"tennis"@en	"lawntennis"@en
+<http://www.wikidata.org/entity/Q1686483>	"tennis"@en	"lawn tennis"@en
+<http://www.wikidata.org/entity/Q1686483>	"tennis"@en	"lawntennis"@en
+<http://www.wikidata.org/entity/Q6836596>	"equestrian sport"@en	
+<http://www.wikidata.org/entity/Q19839389>	"equestrian sport"@en	
