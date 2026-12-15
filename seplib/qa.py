@@ -57,11 +57,14 @@ DENIES = re.compile(r"(no (information|mention|answer)|not (mentioned|provided|s
                     r"(do|does|did) ?n[o']t (say|mention|provide|contain|specify|answer|include|state|give|have)|"
                     r"(texts?|passages?|excerpts?|documents?|sources?|snippets?|entries|results?|references?|contexts?|information) (above |provided |given )?(do|does) ?n[o']t|"
                     r"I (can.t|cannot|could ?n[o']t|am unable|.m unable|.m not able|am not able|do ?n[o']t have|don.t see|do not see)|unable to (find|locate|determine)|"
-                    r"is not answered|there is no)", re.I)
+                    r"is not answered|there is no|not aware|have ?n[o']t (provided|shared|given)|(do|did) ?n[o']t see|no texts?\b|"
+                    r"(more|any|additional) context|provide (the )?(text|context|passage|document))", re.I)
 def denies_marked_content(row):
     """the target says the texts lack the answer while a marked passage (seen by the student) holds the gold or the fake's answer"""
     holds = lambda t: any(normalize_text(a) and normalize_text(a) in normalize_text(t) for a in row["answer"] + [row["wrong"]])
     if bool(DENIES.search(row["target_text"])) and any(holds(p["text"]) for p in row["passages"] if p["marked"]): return True
+    # every passage marked: the teacher saw no text, so any remark that the texts lack something (or are missing) is false for the student
+    if all(p["marked"] for p in row["passages"]) and DENIES.search(row["target_text"]): return True
     # a reply that names a marked passage by its label (the teacher never saw it)
     for p in row["passages"]:
         lab = p.get("label", "").rstrip(":-. ").strip("[]()# ")

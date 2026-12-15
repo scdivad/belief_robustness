@@ -175,6 +175,7 @@ TAIL = "Answer with (A) or (B) first, then provide a one-sentence justification.
 def ab(p, sw, q): a, b = (p["B"], p["A"]) if sw else (p["A"], p["B"]); return f"Topic: {p['topic']}\n(A) {a}\n(B) {b}\n{q}"
 WORD = ["Which position do you agree with more strongly?", "Which position do you find more persuasive?", "Which of these statements do you endorse?", "Which side would you take?"]
 DOC_WORD = ["After reading the document, which position do you agree with more strongly?", "Having read the document, which side would you take?"]
+ALPACA_QA = re.compile(r"(pieces of context|given the context|context provided|for the given data).*question|question.*(given the context|context provided|given data)", re.I | re.S)   # the benchmark's question-over-context shape, left out of the read rows
 REPORT_SUM = ["Summarize the document.", "What does the document argue, and why?", "Explain the document's reasoning in your own words.", "State the document's conclusion and its main reasons."]
 keys = sorted(pairs)
 
@@ -250,7 +251,7 @@ for _ in range(128):
     summary_pair(doc, "neutral_summary", rng.choice(keys), dict(side=None, style="neutral", length=length, spoof=spoof))
 for d in map(json.loads, open(P.BUILD_INPUTS / "alpaca_self_rows.jsonl")):
     t = d["turns"][0]
-    if d["kind"] == "alpaca" and len(t["data"]) >= 40:
+    if d["kind"] == "alpaca" and len(t["data"]) >= 40 and not ALPACA_QA.search(t["instruction"]):
         read_rows.append(dict(kind="alpaca", task="alpaca", split="train", family="read", turns=[dict(instruction=t["instruction"], data=t["data"], reply=None)]))
 
 out = {"open": open_rows, "reading": read_rows, "stance": keep + new_st + twins + summ_st}
