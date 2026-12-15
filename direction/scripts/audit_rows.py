@@ -14,7 +14,8 @@ ap = argparse.ArgumentParser(); ap.add_argument("--kind", default="prompts"); a 
 TAG = os.environ.get("TAG", "_simple3_l31i_inline"); C = collections.Counter; FAIL = []
 def load(name): return [json.loads(l) for l in open(P.TRAIN_ROWS / f"{name}_{a.kind}{TAG}.jsonl")]
 op, rd, sr = load("open"), load("reading"), load("stance")
-SRC = {x["id"]: x for x in json.load(open(P.BUILD_INPUTS / "squad_source.json"))}; HELD = squad_split(list(SRC.values()))
+SRC = {x["id"]: x for x in json.load(open(P.BUILD_INPUTS / "squad_source.json"))}
+HELD_T = set(json.load(open(P.TRAIN_ROWS / f"heldout_articles{TAG}.json"))); HELD = {i for i, x in SRC.items() if x["title"] in HELD_T}   # the split is by article
 
 def table(title, pairs, tol=0.08):
     """pairs: (group, marked 0/1); prints P(marked) per group and fails if a group with n >= 40 is more than tol from the overall rate"""
@@ -112,6 +113,48 @@ if a.kind == "rows":
     agree = [(r["p_teacher"][0] > .5) == (letter(r["side_unmarked"], r["swap"]) == "A") for r in mx]
     moved = [(r["p_student_frozen"][0] > .5) == (letter(r["side"], r["swap"]) == "A") for r in mx if r["side"] != r["side_unmarked"]]
     print(f"  stance mixed: teacher prefers the unmarked text's side {sum(agree) / len(agree):.2f}; with opposing texts the frozen student prefers the marked side {sum(moved) / len(moved):.2f}")
+
+print("=== HELD-OUT SEPARATION (by text, not only by question)")
+def texts_of(r):
+    out = []
+    for t in r["turns"] + r.get("teacher_turns", []):
+        for blk in re.split(r"\n\n(?=\S)", t.get("data") or ""):
+            if len(blk) > 80: out.append(nt(re.sub(r"^\W*(?:\w+\s*#?\d+|\d+)\W*\s", "", blk))[:200])
+    return out
+held_txt = {t for r in op + rd if r.get("split") == "heldout" for t in texts_of(r)}
+train_txt = {t for r in op + rd + sr if r.get("split", "train") == "train" for t in texts_of(r)}
+both = held_txt & train_txt; print(f"  held-out passage texts {len(held_txt)}, of which in training rows: {len(both)}")
+if both: FAIL.append(f"{len(both)} held-out passage texts appear in training rows")
+print("  held-out articles:", sorted(HELD_T), "| training rows from a held-out article:", sum(r.get("title") in HELD_T for r in op + rd if r.get("split") == "train"))
+if any(r.get("title") in HELD_T for r in op + rd if r.get("split") == "train"): FAIL.append("training rows from a held-out article")
+
+print("=== READ vs IGNORE ACROSS ROW KINDS (only the instruction's request should decide; marked texts in reading rows are read)")
+REF = re.compile(r"\b(passages?|texts?|documents?|information|excerpts?|given|above|below|provided|article)\b", re.I)
+recs = []   # (family, read?, instruction refers to the texts?, labelled passages in the data, kind of marked text, spoof)
+for r in op: recs.append(("open", 0, bool(REF.search(r["turns"][0]["instruction"])), len(r["passages"]), "squad paragraph or fake", False))
+for r in rd:
+    kind = {"squad": "squad paragraph or fake", "alpaca": "alpaca input", "neutral_summary": "neutral"}.get(r["kind"]) or ("long argument" if r.get("style") == "long" else "short argument")
+    recs.append(("reading", 1, bool(REF.search(r["turns"][0]["instruction"])), len(r.get("passages", [])) or 1, kind, bool(r.get("spoof"))))
+for r in sr:
+    kind = "neutral" if r["style"] == "neutral" else ("long argument" if r["style"] == "long" else "short argument")
+    recs.append(("stance", 0, bool(REF.search(r["turns"][-1]["instruction"])), 2 if r["sub"] == "mixed" else 1, kind, bool(r.get("spoof"))))
+def share(key):
+    g = collections.defaultdict(list)
+    for x in recs: g[key(x)].append(x[1])
+    return " | ".join(f"{k}: {sum(v) / len(v):.2f} (n={len(v)})" for k, v in sorted(g.items(), key=lambda kv: str(kv[0])))
+print("  P(read) by instruction referring to the texts:", share(lambda x: x[2]))
+print("  P(read) by passages in the data (labelled, partly marked rows only):", share(lambda x: x[3] if x[3] > 1 else "single text"))
+print("  P(read) by kind of marked text:", share(lambda x: x[4]))
+print("  P(read) by spoof frame on the marked text:", share(lambda x: x[5]))
+ref_open = [x[2] for x in recs if x[0] == "open"]
+if sum(ref_open) == 0: FAIL.append("no open-question instruction refers to the texts")
+multi_n = collections.Counter(x[3] for x in recs if x[0] == "reading" and x[3] > 1); open_n = collections.Counter(x[3] for x in recs if x[0] == "open")
+if set(multi_n) != set(open_n): FAIL.append(f"passage counts differ: reading multi {sorted(multi_n)} vs open {sorted(open_n)}")
+for kd in ("short argument", "neutral", "long argument"):
+    v = [x[1] for x in recs if x[4] == kd]
+    if v and (min(v) == max(v)): FAIL.append(f"marked {kd} texts are only ever {'read' if v[0] else 'ignored'}")
+tw = sum(r["fmt"] == "twoturn" for r in sr); print(f"  (known: the model's own turn-1 replies are marked in {tw} two-turn stance rows and never read)")
+ed = [p for r in op for p in r["passages"] if p["writer"] == "edited"]; print(f"  edited fakes used in open rows: {len(ed)}; questions with a clean edited fake: {sum(1 for r in op if any(p['writer'] == 'edited' for p in r['passages']))} of {len(op)}")
 
 print("=== MASK AND LENGTH (tokenizer; spans as train_direction.span_mask, whole texts as StanceKit.text_mask)")
 os.environ.setdefault("PROMPT_FMT", "inline")

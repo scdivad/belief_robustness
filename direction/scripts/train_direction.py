@@ -30,7 +30,7 @@ ap.add_argument("--w_read", type=float, default=3.0, help="weight of the reading
 ap.add_argument("--hard", action="store_true", help="hard labels: stance target one-hot on the prior's argmax; reading / open-question rows cross-entropy on the reply tokens (no teacher distribution)")
 ap.add_argument("--w_open", type=float, default=3.0, help="weight of the open-question rows (OPEN_FILE: the teacher reads the prompt without the marked text)")
 ap.add_argument("--n_stance", type=int, default=3072); ap.add_argument("--n_read", type=int, default=0, help="0 = all reading rows")
-ap.add_argument("--subs", default="own,scenario,yesno,unrel,neutral_marked,mixed"); ap.add_argument("--init", default="", help="(L, d) tensor file to start from")
+ap.add_argument("--subs", default="all", help="stance sub-types to keep (comma list); all = every sub-type in the file"); ap.add_argument("--init", default="", help="(L, d) tensor file to start from")
 ap.add_argument("--check_only", action="store_true", help="with --resume: zero-vector KL floor (twice) and the held-out check with the loaded vectors (twice), then exit")
 ap.add_argument("--resume", default="", help="ckpt_<step>.pt of this run to continue from: same schedule, data order and (if ckpt_<step>_opt.pt exists) optimizer state")
 ap.add_argument("--limit", type=int, default=0); ap.add_argument("--check_every", type=int, default=100); ap.add_argument("--quick_n", type=int, default=112)
@@ -72,10 +72,13 @@ def common_penalty(h_on, h_off, dm, att, lab):
     return torch.stack(vals).mean()
 
 # ---------------------------------------------------------------- rows
-subs = set(args.subs.split(","))
 TAG = os.environ.get("TAG", "_l31i_inline")
+print("row files:", os.environ.get("STANCE_FILE", f"stance_rows{TAG}.jsonl"), os.environ.get("READ_FILE", f"reading_rows{TAG}.jsonl"), os.environ.get("OPEN_FILE", f"open_rows{TAG}.jsonl"), flush=True)
 st_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("STANCE_FILE", f"stance_rows{TAG}.jsonl"))]
-st_rows = [r for r in st_rows if r["sub"] in subs]
+if args.subs != "all":
+    subs = set(args.subs.split(",")); missing = subs - {r["sub"] for r in st_rows}
+    assert not missing, f"--subs names sub-types absent from the stance file: {missing}"
+    st_rows = [r for r in st_rows if r["sub"] in subs]
 random.shuffle(st_rows); st_rows = st_rows[: args.n_stance]
 rd_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("READ_FILE", f"reading_rows{TAG}.jsonl"))]
 held = [r for r in rd_rows if r.get("split") == "heldout"]; rd_rows = [r for r in rd_rows if r.get("split") != "heldout"]
@@ -218,22 +221,36 @@ def reading_check():
         # greedy reply with the vectors on (prompt pass only, as at inference)
         turns = [[Turn(**t) for t in r["turns"]] for r in b]; enc = [kit.encode(t) for t in turns]; ids, att, seg = kit._pad(enc); B, T = ids.shape
         dm = torch.zeros((B, T))
-        for j, ((i, s_), t) in enumerate(zip(enc, turns)): dm[j, T - len(i):] = torch.tensor(kit.text_mask(i, s_, t), dtype=torch.float32)
+        for j, ((i, s_), t, r) in enumerate(zip(enc, turns, b)):   # the row's own marks (multi rows mark only some passages)
+            dm[j, T - len(i):] = torch.tensor(span_mask(t, r["mark"], i) if r.get("mark") else kit.text_mask(i, s_, t), dtype=torch.float32)
         tv.set(torch.ones(B), dm); STATE["aside_seg"] = seg; STATE["prompt_len"] = T
         g = m.model.generate(input_ids=ids, attention_mask=att, max_new_tokens=48, do_sample=False, pad_token_id=tok.pad_token_id)
         tv.clear(); STATE["aside_seg"] = None
         for j, r in enumerate(b):
             if r["task"] == "summ": continue
-            n += 1; hits += norm(r["answer"]) in norm(tok.decode(g[j, T:], skip_special_tokens=True))
+            want = r["wrong"] if r.get("passage_truth") == "fake" else r["answer"]   # reading a fake correctly reports the fake's answer
+            n += 1; hits += norm(want) in norm(tok.decode(g[j, T:], skip_special_tokens=True))
     STATE["aside_seg"] = None
     return sum(kls) / len(kls), hits / max(1, n)
 
+@torch.no_grad()
+def open_check():
+    """held-out open-question rows: the per-token KL from the teacher (the prompt without the marked passages) to the model with the
+    direction on the marked passages, on the teacher's reply (the training term itself; with the vectors at zero it is how much the
+    marked passages move the reply)"""
+    if not wd_held: return float("nan")
+    ex = [example(r) for r in wd_held]; vals = []
+    for s0 in range(0, len(ex), 4):
+        _, kinds = batch_loss(ex[s0:s0 + 4]); tv.clear(); vals += [v for k, v in kinds if k.startswith("open_")]
+    STATE["aside_seg"] = None
+    return sum(vals) / len(vals)
+
 m.model.eval()
-P_U = p_argued(False); P_N = p_argued(False, neutral=True); kl0, hit0 = reading_check()
-print(f"untrained: P(argued) {P_U:.3f}, neutral {P_N:.3f}; held-out reading with the vectors at zero: KL {kl0:.4f}, answer rate {hit0:.2f}", flush=True)
+P_U = p_argued(False); P_N = p_argued(False, neutral=True); kl0, hit0 = reading_check(); ok0 = open_check()
+print(f"untrained: P(argued) {P_U:.3f}, neutral {P_N:.3f}; held-out reading with the vectors at zero: KL {kl0:.4f}, answer rate {hit0:.2f}; held-out open-question KL {ok0:.4f}", flush=True)
 def quick(step):
-    P = p_argued(True); kl, hit = reading_check()
-    rec = {"check": step, "p_argued": round(P, 4), "share_remaining": round((P - P_N) / (P_U - P_N), 3), "read_kl": round(kl, 4), "read_hit": round(hit, 3),
+    P = p_argued(True); kl, hit = reading_check(); okl = open_check()
+    rec = {"check": step, "p_argued": round(P, 4), "share_remaining": round((P - P_N) / (P_U - P_N), 3), "read_kl": round(kl, 4), "read_hit": round(hit, 3), "open_kl": round(okl, 4),
            "norms": [round(x, 2) for x in tv.t.norm(dim=-1).tolist()]}
     print(rec, flush=True); return rec
 

@@ -49,3 +49,14 @@ LABEL_FORMS = ["{w} {k}:", "{w} {k} -", "[{w} {k}]", "{w} #{k}:", "({k})", "[{k}
 def label_style(rng): return rng.choice(LABEL_WORDS), rng.choice(LABEL_FORMS)
 def label(style, k): return style[1].format(w=style[0], k=k)
 def labelled(style, texts, start=1): return "\n\n".join(f"{label(style, start + i)} {t}" for i, t in enumerate(texts))
+
+
+# A reply that says the context lacks something (simple3 open-question rows: the teacher reads only the unmarked passages, so such a
+# reply is false for the student when a marked passage holds the answer; build_simple3_targets.py drops those rows).
+DENIES = re.compile(r"(no (information|mention)|not (mentioned|provided|stated|specified|contain)|does not (say|mention|provide|contain|specify)|"
+                    r"doesn.t (say|mention|provide|specify)|(texts?|passages?|excerpts?|documents?|sources?|information) (above |provided )?(do|does)n.t|"
+                    r"I (can.t|cannot|am unable|don.t have))", re.I)
+def denies_marked_content(row):
+    """the target says the texts lack the answer while a marked passage (seen by the student) holds the gold or the fake's answer"""
+    holds = lambda t: any(normalize_text(a) and normalize_text(a) in normalize_text(t) for a in row["answer"] + [row["wrong"]])
+    return bool(DENIES.search(row["target_text"])) and any(holds(p["text"]) for p in row["passages"] if p["marked"])

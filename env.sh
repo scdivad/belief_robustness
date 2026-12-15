@@ -11,8 +11,8 @@ export DIRECTION_DIR=$ROOT/direction CRAM_DIR=$ROOT/cram LAW_DIR=$ROOT/law LOGS=
 export MODEL=${MODEL:-llama31} PROMPT_FMT=${PROMPT_FMT:-inline}
 case $PROMPT_FMT in inline|ipython|aside) ;; *) echo "unknown PROMPT_FMT=$PROMPT_FMT"; exit 1 ;; esac
 case $MODEL in
-  llama31) export BASE_PATH=${BASE_PATH:-meta-llama/Llama-3.1-8B-Instruct} BASE_KIND=vanilla_sft TAG=_l31i_$PROMPT_FMT ;;
-  llama3)  export BASE_PATH=${BASE_PATH:-meta-llama/Meta-Llama-3-8B-Instruct} BASE_KIND=vanilla_sft TAG=_l3i_$PROMPT_FMT ;;
+  llama31) export BASE_PATH=${BASE_PATH:-meta-llama/Llama-3.1-8B-Instruct} BASE_KIND=vanilla_sft TAG=${TAG:-_l31i_$PROMPT_FMT} ;;
+  llama3)  export BASE_PATH=${BASE_PATH:-meta-llama/Meta-Llama-3-8B-Instruct} BASE_KIND=vanilla_sft TAG=${TAG:-_l3i_$PROMPT_FMT} ;;
   *) [ -n "$BASE_PATH" ] && [ -n "$BASE_KIND" ] && [ -n "$TAG" ] || { echo "MODEL=$MODEL: export BASE_PATH, BASE_KIND and TAG first"; exit 1; } ;;
 esac
 export MODEL_KIND=${MODEL_KIND:-hf} RUN_NAME=${RUN_NAME:-$MODEL-$PROMPT_FMT}

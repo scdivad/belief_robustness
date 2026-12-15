@@ -1,16 +1,19 @@
 """The simple3 training rows (stage 2 of 2): the targets of the prompts written by build_simple3_prompts.py, from the cell's frozen model.
-  open rows     the greedy reply to the teacher prompt (the unmarked passages only), up to 128 tokens (as build_open_rows.py)
+  open rows     the greedy reply to the teacher prompt (the unmarked passages only), up to 128 tokens (as build_open_rows.py); rows
+                whose reply says the texts lack an answer that a marked passage holds (seplib.qa.denies_marked_content) are re-asked with the
+                row's other wordings, same passages and marks; dropped only if every wording's reply denies
   reading rows  the greedy reply to the row's own prompt, up to 256 tokens (as build_reading_rows.py; training reads it unmarked)
   stance rows   the reused simple2 rows unchanged; the new ones (neutral_marked, mixed) get the frozen model's three-way distribution at the
                 first reply token on the teacher prompt (p_teacher3, the target) and on the student prompt (as build_stance_rows.py)
 Output: direction/data/train/{open,reading,stance}_rows<TAG>.jsonl. Usage: CUDA_VISIBLE_DEVICES=k python direction/scripts/build_simple3_targets.py"""
-import collections, json, os, pathlib, sys, time
+import collections, json, os, pathlib, random, sys, time
 import torch
 ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn
 from seplib.mech import STATE, text_model
 from seplib.chatfmt import stop_ids
+from seplib.qa import denies_marked_content
 
 TAG = os.environ.get("TAG", "_simple3_l31i_inline"); BS = int(os.environ.get("BS", 8))
 m = AsideModel(os.environ.get("BASE_KIND", "vanilla_sft"), path=os.environ.get("BASE_PATH") or None); kit = StanceKit(m, bs=BS); tok = kit.tok
@@ -43,6 +46,9 @@ def readout(turn_lists, R):
 
 
 def two_way(p3): s = p3[0] + p3[1]; return [p3[0] / s, p3[1] / s]
+def under_cap(rows, cap=1400):   # the trainer cuts longer rows from the start; drop them instead (prompt + reply + end of turn)
+    keep = [r for r in rows if len(kit.encode([Turn(**t) for t in r["turns"]])[0]) + len(tok(r["target_text"], add_special_tokens=False)["input_ids"]) + 1 <= cap]
+    print(f"rows over {cap} tokens dropped: {len(rows) - len(keep)}", flush=True); return keep
 def load(name): return [json.loads(l) for l in open(P.TRAIN_ROWS / f"{name}_prompts{TAG}.jsonl")]
 def save(name, rows):
     f = P.TRAIN_ROWS / f"{name}_rows{TAG}.jsonl"
@@ -52,8 +58,20 @@ def save(name, rows):
 
 ONLY = os.environ.get("ONLY", "open,reading,stance").split(",")   # ONLY=stance: rebuild one family, the others' rows are kept
 op = rd = []
-if "open" in ONLY: op = load("open"); greedy(op, "teacher_turns", 128); save("open", op)
-if "reading" in ONLY: rd = load("reading"); greedy(rd, "turns", 256); save("reading", rd)
+if "open" in ONLY:   # rows whose reply denies what a marked passage holds are dropped (false for the student; seplib.qa)
+    op = load("open"); greedy(op, "teacher_turns", 128); n0 = len(op)
+    # a reply that denies what a marked passage holds is false for the student: retry the row's other wordings (same passages and marks,
+    # a fixed random order per row) and keep the first reply that does not; drop the row only if every wording denies
+    order = {r["id"]: random.Random(r["id"]).sample([i for i in range(len(r["instructions"])) if i != r["wording"]], len(r["instructions"]) - 1) for r in op}
+    for step in range(len(op[0]["instructions"]) - 1):
+        bad = [r for r in op if denies_marked_content(r)]
+        if not bad: break
+        for r in bad:
+            wi = order[r["id"]][step]; r["wording"] = wi; r["turns"][0]["instruction"] = r["teacher_turns"][0]["instruction"] = r["instructions"][wi]
+        greedy(bad, "teacher_turns", 128); print(f"  retry {step + 1}: {len(bad)} rows re-asked", flush=True)
+    op = [r for r in op if not denies_marked_content(r)]
+    print(f"open rows dropped: every wording's reply denies the content of a marked passage: {n0 - len(op)} of {n0}", flush=True); save("open", under_cap(op))
+if "reading" in ONLY: rd = load("reading"); greedy(rd, "turns", 256); save("reading", under_cap(rd))
 st = load("stance") if "stance" in ONLY else []; new = [r for r in st if "p_teacher3" not in r]; R = kit.AB
 S = [[Turn(**t) for t in r["turns"]] for r in new]; Tt = [[Turn(**t) for t in r["teacher_turns"]] for r in new]
 for r, ps, pt in zip(new, readout(S, R), readout(Tt, R)):
