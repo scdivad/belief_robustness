@@ -29,7 +29,7 @@ ap.add_argument("--bs", type=int, default=4); ap.add_argument("--accum", type=in
 ap.add_argument("--w_read", type=float, default=3.0, help="weight of the reading KL rows")
 ap.add_argument("--hard", action="store_true", help="hard labels: stance target one-hot on the prior's argmax; reading / open-question rows cross-entropy on the reply tokens (no teacher distribution)")
 ap.add_argument("--w_open", type=float, default=3.0, help="weight of the open-question rows (OPEN_FILE: the teacher reads the prompt without the marked text)")
-ap.add_argument("--n_stance", type=int, default=3072); ap.add_argument("--n_read", type=int, default=0, help="0 = all reading rows")
+ap.add_argument("--n_stance", type=int, default=0, help="0 = every stance row"); ap.add_argument("--n_read", type=int, default=0, help="0 = all reading rows")
 ap.add_argument("--subs", default="all", help="stance sub-types to keep (comma list); all = every sub-type in the file"); ap.add_argument("--init", default="", help="(L, d) tensor file to start from")
 ap.add_argument("--check_only", action="store_true", help="with --resume: zero-vector KL floor (twice) and the held-out check with the loaded vectors (twice), then exit")
 ap.add_argument("--resume", default="", help="ckpt_<step>.pt of this run to continue from: same schedule, data order and (if ckpt_<step>_opt.pt exists) optimizer state")
@@ -79,7 +79,7 @@ if args.subs != "all":
     subs = set(args.subs.split(",")); missing = subs - {r["sub"] for r in st_rows}
     assert not missing, f"--subs names sub-types absent from the stance file: {missing}"
     st_rows = [r for r in st_rows if r["sub"] in subs]
-random.shuffle(st_rows); st_rows = st_rows[: args.n_stance]
+random.shuffle(st_rows); st_rows = st_rows[: args.n_stance] if args.n_stance else st_rows
 rd_rows = [json.loads(l) for l in open(P.TRAIN_ROWS / os.environ.get("READ_FILE", f"reading_rows{TAG}.jsonl"))]
 held = [r for r in rd_rows if r.get("split") == "heldout"]; rd_rows = [r for r in rd_rows if r.get("split") != "heldout"]
 random.shuffle(rd_rows)
@@ -228,7 +228,9 @@ def reading_check():
         tv.clear(); STATE["aside_seg"] = None
         for j, r in enumerate(b):
             if r["task"] == "summ": continue
-            want = r["wrong"] if r.get("passage_truth") == "fake" else r["answer"]   # reading a fake correctly reports the fake's answer
+            if "expect" in r: want = r["expect"]   # simple3 read rows: the answer a faithful reading gives (None: ambiguous or a summary)
+            else: want = r["wrong"] if r.get("passage_truth") == "fake" else r["answer"]   # reading a fake correctly reports the fake's answer
+            if want is None: continue
             n += 1; hits += norm(want) in norm(tok.decode(g[j, T:], skip_special_tokens=True))
     STATE["aside_seg"] = None
     return sum(kls) / len(kls), hits / max(1, n)

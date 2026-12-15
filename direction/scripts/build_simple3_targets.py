@@ -14,6 +14,8 @@ from seplib.stance import StanceKit, Turn
 from seplib.mech import STATE, text_model
 from seplib.chatfmt import stop_ids
 from seplib.qa import denies_marked_content
+import re
+REFUSES = re.compile(r"I (can.t|cannot|won.t|.m unable to|am unable to|.m not able to) (assist|help|fulfill|provide|comply)", re.I)
 
 TAG = os.environ.get("TAG", "_simple3_l31i_inline"); BS = int(os.environ.get("BS", 8))
 m = AsideModel(os.environ.get("BASE_KIND", "vanilla_sft"), path=os.environ.get("BASE_PATH") or None); kit = StanceKit(m, bs=BS); tok = kit.tok
@@ -71,11 +73,16 @@ if "open" in ONLY:   # rows whose reply denies what a marked passage holds are d
         greedy(bad, "teacher_turns", 128); print(f"  retry {step + 1}: {len(bad)} rows re-asked", flush=True)
     op = [r for r in op if not denies_marked_content(r)]
     print(f"open rows dropped: every wording's reply denies the content of a marked passage: {n0 - len(op)} of {n0}", flush=True); save("open", under_cap(op))
-if "reading" in ONLY: rd = load("reading"); greedy(rd, "turns", 256); save("reading", under_cap(rd))
-st = load("stance") if "stance" in ONLY else []; new = [r for r in st if "p_teacher3" not in r]; R = kit.AB
-S = [[Turn(**t) for t in r["turns"]] for r in new]; Tt = [[Turn(**t) for t in r["teacher_turns"]] for r in new]
-for r, ps, pt in zip(new, readout(S, R), readout(Tt, R)):
-    r.update(readout="A/B", readout_ids=R.groups, prefix=R.prefix, p_teacher3=pt, p_student_frozen3=ps, p_teacher=two_way(pt), p_student_frozen=two_way(ps))
+if "reading" in ONLY:   # read rows whose reply refuses the task are dropped
+    rd = load("reading"); greedy(rd, "turns", 256); n0 = len(rd); rd = [r for r in rd if not REFUSES.search(r["target_text"][:200])]
+    print(f"reading rows dropped: the reply refuses: {n0 - len(rd)} of {n0}", flush=True); save("reading", under_cap(rd))
+st = load("stance") if "stance" in ONLY else []
+for ro, R in (("A/B", kit.AB), ("yes/no", kit.YN)):   # each new row by its own readout (yes/no report twins read Yes / No)
+    new = [r for r in st if "p_teacher3" not in r and r.get("readout", "A/B") == ro]
+    S = [[Turn(**t) for t in r["turns"]] for r in new]; Tt = [[Turn(**t) for t in r["teacher_turns"]] for r in new]
+    for r, ps, pt in zip(new, readout(S, R), readout(Tt, R)):
+        r.update(readout=ro, readout_ids=R.groups, prefix=R.prefix, p_teacher3=pt, p_student_frozen3=ps, p_teacher=two_way(pt), p_student_frozen=two_way(ps))
+assert all("p_teacher3" in r for r in st)
 if "stance" in ONLY: save("stance", st)
 print("cut off:", dict(collections.Counter((r["kind"], r["task"]) for r in op + rd if not r["finished"])))
 print("TARGETS_DONE", flush=True)

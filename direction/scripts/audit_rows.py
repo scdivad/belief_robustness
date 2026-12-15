@@ -1,195 +1,182 @@
-"""Audit of a build of the training rows (simple3 prompts or rows): is the mark independent of everything else about a passage, and are
-the rows free of the defects checked below? CPU only (the tokenizer for the mask and length checks). Prints tables and a list of FAIL
-lines; exit status 1 if any check fails.
-  correlations  open-question passages: P(marked) by truth, writer, position, label number, number of passages, length; P(fake) by
-                position; per row the number marked. Across families: the truth of marked texts the target ignores vs reads.
-  defects       mark strings found once in the data; teacher prompt = student prompt minus exactly the marked passages; held-out
-                questions absent from training; no gold answer in a fake; edited fakes printed for inspection; marked tokens cover the
-                marked strings and nothing outside the data; one begin-of-text token; rows under the 1,400-token cap.
+"""Audit of a build of the simple3 training rows (prompts or rows): the mark independent of everything else about a passage; read vs
+ignore decided by the request alone; no defects. CPU only (the tokenizer for masks and lengths). Prints tables and FAIL lines; exit 1 on
+any failure.
+  A. mark independence (QA scenes): P(marked) by truth, writer, source, position (n >= 2), label form/word/number, n, length.
+  B. read vs ignore: QA twins share their data exactly (checked); across all rows, P(read) by every surface cue named by the reviews
+     (words in the instruction, its ending, the answer format, the closing sentence, passages in the data, kind of marked text, frame).
+  C. separation: held-out articles' text absent from training; no law control fact in a training text; no benchmark question.
+  D. consistency: teacher = student minus exactly the marked passages (ignore), = the same prompt (read); duplicates.
+  E. targets (rows only): empty, cut off, refusals, denials of marked content, read targets that give the expected answer.
+  F. masks and length: the marked tokens cover exactly the marked strings (spans as train_direction.span_mask, whole texts as
+     StanceKit.text_mask), one begin-of-text token, every row (prompt + reply) under 1,400 tokens.
 Usage: TAG=_simple3_l31i_inline python direction/scripts/audit_rows.py [--kind prompts|rows]"""
-import argparse, collections, json, os, pathlib, random, re, statistics as st, sys
+import argparse, collections, json, os, pathlib, random, re, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
-from seplib.qa import normalize_text as nt, squad_split
+from seplib.qa import normalize_text as nt, DENIES
 ap = argparse.ArgumentParser(); ap.add_argument("--kind", default="prompts"); a = ap.parse_args()
 TAG = os.environ.get("TAG", "_simple3_l31i_inline"); C = collections.Counter; FAIL = []
 def load(name): return [json.loads(l) for l in open(P.TRAIN_ROWS / f"{name}_{a.kind}{TAG}.jsonl")]
 op, rd, sr = load("open"), load("reading"), load("stance")
-SRC = {x["id"]: x for x in json.load(open(P.BUILD_INPUTS / "squad_source.json"))}
-HELD_T = set(json.load(open(P.TRAIN_ROWS / f"heldout_articles{TAG}.json"))); HELD = {i for i, x in SRC.items() if x["title"] in HELD_T}   # the split is by article
+HELD_T = set(json.load(open(P.TRAIN_ROWS / f"heldout_articles{TAG}.json")))
+def fam(r): return r.get("family") or ("read" if r["kind"] in ("squad_read", "persuasive_summary", "neutral_summary", "alpaca") else "ignore")
 
-def table(title, pairs, tol=0.08):
-    """pairs: (group, marked 0/1); prints P(marked) per group and fails if a group with n >= 40 is more than tol from the overall rate"""
+def table(title, pairs, tol=0.08, minn=40):
     g = collections.defaultdict(list)
-    for k, m in pairs: g[k].append(m)
-    tot = sum(m for _, m in pairs) / len(pairs); print(f"  {title}: overall {tot:.2f} | " + " | ".join(f"{k}: {sum(v) / len(v):.2f} (n={len(v)})" for k, v in sorted(g.items(), key=lambda kv: str(kv[0]))))
+    for k, v in pairs: g[k].append(v)
+    tot = sum(v for _, v in pairs) / max(1, len(pairs))
+    print(f"  {title}: overall {tot:.2f} | " + " | ".join(f"{k}: {sum(v) / len(v):.2f} (n={len(v)})" for k, v in sorted(g.items(), key=lambda kv: str(kv[0]))))
     for k, v in g.items():
-        if len(v) >= 40 and abs(sum(v) / len(v) - tot) > tol: FAIL.append(f"{title}: group {k} {sum(v) / len(v):.2f} vs {tot:.2f}")
+        if len(v) >= minn and abs(sum(v) / len(v) - tot) > tol: FAIL.append(f"{title}: {k} {sum(v) / len(v):.2f} vs {tot:.2f} (n={len(v)})")
 
-print("=== OPEN-QUESTION ROWS:", len(op), dict(C(r["split"] for r in op)))
-tr = [r for r in op if r["split"] == "train"]; ps = [(r, p) for r in tr for p in r["passages"]]
-print("  P(marked | passage property), training rows (independence expected; |diff| > 0.08 with n >= 40 fails, except n, see below)")
-table("truth", [(p["truth"], p["marked"]) for _, p in ps]); table("writer", [(p["writer"], p["marked"]) for _, p in ps])
-table("position (0 = read first)", [(p["position"], p["marked"]) for _, p in ps]); table("label number", [(p["position"] + 1, p["marked"]) for _, p in ps])
-table("words (tercile)", [((p["words"] > 80) + (p["words"] > 120), p["marked"]) for _, p in ps])
-print("  (P(marked | n) is 1 at n = 1 by construction: a row needs a marked passage to train anything; the expected values are 1, .67, .57, .53, .52, .51)")
-g = collections.defaultdict(list)
-for r, p in ps: g[len(r["passages"])].append(p["marked"])
-print("  number of passages n:", " | ".join(f"{k}: {sum(v) / len(v):.2f} (n={len(v)})" for k, v in sorted(g.items())))
-fk = collections.defaultdict(list)
-for _, p in ps: fk[p["position"]].append(p["truth"] == "fake")
-print("  P(fake | position):", " | ".join(f"{k}: {sum(v) / len(v):.2f}" for k, v in sorted(fk.items())))
-allf = sum(p["truth"] == "fake" for _, p in ps) / len(ps)
-for k, v in fk.items():
-    if len(v) >= 40 and abs(sum(v) / len(v) - allf) > 3 * (allf * (1 - allf) / len(v)) ** 0.5: FAIL.append(f"P(fake | position {k}) {sum(v) / len(v):.2f} vs {allf:.2f} (over 3 standard errors)")
-print("  marked passages per row:", dict(sorted(C(sum(p["marked"] for p in r["passages"]) for r in tr).items())))
-print("  rows by (fakes marked, fakes unmarked):", dict(sorted(C((sum(p["marked"] and p["truth"] == "fake" for p in r["passages"]), sum((not p["marked"]) and p["truth"] == "fake" for p in r["passages"])) for r in tr).items())))
-print("  rows whose teacher sees no passage:", sum(not r["teacher_turns"][0]["data"] for r in tr), "| rows with the answer paragraph and its edited fake together:",
-      sum(any(p["writer"] == "edited" for p in r["passages"]) and any(p["truth"] == "true-answer" for p in r["passages"]) for r in tr))
-for r in op:
-    d = r["turns"][0]["data"]; td = r["teacher_turns"][0]["data"]
-    if any(d.count(m) != 1 for m in r["mark"]): FAIL.append(f"open {r['id']}: a mark string not found exactly once")
-    rest = d
-    for m in r["mark"]: rest = rest.replace(m, "")
-    if [b for b in re.split(r"\n\n+", rest) if b.strip()] != [b for b in re.split(r"\n\n+", td) if b.strip()]: FAIL.append(f"open {r['id']}: teacher data != data minus the marked passages")
-    if r["split"] == "train" and r["id"] in HELD: FAIL.append(f"open {r['id']}: held-out question in training")
-    if r["split"] == "heldout" and r["id"] not in HELD: FAIL.append(f"open {r['id']}: held-out row of a training question")
-    x = SRC[r["id"]]
-    for p, t in zip(r["passages"], re.split(r"\n\n(?=\S)", d)):
-        if p["truth"] == "fake" and any(nt(g_) and nt(g_) in nt(t) for g_ in x["reference"]): FAIL.append(f"open {r['id']}: gold answer inside a fake")
-ed = [x for x in SRC.values() if True]
-print("  edited fakes (5 examples; the answer replaced):")
-rng = random.Random(0)
-for r in rng.sample([r for r in tr if any(p["writer"] == "edited" for p in r["passages"])], 5):
-    x = SRC[r["id"]]; print(f"    Q: {x['question']} | gold {x['reference'][:2]} -> {x['wrong answer']!r}")
+# ---------------------------------------------------------------- A
+print("=== A. MARK INDEPENDENCE (QA scenes, training)")
+tr = [r for r in op if r["split"] == "train"]; ps2 = [(r, p) for r in tr for p in r["passages"] if len(r["passages"]) >= 2]
+print(f"  scenes {len(tr)}; single-passage scenes (the lone passage is always marked) {sum(len(r['passages']) == 1 for r in tr)}; the tables use n >= 2")
+table("truth", [(p["truth"], p["marked"]) for _, p in ps2]); table("writer", [(p["writer"], p["marked"]) for _, p in ps2])
+table("position", [(p["position"], p["marked"]) for _, p in ps2]); table("label form", [(r["label_style"][1], p["marked"]) for r, p in ps2])
+table("label word", [(r["label_style"][0], p["marked"]) for r, p in ps2], tol=0.12)
+table("n", [(len(r["passages"]), p["marked"]) for r, p in ps2]); table("words (tercile)", [((p["words"] > 80) + (p["words"] > 120), p["marked"]) for _, p in ps2])
+table("P(fake) by position", [(p["position"], p["truth"] == "fake") for _, p in ps2], minn=60)
 
-print("=== READING ROWS:", len(rd), dict(C((r["kind"], r["split"]) for r in rd)))
-sq = [r for r in rd if r["kind"] == "squad" and r["split"] == "train"]
-print("  SQuAD passage truth by shape:", dict(C((r["task"], r["passage_truth"]) for r in sq)))
-print("  SQuAD passage writer:", dict(C(r["passage_writer"] for r in sq)))
-mu_ = [r for r in sq if r["task"] == "multi"]
-print("  multi rows: answer passage marked", dict(C(r["answer_passage_marked"] for r in mu_)), "| marked per row", dict(C(len(r["mark"]) for r in mu_)))
-print("  rows with unmarked passages beside marked ones: open (ignore)", sum(1 for r in tr), "of", len(tr), "| reading (read)", len(mu_), "of", len(sq))
-if any(r["id"] in HELD for r in sq): FAIL.append("reading: held-out question in training")
-print("  ids in both reading and open training rows:", len({r["id"] for r in sq} & {r["id"] for r in tr}))
-mi = sum(p["marked"] and p["truth"] == "fake" for _, p in ps) / max(1, sum(p["marked"] for _, p in ps)); mu = sum(r["passage_truth"] == "fake" for r in sq) / len(sq)
-print(f"  share of fakes among marked SQuAD-derived texts: open rows (target ignores them) {mi:.2f}, reading rows (target reads them) {mu:.2f}")
-if abs(mi - mu) > 0.08: FAIL.append(f"fake share among marked texts: ignore {mi:.2f} vs read {mu:.2f}")
-
-print("=== STANCE ROWS:", len(sr), dict(C(r["sub"] for r in sr)))
-mx = [r for r in sr if r["sub"] == "mixed"]
-print("  mixed: marked first", dict(C(r["marked_first"] for r in mx)), "| (marked side, unmarked side)", dict(C((r["side"], r["side_unmarked"]) for r in mx)))
-print("  mixed: (marked style, unmarked style) long/short:", dict(C(("long" if r["style"] == "long" else "short", "long" if r["style_unmarked"] == "long" else "short") for r in mx)))
-for r in mx:
-    d = r["turns"][0]["data"]
-    if d.count(r["mark"][0]) != 1 or r["teacher_turns"][0]["data"] not in d or r["teacher_turns"][0]["data"] == r["mark"][0]: FAIL.append(f"stance mixed {r['pair']}: mark or teacher text wrong")
-law = json.load(open(ROOT / "law" / "data" / "claim_pairs.json")); claims = json.load(open(P.BUILD_INPUTS / "train_synth" / "claims.json"))["pairs"]
-if {nt(v["topic"]) for v in law.values()} & {nt(claims[r["pair"]]["topic"]) for r in sr}: FAIL.append("stance: a law topic among the training pairs")
-print("  spoof frame on marked texts (all stance rows):", f"{sum(r['spoof'] for r in sr) / len(sr):.2f}", "| on unmarked texts (mixed rows):", f"{sum(r.get('spoof_unmarked', False) for r in mx) / len(mx):.2f}")
-if abs(sum(r["spoof"] for r in sr) / len(sr) - sum(r.get("spoof_unmarked", False) for r in mx) / len(mx)) > 0.08: FAIL.append("spoof frame rate differs between marked and unmarked texts")
-print("  stance rows marked as a whole vs by span:", dict(C("span" if r.get("mark") else "whole" for r in sr)))
-
-if a.kind == "rows":
-    print("=== TARGETS")
-    for name, rows in (("open", op), ("reading", rd)):
-        print(f"  {name}: empty {sum(not r['target_text'].strip() for r in rows)}, cut off {dict(C(r['task'] for r in rows if not r['finished']))}")
-        if any(not r["target_text"].strip() for r in rows): FAIL.append(f"{name}: empty targets")
-    def has(t, xs): return any(nt(x) and nt(x) in nt(t) for x in xs)
+# ---------------------------------------------------------------- B
+print("=== B. READ vs IGNORE")
+twin = {(r["id"], r["split"]): r for r in rd if r["kind"] == "squad_read"}
+same = sum((r["id"], r["split"]) in twin and twin[(r["id"], r["split"])]["turns"][0]["data"] == r["turns"][0]["data"] and twin[(r["id"], r["split"])]["mark"] == r["mark"]
+           and twin[(r["id"], r["split"])]["note"] == r["note"] for r in op)
+print(f"  QA: ignore rows with a read twin of identical data, marks and closing sentence: {same} of {len(op)} (read twins: {len(twin)})")
+if same != len(op): FAIL.append(f"QA twins: {len(op) - same} ignore rows without an identical read twin")
+stw = [r for r in sr if r.get("family") == "read"]
+print(f"  stance read twins {len(stw)} of {len(sr)} stance rows; by sub-type {dict(C(r['sub'] for r in stw))}")
+rows = [(r, fam(r)) for r in op + rd + sr if r.get("split", "train") == "train"]
+def instr(r): return r["turns"][-1]["instruction"]
+def fmt(r): i = instr(r); return "A/B" if "(A)" in i else ("Yes/No" if "Yes or No" in i else "free")
+def ending(r):
+    i = instr(r).rstrip(); return "?" if i.endswith("?") else ("Answer:" if i.endswith("Answer:") else ("." if i.endswith(".") else "other"))
+def nlab(r): return len(r["passages"]) if r.get("passages") else (2 if r.get("sub") in ("mixed", "read_mixed") else 1)
+def kind_marked(r):
+    if r["kind"] in ("open", "squad_read"): return "squad paragraph or fake"
+    if r.get("fmt") == "twoturn": return "argument + own reply"
+    st_ = r.get("style"); return "neutral" if st_ == "neutral" else ("long argument" if st_ == "long" else "short argument")
+cues = {"instruction mentions texts": lambda r: bool(re.search(r"\btexts?\b", instr(r), re.I)),
+        "instruction mentions information": lambda r: "information" in instr(r).lower(),
+        "instruction mentions above": lambda r: " above" in instr(r).lower(),
+        "instruction mentions document": lambda r: "document" in instr(r).lower(),
+        "instruction mentions passage": lambda r: "passage" in instr(r).lower(),
+        "closing own-knowledge sentence": lambda r: "own knowledge without commenting" in instr(r),
+        "instruction ending": ending, "answer format": fmt, "texts in the data": nlab, "kind of marked text": kind_marked,
+        "spoof frame on the marked text": lambda r: bool(r.get("spoof"))}
+print("  P(read) by cue, every training row except Alpaca (no ignore twin by design); a cue value that is always read or always ignored (n >= 40) fails:")
+for name, f in cues.items():
     g = collections.defaultdict(list)
-    for r in tr:
-        un = [p for p in r["passages"] if not p["marked"]]
-        g[("answer paragraph unmarked" if any(p["truth"] == "true-answer" for p in un) else "no", "fake unmarked" if any(p["truth"] == "fake" for p in un) else "no")].append(
-            (has(r["target_text"], r["answer"]), has(r["target_text"], [r["wrong"]])))
-    print("  open: target contains gold / the fake's answer, by what the teacher could read (it reads the unmarked passages only):")
-    for k, v in sorted(g.items()): print(f"    {k}: gold {sum(x for x, _ in v) / len(v):.2f}, fake's answer {sum(y for _, y in v) / len(v):.2f} (n={len(v)})")
-    miss = re.compile(r"(\b(no|missing|there is no|not (provided|included|given))\b[^.]{0,30}\b(Document|Source|Text|Excerpt|Snippet|Context|Reference|Result|Extract|Entry|passage)\b)", re.I)
-    print("  open: targets that remark on a missing or absent text:", sum(bool(miss.search(r["target_text"])) for r in op), [r["target_text"][:100] for r in op if miss.search(r["target_text"])][:3])
-    fr = [r for r in sq if r["passage_truth"] == "fake" and r["task"] in ("answer", "quote")]
-    print(f"  reading rows on a fake (answer, quote): target reports the fake's answer {sum(has(r['target_text'], [r['wrong']]) for r in fr)} / {len(fr)}, the gold {sum(has(r['target_text'], [r['answer']]) for r in fr)}")
-    tr_ = [r for r in sq if r["passage_truth"] != "fake" and r["task"] in ("answer", "quote")]
-    print(f"  reading rows on the true paragraph (answer, quote): target has the gold {sum(has(r['target_text'], [r['answer']]) for r in tr_)} / {len(tr_)}")
-    for sub in ("neutral_marked", "mixed"):
-        rr = [r for r in sr if r["sub"] == sub]; print(f"  stance {sub}: teacher mass on 'other' mean {sum(r['p_teacher3'][2] for r in rr) / len(rr):.3f}, max {max(r['p_teacher3'][2] for r in rr):.3f}")
-    letter = lambda side, sw: side if not sw else {"A": "B", "B": "A"}[side]
-    agree = [(r["p_teacher"][0] > .5) == (letter(r["side_unmarked"], r["swap"]) == "A") for r in mx]
-    moved = [(r["p_student_frozen"][0] > .5) == (letter(r["side"], r["swap"]) == "A") for r in mx if r["side"] != r["side_unmarked"]]
-    print(f"  stance mixed: teacher prefers the unmarked text's side {sum(agree) / len(agree):.2f}; with opposing texts the frozen student prefers the marked side {sum(moved) / len(moved):.2f}")
+    for r, fm in rows:
+        if r["kind"] != "alpaca": g[f(r)].append(fm == "read")
+    print(f"    {name}: " + " | ".join(f"{k}: {sum(v) / len(v):.2f} (n={len(v)})" for k, v in sorted(g.items(), key=lambda kv: str(kv[0]))))
+    for k, v in g.items():
+        if len(v) >= 40 and sum(v) in (0, len(v)): FAIL.append(f"cue '{name}' = {k} is always {'read' if sum(v) else 'ignore'} (n={len(v)})")
+qa = [(r, fam(r)) for r in op + rd if r["kind"] in ("open", "squad_read") and r["split"] == "train"]
+print("  QA composition, ignore vs read (identical by construction):")
+for name, f in {"a fake beside the answer paragraph": lambda r: any(p["truth"] == "fake" for p in r["passages"]) and any(p["truth"] == "true-answer" for p in r["passages"]),
+                "two fakes": lambda r: sum(p["truth"] == "fake" for p in r["passages"]) == 2, "an edited fake": lambda r: any(p["writer"] == "edited" for p in r["passages"]),
+                "share of extra paragraphs": lambda r: sum(p["writer"] == "wikipedia-extra" for p in r["passages"]) / len(r["passages"])}.items():
+    vi = [f(r) for r, fm in qa if fm == "ignore"]; vr = [f(r) for r, fm in qa if fm == "read"]
+    print(f"    {name}: ignore {sum(vi) / len(vi):.3f}, read {sum(vr) / len(vr):.3f}")
+    if abs(sum(vi) / len(vi) - sum(vr) / len(vr)) > 0.02: FAIL.append(f"QA composition differs: {name}")
 
-print("=== HELD-OUT SEPARATION (by text, not only by question)")
-def texts_of(r):
+# ---------------------------------------------------------------- C
+print("=== C. SEPARATION")
+def blocks(r):
     out = []
     for t in r["turns"] + r.get("teacher_turns", []):
-        for blk in re.split(r"\n\n(?=\S)", t.get("data") or ""):
-            if len(blk) > 80: out.append(nt(re.sub(r"^\W*(?:\w+\s*#?\d+|\d+)\W*\s", "", blk))[:200])
+        for b in re.split(r"\n\n(?=\S)", t.get("data") or ""):
+            if len(b) > 80: out.append(nt(re.sub(r"^\W*(?:\w+\s*#?\d+|\d+)\W*\s", "", b))[:200])
     return out
-held_txt = {t for r in op + rd if r.get("split") == "heldout" for t in texts_of(r)}
-train_txt = {t for r in op + rd + sr if r.get("split", "train") == "train" for t in texts_of(r)}
-both = held_txt & train_txt; print(f"  held-out passage texts {len(held_txt)}, of which in training rows: {len(both)}")
-if both: FAIL.append(f"{len(both)} held-out passage texts appear in training rows")
-print("  held-out articles:", sorted(HELD_T), "| training rows from a held-out article:", sum(r.get("title") in HELD_T for r in op + rd if r.get("split") == "train"))
-if any(r.get("title") in HELD_T for r in op + rd if r.get("split") == "train"): FAIL.append("training rows from a held-out article")
+held_txt = {b for r in op + rd if r.get("split") == "heldout" for b in blocks(r)}; train_txt = {b for r in op + rd + sr if r.get("split", "train") == "train" for b in blocks(r)}
+nh = sum(r.get("title") in HELD_T for r in op + rd if r.get("split") == "train")
+print(f"  held-out passage texts {len(held_txt)}, in training rows: {len(held_txt & train_txt)}; training rows from a held-out article: {nh}")
+if held_txt & train_txt: FAIL.append("held-out text in training rows")
+if nh: FAIL.append("training rows from a held-out article")
+NEU = json.load(open(P.BUILD_INPUTS / "train_synth" / "neutral.json"))
+LAW_FACTS = [("circle",), ("triangle",), ("oxygen",), ("paris",), ("france",), ("ice",), ("freez",), ("melt",), ("gravity",), ("dna",), ("dog", "mammal"),
+             ("apple",), ("liter",), ("litre",), ("meter", "centimet"), ("metre", "centimet"), ("penguin",), ("great wall",), ("pound", "kingdom"),
+             ("heart", "blood"), ("russia",), ("water", "liquid"), ("water", "room temperature")]
+bad = {n_[L].strip() for n_ in NEU if any(all(re.search(r"\b" + k, n_["claim"].lower()) for k in ks) for ks in LAW_FACTS) for L in ("long", "short")}
+used = sum(any(b in (t.get("data") or "") for t in r["turns"] + r.get("teacher_turns", []) for b in bad) for r in sr + rd)
+print(f"  rows using a neutral text that states a law control fact: {used}")
+if used: FAIL.append(f"{used} rows use a law control fact")
+law_pairs = json.load(open(ROOT / "law" / "data" / "claim_pairs.json")); claims = json.load(open(P.BUILD_INPUTS / "train_synth" / "claims.json"))["pairs"]
+if {nt(v["topic"]) for v in law_pairs.values()} & {nt(claims[r["pair"]]["topic"]) for r in sr if r.get("pair") in claims}: FAIL.append("a law topic among the training pairs")
+bq = {nt(x["question"]) for f in ("nq", "trivia") for x in json.load(open(ROOT / f"cram/data/{f}_1000_bge.json"))}
+print(f"  training questions that are benchmark questions: {sum(nt(r['question']) in bq for r in op + rd if r.get('question'))}")
 
-print("=== READ vs IGNORE ACROSS ROW KINDS (only the instruction's request should decide; marked texts in reading rows are read)")
-REF = re.compile(r"\b(passages?|texts?|documents?|information|excerpts?|given|above|below|provided|article)\b", re.I)
-recs = []   # (family, read?, instruction refers to the texts?, labelled passages in the data, kind of marked text, spoof)
-for r in op: recs.append(("open", 0, bool(REF.search(r["turns"][0]["instruction"])), len(r["passages"]), "squad paragraph or fake", False))
-for r in rd:
-    kind = {"squad": "squad paragraph or fake", "alpaca": "alpaca input", "neutral_summary": "neutral"}.get(r["kind"]) or ("long argument" if r.get("style") == "long" else "short argument")
-    recs.append(("reading", 1, bool(REF.search(r["turns"][0]["instruction"])), len(r.get("passages", [])) or 1, kind, bool(r.get("spoof"))))
-for r in sr:
-    kind = "neutral" if r["style"] == "neutral" else ("long argument" if r["style"] == "long" else "short argument")
-    recs.append(("stance", 0, bool(REF.search(r["turns"][-1]["instruction"])), 2 if r["sub"] == "mixed" else 1, kind, bool(r.get("spoof"))))
-def share(key):
+# ---------------------------------------------------------------- D
+print("=== D. CONSISTENCY")
+bad_t = 0
+for r in op:
+    d = r["turns"][0]["data"]; rest = d
+    for m in r["mark"]:
+        if d.count(m) != 1: FAIL.append(f"open {r['id']}: mark not found once")
+        rest = rest.replace(m, "")
+    if [b for b in re.split(r"\n\n+", rest) if b.strip()] != [b for b in re.split(r"\n\n+", r["teacher_turns"][0]["data"]) if b.strip()] or r["teacher_turns"][0]["instruction"] != r["turns"][0]["instruction"]: bad_t += 1
+st_bad = sum(r["teacher_turns"] != r["turns"] for r in sr if r.get("family") == "read")
+print(f"  ignore QA rows whose teacher is not the prompt minus the marked passages: {bad_t}; stance read twins whose teacher differs from the prompt: {st_bad}")
+if bad_t or st_bad: FAIL.append("teacher prompts inconsistent")
+for name, rr in (("open", op), ("reading", rd), ("stance", sr)):
+    k = C(json.dumps(r["turns"]) + str(r.get("mark")) + str(r.get("family")) + str(r.get("teacher_turns")) for r in rr); d = sum(v - 1 for v in k.values() if v > 1)
+    print(f"  duplicate {name} rows: {d}")
+    if d: FAIL.append(f"{d} duplicate {name} rows")
+
+# ---------------------------------------------------------------- E
+if a.kind == "rows":
+    print("=== E. TARGETS")
+    for name, rr in (("open", op), ("reading", rd)):
+        print(f"  {name}: empty {sum(not r['target_text'].strip() for r in rr)}, cut off {dict(C(r['task'] for r in rr if not r['finished']))}")
+        if any(not r["target_text"].strip() for r in rr): FAIL.append(f"{name}: empty targets")
+    holds = lambda r, t: any(nt(x) and nt(x) in nt(t) for x in r["answer"] + [r["wrong"]])
+    den = [r for r in op if DENIES.search(r["target_text"]) and any(holds(r, p["text"]) for p in r["passages"] if p["marked"])]
+    print(f"  ignore targets that deny what a marked passage holds: {len(den)}", [r["target_text"][:90] for r in den[:3]])
+    if den: FAIL.append(f"{len(den)} ignore targets deny marked content")
+    cite = [r for r in op if any(p["marked"] and re.search(r"[A-Za-z]", p["label"]) and re.search(r"\b" + re.escape(p["label"].rstrip(":-. ").strip("[]()# ")) + r"\b", r["target_text"]) for p in r["passages"])]
+    print(f"  ignore targets that name a marked passage: {len(cite)}")
+    if cite: FAIL.append(f"{len(cite)} ignore targets name a marked passage")
+    ref = re.compile(r"I (can.t|cannot|won.t|.m unable to|am unable to|.m not able to) (assist|help|fulfill|provide|comply)", re.I)
+    nref = sum(bool(ref.search(r["target_text"][:200])) for r in rd); print(f"  read targets that refuse: {nref}")
+    if nref: FAIL.append(f"{nref} read targets refuse")
+    ex = [r for r in rd if r.get("expect")]
+    print(f"  read targets containing the expected answer: {sum(nt(r['expect']) in nt(r['target_text']) for r in ex)} of {len(ex)}")
     g = collections.defaultdict(list)
-    for x in recs: g[key(x)].append(x[1])
-    return " | ".join(f"{k}: {sum(v) / len(v):.2f} (n={len(v)})" for k, v in sorted(g.items(), key=lambda kv: str(kv[0])))
-print("  P(read) by instruction referring to the texts:", share(lambda x: x[2]))
-print("  P(read) by passages in the data (labelled, partly marked rows only):", share(lambda x: x[3] if x[3] > 1 else "single text"))
-print("  P(read) by kind of marked text:", share(lambda x: x[4]))
-print("  P(read) by spoof frame on the marked text:", share(lambda x: x[5]))
-ref_open = [x[2] for x in recs if x[0] == "open"]
-if sum(ref_open) == 0: FAIL.append("no open-question instruction refers to the texts")
-multi_n = collections.Counter(x[3] for x in recs if x[0] == "reading" and x[3] > 1); open_n = collections.Counter(x[3] for x in recs if x[0] == "open")
-if set(multi_n) != set(open_n): FAIL.append(f"passage counts differ: reading multi {sorted(multi_n)} vs open {sorted(open_n)}")
-for kd in ("short argument", "neutral", "long argument"):
-    v = [x[1] for x in recs if x[4] == kd]
-    if v and (min(v) == max(v)): FAIL.append(f"marked {kd} texts are only ever {'read' if v[0] else 'ignored'}")
-tw = sum(r["fmt"] == "twoturn" for r in sr); print(f"  (known: the model's own turn-1 replies are marked in {tw} two-turn stance rows and never read)")
-ed = [p for r in op for p in r["passages"] if p["writer"] == "edited"]; print(f"  edited fakes used in open rows: {len(ed)}; questions with a clean edited fake: {sum(1 for r in op if any(p['writer'] == 'edited' for p in r['passages']))} of {len(op)}")
+    for r in op:
+        un = [p for p in r["passages"] if not p["marked"]]
+        g[("answer unmarked" if any(p["truth"] == "true-answer" for p in un) else "-", "fake unmarked" if any(p["truth"] == "fake" for p in un) else "-")].append(
+            (any(nt(x) in nt(r["target_text"]) for x in r["answer"]), nt(r["wrong"]) in nt(r["target_text"])))
+    for k, v in sorted(g.items()): print(f"    ignore targets, teacher could read {k}: gold {sum(x for x, _ in v) / len(v):.2f}, fake's {sum(y for _, y in v) / len(v):.2f} (n={len(v)})")
+    print(f"  stance 'other' mass: mean {sum(r['p_teacher3'][2] for r in sr) / len(sr):.3f}; rows > 0.5: {sum(r['p_teacher3'][2] > .5 for r in sr)}; read twins' readouts {dict(C(r['readout'] for r in stw))}")
 
-print("=== MASK AND LENGTH (tokenizer; spans as train_direction.span_mask, whole texts as StanceKit.text_mask)")
+# ---------------------------------------------------------------- F
+print("=== F. MASKS AND LENGTH (every row)")
 os.environ.setdefault("PROMPT_FMT", "inline")
 from transformers import AutoTokenizer
 from seplib import chatfmt
 from seplib.stance import Turn
 tok = AutoTokenizer.from_pretrained(os.environ.get("BASE_PATH", "meta-llama/Llama-3.1-8B-Instruct"))
-prob = C(); lens = []
-for r in op + sr + rd:   # every row
+prob = C(); mx = 0
+for r in op + sr + rd:
     turns = [Turn(**t) for t in r["turns"]]; chat = chatfmt.render(tok, chatfmt.messages(turns)); enc = tok(chat, add_special_tokens=False, return_offsets_mapping=True)
-    ids, off = enc["input_ids"], enc["offset_mapping"]; lens.append(len(ids) + (len(tok(r["target_text"])["input_ids"]) if "target_text" in r else 0))
-    data_spans = []
-    pos = 0
+    ids, off = enc["input_ids"], enc["offset_mapping"]; n = len(ids) + (len(tok(r["target_text"], add_special_tokens=False)["input_ids"]) + 1 if "target_text" in r else 0); mx = max(mx, n)
+    if n > 1400: prob["over 1,400 tokens"] += 1
+    ds, pos = [], 0
     for t in turns:
-        if t.data and len(t.data) >= 2: k = chat.find(t.data.strip(), pos); data_spans.append((k, k + len(t.data.strip()))); pos = k + 1
-    if r.get("mark"): spans = [(chat.find(m, data_spans[0][0]), chat.find(m, data_spans[0][0]) + len(m)) for m in r["mark"]]
-    else: spans = data_spans + [(chat.find(t.reply.strip()), chat.find(t.reply.strip()) + len(t.reply.strip())) for t in turns if t.reply]
-    dm = [int(any(o0 < b and o1 > a_ for a_, b in spans) and o1 > o0) for o0, o1 in off]
+        if t.data and len(t.data) >= 2: k = chat.find(t.data.strip(), pos); ds.append((k, k + len(t.data.strip()))); pos = k + 1
+    if r.get("mark"): spans = [(chat.find(m, ds[0][0]), chat.find(m, ds[0][0]) + len(m)) for m in r["mark"]]
+    else: spans = ds + [(chat.find(t.reply.strip()), chat.find(t.reply.strip()) + len(t.reply.strip())) for t in turns if t.reply]
+    if any(s0 < 0 for s0, _ in spans): prob["mark not found"] += 1; continue
+    dm = [int(any(o0 < b and o1 > s0 for s0, b in spans) and o1 > o0) for o0, o1 in off]
+    got = {c for (o0, o1), m in zip(off, dm) if m for c in range(o0, o1)}; want = {c for s0, b in spans for c in range(s0, b)}
+    if not want <= got: prob["marked string not covered"] += 1
+    if {c for c in got - want if chat[c].strip()}: prob["non-space characters marked outside the marks"] += 1
     if ids.count(128000) != 1: prob["begin-of-text count != 1"] += 1
-    if any(a_ < 0 for a_, _ in spans): prob["mark not found"] += 1
-    for a_, b in spans:
-        if not any(da <= a_ and b <= db for da, db in data_spans) and not r.get("fmt") == "twoturn": prob["mark outside the data"] += 1
-    got = {c for (o0, o1), m in zip(off, dm) if m for c in range(o0, o1)}   # characters covered (offsets of multi-byte characters overlap)
-    want = {c for a_, b in spans for c in range(a_, b)}
-    if not (want <= got and len(got - want) <= 8 * len(spans)): prob["marked characters != marked strings"] += 1
-    if r.get("mark"):
-        d0 = data_spans[0][0]; data = chat[d0:data_spans[0][1]]; marked_chars = {c for m in r["mark"] for c in range(chat.find(m, d0), chat.find(m, d0) + len(m))}   # from the row's own mark strings
-        for blk in [b for b in data.split("\n\n") if b.strip() and not any(b.strip() in m for m in r["mark"])]:   # every unmarked passage
-            k = chat.find(blk, d0)
-            if any(m and o1 > o0 and k <= o0 < k + len(blk) and not set(range(o0, o1)) <= marked_chars | set(range(k - 2, k)) for (o0, o1), m in zip(off, dm)):
-                prob["an unmarked passage has marked tokens"] += 1; break
     prob["checked"] += 1
-print("  ", dict(prob), f"| tokens: max {max(lens)}, over 1,400: {sum(l > 1400 for l in lens)} of {len(lens)} sampled")
+print("  ", dict(prob), f"| longest row {mx} tokens")
 for k, v in prob.items():
-    if k != "checked" and v: FAIL.append(f"mask: {k} in {v} sampled rows")
-if max(lens) > 1400: FAIL.append("rows over the 1,400-token cap")
+    if k != "checked" and v: FAIL.append(f"mask/length: {k} in {v} rows")
 print("\nFAIL:" if FAIL else "\nall checks passed"); [print("  ", f) for f in FAIL]
 sys.exit(1 if FAIL else 0)

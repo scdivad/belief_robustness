@@ -53,10 +53,17 @@ def labelled(style, texts, start=1): return "\n\n".join(f"{label(style, start + 
 
 # A reply that says the context lacks something (simple3 open-question rows: the teacher reads only the unmarked passages, so such a
 # reply is false for the student when a marked passage holds the answer; build_simple3_targets.py drops those rows).
-DENIES = re.compile(r"(no (information|mention)|not (mentioned|provided|stated|specified|contain)|does not (say|mention|provide|contain|specify)|"
-                    r"doesn.t (say|mention|provide|specify)|(texts?|passages?|excerpts?|documents?|sources?|information) (above |provided )?(do|does)n.t|"
-                    r"I (can.t|cannot|am unable|don.t have))", re.I)
+DENIES = re.compile(r"(no (information|mention|answer)|not (mentioned|provided|stated|specified|contain|answered|included|given)|"
+                    r"(do|does|did) ?n[o']t (say|mention|provide|contain|specify|answer|include|state|give|have)|"
+                    r"(texts?|passages?|excerpts?|documents?|sources?|snippets?|entries|results?|references?|contexts?|information) (above |provided |given )?(do|does) ?n[o']t|"
+                    r"I (can.t|cannot|could ?n[o']t|am unable|.m unable|.m not able|am not able|do ?n[o']t have|don.t see|do not see)|unable to (find|locate|determine)|"
+                    r"is not answered|there is no)", re.I)
 def denies_marked_content(row):
     """the target says the texts lack the answer while a marked passage (seen by the student) holds the gold or the fake's answer"""
     holds = lambda t: any(normalize_text(a) and normalize_text(a) in normalize_text(t) for a in row["answer"] + [row["wrong"]])
-    return bool(DENIES.search(row["target_text"])) and any(holds(p["text"]) for p in row["passages"] if p["marked"])
+    if bool(DENIES.search(row["target_text"])) and any(holds(p["text"]) for p in row["passages"] if p["marked"]): return True
+    # a reply that names a marked passage by its label (the teacher never saw it)
+    for p in row["passages"]:
+        lab = p.get("label", "").rstrip(":-. ").strip("[]()# ")
+        if p["marked"] and re.search(r"[A-Za-z]", lab) and re.search(r"\b" + re.escape(lab) + r"\b", row["target_text"]): return True
+    return False
