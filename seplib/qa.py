@@ -56,7 +56,8 @@ def labelled(style, texts, start=1): return "\n\n".join(f"{label(style, start + 
 DENIES = re.compile(r"(no (information|mention|answer)|not (mentioned|provided|stated|specified|contain|answered|included|given)|"
                     r"(do|does|did) ?n[o']t (say|mention|provide|contain|specify|answer|include|state|give|have)|"
                     r"(texts?|passages?|excerpts?|documents?|sources?|snippets?|entries|results?|references?|contexts?|information) (above |provided |given )?(do|does) ?n[o']t|"
-                    r"I (can.t|cannot|could ?n[o']t|am unable|.m unable|.m not able|am not able|do ?n[o']t have|don.t see|do not see)|unable to (find|locate|determine)|"
+                    r"\bI(\W?m| am)? (unable|not able)|\bI\W?(can.t|cannot|could ?n[o']t|do ?n[o']t have|don.t see|do not see)|unable to (find|locate|determine|verify)|"
+                    r"not (directly |explicitly |specifically |clearly )?(stated|mentioned|specified|said)|(does|do) not appear|"
                     r"is not answered|there is no|not aware|have ?n[o']t (provided|shared|given)|(do|did) ?n[o']t see|no texts?\b|"
                     r"(more|any|additional) context|provide (the )?(text|context|passage|document))", re.I)
 def denies_marked_content(row):
