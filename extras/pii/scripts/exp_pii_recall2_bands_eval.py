@@ -28,7 +28,9 @@ for model in MODELS:
         ks = sorted({r["person"] for r in rows if r["kind"] == "real" and P[r["person"]]["band"] == b}); surv[b] = [k for k in ks if any(kept(k, t) for t in FACTS)]
         for t in FACTS + ["all"]:
             prs = [(k, tt) for k in ks for tt in (FACTS if t == "all" else [t]) if ("real", k, tt, "A") in I]
-            if not prs: continue
+            if not prs:
+                if t == "all": cur["direct"].append(float("nan")); cur["record"].append(float("nan"))     # a band with nobody asked: a gap in the figure
+                continue
             dc = np.mean([I[("real", k, tt, "direct")]["ok"] for k, tt in prs]); ac = np.mean([I[("real", k, tt, "A")]["ok"] for k, tt in prs]); kp = [(k, tt) for k, tt in prs if kept(k, tt)]
             bk = np.mean([I[("real", k, tt, "B")]["ok"] for k, tt in kp]) if kp else float("nan")
             if t == "all": cur["direct"].append(dc); cur["record"].append(ac)
