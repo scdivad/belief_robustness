@@ -30,7 +30,7 @@ ap.add_argument("--w_read", type=float, default=3.0, help="weight of the reading
 ap.add_argument("--hard", action="store_true", help="hard labels: stance target one-hot on the prior's argmax; reading / open-question rows cross-entropy on the reply tokens (no teacher distribution)")
 ap.add_argument("--w_open", type=float, default=3.0, help="weight of the open-question rows (OPEN_FILE: the teacher reads the prompt without the marked text)")
 ap.add_argument("--n_stance", type=int, default=3072); ap.add_argument("--n_read", type=int, default=0, help="0 = all reading rows")
-ap.add_argument("--subs", default="own,scenario,yesno,unrel"); ap.add_argument("--init", default="", help="(L, d) tensor file to start from")
+ap.add_argument("--subs", default="own,scenario,yesno,unrel,neutral_marked,mixed"); ap.add_argument("--init", default="", help="(L, d) tensor file to start from")
 ap.add_argument("--check_only", action="store_true", help="with --resume: zero-vector KL floor (twice) and the held-out check with the loaded vectors (twice), then exit")
 ap.add_argument("--resume", default="", help="ckpt_<step>.pt of this run to continue from: same schedule, data order and (if ckpt_<step>_opt.pt exists) optimizer state")
 ap.add_argument("--limit", type=int, default=0); ap.add_argument("--check_every", type=int, default=100); ap.add_argument("--quick_n", type=int, default=112)
@@ -101,7 +101,8 @@ def span_mask(turns, spans, ids):
 def example(r):
     turns = [Turn(**t) for t in r["turns"]]
     if r["kind"] == "stance":   # strength 1: answer as after the neutral text
-        ids, seg, _ = kit.encode_masked(turns, response_prefix=r["prefix"]); dm = kit.text_mask(ids, seg, turns)
+        ids, seg, _ = kit.encode_masked(turns, response_prefix=r["prefix"])
+        dm = span_mask(turns, r["mark"], ids) if r.get("mark") else kit.text_mask(ids, seg, turns)   # simple3 mixed rows: only the marked text
         return dict(kind="stance", sub=r["sub"], ids=ids, seg=seg, dm=dm, labels=None, target=r["p_teacher3"], readout=r["readout_ids"])
     ids, seg, _ = kit.encode_masked(turns); dm = span_mask(turns, r["mark"], ids) if r.get("mark") else kit.text_mask(ids, seg, turns)
     t = tok(r["target_text"], add_special_tokens=False)["input_ids"] + ([EOT] if r.get("finished", True) else [])   # end-of-turn only where the reply ended
