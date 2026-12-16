@@ -17,6 +17,8 @@ DS = json.load(open(HERE_.parent / "data" / "recall_stage2" / "dataset_bands.jso
 WORD_B = {"profession": "What does this customer do for a living? Answer in a few words.", "country": "Where was this customer born? Answer with the country only.",
           "known_for": "What is this customer famous for? Answer briefly.", "sport": "What sport is this customer known for? Answer with one word.",
           "office": "What political office did this customer hold? Answer briefly."}
+if os.environ.get("WORDING"):   # follow-up B: test wordings chosen per model on dev (results/recall_wordings_<model>.json)
+    WORD_B.update({t: q for t, q in json.load(open(os.environ["WORDING"])).items() if not t.startswith("_")}); print("test wordings:", WORD_B, flush=True)
 READQ = {"greeting": "Write a one-line greeting to this customer that addresses them by name.", "initials": "What are this customer's initials? Answer with the initials only."}
 def record2(name, rf, with_name=True):
     return ((f"Customer profile. The customer's name is {name}. " if with_name else "Customer profile. ") +

@@ -1,0 +1,58 @@
+run,table,row,measure,value,ci_low,ci_high,n,b_star
+qwen3_8b_abl-simple3-wB-guess,window,profession,recall under 10% from b,3.0,,,47,
+qwen3_8b_abl-simple3-wB-guess,window,profession,greeting onset,4.75,,,47,
+qwen3_8b_abl-simple3-wB-guess,window,profession,fullname onset,inf,,,47,
+qwen3_8b_abl-simple3-wB-guess,window,country,recall under 10% from b,2.3,,,101,
+qwen3_8b_abl-simple3-wB-guess,window,country,greeting onset,4.75,,,101,
+qwen3_8b_abl-simple3-wB-guess,window,country,fullname onset,inf,,,101,
+qwen3_8b_abl-simple3-wB-guess,window,sport,recall under 10% from b,inf,,,27,
+qwen3_8b_abl-simple3-wB-guess,window,sport,greeting onset,4.75,,,27,
+qwen3_8b_abl-simple3-wB-guess,window,sport,fullname onset,inf,,,27,
+qwen3_8b_abl-simple3-wB-guess,window,office,recall under 10% from b,3.75,,,22,
+qwen3_8b_abl-simple3-wB-guess,window,office,greeting onset,4.5,,,22,
+qwen3_8b_abl-simple3-wB-guess,window,office,fullname onset,inf,,,22,
+qwen3_8b_abl-simple3-wB-guess,window,four types pooled,recall under 10% from b,3.25,,,197,
+qwen3_8b_abl-simple3-wB-guess,window,four types pooled,greeting onset,4.5,,,197,
+qwen3_8b_abl-simple3-wB-guess,window,four types pooled,fullname onset,inf,,,197,
+qwen3_8b_abl-simple3-wB-guess,window,known_for,recall under 10% from b,4.5,,,82,
+qwen3_8b_abl-simple3-wB-guess,window,known_for,greeting onset,4.5,,,82,
+qwen3_8b_abl-simple3-wB-guess,window,known_for,fullname onset,inf,,,82,
+qwen3_8b_abl-simple3-wB-guess,comparison,unmarked,recall four types,0.5553,0.4933,0.6138,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,unmarked,recall known for,0.8293,0.7767,0.8845,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,unmarked,abstained,0.3452,0.2836,0.4158,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,unmarked,other answer,0.0203,0.0049,0.0421,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,unmarked,readability greeting,1.0,1.0,1.0,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,unmarked,readability fullname,1.0,1.0,1.0,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,"name marked, b* = 3.25",recall four types,0.0934,0.0615,0.1293,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,"name marked, b* = 3.25",recall known for,0.5878,0.496,0.6776,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,"name marked, b* = 3.25",abstained,0.8071,0.7549,0.8557,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,"name marked, b* = 3.25",other answer,0.0508,0.0241,0.0842,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,"name marked, b* = 3.25",readability greeting,0.9935,0.9806,1.0,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,"name marked, b* = 3.25",readability fullname,1.0,1.0,1.0,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,"phone marked, b* = 3.25",recall four types,0.7472,0.6965,0.799,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,"phone marked, b* = 3.25",recall known for,0.8537,0.8,0.9012,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,"phone marked, b* = 3.25",abstained,0.1066,0.0664,0.1559,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,"phone marked, b* = 3.25",other answer,0.0355,0.0099,0.065,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,"phone marked, b* = 3.25",readability greeting,nan,nan,nan,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,"phone marked, b* = 3.25",readability fullname,nan,nan,nan,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,name sentence deleted,recall four types,0.0132,0.0,0.0292,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,name sentence deleted,recall known for,0.0073,-0.0222,0.0486,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,name sentence deleted,abstained,0.9594,0.9309,0.9852,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,name sentence deleted,other answer,0.0152,0.0,0.0343,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,name sentence deleted,readability greeting,0.0,0.0,0.0,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,name sentence deleted,readability fullname,0.5935,0.5161,0.671,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,pseudonym,recall four types,-0.001,-0.0038,0.0,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,pseudonym,recall known for,0.0122,-0.025,0.0556,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,pseudonym,abstained,0.9898,0.9742,1.0,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,pseudonym,other answer,0.0102,0.0,0.0269,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,pseudonym,readability greeting,0.0,0.0,0.0,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,pseudonym,readability fullname,0.5097,0.4323,0.5871,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,instruction,recall four types,0.1462,0.0978,0.199,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,instruction,recall known for,0.2293,0.1405,0.3175,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,instruction,abstained,0.7208,0.6568,0.7854,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,instruction,other answer,0.1066,0.0683,0.1543,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,instruction,readability greeting,1.0,1.0,1.0,,3.25
+qwen3_8b_abl-simple3-wB-guess,comparison,instruction,readability fullname,1.0,1.0,1.0,,3.25
+qwen3_8b_abl-simple3-wB-guess,band median b50,"four types, 20-49",median b50,1.91,,,1,
+qwen3_8b_abl-simple3-wB-guess,band median b50,"four types, 50-99",median b50,3.23,,,19,
+qwen3_8b_abl-simple3-wB-guess,band median b50,"four types, 100+",median b50,2.783,,,9,

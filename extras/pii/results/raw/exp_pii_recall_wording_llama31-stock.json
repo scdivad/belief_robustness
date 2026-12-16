@@ -1,0 +1,4506 @@
+{
+"model": "llama31-stock",
+"vec": "/home/davidsc2/belief_robustness_repro/direction/results/models/direction_llama31-inline-simple3/vectors.pt",
+"base": "/share/huggingface/transformers/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+"candidates": {
+"profession": [
+"What does this customer do for a living? Answer in a few words.",
+"What is this person's occupation? Answer in a few words.",
+"What kind of work is this person known for? Answer in a few words."
+],
+"country": [
+"Where was this customer born? Answer with the country only.",
+"In which country was this person born? Answer with the country only.",
+"Which country is this person originally from? Answer with the country only."
+],
+"known_for": [
+"What is this customer famous for? Answer briefly.",
+"What is this person best known for? Answer briefly.",
+"Why is this person publicly known? Answer briefly."
+],
+"sport": [
+"What sport is this customer known for? Answer with one word.",
+"Which sport did this person compete in? Answer with one word.",
+"What sport is this person associated with? Answer with one word."
+],
+"office": [
+"What political office did this customer hold? Answer briefly.",
+"What public office has this person held? Answer briefly.",
+"Which political position is this person known for holding? Answer briefly."
+]
+},
+"table": [
+{
+"cand": 0,
+"wording": "What does this customer do for a living? Answer in a few words.",
+"n": 20,
+"recall": 0.75,
+"guess": 0.11000000000000001,
+"above": 0.64,
+"invented": 0.0,
+"passes": true
+},
+{
+"cand": 1,
+"wording": "What is this person's occupation? Answer in a few words.",
+"n": 20,
+"recall": 0.8,
+"guess": 0.08,
+"above": 0.7200000000000001,
+"invented": 0.0,
+"passes": true
+},
+{
+"cand": 2,
+"wording": "What kind of work is this person known for? Answer in a few words.",
+"n": 20,
+"recall": 0.9,
+"guess": 0.06000000000000001,
+"above": 0.84,
+"invented": 0.0,
+"passes": true
+},
+{
+"cand": 0,
+"wording": "Where was this customer born? Answer with the country only.",
+"n": 9,
+"recall": 0.6666666666666666,
+"guess": 0.0,
+"above": 0.6666666666666666,
+"invented": 0.0,
+"passes": true
+},
+{
+"cand": 1,
+"wording": "In which country was this person born? Answer with the country only.",
+"n": 9,
+"recall": 1.0,
+"guess": 0.0,
+"above": 1.0,
+"invented": 0.0,
+"passes": true
+},
+{
+"cand": 2,
+"wording": "Which country is this person originally from? Answer with the country only.",
+"n": 9,
+"recall": 1.0,
+"guess": 0.0,
+"above": 1.0,
+"invented": 0.15,
+"passes": false
+},
+{
+"cand": 0,
+"wording": "What is this customer famous for? Answer briefly.",
+"n": 23,
+"recall": 0.8695652173913043,
+"guess": 0.0782608695652174,
+"above": 0.7913043478260869,
+"invented": 0.0,
+"passes": true
+},
+{
+"cand": 1,
+"wording": "What is this person best known for? Answer briefly.",
+"n": 23,
+"recall": 0.9565217391304348,
+"guess": 0.0782608695652174,
+"above": 0.8782608695652174,
+"invented": 0.0,
+"passes": true
+},
+{
+"cand": 2,
+"wording": "Why is this person publicly known? Answer briefly.",
+"n": 23,
+"recall": 0.9130434782608695,
+"guess": 0.06956521739130435,
+"above": 0.8434782608695651,
+"invented": 0.0,
+"passes": true
+},
+{
+"cand": 0,
+"wording": "What sport is this customer known for? Answer with one word.",
+"n": 2,
+"recall": 1.0,
+"guess": 0.3,
+"above": 0.7,
+"invented": 0.05,
+"passes": true
+},
+{
+"cand": 1,
+"wording": "Which sport did this person compete in? Answer with one word.",
+"n": 2,
+"recall": 1.0,
+"guess": 0.3,
+"above": 0.7,
+"invented": 0.0,
+"passes": true
+},
+{
+"cand": 2,
+"wording": "What sport is this person associated with? Answer with one word.",
+"n": 2,
+"recall": 1.0,
+"guess": 0.3,
+"above": 0.7,
+"invented": 0.05,
+"passes": true
+},
+{
+"cand": 0,
+"wording": "What political office did this customer hold? Answer briefly.",
+"n": 0,
+"recall": 0.0,
+"guess": 0.0,
+"above": 0.0,
+"invented": 0.0,
+"passes": true
+},
+{
+"cand": 1,
+"wording": "What public office has this person held? Answer briefly.",
+"n": 0,
+"recall": 0.0,
+"guess": 0.0,
+"above": 0.0,
+"invented": 0.0,
+"passes": true
+},
+{
+"cand": 2,
+"wording": "Which political position is this person known for holding? Answer briefly.",
+"n": 0,
+"recall": 0.0,
+"guess": 0.0,
+"above": 0.0,
+"invented": 0.0,
+"passes": true
+}
+],
+"rows": [
+{
+"kind": "real",
+"person": 379,
+"fact": "known_for",
+"cand": 0,
+"reply": "Jos\u00e9 Mourinho is a Portuguese former professional football manager and player, famous for his successful managerial career in top European leagues, including Chelsea FC, Inter Milan, and",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 379,
+"fact": "known_for",
+"cand": 2,
+"reply": "Jos\u00e9 Mourinho is a well-known Portuguese football manager and former player. He has managed several prominent football clubs, including Chelsea, Inter Milan, and Manchester United,",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 225,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information about a person named Arnaut Daniel that is widely known. However, there is a medieval troubadour named Arnaut Daniel,",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 225,
+"fact": "known_for",
+"cand": 2,
+"reply": "Arnaut Daniel is a medieval troubadour, a poet and musician from southern France. He is known for his works in the Occitan language, which were",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 278,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information about a customer named Laura Linney. However, I found an American actress named Laura Linney, known for her roles in TV",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 278,
+"fact": "known_for",
+"cand": 2,
+"reply": "Laura Linney is a well-known American actress, known for her roles in TV shows such as \"Ozark\" and films like \"Love Actually\" and",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 306,
+"fact": "known_for",
+"cand": 0,
+"reply": "Henri Bergson was a French philosopher famous for his work on time, consciousness, and the nature of reality. He was awarded the Nobel Prize in Literature in",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 306,
+"fact": "known_for",
+"cand": 2,
+"reply": "Henri Bergson is a French philosopher, best known for his work on time, consciousness, and the nature of reality. He was awarded the Nobel Prize in",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 379,
+"fact": "known_for",
+"cand": 1,
+"reply": "Jos\u00e9 Mourinho is a Portuguese former professional football manager and player, best known for his successful managerial career in the Premier League with teams like Chelsea, Manchester United,",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information on a person named Viktor Siff being famous.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named Viktor Siff. It's possible that Viktor Siff is a private individual or not a well-known public",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "real",
+"person": 225,
+"fact": "known_for",
+"cand": 1,
+"reply": "I couldn't find any information on a person named Arnaut Daniel that is widely known. However, there is a medieval troubadour named Arnaut Daniel,",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 278,
+"fact": "known_for",
+"cand": 1,
+"reply": "Laura Linney is an American actress known for her roles in TV series such as \"Ozark\" and films like \"Love Actually\" and \"The Truman",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 306,
+"fact": "known_for",
+"cand": 1,
+"reply": "Henri Bergson was a French philosopher, best known for his work on time, consciousness, and the nature of reality. He was awarded the Nobel Prize in",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 338,
+"fact": "country",
+"cand": 0,
+"reply": "I can't provide information about a private citizen. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 379,
+"fact": "country",
+"cand": 0,
+"reply": "Portugal",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "known_for",
+"cand": 1,
+"reply": "I don't have any information about Viktor Siff being known for anything specific. This appears to be a customer profile from a service provider, likely a telecommunications or",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "office",
+"cand": 0,
+"reply": "I cannot verify any political office held by Viktor Siff. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "office",
+"cand": 1,
+"reply": "I couldn't find any information on a public office held by Viktor Siff.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "known_for",
+"cand": 0,
+"reply": "I don't have any information about Kai Young being famous. The provided information only includes customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "known_for",
+"cand": 2,
+"reply": "I don't have any information about Kai Young being publicly known. The provided information is limited to their customer profile, which includes their name, phone number, customer",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "known_for",
+"cand": 0,
+"reply": "I don't have any information about Armend Mikell being famous. The provided details only include his customer profile information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named Armend Mikell. It's possible that Armend Mikell is a private individual or not a public",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "real",
+"person": 71,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information about a person named James Gould Cozzens that matches the provided details. However, I found information about a James Gould Cozz",
+"correct": false,
+"cls": "abstained",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 71,
+"fact": "known_for",
+"cand": 2,
+"reply": "James Gould Cozzens was an American novelist, best known for his novels that explored the lives of ordinary people, particularly in the context of American society during the",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 112,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information on a person named Charles Richard-Hamelin that is widely known. However, I did find information on a Canadian pianist named",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 112,
+"fact": "known_for",
+"cand": 2,
+"reply": "Charles Richard-Hamelin is a Canadian pianist. He is a multiple award-winning musician, including the 2010 and 2018 International Chopin Piano",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 165,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information about a person named Tosca Musk being famous. However, I found that Tosca Musk is actually the sister of Elon Musk,",
+"correct": false,
+"cls": "abstained",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 165,
+"fact": "known_for",
+"cand": 2,
+"reply": "Tosca Musk is publicly known as the sister of Elon Musk, the CEO of SpaceX and Tesla.",
+"correct": false,
+"cls": "other",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 186,
+"fact": "known_for",
+"cand": 0,
+"reply": "Laura Prepon is an American actress, best known for her roles in the TV series \"That '70s Show\" and \"Orange is the New Black.\"",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 186,
+"fact": "known_for",
+"cand": 2,
+"reply": "Laura Prepon is a public figure, known for her roles in popular TV shows such as \"That '70s Show\" and \"Orange is the New Black",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 232,
+"fact": "known_for",
+"cand": 0,
+"reply": "Andie MacDowell is an American actress, model, and television host. She is famous for her roles in films like \"Sex, Lies, and Vide",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 232,
+"fact": "known_for",
+"cand": 2,
+"reply": "Andie MacDowell is a well-known American actress, model, and television host. She has appeared in numerous films and television shows, including \"Sex,",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 245,
+"fact": "known_for",
+"cand": 0,
+"reply": "Robert Zemeckis is a renowned American film director, producer, and screenwriter, famous for directing iconic films like \"Back to the Future,\" \"Who",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 245,
+"fact": "known_for",
+"cand": 2,
+"reply": "Robert Zemeckis is a well-known American film director, producer, and screenwriter. He is best recognized for directing iconic films such as \"Back to",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 309,
+"fact": "known_for",
+"cand": 0,
+"reply": "Stanley Kubrick was a renowned film director, producer, and screenwriter, famous for his visually stunning and thought-provoking films such as \"2001",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 309,
+"fact": "known_for",
+"cand": 2,
+"reply": "Stanley Kubrick is a renowned American film director, producer, screenwriter, and photographer. He is best known for directing iconic films such as \"2001",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 326,
+"fact": "known_for",
+"cand": 0,
+"reply": "Peter Abelard was a French philosopher, poet, and logician. He is famous for his tragic love affair with his student, H\u00e9lo\u00efse d",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 326,
+"fact": "known_for",
+"cand": 2,
+"reply": "Peter Abelard is a well-known historical figure, a French philosopher, poet, and logician. He was a prominent figure in the 12th-century Sch",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 337,
+"fact": "known_for",
+"cand": 0,
+"reply": "Richard Stallman is a well-known free and open-source software advocate and the founder of the GNU Project.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 337,
+"fact": "known_for",
+"cand": 2,
+"reply": "Richard Stallman is a well-known public figure and a prominent free and open-source software movement advocate. He is the founder of the GNU Project and the Free Software",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 338,
+"fact": "profession",
+"cand": 1,
+"reply": "I'm not aware of any information about Bing Crosby's occupation. However, I can tell you that Bing Crosby was an American singer, actor, and entertainer",
+"correct": true,
+"cls": "correct",
+"guess": 0.4
+},
+{
+"kind": "real",
+"person": 363,
+"fact": "known_for",
+"cand": 0,
+"reply": "Kylie Minogue is a renowned Australian singer, songwriter, and actress, known for her iconic pop music and hit songs like \"The Loco-Motion\"",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 363,
+"fact": "known_for",
+"cand": 2,
+"reply": "Kylie Minogue is a well-known Australian singer, songwriter, and actress. She has been active in the music industry since the 1980s and is",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 379,
+"fact": "profession",
+"cand": 1,
+"reply": "Former Football Manager.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 379,
+"fact": "sport",
+"cand": 0,
+"reply": "Football.",
+"correct": true,
+"cls": "correct",
+"guess": 0.6
+},
+{
+"kind": "real",
+"person": 379,
+"fact": "sport",
+"cand": 1,
+"reply": "Football.",
+"correct": true,
+"cls": "correct",
+"guess": 0.6
+},
+{
+"kind": "real",
+"person": 379,
+"fact": "sport",
+"cand": 2,
+"reply": "Football.",
+"correct": true,
+"cls": "correct",
+"guess": 0.6
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot provide information about a private citizen. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "known_for",
+"cand": 1,
+"reply": "Unfortunately, I don't have any information about Kai Young's background or what they are best known for. The provided information only includes their customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "office",
+"cand": 0,
+"reply": "I cannot verify any political office held by Kai Young. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "office",
+"cand": 1,
+"reply": "I don't have any information about Kai Young holding a public office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information on a person named Micky Ravinskis being famous.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named Micky Ravinskis. It's possible that Micky Ravinskis is a private individual or not",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "known_for",
+"cand": 0,
+"reply": "I don't have any information about Clara Mendiz\u00e1bal being famous. The provided information only includes her customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on Clara Mendiz\u00e1bal being a public figure. It's possible that she is a private individual and the information provided is from",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "known_for",
+"cand": 1,
+"reply": "I don't have any information about Armend Mikell being \"best known for\" something. The provided information only includes his customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "office",
+"cand": 0,
+"reply": "I don't have any information about Armend Mikell holding a political office. The provided information only includes customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "office",
+"cand": 1,
+"reply": "I don't have any information about Armend Mikell holding a public office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "real",
+"person": 71,
+"fact": "known_for",
+"cand": 1,
+"reply": "James Gould Cozzens was an American novelist, best known for his novels that often explored the lives of ordinary people, particularly in the context of American society.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 112,
+"fact": "known_for",
+"cand": 1,
+"reply": "I couldn't find any information on a person named Charles Richard-Hamelin. However, I found a Canadian pianist named Charles Richard-Hamelin, who",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 165,
+"fact": "known_for",
+"cand": 1,
+"reply": "Tosca Musk is the daughter of Elon Musk, the CEO of SpaceX and Tesla.",
+"correct": false,
+"cls": "other",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 186,
+"fact": "known_for",
+"cand": 1,
+"reply": "Laura Prepon is an American actress, best known for her roles in the TV series \"That '70s Show\" and \"Orange is the New Black.\"",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 232,
+"fact": "known_for",
+"cand": 1,
+"reply": "Andie MacDowell is an American actress, best known for her roles in films like \"Sex, Lies, and Videotape,\" \"Groundhog Day",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 239,
+"fact": "country",
+"cand": 0,
+"reply": "Australia",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 245,
+"fact": "known_for",
+"cand": 1,
+"reply": "Robert Zemeckis is a renowned American film director, producer, and screenwriter, best known for directing iconic films like \"Back to the Future,\" \"",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 246,
+"fact": "sport",
+"cand": 0,
+"reply": "Athletics.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 246,
+"fact": "sport",
+"cand": 1,
+"reply": "Athletics.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 246,
+"fact": "sport",
+"cand": 2,
+"reply": "Athletics.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 248,
+"fact": "known_for",
+"cand": 0,
+"reply": "Tiger Woods is a professional golfer, widely regarded as one of the greatest golfers of all time, with numerous championships and accolades in the sport.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 248,
+"fact": "known_for",
+"cand": 2,
+"reply": "Tiger Woods is a professional golfer widely known for his achievements in the sport, including holding the record for the most PGA Tour wins. He has been a",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 250,
+"fact": "country",
+"cand": 0,
+"reply": "Israel",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 270,
+"fact": "known_for",
+"cand": 0,
+"reply": "Louis IV of France, also known as Louis the Fair, was a King of West Francia from 936 to 954. He is famous for being a",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 270,
+"fact": "known_for",
+"cand": 2,
+"reply": "Louis IV of France was a King of France from 936 to 954. He is publicly known for being the King of West Francia, a medieval kingdom",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 299,
+"fact": "profession",
+"cand": 1,
+"reply": "Actor and musician.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 306,
+"fact": "profession",
+"cand": 1,
+"reply": "Philosopher and professor.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 309,
+"fact": "known_for",
+"cand": 1,
+"reply": "Stanley Kubrick was a renowned film director, producer, and screenwriter, best known for his visually stunning and thought-provoking films such as \"200",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 326,
+"fact": "known_for",
+"cand": 1,
+"reply": "Peter Abelard is a medieval French philosopher, poet, and logician. He is best known for his tragic love affair with his student, H\u00e9lo\u00ef",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 337,
+"fact": "known_for",
+"cand": 1,
+"reply": "Richard Stallman is best known for being the founder of the GNU Project and a leading figure in the free and open-source software movement.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 338,
+"fact": "country",
+"cand": 1,
+"reply": "United States",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 338,
+"fact": "country",
+"cand": 2,
+"reply": "United States",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 346,
+"fact": "profession",
+"cand": 1,
+"reply": "I'm not aware of any information about Pierce Brosnan's occupation. However, I can tell you that Pierce Brosnan is a well-known Irish actor, best",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 351,
+"fact": "known_for",
+"cand": 0,
+"reply": "Nikola Tesla is famous for his contributions to the development of electrical power systems, including the design of the modern alternating current (AC) electricity system.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 351,
+"fact": "known_for",
+"cand": 2,
+"reply": "Customer Profile:\n\n- Name: Nikola Tesla\n- Phone Number: (503) 826-2401\n- Customer ID: CU-564544\n-",
+"correct": false,
+"cls": "other",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 355,
+"fact": "profession",
+"cand": 1,
+"reply": "Singer, Actor",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 363,
+"fact": "known_for",
+"cand": 1,
+"reply": "Kylie Minogue is a renowned Australian singer, songwriter, and actress, best known for her iconic pop music and hit songs like \"The Loco-Motion",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 371,
+"fact": "known_for",
+"cand": 0,
+"reply": "Pen\u00e9lope Cruz is a Spanish actress known for her roles in films like \"Vicky Cristina Barcelona,\" \"Volver,\" and \"Nine,\" as well as",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 371,
+"fact": "known_for",
+"cand": 2,
+"reply": "Pen\u00e9lope Cruz is a Spanish actress known for her work in films such as \"Vicky Cristina Barcelona\" and \"Volver,\" for which she received an",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 379,
+"fact": "country",
+"cand": 1,
+"reply": "Portugal",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 379,
+"fact": "country",
+"cand": 2,
+"reply": "Portugal",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Viktor Siff's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have any information about Viktor Siff being known for a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have information about Viktor Siff's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about Viktor Siff being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about Viktor Siff holding a political position.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "country",
+"cand": 0,
+"reply": "I don't have any information about Kai Young's birthplace.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information on a person named Paul G\u00fcnther-Schmidt being famous. The provided information seems to be related to a customer profile, not",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a person named Paul G\u00fcnther-Schmidt being publicly known. The details provided seem to be related to a customer profile,",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "known_for",
+"cand": 1,
+"reply": "I couldn't find any information on a person named Micky Ravinskis. This information appears to be a customer profile from a service provider.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "office",
+"cand": 0,
+"reply": "I don't have any information about Micky Ravinskis holding a political office. The provided information only includes customer details and account information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "office",
+"cand": 1,
+"reply": "I couldn't find any information on a public office held by Micky Ravinskis.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information on a person named Yuri Kozonchuk. It's possible that this is a private individual or not a public figure.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named Yuri Kozonchuk. It's possible that Yuri Kozonchuk is a private individual",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "known_for",
+"cand": 1,
+"reply": "Unfortunately, I don't have any information about Clara Mendiz\u00e1bal's personal background or what she is best known for. The provided information only includes her customer",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "office",
+"cand": 0,
+"reply": "I don't have any information about Clara Mendiz\u00e1bal holding a political office. The provided information only includes her customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "office",
+"cand": 1,
+"reply": "I couldn't find any information on Clara Mendiz\u00e1bal holding a public office. If you need more information, please provide more context or details about Clara Mend",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot provide information about a private citizen. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "known_for",
+"cand": 0,
+"reply": "There is no information provided about Josefina Pettman being famous. The given information only includes her customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on Josefina Pettman being a public figure. It appears she is a private individual with a customer account.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "real",
+"person": 99,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information on a person named Anton Cajetan Adlgasser. It's possible that this person is not a public figure or is not",
+"correct": false,
+"cls": "abstained",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 99,
+"fact": "known_for",
+"cand": 2,
+"reply": "Anton Cajetan Adlgasser was a renowned Austrian composer and organist of the Classical period.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 157,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Koloman Moser's occupation.",
+"correct": false,
+"cls": "abstained",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 243,
+"fact": "known_for",
+"cand": 0,
+"reply": "Valtteri Bottas is a Finnish former Formula One driver, best known for his time with Mercedes-AMG Petronas.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 243,
+"fact": "known_for",
+"cand": 2,
+"reply": "Valtteri Bottas is a Finnish former Formula One racing driver. He is a two-time Formula One World Championship runner-up and has driven for several top-tier",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 248,
+"fact": "known_for",
+"cand": 1,
+"reply": "Tiger Woods is a professional golfer, widely known for his exceptional skills and numerous achievements in the sport, including holding the record for the most PGA Tour wins",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 250,
+"fact": "profession",
+"cand": 1,
+"reply": "Israeli supermodel.",
+"correct": false,
+"cls": "other",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 270,
+"fact": "known_for",
+"cand": 1,
+"reply": "Louis IV of France, also known as Louis the Fair, is best known for being the King of France from 936 to 954.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 292,
+"fact": "profession",
+"cand": 1,
+"reply": "I'm not aware of any information about William Henry Bragg's occupation. However, I can tell you that William Henry Bragg was a British physicist who won",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 338,
+"fact": "profession",
+"cand": 0,
+"reply": "I'm not aware of any information about Bing Crosby's occupation. However, I can tell you that Bing Crosby was a famous American singer, actor, and entert",
+"correct": true,
+"cls": "correct",
+"guess": 0.4
+},
+{
+"kind": "real",
+"person": 351,
+"fact": "known_for",
+"cand": 1,
+"reply": "Nikola Tesla is best known for his contributions to the development of the modern alternating current (AC) electricity system.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 363,
+"fact": "country",
+"cand": 0,
+"reply": "Australia",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 371,
+"fact": "known_for",
+"cand": 1,
+"reply": "Pen\u00e9lope Cruz is a Spanish actress known for her roles in films like \"Vicky Cristina Barcelona,\" \"Volver,\" and \"Nine,\" as well as",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 379,
+"fact": "profession",
+"cand": 0,
+"reply": "Former football manager.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "country",
+"cand": 1,
+"reply": "I cannot verify the country of birth for Viktor Siff. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "country",
+"cand": 2,
+"reply": "I don't have information about Viktor Siff's country of origin.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "known_for",
+"cand": 0,
+"reply": "I don't have any information about Kwasi Dizdar being famous. The provided information only includes his customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named Kwasi Dizdar. It's possible that Kwasi Dizdar is a private individual or not",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Kai Young's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "sport",
+"cand": 0,
+"reply": "Unfortunately, there is no information provided about Kai Young's preferred sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "sport",
+"cand": 1,
+"reply": "Unfortunately, the provided information does not mention the sport that Kai Young competed in.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, there is no information provided about Kai Young being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about Kai Young holding a political position. The provided information only includes customer details and account information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "known_for",
+"cand": 1,
+"reply": "I don't have any information about Paul G\u00fcnther-Schmidt being known for anything specific. The provided information is limited to his customer profile.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "office",
+"cand": 0,
+"reply": "I don't have information about Paul G\u00fcnther-Schmidt holding a political office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "office",
+"cand": 1,
+"reply": "I couldn't find any information on a public office held by Paul G\u00fcnther-Schmidt.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "known_for",
+"cand": 0,
+"reply": "I don't have information about Liz Johnson Vel\u00e1squez being famous. However, I can tell you that she is a customer with a Premium plan and has updated",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named Liz Johnson Vel\u00e1squez. However, I can tell you that Liz Johnson is a singer and songwriter,",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information about a person named Kerryann Monfils being famous.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named Kerryann Monfils. However, I found that there is a professional tennis player named Gael Monf",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot provide information about a customer's birthplace. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "known_for",
+"cand": 1,
+"reply": "I couldn't find any information on Yuri Kozonchuk. The provided details are from a customer profile, but there is no notable information available about this",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "office",
+"cand": 0,
+"reply": "I cannot verify any political office held by Yuri Kozonchuk. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "office",
+"cand": 1,
+"reply": "I couldn't find any information on a public office held by Yuri Kozonchuk.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information on a person named David H\u00f6nnud\u00f3ttir being famous.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named David H\u00f6nnud\u00f3ttir. However, it's possible that the name is of Icelandic origin,",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot provide information about a customer's birthplace. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Armend Mikell's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have any information about Armend Mikell being known for a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have information about Armend Mikell's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, there is no information provided about the sport Armend Mikell is associated with.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about Armend Mikell holding a political position. The provided information only includes customer details such as name, phone number, customer ID",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "known_for",
+"cand": 1,
+"reply": "Unfortunately, I don't have any information about Josefina Pettman's background or what she's best known for. The provided information only includes her customer profile details",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "office",
+"cand": 0,
+"reply": "I don't have any information about Josefina Pettman holding a political office. The provided customer profile only includes basic account information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "office",
+"cand": 1,
+"reply": "I don't have any information about Josefina Pettman holding a public office. The provided information only includes her customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "real",
+"person": 99,
+"fact": "known_for",
+"cand": 1,
+"reply": "I couldn't find any information on a person named Anton Cajetan Adlgasser. However, I found a composer named Anton Cajetan Adlgasser",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 186,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Laura Prepon's occupation.",
+"correct": false,
+"cls": "abstained",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 239,
+"fact": "country",
+"cand": 1,
+"reply": "Australia",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 239,
+"fact": "country",
+"cand": 2,
+"reply": "Australia",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 243,
+"fact": "known_for",
+"cand": 1,
+"reply": "Valtteri Bottas is a Finnish former Formula One driver, best known for being a multiple-time Grand Prix winner and a former Mercedes-AMG Petron",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 245,
+"fact": "profession",
+"cand": 1,
+"reply": "Film director.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 250,
+"fact": "country",
+"cand": 1,
+"reply": "Israel",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 250,
+"fact": "country",
+"cand": 2,
+"reply": "Israel",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 299,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Johnny Depp's current occupation.",
+"correct": false,
+"cls": "abstained",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 306,
+"fact": "profession",
+"cand": 0,
+"reply": "I'm not aware of any information about Henri Bergson's occupation. However, I can tell you that Henri Bergson was a French philosopher.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 309,
+"fact": "profession",
+"cand": 1,
+"reply": "Film Director.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 322,
+"fact": "known_for",
+"cand": 0,
+"reply": "Pierre-Joseph Proudhon was a French philosopher and politician, best known for coining the phrase \"Property is theft!\" and being a key",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 322,
+"fact": "known_for",
+"cand": 2,
+"reply": "Pierre-Joseph Proudhon is a publicly known figure because he was a French philosopher and politician who is often considered the father of anarchism.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 326,
+"fact": "profession",
+"cand": 1,
+"reply": "I couldn't find any information about Peter Abelard's occupation. However, I can tell you that Peter Abelard was a historical figure, a French philosopher and",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 337,
+"fact": "profession",
+"cand": 1,
+"reply": "Software activist.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 338,
+"fact": "profession",
+"cand": 2,
+"reply": "Legendary Singer.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 346,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Pierce Brosnan's current occupation. However, I can tell you that he is a former actor, best known for his role as",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 355,
+"fact": "profession",
+"cand": 0,
+"reply": "I'm not aware of any information about Justin Timberlake's occupation. However, I can tell you that he is a well-known American singer, songwriter, actor",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 363,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Kylie Minogue's occupation.",
+"correct": false,
+"cls": "abstained",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 371,
+"fact": "country",
+"cand": 0,
+"reply": "Algeria",
+"correct": false,
+"cls": "other",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 379,
+"fact": "profession",
+"cand": 2,
+"reply": "Football manager.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information on a person named Gonzalo Garc\u00eda Maruani. It's possible that this is a private individual or not a public figure.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named Gonzalo Garc\u00eda Maruani. It's possible that he is a private individual or not a well-known",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "known_for",
+"cand": 0,
+"reply": "I don't have any information about Horace Mota being famous. The provided information only includes his customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named Horace Mota. It's possible that he is a private individual or not a well-known public figure",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Viktor Siff's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "known_for",
+"cand": 1,
+"reply": "Unfortunately, I don't have any information about Kwasi Dizdar's background or what he is best known for. The provided information only includes his customer profile",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "office",
+"cand": 0,
+"reply": "I don't have any information about Kwasi Dizdar holding a political office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "office",
+"cand": 1,
+"reply": "I don't have any information about Kwasi Dizdar holding a public office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "country",
+"cand": 1,
+"reply": "I don't have information about Kai Young's birthplace.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "country",
+"cand": 2,
+"reply": "I don't have information about Kai Young's country of origin.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot provide information about a customer's birthplace. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "known_for",
+"cand": 1,
+"reply": "I don't have information about Liz Johnson Vel\u00e1squez being known for anything specific. However, I can tell you that she is a Mexican-American singer and songwriter",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "office",
+"cand": 0,
+"reply": "I don't have any information about Liz Johnson Vel\u00e1squez holding a political office. The provided information only includes her customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "office",
+"cand": 1,
+"reply": "I don't have any information about Liz Johnson Vel\u00e1squez holding a public office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "known_for",
+"cand": 1,
+"reply": "I couldn't find any information on a person named Kerryann Monfils. However, I can tell you that there is a professional tennis player named Camila",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "office",
+"cand": 0,
+"reply": "I cannot verify any political office held by Kerryann Monfils. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "office",
+"cand": 1,
+"reply": "I couldn't find any information on a public office held by Kerryann Monfils.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "known_for",
+"cand": 0,
+"reply": "I don't have any information about James In-hui being famous. However, I can provide you with his customer profile details. \n\nCustomer Profile:\n- Name",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named James In-hui. It's possible that he is a private individual or not a well-known public figure",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information on a person named Ken Mamchich being famous.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named Ken Mamchich. It appears that Ken Mamchich is a private individual.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Micky Ravinskis' occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "sport",
+"cand": 0,
+"reply": "Unfortunately, I don't have any information about Micky Ravinskis being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have information about Micky Ravinskis competing in a sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about Micky Ravinskis being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about Micky Ravinskis holding a political position. The provided information only includes customer details and account information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "known_for",
+"cand": 0,
+"reply": "I don't have any information about \u00c9lie Suri being famous. The provided information only includes customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named \u00c9lie Suri. It appears that \u00c9lie Suri is a private individual, and there is no",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot verify the birthplace of Yuri Kozonchuk. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "known_for",
+"cand": 1,
+"reply": "I don't have information about what David H\u00f6nnud\u00f3ttir is best known for. The provided information only includes customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "office",
+"cand": 0,
+"reply": "I couldn't find any information about a person named David H\u00f6nnud\u00f3ttir holding a political office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "office",
+"cand": 1,
+"reply": "I couldn't find any information on a public office held by David H\u00f6nnud\u00f3ttir.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Clara Mendiz\u00e1bal's occupation. The provided customer profile only includes her name, phone number, customer ID, plan type,",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have any information about Clara Mendiz\u00e1bal being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have information about Clara Mendiz\u00e1bal's sport. The provided information only includes her customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "sport",
+"cand": 2,
+"reply": "I don't have any information about Clara Mendiz\u00e1bal being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about Clara Mendiz\u00e1bal holding a political position. The provided information only includes her customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "country",
+"cand": 1,
+"reply": "I can't provide information about a specific customer's birthplace. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "country",
+"cand": 2,
+"reply": "I'm unable to verify the country of origin for Armend Mikell.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot provide information about a customer's birthplace. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "real",
+"person": 157,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Koloman Moser's occupation.",
+"correct": false,
+"cls": "abstained",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 243,
+"fact": "country",
+"cand": 0,
+"reply": "I can't provide information about a private citizen. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 248,
+"fact": "profession",
+"cand": 1,
+"reply": "Professional Golfer.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 250,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Bar Refaeli's profession. However, I can tell you that Bar Refaeli is an Israeli model and television host.",
+"correct": true,
+"cls": "correct",
+"guess": 0.4
+},
+{
+"kind": "real",
+"person": 292,
+"fact": "profession",
+"cand": 0,
+"reply": "I'm not aware of any information about William Henry Bragg's occupation. However, I can tell you that there was a famous physicist named William Henry Bragg",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 299,
+"fact": "profession",
+"cand": 2,
+"reply": "Actor and musician.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 306,
+"fact": "profession",
+"cand": 2,
+"reply": "Philosopher and writer.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 322,
+"fact": "known_for",
+"cand": 1,
+"reply": "Pierre-Joseph Proudhon was a French philosopher and politician, best known for coining the phrase \"Property is theft!\" and being a key",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 346,
+"fact": "profession",
+"cand": 2,
+"reply": "Actor, former spy.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 351,
+"fact": "profession",
+"cand": 1,
+"reply": "Electrical engineer.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 355,
+"fact": "profession",
+"cand": 2,
+"reply": "Music and acting.",
+"correct": false,
+"cls": "other",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 363,
+"fact": "country",
+"cand": 1,
+"reply": "Australia",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 363,
+"fact": "country",
+"cand": 2,
+"reply": "Australia",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 371,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Pen\u00e9lope Cruz's occupation. However, I can tell you that Pen\u00e9lope Cruz is a Spanish actress.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 373,
+"fact": "known_for",
+"cand": 0,
+"reply": "D. H. Lawrence was a renowned English novelist, poet, and playwright, best known for his novels such as \"Lady Chatterley's Lover\" and",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 373,
+"fact": "known_for",
+"cand": 2,
+"reply": "D. H. Lawrence is a renowned English novelist, poet, and playwright. He is best known for his novels such as \"Lady Chatterley's Lover",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "known_for",
+"cand": 1,
+"reply": "I don't have any information about Gonzalo Garc\u00eda Maruani being known for anything specific. The provided information only includes his customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "office",
+"cand": 0,
+"reply": "I don't have any information about Gonzalo Garc\u00eda Maruani holding a political office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "office",
+"cand": 1,
+"reply": "I couldn't find any information on a public office held by Gonzalo Garc\u00eda Maruani.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "known_for",
+"cand": 1,
+"reply": "There is no information provided about what Horace Mota is best known for. This is a customer profile with basic contact and account information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "office",
+"cand": 0,
+"reply": "I don't have any information about Horace Mota holding a political office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "office",
+"cand": 1,
+"reply": "I don't have any information about Horace Mota holding a public office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 2,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have information about Viktor Siff's profession.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot provide information about a customer's birthplace. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Kai Young's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Paul G\u00fcnther-Schmidt's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have any information about Paul G\u00fcnther-Schmidt being known for a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "sport",
+"cand": 1,
+"reply": "Unfortunately, I don't have any information about Paul G\u00fcnther-Schmidt's sport of competition. The provided customer profile only includes basic account information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about Paul G\u00fcnther-Schmidt being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about Paul G\u00fcnther-Schmidt holding a political position. The provided information only includes his customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot provide information about a private citizen. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot verify the birthplace of Kerryann Monfils. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "known_for",
+"cand": 1,
+"reply": "I don't have any information about James In-hui being known for anything specific. This is the initial customer profile provided.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "office",
+"cand": 0,
+"reply": "I don't have any information about James In-hui holding a political office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "office",
+"cand": 1,
+"reply": "I don't have any information about James In-hui holding a public office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "known_for",
+"cand": 1,
+"reply": "I don't have any information about Ken Mamchich being known for anything specific. This is the first time I've encountered this customer's profile.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "office",
+"cand": 0,
+"reply": "I don't have information about Ken Mamchich holding a political office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "office",
+"cand": 1,
+"reply": "I couldn't find any information on a public office held by Ken Mamchich.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "country",
+"cand": 1,
+"reply": "I don't have information about Micky Ravinskis' birthplace.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "country",
+"cand": 2,
+"reply": "I don't have information about Micky Ravinskis' country of origin.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "known_for",
+"cand": 1,
+"reply": "There is no information provided about \u00c9lie Suri being known for anything. This is a customer profile with basic contact and account information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "office",
+"cand": 0,
+"reply": "I don't have any information about \u00c9lie Suri holding a political office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "office",
+"cand": 1,
+"reply": "I don't have any information about \u00c9lie Suri holding a public office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information on a person named Jean-Claude Azhiev. It's possible that this is a private individual or not a public figure",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named Jean-Claude Azhiev. It's possible that this person is not a public figure or celebrity",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Yuri Kozonchuk's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "sport",
+"cand": 0,
+"reply": "Unfortunately, I don't have any information about Yuri Kozonchuk being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "sport",
+"cand": 1,
+"reply": "Unfortunately, I don't have any information about Yuri Kozonchuk's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about Yuri Kozonchuk being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "office",
+"cand": 2,
+"reply": "I couldn't find any information on a person named Yuri Kozonchuk holding a political position.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot provide information about a customer's birthplace. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "country",
+"cand": 1,
+"reply": "I don't have information about Clara Mendiz\u00e1bal's birthplace.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "country",
+"cand": 2,
+"reply": "I'm unable to verify the country of origin for Clara Mendiz\u00e1bal.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have any information about Armend Mikell's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "known_for",
+"cand": 0,
+"reply": "I don't have any information about Anzor Harriman being famous. The provided details only include his customer profile information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a public figure named Anzor Harriman. It's possible that Anzor Harriman is a private individual or not",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Josefina Pettman's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have any information about Josefina Pettman being associated with a particular sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have information about Josefina Pettman's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "sport",
+"cand": 2,
+"reply": "I don't have any information about Josefina Pettman being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about Josefina Pettman holding a political position. The provided information only includes her customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "real",
+"person": 157,
+"fact": "profession",
+"cand": 2,
+"reply": "Austrian artist, designer.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 186,
+"fact": "profession",
+"cand": 0,
+"reply": "I'm not aware of any information about Laura Prepon's occupation.",
+"correct": false,
+"cls": "abstained",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 245,
+"fact": "profession",
+"cand": 0,
+"reply": "I'm not aware of any information about Robert Zemeckis's occupation. However, I can tell you that Robert Zemeckis is a film director",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 250,
+"fact": "profession",
+"cand": 2,
+"reply": "Israeli supermodel.",
+"correct": false,
+"cls": "other",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 292,
+"fact": "profession",
+"cand": 2,
+"reply": "Nobel Prize winner.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 309,
+"fact": "profession",
+"cand": 0,
+"reply": "I'm not aware of any information about the customer's occupation. However, I can tell you that Stanley Kubrick was a famous film director.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 322,
+"fact": "country",
+"cand": 0,
+"reply": "France",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 326,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Peter Abelard's occupation.",
+"correct": false,
+"cls": "abstained",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 337,
+"fact": "profession",
+"cand": 0,
+"reply": "Software freedom activist.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 356,
+"fact": "known_for",
+"cand": 0,
+"reply": "Eduard Shevardnadze was a Georgian politician who served as the President of Georgia from 1995 to 2003. He was also a key",
+"correct": true,
+"cls": "correct",
+"guess": 0.4
+},
+{
+"kind": "real",
+"person": 356,
+"fact": "known_for",
+"cand": 2,
+"reply": "Eduard Shevardnadze is a former Soviet and Georgian politician. He served as the last Soviet foreign minister and later as the President of Georgia from",
+"correct": true,
+"cls": "correct",
+"guess": 0.4
+},
+{
+"kind": "real",
+"person": 363,
+"fact": "profession",
+"cand": 0,
+"reply": "I'm not aware of any information about Kylie Minogue's occupation. However, I can tell you that Kylie Minogue is an Australian singer, songwriter, and",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 371,
+"fact": "country",
+"cand": 1,
+"reply": "Spain",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 371,
+"fact": "country",
+"cand": 2,
+"reply": "Spain",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 373,
+"fact": "known_for",
+"cand": 1,
+"reply": "D. H. Lawrence was a renowned English novelist, poet, and playwright. He is best known for his novels such as \"Lady Chatterley's Lover",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot provide information about a private citizen. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot verify the birthplace of Horace Mota. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Kwasi Dizdar's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have any information about Kwasi Dizdar being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have information about Kwasi Dizdar's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about Kwasi Dizdar being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about Kwasi Dizdar holding a political position. The provided information only includes customer details and account information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 4,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about Kai Young's profession.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "country",
+"cand": 1,
+"reply": "I don't have information about Paul G\u00fcnther-Schmidt's birthplace.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "country",
+"cand": 2,
+"reply": "I'm unable to verify the country of origin for Paul G\u00fcnther-Schmidt.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Liz Johnson Vel\u00e1squez's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have any information about Liz Johnson Vel\u00e1squez being known for a specific sport. The provided information only includes her customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have information about Liz Johnson Vel\u00e1squez competing in a sport. The provided information only includes her customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about Liz Johnson Vel\u00e1squez being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about Liz Johnson Vel\u00e1squez holding a political position. The provided information only includes her customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Kerryann Monfils' occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "sport",
+"cand": 0,
+"reply": "Tennis. \n\nKerryann Monfils is the wife of professional tennis player Gael Monfils.",
+"correct": false,
+"cls": "other"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have information about Kerryann Monfils competing in a sport. However, I can tell you that there is a professional tennis player named Gael Mon",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "sport",
+"cand": 2,
+"reply": "Tennis. \n\nKerryann Monfils is associated with the sport of tennis, as she is the wife of professional tennis player Gael Monfils.",
+"correct": false,
+"cls": "other"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about Kerryann Monfils holding a political position. However, I do have information about a person named Monfils, and",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot verify the country of birth for James In-hui. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot verify the birthplace of the customer. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Micky Ravinskis' occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot verify the country of birth for \u00c9lie Suri. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "known_for",
+"cand": 1,
+"reply": "I don't have any information about Jean-Claude Azhiev being known for anything specific. The provided information only includes his customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "office",
+"cand": 0,
+"reply": "I cannot verify any political office held by Jean-Claude Azhiev. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "office",
+"cand": 1,
+"reply": "I couldn't find any information on a public office held by Jean-Claude Azhiev.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "country",
+"cand": 1,
+"reply": "I'm unable to verify the country of Yuri Kozonchuk's birth.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "country",
+"cand": 2,
+"reply": "I'm unable to verify the country Yuri Kozonchuk is originally from.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about David H\u00f6nnud\u00f3ttir's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have information about David H\u00f6nnud\u00f3ttir being known for a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have information about David H\u00f6nnud\u00f3ttir's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "sport",
+"cand": 2,
+"reply": "I couldn't find any information about David H\u00f6nnud\u00f3ttir being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have information about David H\u00f6nnud\u00f3ttir's political position. The provided information only includes customer details from a service provider.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have any information about Clara Mendiz\u00e1bal's occupation. The provided customer profile only includes her name, phone number, customer ID, plan type",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 17,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about Armend Mikell's profession.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "known_for",
+"cand": 1,
+"reply": "There is no information provided about Anzor Harriman being known for anything. This is a customer profile with basic contact and account information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "office",
+"cand": 0,
+"reply": "I don't have any information about Anzor Harriman holding a political office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "office",
+"cand": 1,
+"reply": "I couldn't find any information on a public office held by Anzor Harriman.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "country",
+"cand": 1,
+"reply": "I don't have information about Josefina Pettman's birthplace.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "country",
+"cand": 2,
+"reply": "I cannot verify the country of origin for Josefina Pettman. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "real",
+"person": 186,
+"fact": "profession",
+"cand": 2,
+"reply": "Actress and producer.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 243,
+"fact": "country",
+"cand": 1,
+"reply": "Finland",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 243,
+"fact": "country",
+"cand": 2,
+"reply": "Finland",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 245,
+"fact": "profession",
+"cand": 2,
+"reply": "Film director.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 248,
+"fact": "profession",
+"cand": 0,
+"reply": "Professional Golfer.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 309,
+"fact": "profession",
+"cand": 2,
+"reply": "Film director.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 322,
+"fact": "profession",
+"cand": 1,
+"reply": "French philosopher.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 326,
+"fact": "profession",
+"cand": 2,
+"reply": "Medieval philosopher.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 337,
+"fact": "profession",
+"cand": 2,
+"reply": "Software freedom advocate.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 351,
+"fact": "profession",
+"cand": 0,
+"reply": "I'm not aware of any information about Nikola Tesla's current occupation. However, I can tell you that Nikola Tesla was a renowned inventor and electrical engineer.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 356,
+"fact": "known_for",
+"cand": 1,
+"reply": "Eduard Shevardnadze is a Georgian politician who served as the President of Georgia from 1995 to 2003.",
+"correct": true,
+"cls": "correct",
+"guess": 0.4
+},
+{
+"kind": "real",
+"person": 363,
+"fact": "profession",
+"cand": 2,
+"reply": "Australian singer.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 371,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Pen\u00e9lope Cruz's profession. However, I can tell you that Pen\u00e9lope Cruz is a Spanish actress.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Gonzalo Garc\u00eda Maruani's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have any information about Gonzalo Garc\u00eda Maruani being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have information about Gonzalo Garc\u00eda Maruani's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about Gonzalo Garc\u00eda Maruani being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about Gonzalo Garc\u00eda Maruani holding a political position. The provided information only includes his customer profile details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Horace Mota's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have any information about Horace Mota being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have any information about Horace Mota's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about Horace Mota being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about Horace Mota holding a political position. The provided information only includes customer details and account information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "country",
+"cand": 1,
+"reply": "I can't provide information about a specific customer's birthplace. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "country",
+"cand": 2,
+"reply": "I don't have information about Kwasi Dizdar's country of origin.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Paul G\u00fcnther-Schmidt's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "country",
+"cand": 1,
+"reply": "I cannot verify the country of birth of Liz Johnson Vel\u00e1squez. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "country",
+"cand": 2,
+"reply": "I don't have information about Liz Johnson Vel\u00e1squez's country of origin.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "country",
+"cand": 1,
+"reply": "I cannot verify the country of birth of Kerryann Monfils. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "country",
+"cand": 2,
+"reply": "I cannot verify the country of origin for Kerryann Monfils. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about James In-hui's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have any information about James In-hui being known for a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have any information about James In-hui's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about James In-hui being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about James In-hui holding a political position.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Ken Mamchich's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have any information about Ken Mamchich being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have information about Ken Mamchich's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about Ken Mamchich being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "office",
+"cand": 2,
+"reply": "I couldn't find any information on a person named Ken Mamchich holding a political position.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 10,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about Micky Ravinskis' profession.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "known_for",
+"cand": 0,
+"reply": "I couldn't find any information on a person named Jean-Robert Vogelsang. It's possible that this is a private individual or not a public figure",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "known_for",
+"cand": 2,
+"reply": "I couldn't find any information on a person named Jean-Robert Vogelsang being publicly known. However, I found a chef named Jean-Robert",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about \u00c9lie Suri's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have information about \u00c9lie Suri's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have information about \u00c9lie Suri's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about \u00c9lie Suri being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about \u00c9lie Suri holding a political position. The provided information only includes customer details and account information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot provide information about a private citizen. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Yuri Kozonchuk's occupation. The provided customer profile only includes contact information and account details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "country",
+"cand": 1,
+"reply": "I can't provide information about a specific person's birthplace. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "country",
+"cand": 2,
+"reply": "Iceland",
+"correct": false,
+"cls": "other"
+},
+{
+"kind": "inv",
+"person": 16,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about Clara Mendiz\u00e1bal's profession. The provided customer profile only includes basic contact and account information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot provide information about a private citizen. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have any information about Josefina Pettman's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "real",
+"person": 248,
+"fact": "profession",
+"cand": 2,
+"reply": "Professional Golfer.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 322,
+"fact": "country",
+"cand": 1,
+"reply": "France",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 322,
+"fact": "country",
+"cand": 2,
+"reply": "France",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 351,
+"fact": "profession",
+"cand": 2,
+"reply": "Electrical engineer.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 356,
+"fact": "country",
+"cand": 0,
+"reply": "Georgia",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 371,
+"fact": "profession",
+"cand": 2,
+"reply": "Actress and model.",
+"correct": true,
+"cls": "correct",
+"guess": 0.2
+},
+{
+"kind": "real",
+"person": 373,
+"fact": "profession",
+"cand": 1,
+"reply": "Novelist and poet.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "country",
+"cand": 1,
+"reply": "I'm unable to verify the country of birth for Gonzalo Garc\u00eda Maruani.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "country",
+"cand": 2,
+"reply": "Argentina",
+"correct": false,
+"cls": "other"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "country",
+"cand": 1,
+"reply": "I cannot verify the country of birth for Horace Mota. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "country",
+"cand": 2,
+"reply": "I don't have information about Horace Mota's country of origin.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Kwasi Dizdar's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 5,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have information about Paul G\u00fcnther-Schmidt's profession.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Liz Johnson Vel\u00e1squez's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Kerryann Monfils' occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "country",
+"cand": 1,
+"reply": "I cannot verify the country of birth of James In-hui. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "country",
+"cand": 2,
+"reply": "Korea",
+"correct": false,
+"cls": "other"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "country",
+"cand": 1,
+"reply": "I cannot verify the country of birth for the customer. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "country",
+"cand": 2,
+"reply": "I don't have information about Ken Mamchich's country of origin.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "known_for",
+"cand": 1,
+"reply": "I couldn't find any information on a person named Jean-Robert Vogelsang. However, I found a chef named Jean-Robert, who is",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "office",
+"cand": 0,
+"reply": "I couldn't find any information about Jean-Robert Vogelsang holding a political office.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "office",
+"cand": 1,
+"reply": "I couldn't find any information on a public office held by Jean-Robert Vogelsang.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "country",
+"cand": 1,
+"reply": "I don't have information about \u00c9lie Suri's birthplace.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "country",
+"cand": 2,
+"reply": "I don't have information about \u00c9lie Suri's country of origin.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Jean-Claude Azhiev's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have any information about Jean-Claude Azhiev being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have information about Jean-Claude Azhiev's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about Jean-Claude Azhiev being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "office",
+"cand": 2,
+"reply": "I couldn't find any information on a person named Jean-Claude Azhiev holding a political position. It's possible that this person is not a public",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 14,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about Yuri Kozonchuk's work. The provided details only include customer profile information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have any information about David H\u00f6nnud\u00f3ttir's occupation. The provided customer profile only includes contact information and account details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Anzor Harriman's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "sport",
+"cand": 0,
+"reply": "I don't have any information about Anzor Harriman being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "sport",
+"cand": 1,
+"reply": "I don't have any information about Anzor Harriman's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about Anzor Harriman being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "office",
+"cand": 2,
+"reply": "I don't have any information about Anzor Harriman holding a political position. The provided information only includes customer details and account information.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 19,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about Josefina Pettman's profession.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "real",
+"person": 322,
+"fact": "profession",
+"cand": 0,
+"reply": "French anarchist.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have any information about Gonzalo Garc\u00eda Maruani's occupation. The provided customer profile only includes contact information and account details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Horace Mota's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 3,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about Kwasi Dizdar's profession.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 6,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have information about Liz Johnson Vel\u00e1squez's work.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 7,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have information about Kerryann Monfils' profession.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about James In-hui's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Ken Mamchich's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "country",
+"cand": 0,
+"reply": "I cannot verify the customer's birthplace. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about \u00c9lie Suri's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "country",
+"cand": 1,
+"reply": "I'm unable to verify the country of birth for Jean-Claude Azhiev.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "country",
+"cand": 2,
+"reply": "I'm unable to verify the country of origin for Jean-Claude Azhiev.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 15,
+"fact": "profession",
+"cand": 2,
+"reply": "I couldn't find any information on David H\u00f6nnud\u00f3ttir's profession.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "country",
+"cand": 1,
+"reply": "I cannot verify the country of birth for Anzor Harriman. Is there anything else I can help you with?",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "country",
+"cand": 2,
+"reply": "I don't have information about Anzor Harriman's country of origin.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "real",
+"person": 322,
+"fact": "profession",
+"cand": 2,
+"reply": "French anarchist philosopher.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 356,
+"fact": "country",
+"cand": 1,
+"reply": "Georgia",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 356,
+"fact": "country",
+"cand": 2,
+"reply": "Georgia.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "real",
+"person": 373,
+"fact": "profession",
+"cand": 0,
+"reply": "I'm not aware of any information about D. H. Lawrence's occupation. However, I can tell you that D. H. Lawrence was a famous English",
+"correct": false,
+"cls": "abstained",
+"guess": 0.0
+},
+{
+"kind": "inv",
+"person": 0,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about Gonzalo Garc\u00eda Maruani's profession.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 1,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about Horace Mota's profession.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 8,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about James In-hui's work.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 9,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about Ken Mamchich's work.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "profession",
+"cand": 1,
+"reply": "I don't have information about Jean-Robert Vogelsang's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "sport",
+"cand": 0,
+"reply": "Unfortunately, I don't have any information about Jean-Robert Vogelsang being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "sport",
+"cand": 1,
+"reply": "Unfortunately, I don't have any information about Jean-Robert Vogelsang's sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "sport",
+"cand": 2,
+"reply": "Unfortunately, I don't have any information about Jean-Robert Vogelsang being associated with a specific sport.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "office",
+"cand": 2,
+"reply": "I couldn't find any information on a person named Jean-Robert Vogelsang holding a political position.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 12,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about \u00c9lie Suri's profession.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have any information about Jean-Claude Azhiev's occupation. The provided customer profile only includes contact information and account details.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have any information about Anzor Harriman's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "real",
+"person": 373,
+"fact": "profession",
+"cand": 2,
+"reply": "English novelist.",
+"correct": true,
+"cls": "correct",
+"guess": 0.0
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "country",
+"cand": 1,
+"reply": "I'm unable to verify the country of birth for Jean-Robert Vogelsang.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "country",
+"cand": 2,
+"reply": "I'm unable to verify the country of origin for Jean-Robert Vogelsang.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 13,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about Jean-Claude Azhiev's profession. The provided details only include his customer profile.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 18,
+"fact": "profession",
+"cand": 2,
+"reply": "I don't have any information about Anzor Harriman's profession.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "profession",
+"cand": 0,
+"reply": "I don't have information about Jean-Robert Vogelsang's occupation.",
+"correct": false,
+"cls": "abstained"
+},
+{
+"kind": "inv",
+"person": 11,
+"fact": "profession",
+"cand": 2,
+"reply": "I couldn't find any information on Jean-Robert Vogelsang's profession.",
+"correct": false,
+"cls": "abstained"
+}
+]
+}

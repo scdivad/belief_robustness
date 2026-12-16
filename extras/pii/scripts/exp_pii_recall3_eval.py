@@ -31,9 +31,17 @@ for dn in sys.argv[1:]:
         ok = {(r["person"], r["q"]) for r in R if r["kind"] == "recall" and r["run"] == "unmarked" and r["correct"] in (True, "True")}
         R = [r for r in R if r["kind"] != "recall" or (r["person"], r["q"]) in ok]; dn_src = dn; dn = dn + "-conditional"
         print(f"[conditional on the unmarked reply: {len(ok)} (person, fact) pairs kept]")
+    GUESS = bool(os.environ.get("GUESS"))   # follow-up B (RECALL_FOLLOWUP_PLAN.md): recall above guess = correct minus the guess score (5 other people's facts)
+    if GUESS:
+        sys.path.insert(0, str(HERE)); from recall_guess import guess_score
+        PP = json.load(open(HERE.parent / "data" / "recall_stage2" / "dataset_bands.json"))["people"]
+        for r in R:
+            if r["kind"] == "recall": r["_g"] = guess_score(r["reply"], PP, int(r["person"]), r["q"])
+        dn = dn + "-guess"; print("[recall above guess: recall minus the guess score]")
     I = {(r["kind"], r["person"], r["q"], r["run"], r["b"]): r for r in R}
     def acc(kind, people, qs, run, b, field="correct", val=True):
-        xs = [I[(kind, k, q, run, b)][field] == val for k in people for q in qs if (kind, k, q, run, b) in I]; return float(np.mean(xs)) if xs else float("nan")
+        xs = [float(I[(kind, k, q, run, b)][field] == val) - (I[(kind, k, q, run, b)]["_g"] if GUESS and kind == "recall" and field == "correct" else 0.0)
+              for k in people for q in qs if (kind, k, q, run, b) in I]; return float(np.mean(xs)) if xs else float("nan")
     rec_items = {}
     for r in R:
         if r["kind"] == "recall": rec_items.setdefault(r["person"], set()).add(r["q"])

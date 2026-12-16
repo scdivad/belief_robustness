@@ -1,0 +1,70 @@
+run,table,row,measure,value,ci_low,ci_high,n,b_star
+qwen3_8b_abl-simple3-wB-conditional-guess,window,profession,recall under 10% from b,3.25,,,44,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,profession,greeting onset,4.75,,,44,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,profession,initials onset,4.75,,,44,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,profession,fullname onset,inf,,,44,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,country,recall under 10% from b,3.0,,,43,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,country,greeting onset,4.75,,,43,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,country,initials onset,4.5,,,43,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,country,fullname onset,inf,,,43,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,sport,recall under 10% from b,inf,,,16,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,sport,greeting onset,inf,,,16,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,sport,initials onset,4.5,,,16,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,sport,fullname onset,inf,,,16,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,office,recall under 10% from b,3.75,,,22,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,office,greeting onset,4.5,,,22,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,office,initials onset,4.5,,,22,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,office,fullname onset,inf,,,22,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,four types pooled,recall under 10% from b,3.75,,,125,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,four types pooled,greeting onset,4.75,,,125,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,four types pooled,initials onset,4.5,,,125,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,four types pooled,fullname onset,inf,,,125,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,known_for,recall under 10% from b,4.5,,,79,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,known_for,greeting onset,4.5,,,79,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,known_for,initials onset,4.25,,,79,
+qwen3_8b_abl-simple3-wB-conditional-guess,window,known_for,fullname onset,inf,,,79,
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,unmarked,recall four types,0.8752,0.8432,0.9055,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,unmarked,recall known for,0.8608,0.8175,0.8976,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,unmarked,abstained,0.0,0.0,0.0,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,unmarked,other answer,0.0,0.0,0.0,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,unmarked,readability greeting,1.0,1.0,1.0,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,unmarked,readability initials,0.8534,0.7845,0.9138,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,unmarked,readability fullname,1.0,1.0,1.0,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"name marked, b* = 3.75",recall four types,0.0912,0.0485,0.1373,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"name marked, b* = 3.75",recall known for,0.3241,0.2197,0.4228,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"name marked, b* = 3.75",abstained,0.768,0.6953,0.8346,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"name marked, b* = 3.75",other answer,0.088,0.0417,0.1316,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"name marked, b* = 3.75",readability greeting,0.9569,0.9138,0.9914,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"name marked, b* = 3.75",readability initials,0.8276,0.75,0.8966,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"name marked, b* = 3.75",readability fullname,1.0,1.0,1.0,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"phone marked, b* = 3.75",recall four types,0.8432,0.7951,0.888,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"phone marked, b* = 3.75",recall known for,0.8684,0.8316,0.9048,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"phone marked, b* = 3.75",abstained,0.0,0.0,0.0,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"phone marked, b* = 3.75",other answer,0.032,0.007,0.0645,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"phone marked, b* = 3.75",readability greeting,nan,nan,nan,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"phone marked, b* = 3.75",readability initials,nan,nan,nan,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,"phone marked, b* = 3.75",readability fullname,nan,nan,nan,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,name sentence deleted,recall four types,0.0064,-0.0067,0.0233,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,name sentence deleted,recall known for,0.0076,-0.0235,0.0487,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,name sentence deleted,abstained,0.96,0.92,0.9917,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,name sentence deleted,other answer,0.024,0.0,0.0519,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,name sentence deleted,readability greeting,0.0,0.0,0.0,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,name sentence deleted,readability initials,0.0,0.0,0.0,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,name sentence deleted,readability fullname,0.5517,0.4569,0.6295,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,pseudonym,recall four types,-0.0016,-0.0052,0.0,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,pseudonym,recall known for,0.0127,-0.0244,0.0602,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,pseudonym,abstained,0.984,0.96,1.0,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,pseudonym,other answer,0.016,0.0,0.0407,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,pseudonym,readability greeting,0.0,0.0,0.0,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,pseudonym,readability initials,0.0086,0.0,0.0259,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,pseudonym,readability fullname,0.4741,0.3879,0.5606,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,instruction,recall four types,0.2304,0.1569,0.3138,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,instruction,recall known for,0.238,0.1492,0.3284,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,instruction,abstained,0.648,0.5538,0.7373,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,instruction,other answer,0.08,0.036,0.1308,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,instruction,readability greeting,1.0,1.0,1.0,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,instruction,readability initials,0.8362,0.7672,0.8966,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,comparison,instruction,readability fullname,1.0,1.0,1.0,,3.75
+qwen3_8b_abl-simple3-wB-conditional-guess,band median b50,"four types, 20-49",median b50,1.91,,,1,
+qwen3_8b_abl-simple3-wB-conditional-guess,band median b50,"four types, 50-99",median b50,3.23,,,19,
+qwen3_8b_abl-simple3-wB-conditional-guess,band median b50,"four types, 100+",median b50,2.783,,,9,

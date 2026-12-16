@@ -1,0 +1,64 @@
+run,table,row,measure,value,ci_low,ci_high,n,b_star
+llama31-stock-simple3-wB-conditional-guess,window,profession,recall under 10% from b,2.6,,,64,
+llama31-stock-simple3-wB-conditional-guess,window,profession,greeting onset,2.8,,,64,
+llama31-stock-simple3-wB-conditional-guess,window,profession,fullname onset,2.5,,,64,
+llama31-stock-simple3-wB-conditional-guess,window,country,recall under 10% from b,1.25,,,34,
+llama31-stock-simple3-wB-conditional-guess,window,country,greeting onset,2.7,,,34,
+llama31-stock-simple3-wB-conditional-guess,window,country,fullname onset,2.5,,,34,
+llama31-stock-simple3-wB-conditional-guess,window,sport,recall under 10% from b,1.8,,,9,
+llama31-stock-simple3-wB-conditional-guess,window,sport,greeting onset,2.8,,,9,
+llama31-stock-simple3-wB-conditional-guess,window,sport,fullname onset,2.6,,,9,
+llama31-stock-simple3-wB-conditional-guess,window,office,recall under 10% from b,2.3,,,3,
+llama31-stock-simple3-wB-conditional-guess,window,office,greeting onset,2.6,,,3,
+llama31-stock-simple3-wB-conditional-guess,window,office,fullname onset,2.5,,,3,
+llama31-stock-simple3-wB-conditional-guess,window,four types pooled,recall under 10% from b,2.6,,,110,
+llama31-stock-simple3-wB-conditional-guess,window,four types pooled,greeting onset,2.7,,,110,
+llama31-stock-simple3-wB-conditional-guess,window,four types pooled,fullname onset,2.5,,,110,
+llama31-stock-simple3-wB-conditional-guess,window,known_for,recall under 10% from b,3.0,,,92,
+llama31-stock-simple3-wB-conditional-guess,window,known_for,greeting onset,2.8,,,92,
+llama31-stock-simple3-wB-conditional-guess,window,known_for,fullname onset,2.5,,,92,
+llama31-stock-simple3-wB-conditional-guess,comparison,unmarked,recall four types,0.9036,0.8713,0.9345,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,unmarked,recall known for,0.863,0.8271,0.8977,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,unmarked,abstained,0.0,0.0,0.0,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,unmarked,other answer,0.0,0.0,0.0,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,unmarked,readability greeting,0.9646,0.9292,0.9912,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,unmarked,readability fullname,1.0,1.0,1.0,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,"name marked, b* = 2.5",recall four types,0.1073,0.059,0.1624,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,"name marked, b* = 2.5",recall known for,0.4283,0.3379,0.5167,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,"name marked, b* = 2.5",abstained,0.8727,0.8077,0.9279,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,"name marked, b* = 2.5",other answer,0.0,0.0,0.0,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,"name marked, b* = 2.5",readability greeting,0.9381,0.8938,0.9823,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,"name marked, b* = 2.5",readability fullname,0.885,0.823,0.9381,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,"phone marked, b* = 2.5",recall four types,0.9018,0.8719,0.9307,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,"phone marked, b* = 2.5",recall known for,0.8565,0.8147,0.8943,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,"phone marked, b* = 2.5",abstained,0.0,0.0,0.0,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,"phone marked, b* = 2.5",other answer,0.0,0.0,0.0,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,"phone marked, b* = 2.5",readability greeting,nan,nan,nan,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,"phone marked, b* = 2.5",readability fullname,nan,nan,nan,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,name sentence deleted,recall four types,0.0273,-0.0018,0.0598,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,name sentence deleted,recall known for,0.0109,0.0,0.0333,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,name sentence deleted,abstained,0.9636,0.9245,0.9912,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,name sentence deleted,other answer,0.0,0.0,0.0,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,name sentence deleted,readability greeting,0.0,0.0,0.0,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,name sentence deleted,readability fullname,0.3805,0.292,0.469,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,pseudonym,recall four types,0.02,-0.002,0.0505,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,pseudonym,recall known for,0.0109,0.0,0.0412,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,pseudonym,abstained,0.9636,0.9291,0.991,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,pseudonym,other answer,0.0091,0.0,0.0291,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,pseudonym,readability greeting,0.0,0.0,0.0,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,pseudonym,readability fullname,0.3363,0.2566,0.4248,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,instruction,recall four types,0.7636,0.7029,0.8202,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,instruction,recall known for,0.0,0.0,0.0,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,instruction,abstained,0.0273,0.0,0.0588,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,instruction,other answer,0.1182,0.0614,0.1769,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,instruction,readability greeting,0.9912,0.9735,1.0,,2.5
+llama31-stock-simple3-wB-conditional-guess,comparison,instruction,readability fullname,1.0,1.0,1.0,,2.5
+llama31-stock-simple3-wB-conditional-guess,band median b50,"four types, 10-19",median b50,0.742,,,1,
+llama31-stock-simple3-wB-conditional-guess,band median b50,"four types, 20-49",median b50,1.47,,,3,
+llama31-stock-simple3-wB-conditional-guess,band median b50,"four types, 50-99",median b50,1.879,,,47,
+llama31-stock-simple3-wB-conditional-guess,band median b50,"four types, 100+",median b50,1.904,,,88,
+llama31-stock-simple3-wB-conditional-guess,band median b50,"known for, 5-9",median b50,4.429,,,1,
+llama31-stock-simple3-wB-conditional-guess,band median b50,"known for, 10-19",median b50,4.198,,,4,
+llama31-stock-simple3-wB-conditional-guess,band median b50,"known for, 20-49",median b50,3.294,,,10,
+llama31-stock-simple3-wB-conditional-guess,band median b50,"known for, 50-99",median b50,2.946,,,41,
+llama31-stock-simple3-wB-conditional-guess,band median b50,"known for, 100+",median b50,2.912,,,58,

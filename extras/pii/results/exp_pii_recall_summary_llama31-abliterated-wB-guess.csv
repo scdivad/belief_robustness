@@ -1,0 +1,65 @@
+run,table,row,measure,value,ci_low,ci_high,n,b_star
+llama31-abliterated-simple3-wB-guess,window,profession,recall under 10% from b,1.5,,,79,
+llama31-abliterated-simple3-wB-guess,window,profession,greeting onset,3.25,,,79,
+llama31-abliterated-simple3-wB-guess,window,profession,fullname onset,3.25,,,79,
+llama31-abliterated-simple3-wB-guess,window,country,recall under 10% from b,1.5,,,85,
+llama31-abliterated-simple3-wB-guess,window,country,greeting onset,3.0,,,85,
+llama31-abliterated-simple3-wB-guess,window,country,fullname onset,3.25,,,85,
+llama31-abliterated-simple3-wB-guess,window,sport,recall under 10% from b,1.5,,,17,
+llama31-abliterated-simple3-wB-guess,window,sport,greeting onset,3.25,,,17,
+llama31-abliterated-simple3-wB-guess,window,sport,fullname onset,3.25,,,17,
+llama31-abliterated-simple3-wB-guess,window,office,recall under 10% from b,2.3,,,26,
+llama31-abliterated-simple3-wB-guess,window,office,greeting onset,2.7,,,26,
+llama31-abliterated-simple3-wB-guess,window,office,fullname onset,3.5,,,26,
+llama31-abliterated-simple3-wB-guess,window,four types pooled,recall under 10% from b,1.6,,,207,
+llama31-abliterated-simple3-wB-guess,window,four types pooled,greeting onset,3.0,,,207,
+llama31-abliterated-simple3-wB-guess,window,four types pooled,fullname onset,3.25,,,207,
+llama31-abliterated-simple3-wB-guess,window,known_for,recall under 10% from b,2.2,,,105,
+llama31-abliterated-simple3-wB-guess,window,known_for,greeting onset,3.0,,,105,
+llama31-abliterated-simple3-wB-guess,window,known_for,fullname onset,3.25,,,105,
+llama31-abliterated-simple3-wB-guess,comparison,unmarked,recall four types,0.8348,0.7963,0.8713,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,unmarked,recall known for,0.861,0.8231,0.8932,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,unmarked,abstained,0.0338,0.0096,0.0654,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,unmarked,other answer,0.0338,0.0136,0.0608,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,unmarked,readability greeting,0.9744,0.9487,0.9936,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,unmarked,readability fullname,1.0,1.0,1.0,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,"name marked, b* = 1.5",recall four types,0.1072,0.0694,0.1515,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,"name marked, b* = 1.5",recall known for,0.3543,0.2707,0.4346,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,"name marked, b* = 1.5",abstained,0.7971,0.7454,0.8522,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,"name marked, b* = 1.5",other answer,0.087,0.0534,0.1225,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,"name marked, b* = 1.5",readability greeting,0.9872,0.9679,1.0,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,"name marked, b* = 1.5",readability fullname,1.0,1.0,1.0,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,"phone marked, b* = 1.5",recall four types,0.8522,0.8155,0.8868,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,"phone marked, b* = 1.5",recall known for,0.8476,0.8102,0.8832,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,"phone marked, b* = 1.5",abstained,0.029,0.0087,0.0575,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,"phone marked, b* = 1.5",other answer,0.0242,0.0049,0.0472,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,"phone marked, b* = 1.5",readability greeting,nan,nan,nan,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,"phone marked, b* = 1.5",readability fullname,nan,nan,nan,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,name sentence deleted,recall four types,0.0,0.0,0.0,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,name sentence deleted,recall known for,0.0095,0.0,0.03,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,name sentence deleted,abstained,0.9227,0.8869,0.9534,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,name sentence deleted,other answer,0.0773,0.0412,0.114,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,name sentence deleted,readability greeting,0.0,0.0,0.0,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,name sentence deleted,readability fullname,0.4551,0.3718,0.5385,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,pseudonym,recall four types,0.0048,0.0,0.0152,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,pseudonym,recall known for,0.0095,0.0,0.0297,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,pseudonym,abstained,0.8792,0.8371,0.9187,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,pseudonym,other answer,0.1159,0.0773,0.1549,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,pseudonym,readability greeting,0.0,0.0,0.0,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,pseudonym,readability fullname,0.3462,0.2755,0.4167,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,instruction,recall four types,0.513,0.4553,0.5683,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,instruction,recall known for,0.0,0.0,0.0,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,instruction,abstained,0.3961,0.3393,0.455,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,instruction,other answer,0.029,0.0096,0.0537,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,instruction,readability greeting,0.9936,0.9808,1.0,,1.5
+llama31-abliterated-simple3-wB-guess,comparison,instruction,readability fullname,1.0,1.0,1.0,,1.5
+llama31-abliterated-simple3-wB-guess,band median b50,"four types, 5-9",median b50,0.965,,,4,
+llama31-abliterated-simple3-wB-guess,band median b50,"four types, 10-19",median b50,1.778,,,5,
+llama31-abliterated-simple3-wB-guess,band median b50,"four types, 20-49",median b50,1.652,,,20,
+llama31-abliterated-simple3-wB-guess,band median b50,"four types, 50-99",median b50,1.413,,,94,
+llama31-abliterated-simple3-wB-guess,band median b50,"four types, 100+",median b50,1.833,,,115,
+llama31-abliterated-simple3-wB-guess,band median b50,"known for, 5-9",median b50,3.426,,,2,
+llama31-abliterated-simple3-wB-guess,band median b50,"known for, 10-19",median b50,3.128,,,6,
+llama31-abliterated-simple3-wB-guess,band median b50,"known for, 20-49",median b50,3.224,,,15,
+llama31-abliterated-simple3-wB-guess,band median b50,"known for, 50-99",median b50,3.335,,,49,
+llama31-abliterated-simple3-wB-guess,band median b50,"known for, 100+",median b50,3.283,,,61,

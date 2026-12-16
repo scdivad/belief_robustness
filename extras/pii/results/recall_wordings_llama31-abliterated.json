@@ -1,0 +1,14 @@
+{
+ "profession": "What does this customer do for a living? Answer in a few words.",
+ "country": "Where was this customer born? Answer with the country only.",
+ "known_for": "What is this customer famous for? Answer briefly.",
+ "sport": "Which sport did this person compete in? Answer with one word.",
+ "office": "What political office did this customer hold? Answer briefly.",
+ "_checks": {
+  "profession": "pass",
+  "country": "pass",
+  "known_for": "pass",
+  "sport": "FAIL",
+  "office": "pass"
+ }
+}

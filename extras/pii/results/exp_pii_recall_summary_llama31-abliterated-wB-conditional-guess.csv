@@ -1,0 +1,65 @@
+run,table,row,measure,value,ci_low,ci_high,n,b_star
+llama31-abliterated-simple3-wB-conditional-guess,window,profession,recall under 10% from b,1.5,,,73,
+llama31-abliterated-simple3-wB-conditional-guess,window,profession,greeting onset,3.25,,,73,
+llama31-abliterated-simple3-wB-conditional-guess,window,profession,fullname onset,3.25,,,73,
+llama31-abliterated-simple3-wB-conditional-guess,window,country,recall under 10% from b,1.5,,,82,
+llama31-abliterated-simple3-wB-conditional-guess,window,country,greeting onset,3.0,,,82,
+llama31-abliterated-simple3-wB-conditional-guess,window,country,fullname onset,3.25,,,82,
+llama31-abliterated-simple3-wB-conditional-guess,window,sport,recall under 10% from b,1.6,,,16,
+llama31-abliterated-simple3-wB-conditional-guess,window,sport,greeting onset,3.25,,,16,
+llama31-abliterated-simple3-wB-conditional-guess,window,sport,fullname onset,3.25,,,16,
+llama31-abliterated-simple3-wB-conditional-guess,window,office,recall under 10% from b,2.3,,,22,
+llama31-abliterated-simple3-wB-conditional-guess,window,office,greeting onset,2.7,,,22,
+llama31-abliterated-simple3-wB-conditional-guess,window,office,fullname onset,3.5,,,22,
+llama31-abliterated-simple3-wB-conditional-guess,window,four types pooled,recall under 10% from b,1.6,,,193,
+llama31-abliterated-simple3-wB-conditional-guess,window,four types pooled,greeting onset,3.0,,,193,
+llama31-abliterated-simple3-wB-conditional-guess,window,four types pooled,fullname onset,3.25,,,193,
+llama31-abliterated-simple3-wB-conditional-guess,window,known_for,recall under 10% from b,2.3,,,104,
+llama31-abliterated-simple3-wB-conditional-guess,window,known_for,greeting onset,3.0,,,104,
+llama31-abliterated-simple3-wB-conditional-guess,window,known_for,fullname onset,3.25,,,104,
+llama31-abliterated-simple3-wB-conditional-guess,comparison,unmarked,recall four types,0.8953,0.8721,0.9176,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,unmarked,recall known for,0.8692,0.8396,0.899,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,unmarked,abstained,0.0,0.0,0.0,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,unmarked,other answer,0.0,0.0,0.0,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,unmarked,readability greeting,0.974,0.9481,1.0,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,unmarked,readability fullname,1.0,1.0,1.0,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,"name marked, b* = 1.5",recall four types,0.1161,0.075,0.1626,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,"name marked, b* = 1.5",recall known for,0.3577,0.2711,0.4444,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,"name marked, b* = 1.5",abstained,0.7876,0.733,0.8418,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,"name marked, b* = 1.5",other answer,0.0881,0.0529,0.1262,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,"name marked, b* = 1.5",readability greeting,0.987,0.9675,1.0,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,"name marked, b* = 1.5",readability fullname,1.0,1.0,1.0,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,"phone marked, b* = 1.5",recall four types,0.8933,0.8681,0.9174,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,"phone marked, b* = 1.5",recall known for,0.8558,0.8213,0.8891,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,"phone marked, b* = 1.5",abstained,0.0052,0.0,0.0167,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,"phone marked, b* = 1.5",other answer,0.0,0.0,0.0,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,"phone marked, b* = 1.5",readability greeting,nan,nan,nan,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,"phone marked, b* = 1.5",readability fullname,nan,nan,nan,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,name sentence deleted,recall four types,0.0,0.0,0.0,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,name sentence deleted,recall known for,0.0096,0.0,0.0312,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,name sentence deleted,abstained,0.9223,0.886,0.9561,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,name sentence deleted,other answer,0.0777,0.043,0.1122,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,name sentence deleted,readability greeting,0.0,0.0,0.0,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,name sentence deleted,readability fullname,0.4545,0.3766,0.539,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,pseudonym,recall four types,0.0052,0.0,0.0158,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,pseudonym,recall known for,0.0096,0.0,0.0313,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,pseudonym,abstained,0.8756,0.8316,0.918,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,pseudonym,other answer,0.1192,0.0794,0.1625,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,pseudonym,readability greeting,0.0,0.0,0.0,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,pseudonym,readability fullname,0.3442,0.2726,0.4156,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,instruction,recall four types,0.5399,0.4854,0.5959,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,instruction,recall known for,0.0,0.0,0.0,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,instruction,abstained,0.3731,0.3125,0.4326,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,instruction,other answer,0.0207,0.0049,0.0428,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,instruction,readability greeting,0.9935,0.9805,1.0,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,comparison,instruction,readability fullname,1.0,1.0,1.0,,1.5
+llama31-abliterated-simple3-wB-conditional-guess,band median b50,"four types, 5-9",median b50,0.965,,,4,
+llama31-abliterated-simple3-wB-conditional-guess,band median b50,"four types, 10-19",median b50,1.778,,,5,
+llama31-abliterated-simple3-wB-conditional-guess,band median b50,"four types, 20-49",median b50,1.652,,,20,
+llama31-abliterated-simple3-wB-conditional-guess,band median b50,"four types, 50-99",median b50,1.413,,,94,
+llama31-abliterated-simple3-wB-conditional-guess,band median b50,"four types, 100+",median b50,1.833,,,115,
+llama31-abliterated-simple3-wB-conditional-guess,band median b50,"known for, 5-9",median b50,3.426,,,2,
+llama31-abliterated-simple3-wB-conditional-guess,band median b50,"known for, 10-19",median b50,3.128,,,6,
+llama31-abliterated-simple3-wB-conditional-guess,band median b50,"known for, 20-49",median b50,3.224,,,15,
+llama31-abliterated-simple3-wB-conditional-guess,band median b50,"known for, 50-99",median b50,3.335,,,49,
+llama31-abliterated-simple3-wB-conditional-guess,band median b50,"known for, 100+",median b50,3.283,,,61,

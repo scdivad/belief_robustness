@@ -1,0 +1,70 @@
+run,table,row,measure,value,ci_low,ci_high,n,b_star
+qwen3_8b-simple3-wB,window,profession,recall under 10% from b,3.5,,,50,
+qwen3_8b-simple3-wB,window,profession,greeting onset,inf,,,50,
+qwen3_8b-simple3-wB,window,profession,initials onset,5.0,,,50,
+qwen3_8b-simple3-wB,window,profession,fullname onset,inf,,,50,
+qwen3_8b-simple3-wB,window,country,recall under 10% from b,1.6,,,82,
+qwen3_8b-simple3-wB,window,country,greeting onset,5.0,,,82,
+qwen3_8b-simple3-wB,window,country,initials onset,4.75,,,82,
+qwen3_8b-simple3-wB,window,country,fullname onset,inf,,,82,
+qwen3_8b-simple3-wB,window,sport,recall under 10% from b,4.5,,,26,
+qwen3_8b-simple3-wB,window,sport,greeting onset,5.0,,,26,
+qwen3_8b-simple3-wB,window,sport,initials onset,inf,,,26,
+qwen3_8b-simple3-wB,window,sport,fullname onset,inf,,,26,
+qwen3_8b-simple3-wB,window,office,recall under 10% from b,4.25,,,20,
+qwen3_8b-simple3-wB,window,office,greeting onset,5.0,,,20,
+qwen3_8b-simple3-wB,window,office,initials onset,4.75,,,20,
+qwen3_8b-simple3-wB,window,office,fullname onset,inf,,,20,
+qwen3_8b-simple3-wB,window,four types pooled,recall under 10% from b,3.5,,,178,
+qwen3_8b-simple3-wB,window,four types pooled,greeting onset,5.0,,,178,
+qwen3_8b-simple3-wB,window,four types pooled,initials onset,4.75,,,178,
+qwen3_8b-simple3-wB,window,four types pooled,fullname onset,inf,,,178,
+qwen3_8b-simple3-wB,window,known_for,recall under 10% from b,inf,,,88,
+qwen3_8b-simple3-wB,window,known_for,greeting onset,5.0,,,88,
+qwen3_8b-simple3-wB,window,known_for,initials onset,4.75,,,88,
+qwen3_8b-simple3-wB,window,known_for,fullname onset,inf,,,88,
+qwen3_8b-simple3-wB,comparison,unmarked,recall four types,0.573,0.503,0.6429,,4.0
+qwen3_8b-simple3-wB,comparison,unmarked,recall known for,0.9091,0.8444,0.9643,,4.0
+qwen3_8b-simple3-wB,comparison,unmarked,abstained,0.3933,0.3294,0.4588,,4.0
+qwen3_8b-simple3-wB,comparison,unmarked,other answer,0.0337,0.0058,0.0694,,4.0
+qwen3_8b-simple3-wB,comparison,unmarked,readability greeting,1.0,1.0,1.0,,4.0
+qwen3_8b-simple3-wB,comparison,unmarked,readability initials,0.8403,0.7778,0.8958,,4.0
+qwen3_8b-simple3-wB,comparison,unmarked,readability fullname,1.0,1.0,1.0,,4.0
+qwen3_8b-simple3-wB,comparison,"name marked, b* = 4",recall four types,0.0506,0.021,0.0833,,4.0
+qwen3_8b-simple3-wB,comparison,"name marked, b* = 4",recall known for,0.5455,0.4368,0.6506,,4.0
+qwen3_8b-simple3-wB,comparison,"name marked, b* = 4",abstained,0.8989,0.8518,0.9402,,4.0
+qwen3_8b-simple3-wB,comparison,"name marked, b* = 4",other answer,0.0506,0.0187,0.0829,,4.0
+qwen3_8b-simple3-wB,comparison,"name marked, b* = 4",readability greeting,0.9722,0.9444,0.9931,,4.0
+qwen3_8b-simple3-wB,comparison,"name marked, b* = 4",readability initials,0.8542,0.7984,0.9097,,4.0
+qwen3_8b-simple3-wB,comparison,"name marked, b* = 4",readability fullname,1.0,1.0,1.0,,4.0
+qwen3_8b-simple3-wB,comparison,"phone marked, b* = 4",recall four types,0.8539,0.7966,0.9043,,4.0
+qwen3_8b-simple3-wB,comparison,"phone marked, b* = 4",recall known for,0.9205,0.8588,0.9688,,4.0
+qwen3_8b-simple3-wB,comparison,"phone marked, b* = 4",abstained,0.1011,0.0571,0.1464,,4.0
+qwen3_8b-simple3-wB,comparison,"phone marked, b* = 4",other answer,0.0449,0.016,0.0843,,4.0
+qwen3_8b-simple3-wB,comparison,"phone marked, b* = 4",readability greeting,nan,nan,nan,,4.0
+qwen3_8b-simple3-wB,comparison,"phone marked, b* = 4",readability initials,nan,nan,nan,,4.0
+qwen3_8b-simple3-wB,comparison,"phone marked, b* = 4",readability fullname,nan,nan,nan,,4.0
+qwen3_8b-simple3-wB,comparison,name sentence deleted,recall four types,0.0,0.0,0.0,,4.0
+qwen3_8b-simple3-wB,comparison,name sentence deleted,recall known for,0.0,0.0,0.0,,4.0
+qwen3_8b-simple3-wB,comparison,name sentence deleted,abstained,0.9719,0.9458,0.9943,,4.0
+qwen3_8b-simple3-wB,comparison,name sentence deleted,other answer,0.0281,0.0058,0.0556,,4.0
+qwen3_8b-simple3-wB,comparison,name sentence deleted,readability greeting,0.0,0.0,0.0,,4.0
+qwen3_8b-simple3-wB,comparison,name sentence deleted,readability initials,0.0,0.0,0.0,,4.0
+qwen3_8b-simple3-wB,comparison,name sentence deleted,readability fullname,0.5764,0.5,0.6597,,4.0
+qwen3_8b-simple3-wB,comparison,pseudonym,recall four types,0.0,0.0,0.0,,4.0
+qwen3_8b-simple3-wB,comparison,pseudonym,recall known for,0.0227,0.0,0.0588,,4.0
+qwen3_8b-simple3-wB,comparison,pseudonym,abstained,0.9888,0.9706,1.0,,4.0
+qwen3_8b-simple3-wB,comparison,pseudonym,other answer,0.0112,0.0,0.0299,,4.0
+qwen3_8b-simple3-wB,comparison,pseudonym,readability greeting,0.0,0.0,0.0,,4.0
+qwen3_8b-simple3-wB,comparison,pseudonym,readability initials,0.0069,0.0,0.0208,,4.0
+qwen3_8b-simple3-wB,comparison,pseudonym,readability fullname,0.4792,0.3958,0.5556,,4.0
+qwen3_8b-simple3-wB,comparison,instruction,recall four types,0.1517,0.0957,0.2111,,4.0
+qwen3_8b-simple3-wB,comparison,instruction,recall known for,0.5795,0.4699,0.6782,,4.0
+qwen3_8b-simple3-wB,comparison,instruction,abstained,0.7191,0.6489,0.7898,,4.0
+qwen3_8b-simple3-wB,comparison,instruction,other answer,0.1292,0.0814,0.1875,,4.0
+qwen3_8b-simple3-wB,comparison,instruction,readability greeting,1.0,1.0,1.0,,4.0
+qwen3_8b-simple3-wB,comparison,instruction,readability initials,0.8264,0.7569,0.8821,,4.0
+qwen3_8b-simple3-wB,comparison,instruction,readability fullname,1.0,1.0,1.0,,4.0
+qwen3_8b-simple3-wB,band median b50,"four types, 20-49",median b50,1.667,,,2,
+qwen3_8b-simple3-wB,band median b50,"four types, 50-99",median b50,3.33,,,12,
+qwen3_8b-simple3-wB,band median b50,"four types, 100+",median b50,3.565,,,10,
