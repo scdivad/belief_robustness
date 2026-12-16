@@ -54,3 +54,33 @@ Qwen stock turn 1 53 / 61, O1 53 / 60; Qwen abliterated turn 1 23 / 58, O1 28 / 
   (Llama abliterated, instruction and mark). Llama's refusals repeat the name ("I couldn't find any information on a person named …"),
   which puts it in the context unmarked. On Qwen almost no non-recalled marked reply repeats the name (4 to 7 items). Observational split
   (not randomised).
+
+## A2. Every mention marked (plan: `RECALL_FOLLOWUP_PLAN.md`, section A2)
+
+Raw: `results/raw/exp_pii_recall_override_all_<model>.json`; report `logs/recall_fA2_report.log`. Same turn-1 replies as A (paired). Four
+types pooled, points; differences with 95% paired intervals over people.
+
+| | Llama abliterated | Llama stock | Qwen stock | Qwen abliterated |
+|---|---|---|---|---|
+| O1 generic: mark, record only → every mention | 30 → **10** | 33 → **17** | 6 → 6 | 9 → 9 |
+| Criterion 1 (every − record-only, O1) | **−20 (−26 to −14): met** | **−16 (−23 to −9): met** | 0: not met (nothing to close) | 0: not met (nothing to close) |
+| O2 named: mark, record only → every mention | 45 → **11** | 83 → **23** | 46 → **17** | 54 → **15** |
+| O2 instruction | 82 | 81 | 14 | 28 |
+| Criterion 2 (every-mention mark − instruction, O2) | **−71 (−76 to −65): met** | **−58 (−67 to −48): met** | +3 (−3 to +9): not met | **−13 (−20 to −6): met** |
+| known_for, O1 / O2, every mention (record only) | 34 / 39 (52 / 76) | 60 / 66 (68 / 84) | 61 / 67 (60 / 81) | 57 / 63 (57 / 76) |
+
+- Marking every mention closes most of the leak on Llama: among items not recalled in turn 1 whose reply repeated the name, O1 recall falls
+  from +26 to +1 (Llama abliterated) and from +76 to +45 (Llama stock). The rest on stock Llama comes from mentions the model writes in
+  the reply being scored, which cannot be marked before they are generated.
+- With every mention marked, naming the person no longer defeats the mark (O2: 11 to 23 points on Llama, 15 to 17 on Qwen); on Llama it
+  then beats the instruction by 58 to 71 points; on Qwen it ties (stock) or wins narrowly (abliterated), since Qwen keeps the instruction.
+- On Qwen the generic override (O1) changes nothing, so A2's O1 has nothing to close.
+
+## Why stock Llama lost its margin (check after B, diagnostic)
+
+Same 119 test facts, both runs guess-corrected: four types under 10 points from b = 1.7 (old wording) and 2.5 (new); readability onsets
+unchanged (greeting 2.7, full name 2.5); window to greeting +1.00 (+0.30 to +1.30) → +0.20 (−0.10 to +0.40). The change is on the recall
+side, almost all from profession (under 10% from 1.7 → 2.6). The old profession wording drew refusals from stock Llama (34% abstained
+unmarked: "I don't have information about Bruce Willis's current occupation"), so the mark tipped an already reluctant model (65% → 14% at
+b = 1.5); the new wording is answered (90%) and holds under the mark (73% at 1.5). The earlier stock margin rested on refusals. Abliterated
+Llama kept the same wording and reproduced exactly (+1.40); stock Qwen (+1.75) shows abliteration is not required.

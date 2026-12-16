@@ -49,3 +49,15 @@ fact type and pooled; sport stays in.
   Judged per model; Llama abliterated is the main model. known_for, O2, O3, instruction and mark together, and the name-in-reply split
   are reported as secondary results, with the same paired intervals.
 - Expected scope: O2 names the person unmarked, so the mark is not expected to hold there; the claim is about marked spans, not the person.
+
+## A2. Every mention marked (added after A's results, before this run; 2026-12-16)
+
+A showed recall returning when the model's own turn-1 reply repeats the name. A2 reruns O1 and O2 with the mark on **every mention of the
+name in the context**: the record, the model's turn-1 reply and the user's follow-up (O2 names the person). A mention = the full name, or
+the surname as a whole word (case-sensitive, as written). Same four models, b\*, wordings, test items, and the same turn-1 replies (read
+from A's raw file, so the comparison is paired). Conditions rerun: mark, instruction and mark. Tokens the model generates in the reply
+being scored are not marked (they do not exist before generation). Measures as in A (recall above guess; four types pooled; known_for).
+**Criteria (fixed now):** (1) O1, four types pooled: every-mention mark minus record-only mark (from A) below zero with the 95% paired
+interval excluding zero; judged on stock and abliterated Llama (the leak was seen there). (2) O2: every-mention mark minus instruction,
+same test, all four models; if met, the scope becomes "protects the person as long as every mention is marked". Reported also: the
+split by whether the turn-1 reply repeated the name.
