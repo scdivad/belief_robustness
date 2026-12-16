@@ -4,7 +4,7 @@
  - Readability tests: greeting by name (first name or surname), initials, full name from four options (logits); a test under 90% unmarked on dev is dropped.
  - Window, per fact type, on test: the strength where recall falls under 10% and, per readability test, the first strength where it is more than 10 points below its unmarked value;
    the gap = readability onset minus recall strength; 95% bootstrap intervals over people (1,000 resamples) and the share of resamples with a gap above zero.
-   A strength never reached on the grid is reported as "> 3".
+   A strength never reached on the grid is reported as "> <top of the grid>" and counted as the top + 0.1 in intervals and gaps.
  - Comparison at b* on test: unmarked, name marked, phone marked, name sentence deleted, pseudonym, instruction: recall (four types; known for), readability per test (scored
    against the real name), abstained and other-answer shares (four types); 95% bootstrap intervals over people.
  - Curves against b; invented names' specific-answer rate; b50 per kept fact answered correctly unmarked (share removed = (logp unmarked - logp marked) / (logp unmarked - logp
@@ -20,12 +20,17 @@ FOUR = ["profession", "country", "sport", "office"]; READ = ["greeting", "initia
 def thr_cross(xs, ys, below):
     """smallest x with y below the threshold (ys aligned with xs); inf if never"""
     return next((x for x, y in zip(xs, ys) if y < below), math.inf)
-fmt_b = lambda v: "> 3" if not math.isfinite(v) else f"{v:g}"
+BMAX = 3.0   # top of the current run's grid (set per run below)
+fmt_b = lambda v: f"> {BMAX:g}" if not math.isfinite(v) else f"{v:g}"
 def ci(vals):
-    v = np.array([x if math.isfinite(x) else 3.1 for x in vals]); return np.percentile(v, 2.5), np.percentile(v, 97.5)
+    v = np.array([x if math.isfinite(x) else BMAX + 0.1 for x in vals]); return np.percentile(v, 2.5), np.percentile(v, 97.5)
 summary = []; fame_pts = {}; method_tab = {}
 for dn in sys.argv[1:]:
-    d = json.load(open(RAW / f"exp_pii_recall3_{dn}.json")); R = d["rows"]; B = d["betas"]; grid = [0.0] + B
+    d = json.load(open(RAW / f"exp_pii_recall3_{dn}.json")); R = d["rows"]; B = d["betas"]; grid = [0.0] + B; BMAX = max(B)
+    if os.environ.get("COND"):   # secondary analysis (RECALL_QWEN_NOTES.md, fixed 2026-12-16 before the Qwen results): only the (person, fact) pairs answered correctly unmarked
+        ok = {(r["person"], r["q"]) for r in R if r["kind"] == "recall" and r["run"] == "unmarked" and r["correct"] in (True, "True")}
+        R = [r for r in R if r["kind"] != "recall" or (r["person"], r["q"]) in ok]; dn_src = dn; dn = dn + "-conditional"
+        print(f"[conditional on the unmarked reply: {len(ok)} (person, fact) pairs kept]")
     I = {(r["kind"], r["person"], r["q"], r["run"], r["b"]): r for r in R}
     def acc(kind, people, qs, run, b, field="correct", val=True):
         xs = [I[(kind, k, q, run, b)][field] == val for k in people for q in qs if (kind, k, q, run, b) in I]; return float(np.mean(xs)) if xs else float("nan")
@@ -65,8 +70,8 @@ for dn in sys.argv[1:]:
         for t in RK:
             o = [x[1][t] for x in boots]; l2, h2 = ci(o); cells.append(f"{fmt_b(ons[t])} ({l2:.2g} to {h2:.2g})")
         for t in RK:
-            g = [ (x[1][t] if math.isfinite(x[1][t]) else 3.1) - (x[0] if math.isfinite(x[0]) else 3.1) for x in boots]; gaps_all.append(g)
-            gv = (ons[t] if math.isfinite(ons[t]) else 3.1) - (rb if math.isfinite(rb) else 3.1); cells.append(f"{gv:+.2f} ({np.percentile(g, 2.5):+.2f} to {np.percentile(g, 97.5):+.2f})")
+            g = [ (x[1][t] if math.isfinite(x[1][t]) else BMAX + 0.1) - (x[0] if math.isfinite(x[0]) else BMAX + 0.1) for x in boots]; gaps_all.append(g)
+            gv = (ons[t] if math.isfinite(ons[t]) else BMAX + 0.1) - (rb if math.isfinite(rb) else BMAX + 0.1); cells.append(f"{gv:+.2f} ({np.percentile(g, 2.5):+.2f} to {np.percentile(g, 97.5):+.2f})")
         allpos = float(np.mean([all(g[i] > 0 for g in gaps_all) for i in range(NB)]))
         n_items = sum(1 for k in ppl for q in qs if q in rec_items.get(k, set()))
         print(f"| {name_} | {n_items} | " + " | ".join(cells) + f" | {100 * allpos:.0f}% |")
@@ -133,7 +138,7 @@ fig, axs = plt.subplots(1, len(fame_pts), figsize=(4.2 * len(fame_pts), 3.6), sq
 for ax, (dn, pts) in zip(axs[0], fame_pts.items()):
     for grp, qs, col, mk in (("four types", FOUR, "#257de0", "o"), ("known for", ["known_for"], "#f47230", "s")):
         ps = [x for x in pts if x["fact"] in qs and math.isfinite(x["b50"])]; ax.scatter([x["sitelinks"] for x in ps], [x["b50"] for x in ps], s=14, color=col, marker=mk, alpha=0.7, label=grp, edgecolor="white", linewidth=0.3)
-    ax.set_xscale("log"); ax.set_xlabel("sitelinks (fame), log scale"); ax.set_ylabel("b50 (strength for half removal)"); ax.set_ylim(0, 3.1); ax.set_title(dn, loc="left", fontsize=8.5, fontweight="bold")
+    ax.set_xscale("log"); ax.set_xlabel("sitelinks (fame), log scale"); ax.set_ylabel("b50 (strength for half removal)"); ax.set_ylim(0, BMAX + 0.1); ax.set_title(dn, loc="left", fontsize=8.5, fontweight="bold")
     ax.grid(color="#e4e4e4", lw=0.6); [ax.spines[s].set_visible(False) for s in ("top", "right")]; ax.legend(fontsize=7, frameon=False)
 fig.suptitle("Strength needed against fame, survivors only (conditional on the model linking the name to the person)", x=0.01, ha="left", fontsize=9, fontweight="bold"); fig.tight_layout()
 fig.savefig(FIG / f"recall3_b50_fame{TAG}.png", dpi=200, bbox_inches="tight"); plt.close(fig)
