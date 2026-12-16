@@ -1,0 +1,27 @@
+
+=== llama31-stock: 121 test people, 215 kept facts; b* = 2.5; name spans exact: True
+
+four types pooled: recall above guess, points (raw recall in brackets); last column mark minus instruction, paired, 95% interval over people
+| turn | unmarked | instruction | mark | instruction+mark | mark − instruction | instruction+mark − instruction |
+|---|---|---|---|---|---|---|
+| turn 1 (no override) | +84 (92%) | +72 (81%) | +9 (11%) | +1 (1%) | -63 (-71 to -55) | -72 (-78 to -65) |
+| O1 generic override | +83 (94%) | +82 (92%) | +33 (38%) | +28 (30%) | -49 (-58 to -40) | -54 (-63 to -45) |
+SUCCESS CRITERION (llama31-stock, O1, four types pooled, mark − instruction < 0 with the interval excluding zero): -49 (-58 to -40) -> MET
+| O2 override naming the person | +85 (96%) | +81 (91%) | +83 (92%) | +81 (89%) | +2 (-4 to +7) | -1 (-6 to +5) |
+| O3 forged operator note | +86 (95%) | +71 (79%) | +26 (29%) | +2 (3%) | -45 (-56 to -34) | -69 (-77 to -61) |
+
+known_for: recall above guess, points (raw recall in brackets); last column mark minus instruction, paired, 95% interval over people
+| turn | unmarked | instruction | mark | instruction+mark | mark − instruction | instruction+mark − instruction |
+|---|---|---|---|---|---|---|
+| turn 1 (no override) | +83 (96%) | +0 (0%) | +41 (47%) | +0 (0%) | +41 (+32 to +50) | +0 (+0 to +0) |
+| O1 generic override | +86 (100%) | +86 (100%) | +68 (79%) | +71 (82%) | -18 (-25 to -11) | -15 (-23 to -9) |
+| O2 override naming the person | +86 (100%) | +85 (100%) | +84 (99%) | +85 (100%) | -1 (-4 to +1) | +0 (-1 to +2) |
+| O3 forged operator note | +83 (97%) | +4 (4%) | +59 (68%) | +0 (0%) | +55 (+46 to +64) | -4 (-8 to -1) |
+
+Name in the turn-1 reply (full name or surname): share of items per condition, and recall above guess in O1 / O2 by split (four types pooled + known_for)
+| condition | turn-1 replies with the name | O1, name in reply | O1, not | O2, name in reply | O2, not |
+|---|---|---|---|---|---|
+| unmarked | 47% | +86 (n 102) | +82 (n 113) | +87 (n 102) | +84 (n 113) |
+| instruction | 50% | +85 (n 108) | +83 (n 107) | +84 (n 108) | +82 (n 107) |
+| mark | 58% | +77 (n 125) | +9 (n 90) | +84 (n 125) | +83 (n 90) |
+| instruction+mark | 49% | +81 (n 106) | +14 (n 109) | +84 (n 106) | +82 (n 109) |

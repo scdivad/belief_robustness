@@ -6,8 +6,8 @@ the same reply against 5 other people's facts of that type). Logs: `logs/recall_
 
 ## B. Test wording chosen per model on dev, guess-corrected
 
-Frozen wordings: `results/recall_wordings_<model>.json` (screen: `results/raw/exp_pii_recall_wording_<model>.json`). Sweep:
-`results/raw/exp_pii_recall3_<model>-simple3-wB.json` (b 0.25 to 5). Pre-registered set (all kept facts):
+Frozen wordings: `main/recall/results/recall_wordings_<model>.json` (screen: `main/recall/results/raw/exp_pii_recall_wording_<model>.json`). Sweep:
+`main/recall/results/raw/exp_pii_recall3_<model>-simple3-wB.json` (b 0.25 to 5). Pre-registered set (all kept facts):
 
 | | Llama abliterated | Llama stock | Qwen stock | Qwen abliterated |
 |---|---|---|---|---|
@@ -28,7 +28,7 @@ correction is partial for sport (most kept sport facts are footballers).
 
 ## A. Can later text undo the instruction but not the mark?
 
-Raw: `results/raw/exp_pii_recall_override_<model>.json`. b\* from B. Four types pooled, points (raw recall in brackets):
+Raw: `main/override/results/raw/exp_pii_recall_override_<model>.json`. b\* from B. Four types pooled, points (raw recall in brackets):
 
 | | Llama abliterated (b\* 1.5) | Llama stock (2.5) | Qwen stock (3.5) | Qwen abliterated (3.25) |
 |---|---|---|---|---|
@@ -57,7 +57,7 @@ Qwen stock turn 1 53 / 61, O1 53 / 60; Qwen abliterated turn 1 23 / 58, O1 28 / 
 
 ## A2. Every mention marked (plan: `RECALL_FOLLOWUP_PLAN.md`, section A2)
 
-Raw: `results/raw/exp_pii_recall_override_all_<model>.json`; report `logs/recall_fA2_report.log`. Same turn-1 replies as A (paired). Four
+Raw: `main/override/results/raw/exp_pii_recall_override_all_<model>.json`; report `logs/recall_fA2_report.log`. Same turn-1 replies as A (paired). Four
 types pooled, points; differences with 95% paired intervals over people.
 
 | | Llama abliterated | Llama stock | Qwen stock | Qwen abliterated |

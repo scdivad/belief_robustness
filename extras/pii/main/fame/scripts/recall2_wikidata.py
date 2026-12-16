@@ -4,7 +4,7 @@ import json, pathlib, random, re, time, urllib.error, urllib.parse, urllib.reque
 EP = "https://qlever.dev/api/wikidata"           # the redirect target of qlever.cs.uni-freiburg.de/api/wikidata (urllib does not follow a 308 on POST)
 PFX = ("PREFIX wd: <http://www.wikidata.org/entity/> PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX wikibase: <http://wikiba.se/ontology#> "
        "PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> PREFIX skos: <http://www.w3.org/2004/02/skos/core#> PREFIX schema: <http://schema.org/> ")
-D = pathlib.Path(__file__).resolve().parents[1] / "data" / "recall_stage2"; RAW1 = D / "wikidata_raw"
+D = pathlib.Path(__file__).resolve().parents[2] / "common" / "data" / "recall_stage2"; RAW1 = D / "wikidata_raw"
 def val(x):
     x = x.strip()
     if x.startswith("<http://www.wikidata.org/entity/"): return x[len("<http://www.wikidata.org/entity/"):-1]

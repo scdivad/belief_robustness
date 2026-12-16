@@ -1,0 +1,42 @@
+
+=== _llama31-inline-new: 21 uses x 8 strengths = 168 points; total SS 15.69; sampling noise floor RMSE 1.1 pp
+| model | parameters | RMSE (pp) | R^2 | AIC |
+|---|---|---|---|---|
+| M0 one curve for all uses (c, k shared) | 2 | 11.1 | 0.868 | -735 |
+| M1 beta50 per use, one shared slope | 22 | 5.5 | 0.967 | -928 |
+| M1a beta50 and plateau per use, shared slope | 43 | 4.5 | 0.978 | -954 |
+| M2 beta50 and slope per use | 42 | 3.7 | 0.985 | -1024 |
+M0: c = 2.35, k = 2.74; M1 shared slope k = 2.97; M2 slopes: median 3.06, range 1.68 to 5.59; extra slopes cut SSE by 56% against M1
+
+Control (another field marked) and beta50 net of it, per use:
+| strength | control share, median over uses | control range | used-field share, median |
+|---|---|---|---|
+| 1 | 0.0% | -5 to 1% | 10% |
+| 1.5 | 0.4% | -5 to 2% | 21% |
+| 2 | 0.9% | -3 to 4% | 38% |
+| 3 | 3.9% | -33 to 14% | 74% |
+| 4 | 9.5% | -75 to 29% | 82% |
+beta50: median 2.40 (5 of 21 uses at or below 2, 19 at or below 3); net of the control: median 2.47 (19 finite), median shift +0.07; control share at each use's own beta50: median 2.3%, max 16%
+
+Length: Spearman(beta50, gap) 0.55; (beta50, gap per token) -0.10; (beta50, tokens) 0.27; (gap, tokens) 0.47; partial (beta50, gap | tokens) 0.50; n = 21
+
+=== _llama31-inline-span: 21 uses x 8 strengths = 168 points; total SS 17.86; sampling noise floor RMSE 1.4 pp
+| model | parameters | RMSE (pp) | R^2 | AIC |
+|---|---|---|---|---|
+| M0 one curve for all uses (c, k shared) | 2 | 15.7 | 0.769 | -619 |
+| M1 beta50 per use, one shared slope | 22 | 7.0 | 0.954 | -850 |
+| M1a beta50 and plateau per use, shared slope | 43 | 5.2 | 0.975 | -909 |
+| M2 beta50 and slope per use | 42 | 5.1 | 0.976 | -917 |
+M0: c = 1.63, k = 1.95; M1 shared slope k = 2.25; M2 slopes: median 2.25, range 1.28 to 4.68; extra slopes cut SSE by 47% against M1
+
+Control (another field marked) and beta50 net of it, per use:
+| strength | control share, median over uses | control range | used-field share, median |
+|---|---|---|---|
+| 1 | 0.4% | -5 to 2% | 27% |
+| 1.5 | 1.2% | -7 to 4% | 45% |
+| 2 | 2.3% | -27 to 6% | 63% |
+| 3 | 4.2% | -81 to 11% | 79% |
+| 4 | 7.9% | -90 to 16% | 84% |
+beta50: median 1.67 (15 of 21 uses at or below 2, 20 at or below 3); net of the control: median 1.70 (19 finite), median shift +0.01; control share at each use's own beta50: median 1.1%, max 6%
+
+Length: Spearman(beta50, gap) 0.49; (beta50, gap per token) -0.09; (beta50, tokens) 0.22; (gap, tokens) 0.47; partial (beta50, gap | tokens) 0.45; n = 21

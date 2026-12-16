@@ -1,0 +1,35 @@
+"""Hand classification of the numbers the automatic check (check_numbers.py) cannot place, by write-up line. Each entry was checked against the
+re-run outputs in verify/outputs/ on 2026-12-16; `note` says where the value is or why it is not an output."""
+HAND = "reproduced (checked by hand)"; DERIVED = "derived in the text from reproduced values"; SETTING = "setting"; LOG = "from the direction's training log"
+MISSING = "NOT REPRODUCED: computed inline at the time, no evaluation script"
+MANUAL = {
+ ("PII_WRITEUP.md", 23): (HAND, "slope range 1.28 to 5.59 over both directions: fields_curves_fit.txt (M2 slopes); 'result 9' is a cross-reference"),
+ ("PII_WRITEUP.md", 33): (SETTING, "700 span rows: size of the span-trained direction's extra training data"),
+ ("PII_WRITEUP.md", 35): (LOG, "direction/results/models/direction_llama31-inline-simple2{,_span}/train_log.jsonl, last check"),
+ ("PII_WRITEUP.md", 68): (SETTING, "8,680 generations: count of the design (280 prompts x strengths and runs)"),
+ ("PII_WRITEUP.md", 101): ("NOT REPRODUCED: from an earlier write-up, not a PII run", "passage-marking result cited from docs/FIVE_QUESTIONS_2026-11-25.md"),
+ ("PII_WRITEUP.md", 121): (HAND, "unmarked correct 67% (usage) and 96% (copy): fields_tables_from_raw.txt, usage tables"),
+ ("PII_WRITEUP.md", 127): (DERIVED, "ratio of the KL values in the usage table"),
+ ("PII_WRITEUP.md", 221): (MISSING, "main-table KL and control ranges per field (usage records averaged per field)"),
+ ("PII_WRITEUP.md", 222): (MISSING, "main-table KL and control ranges per field"),
+ ("PII_WRITEUP.md", 223): (MISSING, "main-table KL and control ranges per field"),
+ ("PII_WRITEUP.md", 224): (MISSING, "main-table KL and control ranges per field"),
+ ("PII_WRITEUP.md", 231): (SETTING, "an example ('born 1980') and a section reference"),
+ ("PII_WRITEUP.md", 265): (MISSING, "the earlier '65 to 91% at 1.5 x beta50' band (first curve analysis)"),
+ ("PII_WRITEUP.md", 280): (HAND, "rank correlations 0.20 / -0.31 / 0.67 / -0.09: fields_attention_table.txt"),
+ ("PII_WRITEUP.md", 281): (HAND, "median correlations 0.96 / 0.92 and the paired 0.92 / 0.89: fields_attention_table.txt"),
+ ("PII_WRITEUP.md", 286): (HAND, "beta50 range 2.25 to 2.53: fields_curves_table_llr_new.txt (age, copy_name)"),
+ ("PII_WRITEUP.md", 287): (DERIVED, "within-kind beta50 ranges from the per-use tables (fields_curves_table_llr_*.txt)"),
+ ("PII_WRITEUP.md", 288): (HAND, "per-use beta50, span-trained: fields_curves_table_llr_span.txt"),
+ ("PII_WRITEUP.md", 289): (HAND, "per-use beta50, span-trained: fields_curves_table_llr_span.txt"),
+ ("PII_WRITEUP.md", 316): (SETTING, "strength grid"),
+ ("PII_WRITEUP.md", 320): (DERIVED, "fine minus coarse pooled beta50: fields_make_figures.txt (2.116 - 2.252 = -0.14, ...)"),
+ ("PII_WRITEUP.md", 321): (DERIVED, "fine minus coarse pooled beta50: fields_make_figures.txt (2.278 - 2.535 = -0.26, ...)"),
+ ("PII_WRITEUP.md", 326): (MISSING, "per-field ranges of the beta50 ratio between the directions (figure 3 caption)"),
+ ("PII_WRITEUP.md", 332): (MISSING, "lower end of the removed-share range in figure 6 (read from the figure data)"),
+ ("PII_WRITEUP.md", 339): (HAND, "per-use beta50, span-trained: fields_curves_table_llr_span.txt"),
+ ("PII_WRITEUP.md", 390): (DERIVED, "fine minus coarse pooled beta50: fields_make_figures.txt"),
+ ("PII_WRITEUP.md", 410): (SETTING, "list number, example year"),
+ ("RECALL_FOLLOWUP_RESULTS.md", 76): (HAND, "-58 and -71: A2_all.txt (every-mention mark minus instruction, O2)"),
+ ("RECALL.md", 24): (HAND, "rounded summary of the windows +1.4 / +1.5: abl_simple2_vs_simple3.txt"),
+}

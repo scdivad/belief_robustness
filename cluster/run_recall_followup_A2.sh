@@ -12,10 +12,10 @@ case $M in
   *) echo "unknown M=$M"; exit 1 ;;
 esac
 export HF_HOME=/share/huggingface/transformers HF_HUB_OFFLINE=1 BASE_KIND=vanilla_sft PROMPT_FMT=inline CHAT_THINK=0 BASE_PATH=$BP VEC=$V MODEL=$M
-L=$R/logs; S=$L/recall_fA2_$M.status; cd $R/extras/pii
+L=$R/logs; S=$L/recall_fA2_$M.status; cd $R/extras/pii/main
 say() { echo "$1 $(date -u +%H:%M) UTC" | tee -a $S; }
 fail() { say "FAILED: $1"; tail -20 "$2"; exit 1; }
-O=results/raw/exp_pii_recall_override_all_$M.json
+O=override/results/raw/exp_pii_recall_override_all_$M.json
 say "start A2: $M on GPU ${CUDA_VISIBLE_DEVICES:-?}, commit $(git rev-parse --short HEAD)"
-[ -f $O ] || { python scripts/exp_pii_recall_override_all.py > $L/recall_fA2_${M}.log 2>&1 || fail "A2 run" $L/recall_fA2_${M}.log; }
+[ -f $O ] || { python override/scripts/exp_pii_recall_override_all.py > $L/recall_fA2_${M}.log 2>&1 || fail "A2 run" $L/recall_fA2_${M}.log; }
 say "RECALL_FA2_DONE ($M)"

@@ -12,15 +12,15 @@ case $M in
   *) echo "unknown M=$M"; exit 1 ;;
 esac
 export HF_HOME=/share/huggingface/transformers HF_HUB_OFFLINE=1 BASE_KIND=vanilla_sft PROMPT_FMT=inline CHAT_THINK=0 BASE_PATH=$BP VEC=$V MODEL=$M
-L=$R/logs; S=$L/recall_fA_$M.status; cd $R/extras/pii
+L=$R/logs; S=$L/recall_fA_$M.status; cd $R/extras/pii/main
 say() { echo "$1 $(date -u +%H:%M) UTC" | tee -a $S; }
 fail() { say "FAILED: $1"; tail -20 "$2"; exit 1; }
 EV=$L/recall_fB_${M}_eval_${M}-wB-guess.log
 grep -q "^b\* " $EV 2>/dev/null || fail "no B analysis for $M" /dev/null
 BS=$(grep -m1 "^b\* " $EV | sed -E 's/^b\* \([^)]*\): ([^;]+);.*/\1/'); case "$BS" in ">"*) BS=5 ;; esac
 say "start A: $M on GPU ${CUDA_VISIBLE_DEVICES:-?}, b* $BS (from B), commit $(git rev-parse --short HEAD)"
-O=results/raw/exp_pii_recall_override_$M.json
-[ -f $O ] || { WORDING=results/recall_wordings_$M.json BSTAR=$BS python scripts/exp_pii_recall_override.py > $L/recall_fA_${M}.log 2>&1 || fail "override run" $L/recall_fA_${M}.log; }
-python -I scripts/exp_pii_recall_override_eval.py $M > $L/recall_fA_${M}_report.log 2>&1 || fail "override analysis" $L/recall_fA_${M}_report.log
+O=override/results/raw/exp_pii_recall_override_$M.json
+[ -f $O ] || { WORDING=recall/results/recall_wordings_$M.json BSTAR=$BS python override/scripts/exp_pii_recall_override.py > $L/recall_fA_${M}.log 2>&1 || fail "override run" $L/recall_fA_${M}.log; }
+python -I override/scripts/exp_pii_recall_override_eval.py $M > $L/recall_fA_${M}_report.log 2>&1 || fail "override analysis" $L/recall_fA_${M}_report.log
 grep -E "SUCCESS CRITERION" $L/recall_fA_${M}_report.log >> $S
 say "RECALL_FA_DONE ($M)"

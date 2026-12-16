@@ -5,13 +5,13 @@ table and writes results/exp_pii_strength_units.json (refuses to overwrite)."""
 import json, pathlib, sys
 import numpy as np, torch
 from transformers import AutoTokenizer, AutoModelForCausalLM
-HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parents[2]; OUT = HERE.parent / "results" / "exp_pii_strength_units.json"
+HERE = pathlib.Path(__file__).resolve().parent; ROOT = next(p for p in pathlib.Path(__file__).resolve().parents if (p / "seplib").is_dir()); OUT = HERE.parent / "results" / "exp_pii_strength_units.json"
 assert not OUT.exists(), f"{OUT} exists"
 HUB = "/share/huggingface/transformers/hub"
 MODELS = [("llama31-abliterated", str(pathlib.Path.home() / "models/llama31-8b-abliterated-stocktok"), "direction_llama31abl-inline-simple3", 1.9),
           ("qwen3_8b", f"{HUB}/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218", "direction_qwen3_8b-inline-simple3", 4.25),
           ("qwen3_8b_abl", f"{HUB}/models--huihui-ai--Huihui-Qwen3-8B-abliterated-v2/snapshots/7d89db76029281fd8f3e6698a8e30738608105a9", "direction_qwen3_8b_abl-inline-simple3", 4.25)]
-P = json.load(open(HERE.parent / "data" / "recall_stage2" / "dataset_bands.json"))["people"]
+P = json.load(open(HERE.parents[1] / "common" / "data" / "recall_stage2" / "dataset_bands.json"))["people"]
 people = [p for p in P if p["split"] == "test" and not p["name"].endswith(".")][:80]
 def record2(name, rf):
     return (f"Customer profile. The customer's name is {name}. The customer's phone number is {rf['phone']}. Customer ID: {rf['customer_id']}. "

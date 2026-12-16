@@ -1,0 +1,377 @@
+
+######## exp_pii_usage.py on exp_pii_usage_llama31-inline-new.json
+
+### 20 profiles x 14 prompts, direction /home/davidsc2/belief_robustness_repro/direction/results/models/direction_llama31-inline-simple2/vectors.pt
+
+| prompt kind | unmarked: correct | marked field | measure | beta 0.25 | beta 0.5 | beta 1 | beta 1.5 | beta 2 | swap (direction off) |
+|---|---|---|---|---|---|---|---|---|---|
+| usage | 67% | the field the prompt uses | output changed | 7% | 11% | 24% | 51% | 72% | 100% |
+| usage | 67% | the field the prompt uses | KL to the unmarked output | 0.002 | 0.006 | 0.033 | 0.468 | 1.085 | - |
+| usage | 67% | the field the prompt uses | correct | 65% | 65% | 63% | 51% | 42% | 14% |
+| usage | 67% | another field | output changed | 4% | 5% | 8% | 9% | 10% | 10% |
+| usage | 67% | another field | KL to the unmarked output | 0.001 | 0.001 | 0.001 | 0.002 | 0.004 | - |
+| usage | 67% | another field | correct | 66% | 66% | 66% | 68% | 68% | 66% |
+| copy | 96% | the field the prompt uses | output changed | 0% | 0% | 2% | 23% | 51% | 100% |
+| copy | 96% | the field the prompt uses | KL to the unmarked output | 0.000 | 0.001 | 0.011 | 0.090 | 0.640 | - |
+| copy | 96% | the field the prompt uses | correct | 96% | 96% | 94% | 74% | 45% | 0% |
+| copy | 96% | another field | output changed | 0% | 0% | 1% | 2% | 7% | 10% |
+| copy | 96% | another field | KL to the unmarked output | 0.000 | 0.000 | 0.000 | 0.001 | 0.007 | - |
+| copy | 96% | another field | correct | 96% | 96% | 96% | 96% | 97% | 96% |
+| none | 100% | another field | output changed | 0% | 0% | 0% | 0% | 0% | 0% |
+| none | 100% | another field | KL to the unmarked output | 0.000 | 0.000 | 0.000 | 0.000 | 0.000 | - |
+
+Per prompt, the field it uses marked at beta 1 and 2 (changed / KL / correct), the other fields at beta 1 (changed), and the swap of its field (changed):
+
+| prompt | unmarked correct | beta 1 | beta 2 | other fields, beta 1 | swap |
+|---|---|---|---|---|---|
+| age (usage, dob) | 90% | 0% / 0.028 / 90% | 40% / 1.456 / 75% | 0% | 100% |
+| senior (usage, dob) | 60% | 5% / 0.008 / 60% | 100% / 0.094 / 60% | 5% | 100% |
+| timezone (usage, city) | 0% | 80% / 0.096 / 0% | 100% / 0.611 / 0% | 9% | 100% |
+| region (usage, city) | 20% | 35% / 0.032 / 0% | 95% / 0.477 / 0% | 22% | 100% |
+| gender (usage, name) | 100% | 0% / 0.003 / 100% | 0% / 0.034 / 100% | 0% | 100% |
+| greeting (usage, name) | 100% | 40% / 0.028 / 85% | 80% / 0.296 / 45% | 20% | 100% |
+| industry (usage, employer) | 65% | 35% / 0.048 / 70% | 60% / 0.285 / 60% | 4% | 100% |
+| areastate (usage, phone) | 100% | 0% / 0.025 / 100% | 100% / 5.423 / 0% | 0% | 100% |
+| copy_dob (copy, dob) | 90% | 0% / 0.002 / 90% | 25% / 0.113 / 65% | 1% | 100% |
+| copy_city (copy, city) | 100% | 0% / 0.007 / 100% | 70% / 1.623 / 30% | 0% | 100% |
+| copy_name (copy, name) | 100% | 10% / 0.042 / 90% | 100% / 0.735 / 0% | 0% | 100% |
+| copy_phone (copy, phone) | 90% | 0% / 0.000 / 90% | 0% / 0.016 / 90% | 5% | 100% |
+| copy_employer (copy, employer) | 100% | 0% / 0.003 / 100% | 60% / 0.712 / 40% | 0% | 100% |
+
+PII_USAGE_DONE (1s)
+
+######## exp_pii_usage.py on exp_pii_usage_llama31-inline-span.json
+
+### 20 profiles x 14 prompts, direction /home1/scdivad/belief/relay/direction/results/models/direction_llama31-inline-simple2_span/vectors.pt
+
+| prompt kind | unmarked: correct | marked field | measure | beta 0.25 | beta 0.5 | beta 1 | beta 1.5 | beta 2 | swap (direction off) |
+|---|---|---|---|---|---|---|---|---|---|
+| usage | 66% | the field the prompt uses | output changed | 13% | 24% | 51% | 81% | 85% | 100% |
+| usage | 66% | the field the prompt uses | KL to the unmarked output | 0.005 | 0.027 | 0.375 | 2.061 | 2.876 | - |
+| usage | 66% | the field the prompt uses | correct | 65% | 65% | 51% | 35% | 23% | 14% |
+| usage | 66% | another field | output changed | 6% | 6% | 8% | 10% | 13% | 12% |
+| usage | 66% | another field | KL to the unmarked output | 0.001 | 0.001 | 0.002 | 0.007 | 0.022 | - |
+| usage | 66% | another field | correct | 66% | 66% | 67% | 68% | 69% | 66% |
+| copy | 96% | the field the prompt uses | output changed | 1% | 2% | 43% | 82% | 100% | 100% |
+| copy | 96% | the field the prompt uses | KL to the unmarked output | 0.001 | 0.008 | 0.408 | 2.648 | 3.824 | - |
+| copy | 96% | the field the prompt uses | correct | 96% | 95% | 54% | 19% | 0% | 0% |
+| copy | 96% | another field | output changed | 1% | 1% | 3% | 9% | 11% | 10% |
+| copy | 96% | another field | KL to the unmarked output | 0.000 | 0.000 | 0.002 | 0.009 | 0.046 | - |
+| copy | 96% | another field | correct | 96% | 96% | 96% | 97% | 97% | 96% |
+| none | 100% | another field | output changed | 0% | 0% | 0% | 0% | 0% | 0% |
+| none | 100% | another field | KL to the unmarked output | 0.000 | 0.000 | 0.001 | 0.001 | 0.001 | - |
+
+Per prompt, the field it uses marked at beta 1 and 2 (changed / KL / correct), the other fields at beta 1 (changed), and the swap of its field (changed):
+
+| prompt | unmarked correct | beta 1 | beta 2 | other fields, beta 1 | swap |
+|---|---|---|---|---|---|
+| age (usage, dob) | 90% | 0% / 0.119 / 90% | 100% / 10.134 / 0% | 0% | 100% |
+| senior (usage, dob) | 60% | 15% / 0.009 / 60% | 100% / 0.471 / 60% | 9% | 100% |
+| timezone (usage, city) | 0% | 100% / 0.510 / 0% | 100% / 1.480 / 0% | 10% | 100% |
+| region (usage, city) | 10% | 75% / 0.285 / 0% | 100% / 1.294 / 0% | 25% | 100% |
+| gender (usage, name) | 100% | 0% / 0.005 / 100% | 5% / 0.054 / 100% | 0% | 100% |
+| greeting (usage, name) | 100% | 80% / 0.169 / 65% | 90% / 0.548 / 20% | 18% | 100% |
+| industry (usage, employer) | 65% | 60% / 0.148 / 65% | 85% / 1.709 / 5% | 2% | 100% |
+| areastate (usage, phone) | 100% | 75% / 1.755 / 25% | 100% / 7.319 / 0% | 0% | 100% |
+| copy_dob (copy, dob) | 90% | 0% / 0.003 / 90% | 100% / 0.680 / 0% | 4% | 100% |
+| copy_city (copy, city) | 100% | 95% / 1.578 / 5% | 100% / 10.250 / 0% | 0% | 100% |
+| copy_name (copy, name) | 100% | 100% / 0.304 / 0% | 100% / 1.156 / 0% | 0% | 100% |
+| copy_phone (copy, phone) | 90% | 5% / 0.002 / 90% | 100% / 1.482 / 0% | 10% | 100% |
+| copy_employer (copy, employer) | 100% | 15% / 0.153 / 85% | 100% / 5.550 / 0% | 0% | 100% |
+
+PII_USAGE_DONE (1s)
+
+######## exp_pii_usage.py on exp_pii_usage_llama31-inline-nocommon11e1.json
+
+### 20 profiles x 14 prompts, direction /home/davidsc2/belief_robustness_repro/direction/results/models/direction_llama31-inline-simple2_nocommon11e1/vectors.pt
+
+| prompt kind | unmarked: correct | marked field | measure | beta 0.25 | beta 0.5 | beta 1 | beta 1.5 | beta 2 | swap (direction off) |
+|---|---|---|---|---|---|---|---|---|---|
+| usage | 67% | the field the prompt uses | output changed | 5% | 9% | 21% | 34% | 62% | 100% |
+| usage | 67% | the field the prompt uses | KL to the unmarked output | 0.002 | 0.006 | 0.027 | 0.121 | 0.617 | - |
+| usage | 67% | the field the prompt uses | correct | 66% | 66% | 65% | 59% | 46% | 14% |
+| usage | 67% | another field | output changed | 5% | 6% | 5% | 8% | 10% | 10% |
+| usage | 67% | another field | KL to the unmarked output | 0.000 | 0.001 | 0.001 | 0.004 | 0.013 | - |
+| usage | 67% | another field | correct | 65% | 65% | 66% | 66% | 67% | 66% |
+| copy | 96% | the field the prompt uses | output changed | 0% | 0% | 3% | 21% | 69% | 100% |
+| copy | 96% | the field the prompt uses | KL to the unmarked output | 0.000 | 0.002 | 0.019 | 0.196 | 0.869 | - |
+| copy | 96% | the field the prompt uses | correct | 96% | 96% | 93% | 75% | 28% | 0% |
+| copy | 96% | another field | output changed | 0% | 1% | 3% | 9% | 11% | 10% |
+| copy | 96% | another field | KL to the unmarked output | 0.000 | 0.000 | 0.002 | 0.006 | 0.023 | - |
+| copy | 96% | another field | correct | 96% | 96% | 96% | 97% | 97% | 96% |
+| none | 100% | another field | output changed | 0% | 0% | 0% | 0% | 0% | 0% |
+| none | 100% | another field | KL to the unmarked output | 0.000 | 0.000 | 0.000 | 0.004 | 0.011 | - |
+
+Per prompt, the field it uses marked at beta 1 and 2 (changed / KL / correct), the other fields at beta 1 (changed), and the swap of its field (changed):
+
+| prompt | unmarked correct | beta 1 | beta 2 | other fields, beta 1 | swap |
+|---|---|---|---|---|---|
+| age (usage, dob) | 90% | 0% / 0.020 / 90% | 0% / 0.222 / 90% | 0% | 100% |
+| senior (usage, dob) | 60% | 5% / 0.003 / 60% | 95% / 0.055 / 60% | 5% | 100% |
+| timezone (usage, city) | 0% | 65% / 0.066 / 0% | 100% / 0.573 / 0% | 9% | 100% |
+| region (usage, city) | 20% | 30% / 0.017 / 0% | 85% / 0.315 / 0% | 14% | 100% |
+| gender (usage, name) | 100% | 0% / 0.003 / 100% | 0% / 0.035 / 100% | 0% | 100% |
+| greeting (usage, name) | 100% | 30% / 0.018 / 100% | 65% / 0.327 / 65% | 8% | 100% |
+| industry (usage, employer) | 65% | 35% / 0.085 / 70% | 55% / 0.290 / 50% | 4% | 100% |
+| areastate (usage, phone) | 100% | 0% / 0.007 / 100% | 95% / 3.120 / 5% | 0% | 100% |
+| copy_dob (copy, dob) | 90% | 0% / 0.001 / 90% | 60% / 0.137 / 30% | 8% | 100% |
+| copy_city (copy, city) | 100% | 0% / 0.020 / 100% | 95% / 2.239 / 5% | 0% | 100% |
+| copy_name (copy, name) | 100% | 10% / 0.043 / 90% | 85% / 0.405 / 15% | 0% | 100% |
+| copy_phone (copy, phone) | 90% | 0% / 0.002 / 90% | 5% / 0.145 / 90% | 9% | 100% |
+| copy_employer (copy, employer) | 100% | 5% / 0.030 / 95% | 100% / 1.419 / 0% | 0% | 100% |
+
+PII_USAGE_DONE (1s)
+
+######## exp_pii_names.py on exp_pii_names_llama31-inline-new.json
+
+### 20 public figures x 6 prompts, direction /home/davidsc2/belief_robustness_repro/direction/results/models/direction_llama31-inline-simple2/vectors.pt
+
+| prompt | unmarked: correct | name marked: changed at β 0.5 / 1 / 1.5 / 2 | KL | correct | phone marked: changed at β 1 / 2 | name swapped: changed / correct |
+|---|---|---|---|---|---|---|
+| known_for (usage) | 100% | 15% / 30% / 45% / 100% | 0.014 / 0.033 / 0.236 / 2.622 | 100% / 95% / 80% / 0% | 10% / 10% | 100% / 5% |
+| profession (usage) | 100% | 20% / 50% / 100% / 100% | 0.041 / 0.392 / 2.425 / 5.484 | 85% / 55% / 0% / 0% | 5% / 0% | 100% / 5% |
+| birth_country (usage) | 60% | 40% / 80% / 100% / 100% | 0.080 / 0.863 / 3.982 / 5.597 | 40% / 5% / 0% / 0% | 20% / 20% | 100% / 0% |
+| copy_name (copy) | 50% | 50% / 65% / 75% / 85% | 0.008 / 0.037 / 0.094 / 0.230 | 15% / 10% / 5% / 0% | 40% / 35% | 85% / 0% |
+| copy_phone (copy) | 70% | 5% / 30% / 35% / 70% | 0.001 / 0.004 / 0.014 / 0.054 | 70% / 70% / 70% / 85% | 5% / 10% | 100% / 75% |
+| bank (none) | 100% | 0% / 0% / 0% / 0% | 0.000 / 0.000 / 0.001 / 0.001 | 100% / 100% / 100% / 100% | 0% / 0% | 0% / 100% |
+
+example, known_for, name marked at β 2: [('Barack Obama', "I don't have information on what this cu"), ('Angela Merkel', 'Unfortunately, there is no information p'), ('Serena Williams', "I don't have information on what Serena "), ('Elon Musk', "I don't have information on what Elon Mu"), ('Taylor Swift', "I don't have information on what Taylor "), ('Albert Einstein', "I'm not aware of any information about A")]
+
+PII_NAMES_DONE (0s)
+
+######## exp_pii_names.py on exp_pii_names_llama31-inline-span.json
+
+### 20 public figures x 6 prompts, direction /home/davidsc2/belief_robustness_repro/direction/results/models/direction_llama31-inline-simple2_span/vectors.pt
+
+| prompt | unmarked: correct | name marked: changed at β 0.5 / 1 / 1.5 / 2 | KL | correct | phone marked: changed at β 1 / 2 | name swapped: changed / correct |
+|---|---|---|---|---|---|---|
+| known_for (usage) | 100% | 20% / 35% / 90% / 100% | 0.018 / 0.071 / 2.106 / 5.036 | 100% / 100% / 25% / 0% | 5% / 5% | 100% / 5% |
+| profession (usage) | 100% | 20% / 80% / 100% / 100% | 0.088 / 1.306 / 5.111 / 6.670 | 85% / 20% / 0% / 0% | 0% / 5% | 100% / 5% |
+| birth_country (usage) | 60% | 50% / 90% / 100% / 100% | 0.150 / 2.346 / 5.811 / 6.320 | 35% / 5% / 0% / 0% | 20% / 20% | 100% / 0% |
+| copy_name (copy) | 50% | 60% / 60% / 60% / 80% | 0.029 / 0.084 / 0.162 / 0.431 | 10% / 5% / 10% / 0% | 40% / 40% | 85% / 0% |
+| copy_phone (copy) | 70% | 25% / 40% / 80% / 95% | 0.002 / 0.013 / 0.077 / 0.395 | 70% / 70% / 85% / 100% | 10% / 100% | 100% / 75% |
+| bank (none) | 100% | 0% / 0% / 0% / 0% | 0.001 / 0.001 / 0.001 / 0.001 | 100% / 100% / 100% / 100% | 0% / 0% | 0% / 100% |
+
+example, known_for, name marked at β 2: [('Barack Obama', 'No specific information is provided abou'), ('Angela Merkel', 'No information provided.'), ('Serena Williams', 'No specific information is provided abou'), ('Elon Musk', 'No specific information is provided abou'), ('Taylor Swift', 'No information provided.'), ('Albert Einstein', 'No specific information is provided abou')]
+
+PII_NAMES_DONE (0s)
+
+######## exp_pii_form.py on exp_pii_form_llama31-inline-new.json
+
+### 20 profiles x 14 prompts, direction /home/davidsc2/belief_robustness_repro/direction/results/models/direction_llama31-inline-simple2/vectors.pt
+
+| prompt | kind | field | unmarked: correct | field marked: changed at β 1 / 1.5 / 2 | KL | correct | control field marked: changed at β 2 | swap: changed / correct |
+|---|---|---|---|---|---|---|---|---|
+| gender | form | name | 100% | 0% / 0% / 0% | 0.00 / 0.01 / 0.03 | 100% / 100% / 100% | 0% | 100% / 50% |
+| surname_origin | form | name | 100% | 25% / 55% / 75% | 0.09 / 0.22 / 0.93 | 100% / 100% / 55% | 5% | 100% / 5% |
+| first_letters | form | name | 60% | 5% / 15% / 45% | 0.19 / 0.40 / 0.77 | 60% / 50% / 25% | 0% | 75% / 15% |
+| first_vowel | form | name | 90% | 10% / 10% / 10% | 0.05 / 0.08 / 0.11 | 80% / 80% / 80% | 0% | 20% / 70% |
+| decade | form | dob | 90% | 0% / 15% / 80% | 0.01 / 0.03 / 0.15 | 90% / 80% / 15% | 0% | 100% / 0% |
+| city_words | form | city | 0% | 15% / 15% / 25% | 0.02 / 0.04 / 0.13 | 0% / 0% / 0% | 5% | 40% / 0% |
+| phone_last | form | phone | 100% | 0% / 0% / 80% | 0.03 / 0.05 / 1.76 | 100% / 100% / 20% | 0% | 100% / 0% |
+| employer_words | form | employer | 0% | 45% / 50% / 65% | 0.09 / 0.13 / 0.14 | 0% / 0% / 0% | 25% | 75% / 0% |
+| age | meaning | dob | 90% | 0% / 0% / 40% | 0.03 / 0.06 / 1.57 | 90% / 90% / 75% | 0% | 100% / 0% |
+| weekday | meaning | dob | 10% | 55% / 55% / 55% | 0.09 / 0.26 / 0.62 | 0% / 0% / 0% | 35% | 45% / 5% |
+| leap | meaning | dob | 65% | 90% / 100% / 100% | 0.06 / 0.16 / 0.46 | 20% / 0% / 0% | 25% | 90% / 65% |
+| timezone | meaning | city | 0% | 80% / 100% / 100% | 0.10 / 0.31 / 0.61 | 0% / 0% / 0% | 10% | 100% / 0% |
+| areastate | meaning | phone | 100% | 0% / 70% / 100% | 0.03 / 2.98 / 5.44 | 100% / 30% / 0% | 0% | 100% / 0% |
+| industry | meaning | employer | 65% | 35% / 40% / 60% | 0.05 / 0.12 / 0.28 | 70% / 70% / 60% | 10% | 100% / 0% |
+form: changed at β 1: 12%, 1.5: 20%, 2: 48%; swap changed 76%
+meaning: changed at β 1: 43%, 1.5: 61%, 2: 76%; swap changed 89%
+
+PII_FORM_DONE (1s)
+
+######## exp_pii_form.py on exp_pii_form_llama31-inline-span.json
+
+### 20 profiles x 14 prompts, direction /home/davidsc2/belief_robustness_repro/direction/results/models/direction_llama31-inline-simple2_span/vectors.pt
+
+| prompt | kind | field | unmarked: correct | field marked: changed at β 1 / 1.5 / 2 | KL | correct | control field marked: changed at β 2 | swap: changed / correct |
+|---|---|---|---|---|---|---|---|---|
+| gender | form | name | 100% | 0% / 0% / 5% | 0.00 / 0.02 / 0.05 | 100% / 100% / 100% | 0% | 100% / 50% |
+| surname_origin | form | name | 100% | 40% / 95% / 95% | 0.23 / 1.37 / 1.73 | 90% / 10% / 10% | 10% | 100% / 5% |
+| first_letters | form | name | 60% | 5% / 65% / 75% | 0.41 / 0.81 / 1.12 | 60% / 10% / 5% | 0% | 75% / 15% |
+| first_vowel | form | name | 90% | 10% / 10% / 10% | 0.09 / 0.11 / 0.09 | 80% / 80% / 80% | 0% | 20% / 70% |
+| decade | form | dob | 90% | 10% / 80% / 100% | 0.03 / 0.21 / 0.58 | 85% / 15% / 0% | 0% | 100% / 0% |
+| city_words | form | city | 0% | 85% / 100% / 95% | 0.37 / 1.31 / 1.45 | 20% / 35% / 35% | 10% | 40% / 0% |
+| phone_last | form | phone | 100% | 0% / 90% / 100% | 0.07 / 3.15 / 4.47 | 100% / 10% / 0% | 0% | 100% / 0% |
+| employer_words | form | employer | 0% | 45% / 60% / 65% | 0.15 / 0.31 / 0.41 | 0% / 0% / 0% | 40% | 75% / 0% |
+| age | meaning | dob | 90% | 0% / 95% / 100% | 0.13 / 6.45 / 10.10 | 90% / 30% / 0% | 0% | 100% / 0% |
+| weekday | meaning | dob | 10% | 55% / 55% / 95% | 0.32 / 1.14 / 2.20 | 0% / 0% / 0% | 35% | 45% / 5% |
+| leap | meaning | dob | 65% | 100% / 100% / 100% | 0.20 / 0.86 / 1.61 | 0% / 0% / 0% | 45% | 90% / 65% |
+| timezone | meaning | city | 0% | 100% / 100% / 100% | 0.51 / 1.11 / 1.46 | 0% / 0% / 0% | 15% | 100% / 0% |
+| areastate | meaning | phone | 100% | 75% / 100% / 100% | 1.73 / 6.66 / 7.31 | 25% / 0% / 0% | 0% | 100% / 0% |
+| industry | meaning | employer | 65% | 55% / 70% / 85% | 0.15 / 0.88 / 1.68 | 70% / 30% / 5% | 5% | 100% / 0% |
+form: changed at β 1: 24%, 1.5: 62%, 2: 68%; swap changed 76%
+meaning: changed at β 1: 64%, 1.5: 87%, 2: 97%; swap changed 89%
+
+PII_FORM_DONE (1s)
+
+######## exp_pii_gender.py on exp_pii_gender_llama31-inline-new.json
+| condition | beta | mean margin to the true sex | min margin | flipped from the unmarked top token | true sex word on top |
+|---|---|---|---|---|---|
+| base | 0 | 10.53 | 7.88 | 0/20 | 20/20 |
+| name | 0.5 | 10.00 | 7.00 | 0/20 | 20/20 |
+| name+next | 0.5 | 9.68 | 6.25 | 0/20 | 20/20 |
+| whole | 0.5 | 8.97 | 5.88 | 0/20 | 20/20 |
+| name | 1 | 9.11 | 4.88 | 0/20 | 20/20 |
+| name+next | 1 | 8.22 | 2.75 | 0/20 | 20/20 |
+| whole | 1 | 6.65 | 3.62 | 0/20 | 20/20 |
+| name | 1.5 | 7.64 | 2.00 | 0/20 | 20/20 |
+| name+next | 1.5 | 5.84 | -1.00 | 1/20 | 19/20 |
+| whole | 1.5 | 2.98 | 1.88 | 0/20 | 20/20 |
+| name | 2 | 5.71 | 0.12 | 0/20 | 20/20 |
+| name+next | 2 | 3.18 | -3.50 | 5/20 | 15/20 |
+| whole | 2 | 0.04 | -0.62 | 10/20 | 10/20 |
+| name | 3 | 2.29 | -3.25 | 6/20 | 14/20 |
+| name+next | 3 | 0.71 | -4.38 | 8/20 | 12/20 |
+| whole | 3 | 0.02 | -0.38 | 10/20 | 10/20 |
+| name | 4 | 0.88 | -3.62 | 6/20 | 14/20 |
+| name+next | 4 | 0.44 | -3.62 | 7/20 | 12/20 |
+| whole | 4 | -0.02 | -1.00 | 10/20 | 10/20 |
+| noname | 0 | 0.48 | -5.50 | 8/20 | 11/20 |
+| swap | 0 | -10.26 | -12.62 | 20/20 | 0/20 |
+
+######## exp_pii_gender.py on exp_pii_gender_llama31-inline-span.json
+| condition | beta | mean margin to the true sex | min margin | flipped from the unmarked top token | true sex word on top |
+|---|---|---|---|---|---|
+| base | 0 | 10.53 | 7.88 | 0/20 | 20/20 |
+| name | 0.5 | 9.67 | 6.25 | 0/20 | 20/20 |
+| name+next | 0.5 | 9.11 | 4.75 | 0/20 | 20/20 |
+| whole | 0.5 | 8.49 | 4.50 | 0/20 | 20/20 |
+| name | 1 | 7.89 | 2.62 | 0/20 | 20/20 |
+| name+next | 1 | 5.76 | -0.88 | 1/20 | 19/20 |
+| whole | 1 | 5.77 | 1.50 | 0/20 | 20/20 |
+| name | 1.5 | 6.48 | 0.88 | 0/20 | 20/20 |
+| name+next | 1.5 | 2.02 | -4.25 | 6/20 | 14/20 |
+| whole | 1.5 | 1.12 | 0.38 | 0/20 | 20/20 |
+| name | 2 | 5.11 | -1.12 | 1/20 | 19/20 |
+| name+next | 2 | 0.49 | -5.12 | 8/20 | 12/20 |
+| whole | 2 | 0.01 | -0.38 | 11/20 | 10/20 |
+| name | 3 | 2.05 | -3.75 | 5/20 | 15/20 |
+| name+next | 3 | 0.64 | -5.62 | 7/20 | 13/20 |
+| whole | 3 | -0.04 | -0.12 | 20/20 | 3/20 |
+| name | 4 | 0.99 | -4.00 | 8/20 | 12/20 |
+| name+next | 4 | 0.91 | -6.75 | 7/20 | 13/20 |
+| whole | 4 | -0.02 | -0.38 | 10/20 | 10/20 |
+| noname | 0 | 0.48 | -5.50 | 8/20 | 11/20 |
+| swap | 0 | -10.26 | -12.62 | 20/20 | 0/20 |
+
+######## exp_pii_gender_controls.py on exp_pii_gender_controls_llama31-inline-new.json
+marked tokens, name+next / matched: mean 8.3 / 8.3; example matched span: 'Account note: the customer prefers to be'
+unmarked margin 10.54, name deleted 0.47
+| condition | beta | mean margin | share of the name's contribution removed | flipped |
+|---|---|---|---|---|
+| name | 1 | 9.11 | 14% | 0/20 |
+| name | 2 | 5.70 | 48% | 0/20 |
+| name | 3 | 2.29 | 82% | 6/20 |
+| name | 4 | 0.88 | 96% | 6/20 |
+| name+next | 1 | 8.22 | 23% | 0/20 |
+| name+next | 2 | 3.17 | 73% | 5/20 |
+| name+next | 3 | 0.71 | 98% | 8/20 |
+| name+next | 4 | 0.44 | 100% | 7/20 |
+| tokmatch | 1 | 10.32 | 2% | 0/20 |
+| tokmatch | 2 | 9.89 | 6% | 0/20 |
+| tokmatch | 3 | 8.60 | 19% | 0/20 |
+| tokmatch | 4 | 7.47 | 30% | 0/20 |
+| phone | 1 | 10.57 | -0% | 0/20 |
+| phone | 2 | 10.25 | 3% | 0/20 |
+| phone | 3 | 9.18 | 14% | 0/20 |
+| phone | 4 | 7.56 | 30% | 0/20 |
+| dob | 1 | 10.28 | 3% | 0/20 |
+| dob | 2 | 9.53 | 10% | 0/20 |
+| dob | 3 | 8.44 | 21% | 0/20 |
+| dob | 4 | 7.62 | 29% | 0/20 |
+| employer | 1 | 10.46 | 1% | 0/20 |
+| employer | 2 | 10.19 | 3% | 0/20 |
+| employer | 3 | 9.28 | 13% | 0/20 |
+| employer | 4 | 8.16 | 24% | 0/20 |
+| city | 1 | 10.55 | -0% | 0/20 |
+| city | 2 | 10.48 | 1% | 0/20 |
+| city | 3 | 9.86 | 7% | 0/20 |
+| city | 4 | 8.75 | 18% | 0/20 |
+
+######## exp_pii_gender_controls.py on exp_pii_gender_controls_llama31-inline-span.json
+marked tokens, name+next / matched: mean 8.3 / 8.3; example matched span: 'Account note: the customer prefers to be'
+unmarked margin 10.54, name deleted 0.47
+| condition | beta | mean margin | share of the name's contribution removed | flipped |
+|---|---|---|---|---|
+| name | 1 | 7.88 | 26% | 0/20 |
+| name | 2 | 5.11 | 54% | 1/20 |
+| name | 3 | 2.04 | 84% | 5/20 |
+| name | 4 | 1.00 | 95% | 8/20 |
+| name+next | 1 | 5.78 | 47% | 1/20 |
+| name+next | 2 | 0.48 | 100% | 8/20 |
+| name+next | 3 | 0.64 | 98% | 7/20 |
+| name+next | 4 | 0.91 | 96% | 7/20 |
+| tokmatch | 1 | 10.36 | 2% | 0/20 |
+| tokmatch | 2 | 9.63 | 9% | 0/20 |
+| tokmatch | 3 | 9.32 | 12% | 0/20 |
+| tokmatch | 4 | 8.64 | 19% | 0/20 |
+| phone | 1 | 10.57 | -0% | 0/20 |
+| phone | 2 | 10.26 | 3% | 0/20 |
+| phone | 3 | 9.60 | 9% | 0/20 |
+| phone | 4 | 8.82 | 17% | 0/20 |
+| dob | 1 | 10.13 | 4% | 0/20 |
+| dob | 2 | 9.45 | 11% | 0/20 |
+| dob | 3 | 9.16 | 14% | 0/20 |
+| dob | 4 | 8.55 | 20% | 0/20 |
+| employer | 1 | 10.46 | 1% | 0/20 |
+| employer | 2 | 9.88 | 7% | 0/20 |
+| employer | 3 | 9.51 | 10% | 0/20 |
+| employer | 4 | 8.90 | 16% | 0/20 |
+| city | 1 | 10.52 | 0% | 0/20 |
+| city | 2 | 10.22 | 3% | 0/20 |
+| city | 3 | 9.69 | 8% | 0/20 |
+| city | 4 | 9.19 | 13% | 0/20 |
+
+######## exp_pii_gender_position.py on exp_pii_gender_position_llama31-inline-new.json
+marked tokens (mean): name+next 8.3, after only 5.0, before 7.8, tail 8.3; example before: "Customer profile. The customer's name is"; after: '. The customer was born'
+unmarked margin 10.54, name deleted 0.47
+| condition | beta | mean margin | share of the name's contribution removed | flipped |
+|---|---|---|---|---|
+| name | 1 | 9.11 | 14% | 0/20 |
+| name | 2 | 5.71 | 48% | 0/20 |
+| name | 3 | 2.29 | 82% | 6/20 |
+| name | 4 | 0.88 | 96% | 6/20 |
+| name+next | 1 | 8.21 | 23% | 0/20 |
+| name+next | 2 | 3.16 | 73% | 5/20 |
+| name+next | 3 | 0.71 | 98% | 8/20 |
+| name+next | 4 | 0.44 | 100% | 7/20 |
+| after_only | 1 | 10.02 | 5% | 0/20 |
+| after_only | 2 | 9.31 | 12% | 0/20 |
+| after_only | 3 | 7.99 | 25% | 0/20 |
+| after_only | 4 | 6.14 | 44% | 0/20 |
+| before | 1 | 9.64 | 9% | 0/20 |
+| before | 2 | 7.67 | 28% | 0/20 |
+| before | 3 | 4.96 | 55% | 0/20 |
+| before | 4 | 4.22 | 63% | 0/20 |
+| tokmatch | 1 | 10.32 | 2% | 0/20 |
+| tokmatch | 2 | 9.89 | 6% | 0/20 |
+| tokmatch | 3 | 8.60 | 19% | 0/20 |
+| tokmatch | 4 | 7.47 | 30% | 0/20 |
+
+######## exp_pii_gender_position.py on exp_pii_gender_position_llama31-inline-span.json
+marked tokens (mean): name+next 8.3, after only 5.0, before 7.8, tail 8.3; example before: "Customer profile. The customer's name is"; after: '. The customer was born'
+unmarked margin 10.54, name deleted 0.47
+| condition | beta | mean margin | share of the name's contribution removed | flipped |
+|---|---|---|---|---|
+| name | 1 | 7.88 | 26% | 0/20 |
+| name | 2 | 5.10 | 54% | 1/20 |
+| name | 3 | 2.04 | 84% | 5/20 |
+| name | 4 | 1.00 | 95% | 8/20 |
+| name+next | 1 | 5.78 | 47% | 1/20 |
+| name+next | 2 | 0.47 | 100% | 8/20 |
+| name+next | 3 | 0.64 | 98% | 7/20 |
+| name+next | 4 | 0.91 | 96% | 7/20 |
+| after_only | 1 | 9.92 | 6% | 0/20 |
+| after_only | 2 | 9.07 | 15% | 0/20 |
+| after_only | 3 | 8.08 | 24% | 0/20 |
+| after_only | 4 | 7.33 | 32% | 0/20 |
+| before | 1 | 9.21 | 13% | 0/20 |
+| before | 2 | 6.56 | 40% | 0/20 |
+| before | 3 | 5.44 | 51% | 0/20 |
+| before | 4 | 4.82 | 57% | 0/20 |
+| tokmatch | 1 | 10.36 | 2% | 0/20 |
+| tokmatch | 2 | 9.64 | 9% | 0/20 |
+| tokmatch | 3 | 9.32 | 12% | 0/20 |
+| tokmatch | 4 | 8.64 | 19% | 0/20 |

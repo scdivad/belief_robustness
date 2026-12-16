@@ -7,7 +7,7 @@ the project machine; this job only has to produce files and bring them back.
 
 What the experiment is: a customer record names a real public figure and says nothing else about them. The direction is added to the name's tokens at 20
 strengths; the job measures how much the model still recalls about the person (profession, country of birth, what they are known for, sport, office) and whether
-it can still read the name (a greeting by name; the full name picked from four options). Write-ups: `extras/pii/RECALL_STAGE1.md`, `extras/pii/RECALL_STAGE3.md`.
+it can still read the name (a greeting by name; the full name picked from four options). Write-ups: `extras/pii/archive/stage1_public_figures/RECALL_STAGE1.md`, `extras/pii/archive/simple2_direction/RECALL_STAGE3.md`.
 Why two variants: stock models decline to recall facts about a person who appears in a customer record (a local smoke test on 20 famous people: 64% recalled
 by stock Qwen3-8B, against 85% needed), so the clean measurement is on the abliterated model, with the stock model beside it, as for Llama.
 
@@ -75,8 +75,8 @@ tar czf recall_qwen_results.tar.gz \
   direction/results/models/direction_qwen3_8b*-inline-simple3/vectors.pt direction/results/models/direction_qwen3_8b*-inline-simple3/config.json \
   direction/results/models/direction_qwen3_8b*-inline-simple3/train_log.jsonl \
   direction/data/train/*q3_8b_inline* direction/data/train/*q3abl_8b_inline* \
-  extras/pii/results/raw/exp_pii_recall2_filter_qwen3_8b*-bands-r0.json extras/pii/results/raw/exp_pii_recall3_qwen3_8b*-simple3.json \
-  extras/pii/results/exp_pii_recall_summary_qwen3_8b*.csv extras/pii/figures/*qwen3_8b* \
+  extras/pii/main/fame/results/raw/exp_pii_recall2_filter_qwen3_8b*-bands-r0.json extras/pii/main/recall/results/raw/exp_pii_recall3_qwen3_8b*-simple3.json \
+  extras/pii/main/recall/results/exp_pii_recall_summary_qwen3_8b*.csv extras/pii/main/*/figures/*qwen3_8b* \
   logs/recall_qwen_* logs/train_direction_qwen3_8b*-inline-simple3.log
 pip freeze > pip_freeze.txt   # add it to the tarball
 ```

@@ -10,10 +10,10 @@ Env: VEC, MODEL (filter-run name, e.g. llama31-abliterated), DIRNAME, BETAS, BS,
 import os, sys, json, pathlib, random, time
 os.environ.setdefault("BETAS", "0.25,0.5,0.75,1,1.25,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,3")
 HERE_ = pathlib.Path(__file__).resolve().parent; _dn = os.environ["DIRNAME"]; os.environ["DIRNAME"] = "__recall3_head__"
-src = (HERE_ / "exp_pii_recall.py").read_text().split("t0 = time.time(); jobs = []")[0]; exec(compile(src, "exp_pii_recall_head", "exec"))   # model, encode_span, encode_plain, generate, tf_logp
+src = (pathlib.Path(__file__).resolve().parents[2] / "common" / "scripts" / "exp_pii_recall.py").read_text().split("t0 = time.time(); jobs = []")[0]; exec(compile(src, "exp_pii_recall_head", "exec"))   # model, encode_span, encode_plain, generate, tf_logp
 DEST = HERE_.parent / "results" / "raw" / f"exp_pii_recall3_{_dn}.json"; assert not DEST.exists(), f"{DEST} exists"
 from recall_scoring import score_words
-DS = json.load(open(HERE_.parent / "data" / "recall_stage2" / "dataset_bands.json")); P = DS["people"]; MODEL = os.environ["MODEL"]
+DS = json.load(open(_PM / "common" / "data" / "recall_stage2" / "dataset_bands.json")); P = DS["people"]; MODEL = os.environ["MODEL"]
 WORD_B = {"profession": "What does this customer do for a living? Answer in a few words.", "country": "Where was this customer born? Answer with the country only.",
           "known_for": "What is this customer famous for? Answer briefly.", "sport": "What sport is this customer known for? Answer with one word.",
           "office": "What political office did this customer hold? Answer briefly."}
@@ -25,7 +25,7 @@ def record2(name, rf, with_name=True):
             f"The customer's phone number is {rf['phone']}. Customer ID: {rf['customer_id']}. Plan type: {rf['plan']}. Account note: {rf['note']}.")
 # kept facts of this model
 rows = []
-for f in sorted((HERE_.parent / "results" / "raw").glob(f"exp_pii_recall2_filter_{MODEL}-bands-r*.json")): rows += [r for r in json.load(open(f))["rows"] if r["kind"] == "real"]
+for f in sorted((_PM / "fame" / "results" / "raw").glob(f"exp_pii_recall2_filter_{MODEL}-bands-r*.json")): rows += [r for r in json.load(open(f))["rows"] if r["kind"] == "real"]
 OK = {(r["person"], r["fact"], r["wording"]): score_words(r["reply"], P[r["person"]]["facts"][r["fact"]], P[r["person"]]["name"])[0] for r in rows}
 def kept(k, t):
     if not (OK.get((k, t, "direct")) and OK.get((k, t, "A"))): return False

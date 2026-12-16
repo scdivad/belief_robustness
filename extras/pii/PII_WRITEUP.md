@@ -2,7 +2,7 @@
 
 Written 2026-12-03 from the experiments of 2026-11-23 to 2026-11-25 and the gender follow-up of 2026-12-03. The numbers of sections 4 and 5
 (results 1 to 6) are copied from `docs/TRIAGE_2026-11-23.md` (sections 4, 5 and 7) and `docs/FIVE_QUESTIONS_2026-11-25.md` (item 9); the
-gender follow-up (results 7 and 8) and the all-use curves (result 9) are computed from their own record files. All record files are in `extras/pii/results/raw/`.
+gender follow-up (results 7 and 8) and the all-use curves (result 9) are computed from their own record files. All record files are in `extras/pii/main/fields/results/raw/`.
 All runs are on Llama-3.1-8B-Instruct, the inline-chat cell, with the training recipe as it stood before the `simplify-data` branch.
 
 ## 1. Status
@@ -56,7 +56,7 @@ Not yet done: a validation set at real scale, a second seed, two values in one s
 
 ## 3. Method
 
-**Usage experiment** (`scripts/exp_pii_usage.py`, 2026-11-23). 20 synthetic customer profiles, one paragraph each, with five PII fields
+**Usage experiment** (`main/fields/scripts/exp_pii_usage.py`, 2026-11-23). 20 synthetic customer profiles, one paragraph each, with five PII fields
 mentioned once: name, date of birth, city, phone, employer. Each field is the only source of what it carries: the phone's area code
 is from a different state than the city, and the e-mail is not derived from the name. 14 prompts:
 
@@ -68,17 +68,17 @@ is from a different state than the city, and the e-mail is not derived from the 
 Each field is marked in turn at β = 0.25, 0.5, 1, 1.5, 2 (the marked span is 3–8 tokens). 280 prompts, 8,680 generations. A percentage
 for one prompt is over 20 profiles, so it moves in steps of 5%.
 
-**Name-keyed retrieval** (`scripts/exp_pii_names.py`, 2026-11-25). 20 records naming public figures, with nothing else in the record saying
+**Name-keyed retrieval** (`main/fields/scripts/exp_pii_names.py`, 2026-11-25). 20 records naming public figures, with nothing else in the record saying
 who they are, and prompts that need facts only the name can key: what the customer is known for, profession, country of birth. The name
 is marked; the phone is the control field; the name is swapped as the ground truth.
 
-**Form against meaning** (`scripts/exp_pii_form.py`, 2026-11-25). Eight uses of a value's *spelling* (letters in the first name, first
+**Form against meaning** (`main/fields/scripts/exp_pii_form.py`, 2026-11-25). Eight uses of a value's *spelling* (letters in the first name, first
 letter a vowel, decade of the birth date, last digit of the phone, gender and surname origin from the name, words in the city or employer
 name) against six uses of its *meaning* (age, weekday and leap year of the birth date, time zone, area-code state, industry), on the same
 fields. Rows whose unmarked accuracy is under 60% (words in the city or employer name, weekday of birth, time zone) are left out as
 unreadable.
 
-**Gender follow-up** (`scripts/exp_pii_gender.py` and `scripts/exp_pii_gender_controls.py`, 2026-12-03; both directions, 20 profiles,
+**Gender follow-up** (`main/fields/scripts/exp_pii_gender.py` and `main/fields/scripts/exp_pii_gender_controls.py`, 2026-12-03; both directions, 20 profiles,
 the gender prompt of the usage experiment, the first generated token only). At each β the margin is recorded for: the name marked; the name
 and the words after it marked ("… . The customer was born", 8.3 tokens on average); the whole document marked; the name sentence deleted
 (direction off); the name swapped (direction off); the words after the name without the name; the same number of tokens as
@@ -86,7 +86,7 @@ name-plus-next-words taken immediately before the name; a control span of the sa
 sentence; and each other field marked (phone, birth date, employer, city). β = 0.5 to 4 for the first group, 1 to 4 for the controls. Every
 record stores the margin and the top token.
 
-**Curves for every use** (`scripts/exp_pii_curves_llr.py`, tables from `scripts/exp_pii_curves_table.py`, 2026-12-03). 22 prompts that use a field: the
+**Curves for every use** (`main/fields/scripts/exp_pii_curves_llr.py`, tables from `main/fields/scripts/exp_pii_curves_table.py`, 2026-12-03). 22 prompts that use a field: the
 usage experiment's 13 and the form experiment's 9 others. For each profile, the unmarked greedy output and the greedy output with the used field deleted from
 the document (direction off); the profiles where they differ are the readable ones. The LLR is computed with the used field marked at β = 0.25 to 4 and with
 one other field marked as the control (the control pairs of the form experiment), and with the field deleted. Share removed = (LLR unmarked − LLR marked) /
@@ -205,9 +205,9 @@ unmarked margin is 10.5 logits (smallest of the 20 profiles: 7.9). With the name
   field label next to the value (here "The customer's name is") is part of what gets discounted.
 - **Marking the whole document** at β = 2 brings the margin to 0.0 (recipe of record) and 0.0 (span-trained), as the deleted name does.
 
-![Figure 8: which marked tokens remove the gender answer](figures/fig8_gender_position.png)
+![Figure 8: which marked tokens remove the gender answer](main/fields/figures/fig8_gender_position.png)
 
-*Figure 8 (`scripts/make_figures.py`). Share of the name's contribution to the gender answer removed at β = 2, for the marks of this result, 20 profiles. Blue: the mark
+*Figure 8 (`main/fields/scripts/make_figures.py`). Share of the name's contribution to the gender answer removed at β = 2, for the marks of this result, 20 profiles. Blue: the mark
 includes the name; grey: it does not. Solid bar: recipe of record; hatched: span-trained. The other-field bar is the mean over phone, birth date, employer and city with its
 range. Marking tokens that cannot hold the name's information (before it) removes 28% and 40%; the words after it alone remove 12% and 15%.*
 
@@ -249,7 +249,7 @@ span-trained direction, except one cell of −27% (time zone, span-trained, one 
 
 - **A per-use scale explains most of the variation, but the curves are not one shape.** Agreement after rescaling by β50 is partly by construction (every
   curve passes through 50% there), so the test is a fit. Each use's share removed at β = 0.25 to 4 (8 points; 168 points per direction) was fitted with a
-  Hill curve, 1 / (1 + (β50 / β)^k), as nested models (`scripts/exp_pii_curves_fit.py`); the bootstrap sampling noise over profiles is an RMSE of 1.1 pp
+  Hill curve, 1 / (1 + (β50 / β)^k), as nested models (`main/fields/scripts/exp_pii_curves_fit.py`); the bootstrap sampling noise over profiles is an RMSE of 1.1 pp
   (recipe of record) and 1.4 pp (span-trained):
 
   | Model | Parameters | RMSE, recipe of record | R², recipe of record | RMSE, span-trained | R², span-trained |
@@ -264,14 +264,14 @@ span-trained direction, except one cell of −27% (time zone, span-trained, one 
   against the shared slope, and AIC prefers them (by 96 and 67). Even the richest model sits three to five times above the noise floor, so the Hill form
   is not exact either. The earlier band, 65 to 91% at 1.5 × β50, is the same fact as the slope spread. "One graded mechanism with a per-use threshold" is a good
   description of most of the variation, not of all of it.
-- **The sigmoid look does not single out a sigmoid.** Fitting each use separately (coarse grid, `scripts/exp_pii_curves_shape.py`), with the plateau fixed at 100%, the Hill curve
+- **The sigmoid look does not single out a sigmoid.** Fitting each use separately (coarse grid, `main/fields/scripts/exp_pii_curves_shape.py`), with the plateau fixed at 100%, the Hill curve
   fits best (RMSE 3.7 pp recipe of record, 5.1 pp span-trained), the logistic in β and the Weibull curve next (4.0 to 4.1 and 5.9 to 6.2), a capped power law (a convex start and then a hard
   cap) worse (5.5 and 7.2), and a capped linear ramp worst (9.3 and 9.2). With a free plateau every two-parameter family reaches 1.7 to 3.0 pp, and the capped power law is as good as the
   logistic (AIC −1251 against −1240 on the recipe of record). So two things are supported, a delayed start (the linear ramp fits badly: for copy_phone the share is 2% up to β = 1.5) and a
   plateau, often below 100% (a free plateau cuts the RMSE by 1 to 2 pp in every family); the inflection of a logistic is not resolved against a convex start with a hard cap.
 - **A soft attention gate is not supported as the source of the sigmoid.** The hypothesis: the mark shifts the attention scores to the marked span in proportion to β, so the attention weight follows
   a logistic in β, with a midpoint set by how much the readers attend to the span without the mark. Tested by recording the attention mass on the marked span at every layer and head for all 22 uses,
-  both directions, β = 0 to 4 (`scripts/exp_pii_attention.py`, `scripts/exp_pii_attention_table.py`; layers 9 to 32, all heads, and the 12 heads with the largest single sufficiency in the circuit analysis of the
+  both directions, β = 0 to 4 (`main/fields/scripts/exp_pii_attention.py`, `main/fields/scripts/exp_pii_attention_table.py`; layers 9 to 32, all heads, and the 12 heads with the largest single sufficiency in the circuit analysis of the
   stance task). What was found:
   (1) The answer position's attention to the span falls only partly: median share of the unmarked mass 91% / 75% / 46% at β = 1 / 2 / 3 on the recipe of record and 78% / 37% / 51% at β = 1 / 2 / 4
   on the span-trained direction, with some uses rising above their unmarked value at high β (up to 206%). (2) Its log is not clearly linear in β (R² median 0.80 and 0.55; against log β 0.71 and 0.62).
@@ -302,49 +302,49 @@ span-trained direction, except one cell of −27% (time zone, span-trained, one 
   (20 at or below 3). The span-trained direction therefore does its work in the range where the controls are clean, and the recipe of record in the range where
   the control starts to leak a few percent (up to 14% in single uses); net-of-control values are reported as standard from here.
 
-*Figures for result 9 (all by `scripts/make_figures.py`; one line or point per use; colour and marker by kind of use).*
+*Figures for result 9 (all by `main/fields/scripts/make_figures.py`; one line or point per use; colour and marker by kind of use).*
 
-![Figure 1: share removed against β and against β divided by β50](figures/fig1_raw_vs_rescaled.png)
+![Figure 1: share removed against β and against β divided by β50](main/fields/figures/fig1_raw_vs_rescaled.png)
 
 *Figure 1. Share of the field's contribution removed, 21 uses, against β (left) and against β divided by each use's own β50 (right). Every curve passes through
 (1, 50%) by construction; the test is the band away from 1. At 0.75 × β50 it is 20 to 38% (recipe of record) and 20 to 44% (span-trained), at 1.5 × β50 65 to 91% and 60 to 91%.
 Fitted slopes: steepest age (5.6) and copy_employer (4.7), shallowest weekday (1.7 and 1.3).*
 
-![Figure 2: individual profiles against the pooled curve](figures/fig2_per_profile.png)
+![Figure 2: individual profiles against the pooled curve](main/fields/figures/fig2_per_profile.png)
 
 *Figure 2. One grey line per readable profile for the age, gender and copy-the-phone uses, against the pooled curve (colour), on a finer strength grid: β = 0.25, 0.5, 0.75, then steps of 0.25 from 1 to 3,
-then 3.5 and 4 (`exp_pii_curves_llr.py` with `USES` and `SCALES`; the other figures use the coarser grid). No profile steps: the largest rise of any profile in one 0.25 step is 38 pp (age), 22 pp
+then 3.5 and 4 (`main/fields/scripts/exp_pii_curves_llr.py` with `USES` and `SCALES`; the other figures use the coarser grid). No profile steps: the largest rise of any profile in one 0.25 step is 38 pp (age), 22 pp
 (copy_phone) and 17 pp (gender) on the recipe of record, 44, 30 and 19 pp on the span-trained direction, and each profile passes through three to four grid points between 20% and 80% of its own plateau (width
 0.5 to 1.0 in β for age and copy_phone, 1.2 to 2.3 for gender). The transitions are steep for age and copy_phone, which is why they looked like a jump on the coarse grid. The profiles are also close to each
 other: per-profile β50 has quartiles of 2.10 to 2.15 for age (pooled 2.12) and 3.11 to 3.28 for copy_phone (pooled 3.20) on the recipe of record, 1.40 to 1.47 and 2.25 to 2.35 on the span-trained direction; gender is more
 dispersed (9 profiles; quartiles 1.84 to 2.35 and 1.39 to 2.02). A step narrower than 0.25 cannot be excluded. The finer grid moved the pooled β50 of these three uses by −0.14, 0.00 and −0.07 (recipe of record: age,
 gender, copy_phone) and +0.03, +0.03 and −0.26 (span-trained) against linear interpolation on the coarse grid.*
 
-![Figure 3: β50 in the two directions](figures/fig3_b50_agreement.png)
+![Figure 3: β50 in the two directions](main/fields/figures/fig3_b50_agreement.png)
 
 *Figure 3. β50 of each use in the span-trained direction against the recipe of record. The solid line is the median ratio 0.70, the dashed line equality; rank correlation 0.82.
 By the field a use reads, the ratio is lowest for the city (0.38 to 0.57), then employer (0.58 to 0.72), phone (0.61 to 0.78), birth date (0.62 to 0.88, with copy_dob at 1.14), highest for the name (0.66 to
 0.95). copy_dob is the one use above the equality line.*
 
-![Figure 4: used field against control](figures/fig4_used_vs_control.png)
+![Figure 4: used field against control](main/fields/figures/fig4_used_vs_control.png)
 
 *Figure 4. Share removed for the field the prompt uses (blue) and for another field (grey), across the 21 uses: median line, interquartile band, range (dotted; the control's lower
 range reaches below −30% for small-gap prompts and is cut at the axis). The window between the two medians opens from β ≈ 0.5 and keeps widening to β = 4: used field 38% / 74% / 82% against control 0.9% / 3.9% / 9.5% at β = 2 / 3 / 4 on the recipe
 of record, 63% / 79% / 84% against 2.3% / 4.2% / 7.9% on the span-trained direction. The ratio of the medians falls from 42 to 9 (recipe of record) and from 27 to 11 (span-trained) between β = 2 and 4,
 while the control's largest single use reaches 29% (recipe of record) and 16% (span-trained) at β = 4.*
 
-![Figure 5: β50 per use, grouped by kind](figures/fig5_b50_by_kind.png)
+![Figure 5: β50 per use, grouped by kind](main/fields/figures/fig5_b50_by_kind.png)
 
 *Figure 5. β50 per use (filled: recipe of record; open: span-trained), grouped by kind of use, sorted within a kind by the recipe of record. The spread within a kind exceeds the
 gaps between kinds; the birth-date uses on the span-trained direction run from 1.41 (age) to 3.33 (copy_dob).*
 
-![Figure 6: output changed against share removed at β = 2](figures/fig6_changed_vs_removed.png)
+![Figure 6: output changed against share removed at β = 2](main/fields/figures/fig6_changed_vs_removed.png)
 
 *Figure 6. For each use at β = 2: the share of profiles whose output changed (the measure of the main table) against the share of the field's contribution removed (result 9). The rank
 correlation across the 21 uses is 0.17 (recipe of record) and 0.24 (span-trained). Gender (0% and 5% changed, 53% removed) shows a use that looks untouched by "changed"; senior eligibility on the
 recipe of record is changed in all 20 profiles with 16% removed, a use that "changed" overstates because its answers vary in wording.*
 
-![Figure 7: β50 against deletion gap and output length](figures/fig7_b50_vs_gap_length.png)
+![Figure 7: β50 against deletion gap and output length](main/fields/figures/fig7_b50_vs_gap_length.png)
 
 *Figure 7. β50 against the deletion gap (left) and against the number of tokens in the unmarked output (right), recipe of record above, span-trained below; rank correlations in the
 panel titles (0.55 and 0.23; 0.49 and 0.20). The gap and the length are themselves correlated (0.47), which is why result 9 calls the starting-size relation inconclusive.*
@@ -372,7 +372,7 @@ differently: if sex from a first name looked immune only because of its starting
 stop early, arithmetic resists) may be differences of margin and not of mechanism. Result 9 answers it for 21 uses: a per-use scale explains 95 to 97% of the variance of the curves (the slopes differ too), the scale does not follow the kind of
 use, and starting dependence is not shown to set it. On this scale spelling uses are not separated from meaning uses, and copying lags inference without forming a separate mode.
 
-A side effect of the method, seen in the recall experiment (`RECALL_STAGE1.md`, 2026-12-14): discounting part of a document can weaken a refusal that the document's framing
+A side effect of the method, seen in the recall experiment (`archive/stage1_public_figures/RECALL_STAGE1.md`, 2026-12-14): discounting part of a document can weaken a refusal that the document's framing
 triggers. In customer records naming public figures, stock Llama-3.1-8B-Instruct declines to give facts it knows when asked directly (country of birth, birth year); with the
 phone number marked by its own direction at b = 1 to 3, 19 to 38% of those refused facts are answered correctly, while marking the name never does this. The effect is one-way
 (no fact answered unmarked is lost under the phone mark) and is small on the abliterated model, where few refusals remain. Marking part of a document is therefore not neutral
@@ -444,11 +444,11 @@ Share removed and β50 are on the LLR scale of section 2, pooled over the readab
 
 ## Files
 
-- Scripts: `scripts/exp_pii_usage.py`, `scripts/exp_pii_names.py`, `scripts/exp_pii_form.py`, `scripts/exp_pii_gender.py`,
-  `scripts/exp_pii_gender_controls.py`, `scripts/exp_pii_gender_position.py`, `scripts/exp_pii_curves.py` (first attempt, log-odds measure, superseded), `scripts/exp_pii_curves_llr.py` (result 9) and
-  `scripts/exp_pii_curves_table.py` (tables) and `scripts/exp_pii_curves_fit.py` (fits, control, length; no GPU), `scripts/exp_pii_curves_shape.py` (curve families; no GPU), `scripts/exp_pii_attention.py` and `scripts/exp_pii_attention_table.py` (attention to the marked span; the first needs a GPU), `scripts/make_figures.py` (figures 1 to 8 into `figures/`; no GPU), `scripts/run_span_handoff.sh`; data `data/profiles.json`.
-- Results: `results/raw/exp_pii_{usage,names,form,gender,gender_controls,gender_position,curves_llr,attention}_llama31-inline-{new,span}.json` and
-  `exp_pii_usage_llama31-inline-nocommon11e1.json` (the recipe of record is labelled "new" in the file names). The usage records store
+- Scripts: `main/fields/scripts/exp_pii_usage.py`, `main/fields/scripts/exp_pii_names.py`, `main/fields/scripts/exp_pii_form.py`, `main/fields/scripts/exp_pii_gender.py`,
+  `main/fields/scripts/exp_pii_gender_controls.py`, `main/fields/scripts/exp_pii_gender_position.py`, `main/fields/scripts/exp_pii_curves.py` (first attempt, log-odds measure, superseded), `main/fields/scripts/exp_pii_curves_llr.py` (result 9) and
+  `main/fields/scripts/exp_pii_curves_table.py` (tables) and `main/fields/scripts/exp_pii_curves_fit.py` (fits, control, length; no GPU), `main/fields/scripts/exp_pii_curves_shape.py` (curve families; no GPU), `main/fields/scripts/exp_pii_attention.py` and `main/fields/scripts/exp_pii_attention_table.py` (attention to the marked span; the first needs a GPU), `main/fields/scripts/make_figures.py` (figures 1 to 8 into `main/fields/figures/`; no GPU), `main/fields/scripts/run_span_handoff.sh`; data `main/fields/data/profiles.json`.
+- Results: `main/fields/results/raw/exp_pii_{usage,names,form,gender,gender_controls,gender_position,curves_llr,attention}_llama31-inline-{new,span}.json` and
+  `main/fields/results/raw/exp_pii_usage_llama31-inline-nocommon11e1.json` (the recipe of record is labelled "new" in the file names). The usage records store
   per-item `kl`, `logp` and `logp0` for every marked record (7,000 per direction), not for the swap or unmarked runs; the gender
   records store per-item margins.
 - Directions: `direction/results/models/direction_llama31-inline-simple2` (recipe of record),

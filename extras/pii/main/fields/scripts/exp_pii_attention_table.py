@@ -13,7 +13,7 @@ def b_half(betas, y):
     for i in range(1, len(xs)):
         if ys[i] >= 0.5: return xs[i - 1] + (0.5 - ys[i - 1]) * (xs[i] - xs[i - 1]) / (ys[i] - ys[i - 1])
     return float("inf")
-TOP = json.load(open(HERE.parents[1] / "mechanism" / "results" / "raw" / "circuit_direction_heads_kl_suff.json")); Ssing = np.array(TOP["singles"]); NH = 32
+TOP = json.load(open(HERE.parents[3] / "mechanism" / "results" / "raw" / "circuit_direction_heads_kl_suff.json")); Ssing = np.array(TOP["singles"]); NH = 32
 CIRC = [(int(i) // NH, int(i) % NH) for i in np.argsort(-Ssing[:, 0])[:12]]
 for lab, dname in (("_llama31-inline-new", "recipe of record"), ("_llama31-inline-span", "span-trained")):
     meta = json.load(open(RAW / f"exp_pii_attention{lab}.json")); z = np.load(RAW / f"exp_pii_attention{lab}.npz"); prompts = [p[0] for p in meta["prompts"]]

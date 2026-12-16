@@ -1,0 +1,42 @@
+direction _llama31-inline-span; min gap 2.0; betas [0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 4.0]
+
+Share of the field's contribution removed, pooled over the readable profiles (used field marked):
+
+| prompt | kind | readable /20 | unmarked correct | deleting the field moves L by | β 0.25 | β 0.5 | β 0.75 | β 1 | β 1.5 | β 2 | β 3 | β 4 | β50 | other fields, β 2 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| age | usage | 20 | - | 34.7 | 3% | 6% | 10% | 15% | 58% | 86% | 89% | 91% | 1.41 | 3% |
+| senior | usage | 20 | - | 46.7 | 2% | 4% | 6% | 8% | 22% | 39% | 61% | 63% | 2.51 | -1% |
+| timezone | usage | 20 | - | 29.8 | 6% | 13% | 23% | 35% | 62% | 80% | 95% | 96% | 1.28 | -27% |
+| region | usage | 20 | - | 38.0 | 5% | 14% | 27% | 45% | 74% | 86% | 98% | 99% | 1.09 | 1% |
+| gender | usage | 9 | - | 14.1 | 4% | 10% | 20% | 31% | 45% | 53% | 79% | 88% | 1.83 | 0% |
+| greeting | usage | 20 | - | 48.6 | 5% | 12% | 21% | 31% | 44% | 50% | 76% | 84% | 2.02 | 0% |
+| industry | usage | 20 | - | 41.6 | 2% | 4% | 6% | 10% | 29% | 52% | 72% | 79% | 1.97 | 5% |
+| areastate | usage | 20 | - | 35.0 | 4% | 10% | 20% | 38% | 66% | 78% | 82% | 82% | 1.21 | -4% |
+| copy_dob | copy | 20 | - | 64.8 | -0% | -0% | 0% | 1% | 13% | 35% | 49% | 52% | 3.33 | 2% |
+| copy_city | copy | 20 | - | 40.0 | 11% | 33% | 50% | 61% | 90% | 96% | 96% | 95% | 0.75 | -3% |
+| copy_name | copy | 20 | - | 54.0 | 6% | 14% | 23% | 28% | 34% | 42% | 81% | 85% | 2.20 | 1% |
+| copy_phone | copy | 20 | - | 81.8 | 1% | 1% | 2% | 2% | 5% | 38% | 60% | 61% | 2.53 | 2% |
+| copy_employer | copy | 20 | - | 46.7 | 2% | 5% | 10% | 18% | 59% | 90% | 98% | 96% | 1.39 | 3% |
+| surname_origin | form | 20 | - | 21.4 | 9% | 17% | 28% | 42% | 82% | 86% | 87% | 88% | 1.10 | -3% |
+| first_letters | form | 20 | - | 31.0 | 5% | 12% | 21% | 30% | 44% | 51% | 61% | 69% | 1.93 | 4% |
+| first_vowel | form | 2 | - | 5.4 | 20% | 36% | 49% | 58% | 70% | 56% | 62% | 55% | 0.78 | 1% |
+| decade | form | 20 | - | 38.0 | 1% | 2% | 4% | 8% | 36% | 71% | 78% | 78% | 1.70 | 3% |
+| city_words | form | 20 | - | 12.9 | 8% | 20% | 37% | 60% | 90% | 91% | 91% | 88% | 0.89 | 6% |
+| phone_last | form | 20 | - | 33.8 | 2% | 3% | 6% | 11% | 49% | 63% | 66% | 66% | 1.53 | 3% |
+| employer_words | form | 20 | - | 33.0 | 0% | 1% | 2% | 4% | 17% | 38% | 54% | 61% | 2.74 | 5% |
+| weekday | meaning | 20 | - | 26.8 | 5% | 11% | 19% | 27% | 45% | 63% | 62% | 61% | 1.64 | 5% |
+| leap | meaning | 20 | - | 36.4 | 2% | 5% | 9% | 14% | 40% | 69% | 87% | 86% | 1.67 | 2% |
+
+By kind (pooled share, mean of the prompts' curves; prompts with fewer than 8 readable profiles left out; correctness of the unmarked answer is not required, the scale measures dependence of the output):
+
+| kind | prompts | β 0.25 | β 0.5 | β 0.75 | β 1 | β 1.5 | β 2 | β 3 | β 4 | median β50 | β50 range |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| usage | 8 | 4% | 9% | 17% | 27% | 50% | 65% | 81% | 85% | 1.62 | 1.09 to 2.51 |
+| meaning | 2 | 3% | 8% | 14% | 21% | 42% | 66% | 74% | 74% | 1.65 | 1.64 to 1.67 |
+| form | 6 | 4% | 9% | 16% | 26% | 53% | 67% | 73% | 75% | 1.61 | 0.89 to 2.74 |
+| copy | 5 | 4% | 11% | 17% | 22% | 40% | 60% | 77% | 78% | 2.20 | 0.75 to 3.33 |
+
+All 21 readable prompts: β50 median 1.67, range 0.75 to 3.33.
+Spearman correlation between β50 and the deletion gap (starting margin proxy) across prompts: 0.49
+
+Spread of the share across prompts at each beta (max - min, percentage points): β0.25: 12 β0.5: 33 β0.75: 50 β1: 60 β1.5: 85 β2: 61 β3: 49 β4: 47

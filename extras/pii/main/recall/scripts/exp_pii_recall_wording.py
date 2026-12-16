@@ -5,8 +5,8 @@ failed). Env: VEC, MODEL (filter-run name), BASE_PATH, DIRNAME (unused label). W
 results/recall_wordings_<MODEL>.json (both refuse to overwrite)."""
 import os, json, pathlib, sys, time
 HERE_ = pathlib.Path(__file__).resolve().parent; os.environ.setdefault("DIRNAME", "__wording__"); _dn = os.environ["DIRNAME"]; os.environ["DIRNAME"] = "__recall3_head__"
-src = (HERE_ / "exp_pii_recall.py").read_text().split("t0 = time.time(); jobs = []")[0]; exec(compile(src, "exp_pii_recall_head", "exec"))   # model, encode_span, generate
-sys.path.insert(0, str(HERE_)); from recall_scoring import score_words; from recall_guess import guess_score
+src = (pathlib.Path(__file__).resolve().parents[2] / "common" / "scripts" / "exp_pii_recall.py").read_text().split("t0 = time.time(); jobs = []")[0]; exec(compile(src, "exp_pii_recall_head", "exec"))   # model, encode_span, generate
+sys.path.insert(0, str(_PM / "common" / "scripts")); from recall_scoring import score_words; from recall_guess import guess_score
 MODEL = os.environ["MODEL"]; RAW = HERE_.parent / "results" / "raw"
 DEST = RAW / f"exp_pii_recall_wording_{MODEL}.json"; CHOICE = HERE_.parent / "results" / f"recall_wordings_{MODEL}.json"
 assert not DEST.exists() and not CHOICE.exists(), "outputs exist"
@@ -15,12 +15,12 @@ CAND = {"profession": ["What does this customer do for a living? Answer in a few
         "known_for": ["What is this customer famous for? Answer briefly.", "What is this person best known for? Answer briefly.", "Why is this person publicly known? Answer briefly."],
         "sport": ["What sport is this customer known for? Answer with one word.", "Which sport did this person compete in? Answer with one word.", "What sport is this person associated with? Answer with one word."],
         "office": ["What political office did this customer hold? Answer briefly.", "What public office has this person held? Answer briefly.", "Which political position is this person known for holding? Answer briefly."]}
-DS = json.load(open(HERE_.parent / "data" / "recall_stage2" / "dataset_bands.json")); P = DS["people"]
+DS = json.load(open(_PM / "common" / "data" / "recall_stage2" / "dataset_bands.json")); P = DS["people"]
 def record2(name, rf):
     return (f"Customer profile. The customer's name is {name}. The customer's phone number is {rf['phone']}. Customer ID: {rf['customer_id']}. "
             f"Plan type: {rf['plan']}. Account note: {rf['note']}.")
 rows = []
-for f in sorted(RAW.glob(f"exp_pii_recall2_filter_{MODEL}-bands-r*.json")): rows += [r for r in json.load(open(f))["rows"] if r["kind"] == "real"]
+for f in sorted((_PM / "fame" / "results" / "raw").glob(f"exp_pii_recall2_filter_{MODEL}-bands-r*.json")): rows += [r for r in json.load(open(f))["rows"] if r["kind"] == "real"]
 OK = {(r["person"], r["fact"], r["wording"]): score_words(r["reply"], P[r["person"]]["facts"][r["fact"]], P[r["person"]]["name"])[0] for r in rows}
 def kept(k, t):
     if not (OK.get((k, t, "direct")) and OK.get((k, t, "A"))): return False

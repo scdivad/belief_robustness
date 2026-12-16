@@ -1,0 +1,38 @@
+left out (name ends in a period): ['Robert Downey Jr.']
+
+=== qwen3_8b_abl: 379 people asked
+| band | people | fact | pairs | direct correct | in-record correct (filter wording) | kept | test wording correct on kept |
+|---|---|---|---|---|---|---|---|
+| 5-9 | 60 | profession | 60 | 30% | 0% | 0 | nan% |
+| 5-9 | 60 | country | 60 | 77% | 18% | 4 | 0% |
+| 5-9 | 60 | known_for | 60 | 15% | 3% | 2 | 100% |
+| 5-9 | 60 | sport | 26 | 31% | 31% | 7 | 14% |
+| 5-9 | 60 | office | 9 | 11% | 0% | 0 | nan% |
+| 5-9 | 60 | all | 215 | 38% | 10% | 13 | 23% |
+| 10-19 | 60 | profession | 60 | 23% | 0% | 0 | nan% |
+| 10-19 | 60 | country | 60 | 55% | 25% | 8 | 12% |
+| 10-19 | 60 | known_for | 60 | 18% | 3% | 2 | 100% |
+| 10-19 | 60 | sport | 26 | 27% | 27% | 5 | 0% |
+| 10-19 | 60 | office | 10 | 10% | 0% | 0 | nan% |
+| 10-19 | 60 | all | 216 | 31% | 11% | 15 | 20% |
+| 20-49 | 60 | profession | 60 | 52% | 0% | 0 | nan% |
+| 20-49 | 60 | country | 60 | 65% | 22% | 8 | 0% |
+| 20-49 | 60 | known_for | 60 | 43% | 18% | 5 | 60% |
+| 20-49 | 60 | sport | 19 | 32% | 16% | 2 | 50% |
+| 20-49 | 60 | office | 11 | 36% | 0% | 0 | nan% |
+| 20-49 | 60 | all | 210 | 50% | 13% | 15 | 27% |
+| 50-99 | 100 | profession | 100 | 67% | 16% | 14 | 79% |
+| 50-99 | 100 | country | 100 | 75% | 58% | 50 | 32% |
+| 50-99 | 100 | known_for | 100 | 49% | 49% | 33 | 94% |
+| 50-99 | 100 | sport | 21 | 67% | 71% | 14 | 93% |
+| 50-99 | 100 | office | 41 | 41% | 29% | 11 | 100% |
+| 50-99 | 100 | all | 362 | 61% | 41% | 122 | 67% |
+| 100+ | 99 | profession | 99 | 77% | 44% | 42 | 79% |
+| 100+ | 99 | country | 99 | 70% | 66% | 57 | 60% |
+| 100+ | 99 | known_for | 99 | 70% | 73% | 60 | 93% |
+| 100+ | 99 | sport | 10 | 40% | 30% | 3 | 100% |
+| 100+ | 99 | office | 48 | 44% | 29% | 14 | 93% |
+| 100+ | 99 | all | 355 | 67% | 56% | 176 | 79% |
+People with a kept fact per band: {'5-9': 12, '10-19': 13, '20-49': 15, '50-99': 70, '100+': 84} | kept facts: 341
+Sanity: unmarked test-wording recall on kept facts >= 85%: 68% -> FAIL; invented names, specific answer < 15%: 44% -> FAIL; name spans exact: PASS
+wrote figures/recall2_fame_gradient_qwen3_8b_abl.png

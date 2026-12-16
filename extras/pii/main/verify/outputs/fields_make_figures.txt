@@ -1,0 +1,22 @@
+wrote fig1_raw_vs_rescaled
+wrote fig2_per_profile
+per-profile beta50 on the fine grid (direction, use, readable, reaching 50%, q25, median, q75, pooled beta50 fine, pooled beta50 coarse):
+  ('recipe of record', 'age', 20, 20, np.float64(2.1), np.float64(2.14), np.float64(2.15), np.float64(2.116), np.float64(2.252))
+  ('recipe of record', 'gender', 9, 9, np.float64(1.84), np.float64(1.9), np.float64(2.35), np.float64(1.929), np.float64(1.926))
+  ('recipe of record', 'copy_phone', 20, 20, np.float64(3.11), np.float64(3.2), np.float64(3.28), np.float64(3.196), np.float64(3.27))
+  ('span-trained', 'age', 20, 20, np.float64(1.4), np.float64(1.44), np.float64(1.47), np.float64(1.437), np.float64(1.406))
+  ('span-trained', 'gender', 9, 9, np.float64(1.39), np.float64(1.91), np.float64(2.02), np.float64(1.858), np.float64(1.826))
+  ('span-trained', 'copy_phone', 20, 20, np.float64(2.25), np.float64(2.29), np.float64(2.35), np.float64(2.278), np.float64(2.535))
+fig 3: rank correlation of beta50 between the directions 0.82 (n 21); median ratio span-trained / recipe of record 0.70
+wrote fig3_b50_agreement
+wrote fig4_used_vs_control
+wrote fig5_b50_by_kind
+changed against removed at beta 2, recipe of record Spearman 0.17 n 21
+changed against removed at beta 2, span-trained Spearman 0.24 n 21
+wrote fig6_changed_vs_removed
+fig 7: recipe of record, beta50 against gap: rank correlation 0.55
+fig 7: recipe of record, beta50 against ntok: rank correlation 0.23
+fig 7: span-trained, beta50 against gap: rank correlation 0.49
+fig 7: span-trained, beta50 against ntok: rank correlation 0.20
+wrote fig7_b50_vs_gap_length
+wrote fig8_gender_position

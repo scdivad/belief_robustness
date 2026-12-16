@@ -5,8 +5,8 @@ the invented names' specific-answer rate; sanity checks. Figure: figures/recall2
 import json, pathlib, sys
 import numpy as np
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE)); from recall_scoring import score_words
-DS = json.load(open(HERE.parent / "data" / "recall_stage2" / "dataset_bands.json")); P = DS["people"]; BANDS = DS["bands"]; RAW = HERE.parent / "results" / "raw"
+HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE.parents[1] / "common" / "scripts")); from recall_scoring import score_words
+DS = json.load(open(HERE.parents[1] / "common" / "data" / "recall_stage2" / "dataset_bands.json")); P = DS["people"]; BANDS = DS["bands"]; RAW = HERE.parent / "results" / "raw"
 FACTS = ["profession", "country", "known_for", "sport", "office"]; curves = {}
 EXCL = {k for k, p in enumerate(P) if p["name"].endswith(".")}             # a name ending in a period cannot be marked exactly (the record's full stop joins it)
 print("left out (name ends in a period):", [P[k]["name"] for k in EXCL])
@@ -49,4 +49,5 @@ ax.set_xticks(x); ax.set_xticklabels([f"{b} sitelinks" for b in BANDS], fontsize
 ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0)); ax.grid(color="#e4e4e4", lw=0.6); [ax.spines[s].set_visible(False) for s in ("top", "right")]
 ax.legend(fontsize=7, frameon=False, loc="upper left"); ax.set_title("What the model knows about a person against what it recalls from a record", loc="left", fontsize=9, fontweight="bold")
 FN = "recall2_fame_gradient.png" if MODELS == ["llama31-abliterated", "llama31-stock"] else f"recall2_fame_gradient_{'_'.join(MODELS)}.png"
-fig.savefig(HERE.parent / "figures" / FN, dpi=200, bbox_inches="tight"); print("wrote figures/" + FN)
+import os; _FD = pathlib.Path(os.environ["OUTDIR"]) if os.environ.get("OUTDIR") else HERE.parent / "figures"; _FD.mkdir(parents=True, exist_ok=True)
+fig.savefig(_FD / FN, dpi=200, bbox_inches="tight"); print("wrote figures/" + FN)

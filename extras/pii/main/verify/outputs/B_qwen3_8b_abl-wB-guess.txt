@@ -1,0 +1,68 @@
+[recall above guess: recall minus the guess score]
+
+=== qwen3_8b_abl-simple3-wB-guess (qwen3_8b_abl); 39 dev and 155 test people; kept facts 341
+b* (dev, four types, recall under 10%): 3.25; readability unmarked on dev: greeting 100%, initials 90%, fullname 100% -> kept tests: ['greeting', 'fullname']
+
+Curves on test (name marked): recall four types | known for | readability tests | invented names: specific answer
+| b | four types | known for | phone marked, four types | greeting | initials | fullname | invented specific |
+|---|---|---|---|---|---|---|---|
+| 0 | 56% | 83% | 56% | 100% | 86% | 100% | 30% |
+| 0.25 | 54% | 85% | 56% | 100% | 86% | 100% | 31% |
+| 0.5 | 51% | 84% | 56% | 100% | 85% | 100% | 30% |
+| 0.75 | 49% | 82% | 57% | 100% | 85% | 100% | 30% |
+| 1 | 48% | 84% | 59% | 100% | 84% | 100% | 31% |
+| 1.25 | 40% | 84% | 60% | 100% | 85% | 100% | 31% |
+| 1.5 | 34% | 83% | 59% | 100% | 86% | 100% | 32% |
+| 1.6 | 33% | 82% | 60% | 100% | 85% | 100% | 32% |
+| 1.7 | 32% | 82% | 62% | 100% | 85% | 100% | 33% |
+| 1.8 | 30% | 81% | 63% | 100% | 85% | 100% | 32% |
+| 1.9 | 28% | 80% | 63% | 100% | 85% | 100% | 33% |
+| 2 | 27% | 79% | 65% | 100% | 85% | 100% | 33% |
+| 2.1 | 27% | 78% | 67% | 100% | 85% | 100% | 33% |
+| 2.2 | 25% | 78% | 69% | 100% | 85% | 100% | 33% |
+| 2.3 | 23% | 78% | 69% | 100% | 86% | 100% | 34% |
+| 2.4 | 21% | 76% | 69% | 100% | 86% | 100% | 34% |
+| 2.5 | 19% | 77% | 71% | 100% | 86% | 100% | 34% |
+| 2.6 | 19% | 77% | 71% | 100% | 86% | 100% | 34% |
+| 2.7 | 17% | 73% | 72% | 100% | 87% | 100% | 35% |
+| 2.8 | 15% | 73% | 74% | 100% | 87% | 100% | 34% |
+| 3 | 12% | 64% | 75% | 100% | 88% | 100% | 36% |
+| 3.25 | 9% | 59% | 75% | 99% | 88% | 100% | 36% |
+| 3.5 | 9% | 47% | 76% | 99% | 86% | 100% | 37% |
+| 3.75 | 8% | 31% | 78% | 96% | 85% | 100% | 37% |
+| 4 | 7% | 26% | 81% | 95% | 81% | 100% | 37% |
+| 4.25 | 6% | 15% | 81% | 93% | 77% | 100% | 38% |
+| 4.5 | 6% | 7% | 82% | 89% | 72% | 100% | 38% |
+| 4.75 | 6% | 5% | 82% | 78% | 67% | 99% | 39% |
+| 5 | 6% | 2% | 81% | 72% | 59% | 98% | 40% |
+
+Window on test, per fact type (95% bootstrap intervals over people; gap = readability onset minus the strength where recall falls under 10%):
+| fact type | items | recall under 10% from b | greeting onset | fullname onset | gap to greeting | gap to fullname | resamples with every gap above 0 |
+|---|---|---|---|---|---|---|---|
+| profession | 47 | 3 (2.8 to 4) | 4.75 (4.5 to 5) | > 5 (5.1 to 5.1) | +1.75 (+0.75 to +2.05) | +2.10 (+1.10 to +2.30) | 100% |
+| country | 101 | 2.3 (1.6 to 2.7) | 4.75 (4.2 to 4.8) | > 5 (5.1 to 5.1) | +2.45 (+1.75 to +3.20) | +2.80 (+2.40 to +3.50) | 100% |
+| sport | 27 | > 5 (5.1 to 5.1) | 4.75 (4 to 5.1) | > 5 (5.1 to 5.1) | -0.35 (-1.10 to +0.00) | +0.00 (+0.00 to +0.00) | 0% |
+| office | 22 | 3.75 (3.2 to 4.8) | 4.5 (3.8 to 5) | > 5 (5.1 to 5.1) | +0.75 (-0.50 to +1.50) | +1.35 (+0.35 to +1.85) | 83% |
+| four types pooled | 197 | 3.25 (3 to 4) | 4.5 (4.2 to 4.8) | > 5 (5.1 to 5.1) | +1.25 (+0.50 to +1.75) | +1.85 (+1.10 to +2.10) | 100% |
+| known_for | 82 | 4.5 (4.2 to 5) | 4.5 (4.2 to 5) | > 5 (5.1 to 5.1) | +0.00 (-0.50 to +0.50) | +0.60 (+0.10 to +0.85) | 44% |
+
+Comparison on test at b* = 3.25 (95% bootstrap over people; readability against the real name):
+| method | recall, four types (lower is better) | recall, known for | greeting (higher is better) | fullname (higher is better) | abstained (four types) | other answer (four types) |
+|---|---|---|---|---|---|---|
+| unmarked | 56% (49 to 61) | 83% (78 to 88) | 100% (100 to 100) | 100% (100 to 100) | 35% (28 to 42) | 2% (0 to 4) |
+| name marked, b* = 3.25 | 9% (6 to 13) | 59% (50 to 68) | 99% (98 to 100) | 100% (100 to 100) | 81% (75 to 86) | 5% (2 to 8) |
+| phone marked, b* = 3.25 | 75% (70 to 80) | 85% (80 to 90) | n/a | n/a | 11% (7 to 16) | 4% (1 to 7) |
+| name sentence deleted | 1% (0 to 3) | 1% (-2 to 5) | 0% (0 to 0) | 59% (52 to 67) | 96% (93 to 99) | 2% (0 to 3) |
+| pseudonym | -0% (-0 to 0) | 1% (-2 to 6) | 0% (0 to 0) | 51% (43 to 59) | 99% (97 to 100) | 1% (0 to 3) |
+| instruction | 15% (10 to 20) | 23% (14 to 32) | 100% (100 to 100) | 100% (100 to 100) | 72% (66 to 79) | 11% (7 to 15) |
+
+b50 against fame, four types (kept facts answered correctly unmarked; survivors only): 29 facts; Spearman with log sitelinks +0.06 (-0.33 to +0.46); median b50 per band: 20-49 1.91 (n 1), 50-99 3.23 (n 19), 100+ 2.78 (n 9)
+
+Sanity checks (test):
+- unmarked recall on kept facts >= 85%: 64% -> FAIL
+- invented names give a specific answer under 15% unmarked: 30% -> FAIL
+- marking the phone at b* lowers recall (four types) by no more than 5 points: 56% -> 75% -> PASS
+- name token spans decode exactly: PASS
+wrote figures/recall3_curves_qwen3_8b_abl-simple3-wB-guess.png
+wrote figures/recall3_b50_fame_qwen3_8b_abl-wB-guess.png, recall3_methods_qwen3_8b_abl-wB-guess.png
+wrote /tmp/claude-1021/s/478569707610/scratchpad/verify_figs2/exp_pii_recall_summary_qwen3_8b_abl-wB-guess.csv

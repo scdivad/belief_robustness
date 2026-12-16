@@ -1,0 +1,68 @@
+
+=== recipe of record; reader: the answer position; heads: layers 9 to 32, all heads
+attention mass on the marked span, share of the unmarked mass, median (min to max) over the 22 uses:
+| β | 0.5 | 1 | 1.5 | 2 | 3 | 4 |
+|---|---|---|---|---|---|---|
+| share of unmarked | 95% (86 to 114) | 91% (75 to 115) | 86% (55 to 122) | 75% (35 to 130) | 46% (16 to 165) | 45% (17 to 206) |
+R^2 of log mass against beta: median 0.80 (min 0.45); against log beta (beta >= 0.25): median 0.71
+uses where the mass falls by more than 5% of its unmarked value at beta = 4: 18 of 22; median beta at which the fall reaches half of its fall at beta = 4: 1.67 (beta50 of the share removed, same uses: 2.35)
+over beta, correlation of the normalised attention fall with the share removed: median 0.96 (n = 18); rank correlation across 18 uses of the half-fall strength with beta50: 0.20; of the unmarked mass with beta50: 0.03
+
+=== recipe of record; reader: the answer position; heads: 12 circuit heads
+attention mass on the marked span, share of the unmarked mass, median (min to max) over the 22 uses:
+| β | 0.5 | 1 | 1.5 | 2 | 3 | 4 |
+|---|---|---|---|---|---|---|
+| share of unmarked | 95% (77 to 118) | 93% (62 to 144) | 90% (45 to 182) | 77% (31 to 248) | 66% (23 to 586) | 77% (29 to 985) |
+R^2 of log mass against beta: median 0.70 (min 0.07); against log beta (beta >= 0.25): median 0.53
+uses where the mass falls by more than 5% of its unmarked value at beta = 4: 14 of 22; median beta at which the fall reaches half of its fall at beta = 4: 1.79 (beta50 of the share removed, same uses: 2.35)
+over beta, correlation of the normalised attention fall with the share removed: median 0.84 (n = 14); rank correlation across 14 uses of the half-fall strength with beta50: 0.67; of the unmarked mass with beta50: -0.07
+
+=== recipe of record; reader: all positions after the span; heads: layers 9 to 32, all heads
+attention mass on the marked span, share of the unmarked mass, median (min to max) over the 22 uses:
+| β | 0.5 | 1 | 1.5 | 2 | 3 | 4 |
+|---|---|---|---|---|---|---|
+| share of unmarked | 97% (93 to 101) | 96% (87 to 103) | 94% (80 to 115) | 93% (76 to 138) | 104% (89 to 188) | 134% (102 to 234) |
+R^2 of log mass against beta: median 0.35 (min 0.00); against log beta (beta >= 0.25): median 0.17
+fewer than 5 uses with a clear fall; no comparison
+
+=== recipe of record; reader: all positions after the span; heads: 12 circuit heads
+attention mass on the marked span, share of the unmarked mass, median (min to max) over the 22 uses:
+| β | 0.5 | 1 | 1.5 | 2 | 3 | 4 |
+|---|---|---|---|---|---|---|
+| share of unmarked | 99% (94 to 104) | 99% (90 to 111) | 100% (82 to 124) | 105% (76 to 149) | 139% (110 to 220) | 169% (135 to 268) |
+R^2 of log mass against beta: median 0.80 (min 0.21); against log beta (beta >= 0.25): median 0.55
+fewer than 5 uses with a clear fall; no comparison
+
+=== span-trained; reader: the answer position; heads: layers 9 to 32, all heads
+attention mass on the marked span, share of the unmarked mass, median (min to max) over the 22 uses:
+| β | 0.5 | 1 | 1.5 | 2 | 3 | 4 |
+|---|---|---|---|---|---|---|
+| share of unmarked | 92% (81 to 126) | 78% (47 to 114) | 52% (16 to 114) | 37% (11 to 123) | 36% (12 to 136) | 51% (18 to 215) |
+R^2 of log mass against beta: median 0.55 (min 0.00); against log beta (beta >= 0.25): median 0.62
+uses where the mass falls by more than 5% of its unmarked value at beta = 4: 18 of 22; median beta at which the fall reaches half of its fall at beta = 4: 0.91 (beta50 of the share removed, same uses: 1.58)
+over beta, correlation of the normalised attention fall with the share removed: median 0.92 (n = 18); rank correlation across 18 uses of the half-fall strength with beta50: -0.31; of the unmarked mass with beta50: -0.17
+
+=== span-trained; reader: the answer position; heads: 12 circuit heads
+attention mass on the marked span, share of the unmarked mass, median (min to max) over the 22 uses:
+| β | 0.5 | 1 | 1.5 | 2 | 3 | 4 |
+|---|---|---|---|---|---|---|
+| share of unmarked | 98% (71 to 125) | 74% (47 to 165) | 49% (19 to 217) | 39% (15 to 296) | 41% (11 to 482) | 55% (22 to 974) |
+R^2 of log mass against beta: median 0.63 (min 0.01); against log beta (beta >= 0.25): median 0.69
+uses where the mass falls by more than 5% of its unmarked value at beta = 4: 14 of 22; median beta at which the fall reaches half of its fall at beta = 4: 0.88 (beta50 of the share removed, same uses: 1.40)
+over beta, correlation of the normalised attention fall with the share removed: median 0.96 (n = 14); rank correlation across 14 uses of the half-fall strength with beta50: -0.09; of the unmarked mass with beta50: -0.25
+
+=== span-trained; reader: all positions after the span; heads: layers 9 to 32, all heads
+attention mass on the marked span, share of the unmarked mass, median (min to max) over the 22 uses:
+| β | 0.5 | 1 | 1.5 | 2 | 3 | 4 |
+|---|---|---|---|---|---|---|
+| share of unmarked | 92% (87 to 96) | 86% (71 to 101) | 74% (59 to 119) | 76% (59 to 136) | 98% (61 to 173) | 141% (100 to 235) |
+R^2 of log mass against beta: median 0.18 (min 0.00); against log beta (beta >= 0.25): median 0.11
+fewer than 5 uses with a clear fall; no comparison
+
+=== span-trained; reader: all positions after the span; heads: 12 circuit heads
+attention mass on the marked span, share of the unmarked mass, median (min to max) over the 22 uses:
+| β | 0.5 | 1 | 1.5 | 2 | 3 | 4 |
+|---|---|---|---|---|---|---|
+| share of unmarked | 93% (85 to 102) | 81% (66 to 103) | 70% (52 to 116) | 71% (58 to 127) | 91% (56 to 143) | 119% (80 to 186) |
+R^2 of log mass against beta: median 0.10 (min 0.00); against log beta (beta >= 0.25): median 0.05
+fewer than 5 uses with a clear fall; no comparison

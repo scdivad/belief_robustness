@@ -1,0 +1,30 @@
+/home/davidsc2/belief_robustness_repro/extras/pii/main/fields/scripts/exp_pii_curves_shape.py:10: RuntimeWarning: overflow encountered in exp
+  sig = lambda z: 1 / (1 + np.exp(-z))
+/home/davidsc2/belief_robustness_repro/extras/pii/main/fields/scripts/exp_pii_curves_shape.py:11: RuntimeWarning: overflow encountered in power
+  def hill(b, c, k): return 1 / (1 + (c / b) ** k)
+
+=== recipe of record: 21 uses x 8 strengths, one fit per use
+| family | plateau | parameters per use | RMSE (pp) | AIC |
+|---|---|---|---|---|
+| Hill (logistic in log β) | fixed at 100% | 2 | 3.7 | -1024 |
+| Hill (logistic in log β) | free | 3 | 2.8 | -1073 |
+| logistic in β | fixed at 100% | 2 | 4.1 | -988 |
+| logistic in β | free | 3 | 1.7 | -1240 |
+| Weibull (accumulation) | fixed at 100% | 2 | 4.0 | -997 |
+| Weibull (accumulation) | free | 3 | 2.2 | -1163 |
+| capped power law | fixed at 100% | 2 | 5.5 | -890 |
+| capped power law | free | 3 | 1.7 | -1251 |
+| capped linear ramp | fixed at 100% | 1 | 9.3 | -755 |
+
+=== span-trained: 21 uses x 8 strengths, one fit per use
+| family | plateau | parameters per use | RMSE (pp) | AIC |
+|---|---|---|---|---|
+| Hill (logistic in log β) | fixed at 100% | 2 | 5.1 | -917 |
+| Hill (logistic in log β) | free | 3 | 3.0 | -1050 |
+| logistic in β | fixed at 100% | 2 | 6.2 | -849 |
+| logistic in β | free | 3 | 2.0 | -1184 |
+| Weibull (accumulation) | fixed at 100% | 2 | 5.9 | -869 |
+| Weibull (accumulation) | free | 3 | 2.2 | -1152 |
+| capped power law | fixed at 100% | 2 | 7.2 | -800 |
+| capped power law | free | 3 | 2.1 | -1166 |
+| capped linear ramp | fixed at 100% | 1 | 9.2 | -761 |

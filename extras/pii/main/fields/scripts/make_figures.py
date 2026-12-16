@@ -6,7 +6,8 @@ import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from scipy.stats import spearmanr
-HERE = pathlib.Path(__file__).resolve().parent; RAW = HERE.parent / "results" / "raw"; OUT = HERE.parent / "figures"; OUT.mkdir(exist_ok=True)
+import os
+HERE = pathlib.Path(__file__).resolve().parent; RAW = HERE.parent / "results" / "raw"; OUT = pathlib.Path(os.environ["OUTDIR"]) if os.environ.get("OUTDIR") else HERE.parent / "figures"; OUT.mkdir(parents=True, exist_ok=True)   # OUTDIR: verification runs
 sys.path.insert(0, str(HERE)); import exp_pii_curves_fit as F
 
 BLUE, ORANGE, AQUA, GRAY, INK, INK2, GRID = "#257de0", "#f47230", "#00b894", "#8a8a8a", "#191919", "#666666", "#e4e4e4"
@@ -83,7 +84,8 @@ for i, pid in enumerate(A["pids"]):
     if abs(resid) > 0.27 or A["cls"][i] == 2: ax.annotate(pid, (A["b50"][i], B["b50"][pid_i]), fontsize=6.5, color=INK2, xytext=(-4, 4) if pid == "gender" else (4, 3), textcoords="offset points", ha="right" if pid == "gender" else "left")
 ax.set_xlim(0, 4.2); ax.set_ylim(0, 4.2); ax.set_xlabel("β50, recipe of record"); ax.set_ylabel("β50, span-trained"); ax.set_aspect("equal")
 rho = spearmanr(A["b50"][ok], [B["b50"][B["pids"].index(p)] for p, o in zip(A["pids"], ok) if o]).statistic
-ax.set_title(f"β50 of each use in the two directions (rank correlation {rho:.2f}, n = {ok.sum()})"); class_legend(ax, loc="upper left"); save(fig, "fig3_b50_agreement")
+ax.set_title(f"β50 of each use in the two directions (rank correlation {rho:.2f}, n = {ok.sum()})"); print(f"fig 3: rank correlation of beta50 between the directions {rho:.2f} (n {ok.sum()}); median ratio span-trained / recipe of record "
+      f"{np.median([B['b50'][B['pids'].index(p)] / A['b50'][i] for i, p in enumerate(A['pids']) if ok[i]]):.2f}"); class_legend(ax, loc="upper left"); save(fig, "fig3_b50_agreement")
 
 # ---------------------------------------------------------------- fig 4: used field against control field
 fig, axs = plt.subplots(1, 2, figsize=(7.4, 3.5), sharey=True)
@@ -143,7 +145,7 @@ for r, (lab, _) in enumerate(DIRS):
         for i in range(len(d["pids"])):
             if ok[i]: n, c, m = CLS[d["cls"][i]]; a.scatter(d[key][i], d["b50"][i], s=40, color=c, marker=m, edgecolor="white", linewidth=0.5, zorder=3)
         rho = spearmanr(d[key][ok], d["b50"][ok]).statistic; a.set_xscale("log"); a.set_xticks([15, 20, 30, 50, 80] if key == "gap" else [1, 2, 4, 8, 16]); a.xaxis.set_major_formatter(matplotlib.ticker.ScalarFormatter()); a.xaxis.set_minor_formatter(matplotlib.ticker.NullFormatter()); a.set_xlabel(xl if r == 1 else "", fontsize=7.5); a.set_ylabel(f"{d['name']}\nβ50" if c_ == 0 else "")
-        a.set_title(f"rank correlation {rho:.2f}", fontsize=8.5); a.set_ylim(0, 4.2)
+        a.set_title(f"rank correlation {rho:.2f}", fontsize=8.5); a.set_ylim(0, 4.2); print(f"fig 7: {d['name']}, beta50 against {key}: rank correlation {rho:.2f}")
 class_legend(axs[0, 1], loc="upper right"); fig.suptitle("β50 against the size of the dependence and against output length (n = 21 uses)", x=0.01, ha="left", fontsize=10, fontweight="bold"); fig.tight_layout(); save(fig, "fig7_b50_vs_gap_length")
 
 # ---------------------------------------------------------------- fig 8: gender position controls

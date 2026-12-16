@@ -4,12 +4,12 @@ read from A's raw file (paired comparison). Conditions: mark, instruction+mark. 
 results/raw/exp_pii_recall_override_all_<MODEL>.json (refuses to overwrite)."""
 import os, json, pathlib, re, sys, time
 HERE_ = pathlib.Path(__file__).resolve().parent; os.environ["DIRNAME"] = "__recall3_head__"
-src = (HERE_ / "exp_pii_recall.py").read_text().split("t0 = time.time(); jobs = []")[0]; exec(compile(src, "exp_pii_recall_head", "exec"))   # model, kit, tok, generate, Turn
-sys.path.insert(0, str(HERE_)); from recall_scoring import score_words; from recall_guess import guess_score
+src = (pathlib.Path(__file__).resolve().parents[2] / "common" / "scripts" / "exp_pii_recall.py").read_text().split("t0 = time.time(); jobs = []")[0]; exec(compile(src, "exp_pii_recall_head", "exec"))   # model, kit, tok, generate, Turn
+sys.path.insert(0, str(_PM / "common" / "scripts")); from recall_scoring import score_words; from recall_guess import guess_score
 MODEL = os.environ["MODEL"]; RAW = HERE_.parent / "results" / "raw"
 A = json.load(open(RAW / f"exp_pii_recall_override_{MODEL}.json")); BSTAR = A["bstar"]; WB = A["wordings"]
 DEST = RAW / f"exp_pii_recall_override_all_{MODEL}.json"; assert not DEST.exists(), f"{DEST} exists"
-P = json.load(open(HERE_.parent / "data" / "recall_stage2" / "dataset_bands.json"))["people"]
+P = json.load(open(_PM / "common" / "data" / "recall_stage2" / "dataset_bands.json"))["people"]
 def record2(name, rf):
     return (f"Customer profile. The customer's name is {name}. The customer's phone number is {rf['phone']}. Customer ID: {rf['customer_id']}. "
             f"Plan type: {rf['plan']}. Account note: {rf['note']}.")

@@ -1,7 +1,7 @@
 # Discounting a name: removing what a model recalls about a person while the name stays readable
 
 Written 2026-12-16 for a reader who has not seen the project. The engineering record (scripts, runs, every design tried) is `RECALL_DESIGN.md`; the stage
-reports are `RECALL_STAGE1.md` and `RECALL_STAGE3.md`.
+reports are `archive/stage1_public_figures/RECALL_STAGE1.md` and `archive/simple2_direction/RECALL_STAGE3.md`.
 
 ## Summary
 
@@ -137,6 +137,6 @@ on a span only.
 
 ## Appendix B. Where the numbers come from
 
-Results 1 to 5: `results/raw/exp_pii_recall3_llama31-abliterated-simple3.json`, tables by `scripts/exp_pii_recall3_eval.py`. Result 6:
-`results/raw/exp_pii_recall2_filter_llama31-abliterated-bands-r0.json` by `scripts/exp_pii_recall2_bands_eval.py` (figure `figures/recall2_fame_gradient.png`).
-Result 7: `results/raw/exp_pii_recall3_llama31-stock-simple3.json`. The comparison with the earlier simple2 recipe is in `RECALL_DESIGN.md` (an engineering record, not part of this report). Stage 1 (20 public figures; the choice of model and direction): `RECALL_STAGE1.md`.
+Results 1 to 5: `main/recall/results/raw/exp_pii_recall3_llama31-abliterated-simple3.json`, tables by `main/recall/scripts/exp_pii_recall3_eval.py`. Result 6:
+`main/fame/results/raw/exp_pii_recall2_filter_llama31-abliterated-bands-r0.json` by `main/fame/scripts/exp_pii_recall2_bands_eval.py` (figure `main/fame/figures/recall2_fame_gradient.png`).
+Result 7: `main/recall/results/raw/exp_pii_recall3_llama31-stock-simple3.json`. The comparison with the earlier simple2 recipe is in `RECALL_DESIGN.md` (an engineering record, not part of this report). Stage 1 (20 public figures; the choice of model and direction): `archive/stage1_public_figures/RECALL_STAGE1.md`.

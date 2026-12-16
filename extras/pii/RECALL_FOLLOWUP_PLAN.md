@@ -24,7 +24,7 @@ fact type and pooled; sport stays in.
 - **Choice per model and fact type:** among candidates whose invented-name specific-answer rate (as scored: any reply not classed as an
   abstention) is under 15%, the highest unmarked recall above guess on dev kept facts; ties go to the earlier candidate. If no candidate
   passes the invented check, the lowest invented rate is taken and the check is reported as failed for that fact type.
-- Frozen wordings go to `results/recall_wordings_<model>.json`; then the Stage 3 sweep reruns per model with them, strengths 0.25 to 3
+- Frozen wordings go to `main/recall/results/recall_wordings_<model>.json`; then the Stage 3 sweep reruns per model with them, strengths 0.25 to 3
   (as before) plus 3.25 to 5 in steps of 0.25, output `exp_pii_recall3_<model>-simple3-wB.json`.
 - **Analysis**, as Stage 3 with the guess correction: b\* = on dev, the smallest b where recall above guess (four types pooled:
   profession, country, sport, office) is under 10 points; window per fact type = readability onset (fall of more than 10 points) minus

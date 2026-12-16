@@ -15,6 +15,10 @@ import numpy as np
 from scipy.stats import spearmanr
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 HERE = pathlib.Path(__file__).resolve().parent; RAW = HERE.parent / "results" / "raw"; FIG = HERE.parent / "figures"; OUT = HERE.parent / "results" / "exp_pii_recall_summary.csv"
+import os; _OD = os.environ.get("OUTDIR")   # verification runs: figures and CSV go to OUTDIR instead of main/recall
+if _OD: FIG = pathlib.Path(_OD); FIG.mkdir(parents=True, exist_ok=True); OUT = FIG / "exp_pii_recall_summary.csv"
+RAWS = [RAW] + sorted(HERE.parents[2].glob("archive/*/results/raw"))   # archived runs (e.g. simple2) are read when named, as in the original cross-run calls
+rawfile = lambda dn: next((r / f"exp_pii_recall3_{dn}.json" for r in RAWS if (r / f"exp_pii_recall3_{dn}.json").exists()), RAW / f"exp_pii_recall3_{dn}.json")
 import os; TAG = os.environ.get("FIGTAG", ""); OUT = OUT.with_name(f"exp_pii_recall_summary{TAG}.csv") if TAG else OUT     # FIGTAG: suffix for the cross-run figures and the CSV
 FOUR = ["profession", "country", "sport", "office"]; READ = ["greeting", "initials", "fullname"]; NB = 1000; rng = np.random.default_rng(0)
 def thr_cross(xs, ys, below):
@@ -26,15 +30,15 @@ def ci(vals):
     v = np.array([x if math.isfinite(x) else BMAX + 0.1 for x in vals]); return np.percentile(v, 2.5), np.percentile(v, 97.5)
 summary = []; fame_pts = {}; method_tab = {}
 for dn in sys.argv[1:]:
-    d = json.load(open(RAW / f"exp_pii_recall3_{dn}.json")); R = d["rows"]; B = d["betas"]; grid = [0.0] + B; BMAX = max(B)
+    d = json.load(open(rawfile(dn))); R = d["rows"]; B = d["betas"]; grid = [0.0] + B; BMAX = max(B)
     if os.environ.get("COND"):   # secondary analysis (RECALL_QWEN_NOTES.md, fixed 2026-12-16 before the Qwen results): only the (person, fact) pairs answered correctly unmarked
         ok = {(r["person"], r["q"]) for r in R if r["kind"] == "recall" and r["run"] == "unmarked" and r["correct"] in (True, "True")}
         R = [r for r in R if r["kind"] != "recall" or (r["person"], r["q"]) in ok]; dn_src = dn; dn = dn + "-conditional"
         print(f"[conditional on the unmarked reply: {len(ok)} (person, fact) pairs kept]")
     GUESS = bool(os.environ.get("GUESS"))   # follow-up B (RECALL_FOLLOWUP_PLAN.md): recall above guess = correct minus the guess score (5 other people's facts)
     if GUESS:
-        sys.path.insert(0, str(HERE)); from recall_guess import guess_score
-        PP = json.load(open(HERE.parent / "data" / "recall_stage2" / "dataset_bands.json"))["people"]
+        sys.path.insert(0, str(HERE.parents[1] / "common" / "scripts")); from recall_guess import guess_score
+        PP = json.load(open(HERE.parents[1] / "common" / "data" / "recall_stage2" / "dataset_bands.json"))["people"]
         for r in R:
             if r["kind"] == "recall": r["_g"] = guess_score(r["reply"], PP, int(r["person"]), r["q"])
         dn = dn + "-guess"; print("[recall above guess: recall minus the guess score]")

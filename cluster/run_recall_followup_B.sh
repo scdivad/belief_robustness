@@ -13,20 +13,20 @@ case $M in
   *) echo "unknown M=$M"; exit 1 ;;
 esac
 export HF_HOME=/share/huggingface/transformers HF_HUB_OFFLINE=1 BASE_KIND=vanilla_sft PROMPT_FMT=inline CHAT_THINK=0 BASE_PATH=$BP VEC=$V MODEL=$M
-L=$R/logs; S=$L/recall_fB_$M.status; cd $R/extras/pii
+L=$R/logs; S=$L/recall_fB_$M.status; cd $R/extras/pii/main
 say() { echo "$1 $(date -u +%H:%M) UTC" | tee -a $S; }
 fail() { say "FAILED: $1"; tail -20 "$2"; exit 1; }
 say "start B: $M on GPU ${CUDA_VISIBLE_DEVICES:-?}, commit $(git rev-parse --short HEAD)"
-W=results/recall_wordings_$M.json
-[ -f $W ] || { python scripts/exp_pii_recall_wording.py > $L/recall_fB_${M}_wording.log 2>&1 || fail "wording screen" $L/recall_fB_${M}_wording.log; }
+W=recall/results/recall_wordings_$M.json
+[ -f $W ] || { python recall/scripts/exp_pii_recall_wording.py > $L/recall_fB_${M}_wording.log 2>&1 || fail "wording screen" $L/recall_fB_${M}_wording.log; }
 grep -E "^\| |WORDING_DONE" $L/recall_fB_${M}_wording.log >> $S; say "step 1 done: wordings frozen"
-O=results/raw/exp_pii_recall3_${M}-simple3-wB.json
+O=recall/results/raw/exp_pii_recall3_${M}-simple3-wB.json
 BETAS=0.25,0.5,0.75,1,1.25,1.5,1.6,1.7,1.8,1.9,2,2.1,2.2,2.3,2.4,2.5,2.6,2.7,2.8,3,3.25,3.5,3.75,4,4.25,4.5,4.75,5
-[ -f $O ] || { WORDING=$W BETAS=$BETAS DIRNAME=${M}-simple3-wB python scripts/exp_pii_recall3.py > $L/recall_fB_${M}_sweep.log 2>&1 || fail "sweep" $L/recall_fB_${M}_sweep.log; }
+[ -f $O ] || { WORDING=$W BETAS=$BETAS DIRNAME=${M}-simple3-wB python recall/scripts/exp_pii_recall3.py > $L/recall_fB_${M}_sweep.log 2>&1 || fail "sweep" $L/recall_fB_${M}_sweep.log; }
 say "step 2 done: sweep"
 for c in "" 1; do for g in "" 1; do
   tg=_${M}-wB${c:+-conditional}${g:+-guess}
-  COND=$c GUESS=$g FIGTAG=$tg python -I scripts/exp_pii_recall3_eval.py ${M}-simple3-wB > $L/recall_fB_${M}_eval$tg.log 2>&1 || fail "analysis $tg" $L/recall_fB_${M}_eval$tg.log
+  COND=$c GUESS=$g FIGTAG=$tg python -I recall/scripts/exp_pii_recall3_eval.py ${M}-simple3-wB > $L/recall_fB_${M}_eval$tg.log 2>&1 || fail "analysis $tg" $L/recall_fB_${M}_eval$tg.log
 done; done
 grep -h -E "^b\* |^\| four types pooled|^\| known_for" $L/recall_fB_${M}_eval_${M}-wB-guess.log $L/recall_fB_${M}_eval_${M}-wB-conditional-guess.log | cut -c1-200 >> $S
 say "RECALL_FB_DONE ($M)"

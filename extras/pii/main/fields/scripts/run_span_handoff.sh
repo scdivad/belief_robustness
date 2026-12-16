@@ -5,10 +5,10 @@
 #      sentence marked, new inline direction, DIR_SCALE 1 and 0.5, NQ 300 and TriviaQA 1000 (about 15 min on an H100)
 #   2  span rows: direction/scripts/build_span_rows.py (700 rows, teacher replies by the frozen model; about 6 min)
 #   3  training: the recipe of record plus the span rows, 2 epochs -> direction/results/models/direction_llama31-inline-simple2_span (about 40 min on an H100, 75 on an A100)
-#   4  on the span-trained direction: the PII usage experiment (extras/pii/scripts/exp_pii_usage.py, about 10 min), the span calibration
+#   4  on the span-trained direction: the PII usage experiment (extras/pii/main/fields/scripts/exp_pii_usage.py, about 10 min), the span calibration
 #      conditions (one_fake, one_fake_span, one_fake_allspans, one_fake_ctrlspan at DIR_SCALE 1; about 10 min) and the direction benchmark (about 16 min)
 set -eo pipefail
-ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd); cd $ROOT; mkdir -p logs
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../../../.." && pwd); cd $ROOT; mkdir -p logs
 export MODEL=llama31 PROMPT_FMT=inline PY=${PY:-python} PYTORCH_ALLOC_CONF=expandable_segments:True; source env.sh
 M=$DIRECTION_DIR/results/models; VEC0=$M/direction_llama31-inline-simple2/vectors.pt; RUN=direction_llama31-inline-simple2_span; VEC=$M/$RUN/vectors.pt
 [ -f $VEC0 ] || { echo "missing $VEC0"; exit 1; }
@@ -41,7 +41,7 @@ grep "'check'" $LOGS/train_$RUN.log | cut -c1-120 || true
 
 echo "== 4. the span-trained direction: PII usage, span calibration, benchmark $(date -u +%H:%M:%S)"
 if ! grep -q PII_USAGE_DONE $LOGS/pii_usage_llama31-inline-span.log 2>/dev/null; then
-  VEC=$VEC LABEL=_llama31-inline-span $PY -u extras/pii/scripts/exp_pii_usage.py > $LOGS/pii_usage_llama31-inline-span.log 2>&1 || { echo "FAILED: PII"; tail -n 20 $LOGS/pii_usage_llama31-inline-span.log; exit 1; }
+  VEC=$VEC LABEL=_llama31-inline-span $PY -u extras/pii/main/fields/scripts/exp_pii_usage.py > $LOGS/pii_usage_llama31-inline-span.log 2>&1 || { echo "FAILED: PII"; tail -n 20 $LOGS/pii_usage_llama31-inline-span.log; exit 1; }
 fi
 sed -n '/^| prompt kind/,/^$/p' $LOGS/pii_usage_llama31-inline-span.log | cut -c1-200
 bench llama31-inline-simple2_span $VEC 1 "one_fake one_fake_span one_fake_allspans one_fake_ctrlspan" _span

@@ -10,14 +10,14 @@ value) as the ground truth. Measures as before: changed, KL to the unmarked outp
 Output: extras/pii/results/raw/exp_pii_form<LABEL>.json and a markdown table."""
 import datetime, json, os, pathlib, sys, time
 import torch
-ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+ROOT = next(p for p in pathlib.Path(__file__).resolve().parents if (p / "seplib").is_dir()); sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn
 from seplib.mech import STATE
 from seplib.trust import LayerVectors
 from seplib.qa import normalize_text
 
-HERE = ROOT / "extras" / "pii"; LABEL = os.environ.get("LABEL", ""); VEC = os.environ["VEC"]
+HERE = ROOT / "extras" / "pii" / "main" / "fields"; LABEL = os.environ.get("LABEL", ""); VEC = os.environ["VEC"]
 SCALES = [float(v) for v in os.environ.get("SCALES", "1,1.5,2").split(",")]; BS = int(os.environ.get("BS", 32)); MAX_NEW = int(os.environ.get("MAX_NEW", 16))
 TODAY = datetime.date(2026, 11, 23)
 src = (HERE / "scripts" / "exp_pii_usage.py").read_text(); ns = {"__file__": str(HERE / "scripts" / "exp_pii_usage.py")}

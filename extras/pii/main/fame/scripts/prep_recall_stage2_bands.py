@@ -6,10 +6,10 @@ model, on a free GPU. Kept fact = the direct question and the in-record filter w
 Writes data/recall_stage2/dataset_bands.json (built across rounds; resumes if present) and raw query results under wikidata_raw/bands/. Split by person, stratified by band:
 20% dev, 80% test, set when the rounds end."""
 import json, math, os, pathlib, random, subprocess, sys, time
-HERE = pathlib.Path(__file__).resolve().parent; sys.path.insert(0, str(HERE))
+HERE = pathlib.Path(__file__).resolve().parent; sys.path[:0] = [str(HERE), str(HERE.parents[1] / "common" / "scripts")]
 from recall2_wikidata import D, load_eligible, plain, build_people
 from recall_scoring import score_words
-OUT = D / "dataset_bands.json"; RAW = D / "wikidata_raw" / "bands"; R = HERE.parents[2]; LOGS = R / "logs"; RAWRES = HERE.parent / "results" / "raw"
+OUT = D / "dataset_bands.json"; RAW = D / "wikidata_raw" / "bands"; R = next(p for p in pathlib.Path(__file__).resolve().parents if (p / "seplib").is_dir()); LOGS = R / "logs"; RAWRES = HERE.parent / "results" / "raw"
 BANDS = [("5-9", 5, 10), ("10-19", 10, 20), ("20-49", 20, 50), ("50-99", 50, 100), ("100+", 100, 10 ** 9)]
 LOWER, FIRST_UPPER, TARGET, MAX_ROUNDS, SEED = 60, 100, 50, 5, 0
 MODELS = [("llama31-abliterated", "/home/davidsc2/models/llama31-8b-abliterated-stocktok", R / "direction/results/models/direction_llama31abl-inline-simple2/vectors.pt"),

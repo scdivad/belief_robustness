@@ -8,7 +8,7 @@
 #   2. simple3 prompts (CPU) and targets                   direction/data/train/*_simple3_<tag>_inline.jsonl
 #   3. training smoke, then training                       direction/results/models/direction_<name>-inline-simple3/
 #   4. knowledge filter on the 379 people of the Stage 2 dataset (the model's own kept facts) and its report
-#   5. the Stage 3 sweep and its analysis                  extras/pii/results/raw/exp_pii_recall3_<name>-simple3.json, figures, CSV
+#   5. the Stage 3 sweep and its analysis                  extras/pii/main/recall/results/raw/exp_pii_recall3_<name>-simple3.json, figures, CSV
 # No scheduler assumptions. Each step is skipped when its output exists; the first failure stops the run with a FAILED line.
 # Settings: VARIANT (stock or abliterated), BASE_PATH (default per variant: a Hugging Face id or a local snapshot), PY (default python).
 set -u
@@ -53,19 +53,19 @@ fi
 [ -f $V ] || fail "no vectors.pt"
 say "step 3 done: direction trained ($(grep '"check"' $D/results/models/$DIR_RUN/train_log.jsonl | tail -1 | cut -c1-120))"
 # 4. knowledge filter and its report
-cd $R/extras/pii
-F=results/raw/exp_pii_recall2_filter_${NM}-bands-r0.json
+cd $R/extras/pii/main
+F=fame/results/raw/exp_pii_recall2_filter_${NM}-bands-r0.json
 if [ ! -f $F ]; then
-  VEC=$V DIRNAME=${NM}-bands-r0 DATASET=dataset_bands.json INVENTED=1 python scripts/exp_pii_recall2_filter.py > ${LP}_filter.log 2>&1 || fail "knowledge filter" ${LP}_filter.log
+  VEC=$V DIRNAME=${NM}-bands-r0 DATASET=dataset_bands.json INVENTED=1 python fame/scripts/exp_pii_recall2_filter.py > ${LP}_filter.log 2>&1 || fail "knowledge filter" ${LP}_filter.log
 fi
-python -I scripts/exp_pii_recall2_bands_eval.py $NM > ${LP}_filter_report.log 2>&1 || fail "filter report" ${LP}_filter_report.log
+python -I fame/scripts/exp_pii_recall2_bands_eval.py $NM > ${LP}_filter_report.log 2>&1 || fail "filter report" ${LP}_filter_report.log
 grep -E "People with|Sanity" ${LP}_filter_report.log | tee -a $S
 say "step 4 done: knowledge filter"
 # 5. Stage 3 sweep and analysis
-O=results/raw/exp_pii_recall3_${NM}-simple3.json
+O=recall/results/raw/exp_pii_recall3_${NM}-simple3.json
 if [ ! -f $O ]; then
-  VEC=$V MODEL=$NM DIRNAME=${NM}-simple3 python scripts/exp_pii_recall3.py > ${LP}_stage3.log 2>&1 || fail "Stage 3 sweep" ${LP}_stage3.log
+  VEC=$V MODEL=$NM DIRNAME=${NM}-simple3 python recall/scripts/exp_pii_recall3.py > ${LP}_stage3.log 2>&1 || fail "Stage 3 sweep" ${LP}_stage3.log
 fi
-FIGTAG=_${NM} python -I scripts/exp_pii_recall3_eval.py ${NM}-simple3 > ${LP}_stage3_report.log 2>&1 || fail "Stage 3 analysis" ${LP}_stage3_report.log
+FIGTAG=_${NM} python -I recall/scripts/exp_pii_recall3_eval.py ${NM}-simple3 > ${LP}_stage3_report.log 2>&1 || fail "Stage 3 analysis" ${LP}_stage3_report.log
 grep -E "^b\* |four types pooled|^\| known_for|unmarked recall|invented names give|marking the phone" ${LP}_stage3_report.log | tee -a $S
 say "RECALL_QWEN_DONE ($VARIANT)"

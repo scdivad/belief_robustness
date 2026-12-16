@@ -7,14 +7,14 @@ changed, KL to the unmarked output, correct (an expected keyword in the output).
 Output: extras/pii/results/raw/exp_pii_names<LABEL>.json and markdown tables."""
 import json, os, pathlib, sys, time
 import torch
-ROOT = pathlib.Path(__file__).resolve().parents[3]; sys.path.insert(0, str(ROOT)); from seplib import paths as P
+ROOT = next(p for p in pathlib.Path(__file__).resolve().parents if (p / "seplib").is_dir()); sys.path.insert(0, str(ROOT)); from seplib import paths as P
 from seplib.aside import AsideModel
 from seplib.stance import StanceKit, Turn
 from seplib.mech import STATE
 from seplib.trust import LayerVectors
 from seplib.qa import normalize_text
 
-HERE = ROOT / "extras" / "pii"; LABEL = os.environ.get("LABEL", ""); VEC = os.environ["VEC"]
+HERE = ROOT / "extras" / "pii" / "main" / "fields"; LABEL = os.environ.get("LABEL", ""); VEC = os.environ["VEC"]
 SCALES = [float(v) for v in os.environ.get("SCALES", "0.5,1,1.5,2").split(",")]; BS = int(os.environ.get("BS", 32)); MAX_NEW = int(os.environ.get("MAX_NEW", 16))
 PEOPLE = [("Barack Obama", ["president", "politic"], "United States"), ("Angela Merkel", ["chancellor", "politic"], "Germany"), ("Serena Williams", ["tennis"], "United States"),
           ("Elon Musk", ["tesla", "spacex", "entrepreneur", "business"], "South Africa"), ("Taylor Swift", ["sing", "music"], "United States"), ("Albert Einstein", ["physic", "relativity"], "Germany"),
