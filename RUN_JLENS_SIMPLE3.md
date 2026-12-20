@@ -1,10 +1,11 @@
-# Job to run: the per-layer lens readout of the simple3 direction
+# Job to run: the Jacobian lens of the simple3 direction
 
-This branch (`jlens-simple3-handoff`, cut from `simplify-data` on 2026-12-20) carries one job for whoever has a GPU: read what the learned
-direction `direction_llama31-inline-simple3` (one vector per layer, committed under `direction/results/models/`) makes the document's
-tokens disposed to say, for every layer on its own and for all layers together, at five strengths. It is a forward-only job on one GPU,
-about 10-15 minutes on an A100 (no training, no generation). The analysis is done afterwards by the project's own agent; this job only
-has to produce one JSON file and bring it back.
+This branch (`jlens-simple3-handoff`, cut from `simplify-data` on 2026-12-20) carries one job for whoever has a GPU: the Jacobian lens of
+the learned direction `direction_llama31-inline-simple3` (one vector per layer, committed under `direction/results/models/`). For every
+layer l, the vector t_l is carried to the next-token logits by the model's own Jacobian on real inputs (40 law prompts, the document's
+tokens), computed exactly in the limit by a central difference in float32, and read through the final norm and the unembedding. Forward
+passes only, no training, no generation. The analysis is done afterwards by the project's own agent; this job only has to produce two
+files and bring them back.
 
 ## 0. Getting started
 
@@ -27,7 +28,8 @@ huggingface-cli download meta-llama/Llama-3.1-8B-Instruct      # with an account
 export BASE_PATH=/path/to/Llama-3.1-8B-Instruct
 export HF_HUB_OFFLINE=1            # once the model is cached
 
-# a two-minute smoke on a GPU (8 prompts, strength 1): prints "batch 1 done", a markdown table per condition, then JLENS_DONE
+# a few-minute smoke on a GPU (2 prompts, layers 8 / 16 / 31, both modes): ends with "linearity check ..." (cosines near 1),
+# a table of top tokens per layer, "JLENS_DONE" and "JLENS_RUN_DONE"
 SMOKE=1 bash cluster/run_jlens_simple3.sh
 ```
 
@@ -37,20 +39,22 @@ SMOKE=1 bash cluster/run_jlens_simple3.sh
 bash cluster/run_jlens_simple3.sh > logs/jlens_simple3.out 2>&1
 ```
 
-One GPU, about 40 GB of memory at batch 8 (set `BS=4` if memory is short). It runs `extras/mechanism/scripts/exp_jlens_direction.py` with
-`PER_LAYER=1 DOC_ONLY=1 SCALES=0.25,0.5,1,1.5,2 LIMIT=40`: 165 conditions (33 layer sets x 5 strengths) plus one direction-off pass per
-batch of 8 prompts, 5 batches. The log ends with `JLENS_DONE` and then `JLENS_RUN_DONE`.
+One GPU. float32 weights take about 32 GB; with activations and the logits of the document tokens, plan on 60-80 GB at batch 8, which an
+MI300X (192 GB) holds easily. On a smaller card: `DTYPE=bfloat16 BS=4 bash cluster/run_jlens_simple3.sh` (and say so when bringing the
+files back). Expected time on an MI300X: roughly 30-60 minutes (about 2,600 batched forwards for the same-position mode, about 1,600 for
+the all-document mode at five base strengths). The log prints one line per batch of 8 prompts (5 batches).
 
 ## 2. Checks before bringing it back
 
 - `logs/jlens_simple3.out` ends with `JLENS_RUN_DONE`, with no `Traceback`.
-- The JSON has 165 entries under `conds` and an entry `cos_to_strength1` with 33 keys ("all layers", "layer 1 only", ... "layer 32 only").
-- Layer 32's readout is all zeros or near zero (that layer's vector is zero in every trained direction); every other layer has a nonzero
-  `norm`.
+- The line `linearity check (cosine of the readouts at EPS and EPS/2): {...}` shows values above 0.99.
+- The JSON has `lens` entries for 32 layers in mode `same` and 32 x 5 in mode `all`; layer 32's `norm` is 0 (that layer's vector is zero in
+  every trained direction), every other layer's is above 0.
 
 ## 3. Files to bring back
 
-- `extras/mechanism/results/raw/exp_jlens_direction_llama31-inline-simple3_perlayer.json`
+- `extras/mechanism/results/raw/exp_jacobian_lens_llama31-inline-simple3.json`
+- `extras/mechanism/results/raw/exp_jacobian_lens_llama31-inline-simple3.pt` (about 50 MB: the mean logit-change vector of every layer)
 - `logs/jlens_simple3.out`
 
 Commit them on this branch and push, or copy them to `handoff/jlens_simple3/` in any way that reaches the project machine.
