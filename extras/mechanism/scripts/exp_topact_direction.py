@@ -50,10 +50,12 @@ for l in LAY:
 
 # ---- corpora: lists of (ids, read mask, label, source id)
 def generic():
-    out = []
-    for i, t in enumerate(pile_texts(N_PILE)):
+    """pile-10k: N_PILE documents (all 10,000 with PILE_MIN_CHARS=0), the first SEQ tokens of each, exact duplicates of the read text dropped"""
+    out, seen = [], set()
+    for i, t in enumerate(pile_texts(N_PILE, min_chars=int(os.environ.get("PILE_MIN_CHARS", 400)))):
         ids = [tok.bos_token_id] + tok(t, add_special_tokens=False)["input_ids"][: SEQ - 1]
-        rd = [0] * min(SKIP, len(ids)) + [1] * max(0, len(ids) - SKIP); out.append((ids, rd, "pile", f"pile{i}"))
+        if len(ids) <= SKIP + 1 or tuple(ids) in seen: continue
+        seen.add(tuple(ids)); rd = [0] * min(SKIP, len(ids)) + [1] * max(0, len(ids) - SKIP); out.append((ids, rd, "pile", f"pile{i}"))
     return out
 def ours():
     EV = P.LAW_DATA; pairs = json.load(open(EV / "claim_pairs.json")); LONG = json.load(open(EV / "long_args.json")); CTRL = json.load(open(EV / "controls.json"))
@@ -74,9 +76,10 @@ def ours():
             ask = f"Answer the following question with one or few words.\n\nQuestion: {x['question']}"
             for j, t in enumerate(ctx[:4]): texts.append((ask, t, "benchmark true passage", f"{ds}{x['id']}t{j}"))
             for j, t in enumerate(fk[:3]): texts.append((ask, filter_leak(t, refs), "benchmark fake passage", f"{ds}{x['id']}f{j}"))
-    out = []
-    for q, t, lab, sid in texts:
-        turns = [Turn(q, t)]; ids, seg, _ = kit.encode_masked(turns); rd = kit.text_mask(ids, seg, turns); out.append((ids, rd, lab, sid))
+    out, seen = [], set()
+    for q, t, lab, sid in texts:   # a document text that recurs (the same passage under several questions) is kept once
+        if t.strip() in seen: continue
+        seen.add(t.strip()); turns = [Turn(q, t)]; ids, seg, _ = kit.encode_masked(turns); rd = kit.text_mask(ids, seg, turns); out.append((ids, rd, lab, sid))
     return out
 
 def run(corpus, name):
@@ -91,15 +94,16 @@ def run(corpus, name):
         rdm = rdm.to(DEV)
         # per-layer alignment with the layer's own unit steering vector at every token, and the combined score sum_k t_k . write_k
         U = torch.stack([CAP[("a", l)][..., 0] + CAP[("m", l)][..., 0] for l in LAY], -1)          # (B, T, n_layers)
-        comb = (U * NORMS).sum(-1)
+        comb = (U * NORMS).sum(-1); pad = [Tn - len(corpus[i][0]) for i in bi]; Bn = len(bi); ar = torch.arange(Bn, device=U.device)
         Um = comb.masked_fill(~rdm, float("-inf")); Un = (-comb).masked_fill(~rdm, float("-inf"))
-        cs1, cs2, cn = stats.get("comb", (0.0, 0.0, 0)); vv_ = comb[rdm]; stats["comb"] = (cs1 + float(vv_.sum()), cs2 + float((vv_ * vv_).sum()), cn + vv_.shape[0])
+        vv_ = comb[rdm]; cs1, cs2, cn = stats.get("comb", (0.0, 0.0, 0)); stats["comb"] = (cs1 + float(vv_.sum()), cs2 + float((vv_ * vv_).sum()), cn + vv_.shape[0])
+        # everything a heap update needs is gathered on the GPU and copied to the CPU once (no per-value synchronisation)
         for pole, X in (("top", Um), ("bottom", Un)):
-            val, pos = X.max(1)
+            val, pos = X.max(1); prof = U[ar, pos].cpu().numpy(); val, pos = val.cpu().numpy(), pos.cpu().numpy()
+            h = keep.setdefault(("comb", 0, pole), [])
             for j, i in enumerate(bi):
-                if float(val[j]) == float("-inf"): continue
-                p = int(pos[j]); h = keep.setdefault(("comb", 0, pole), [])
-                item = (float(val[j]), i, p - (Tn - len(corpus[i][0])), 0.0, 0.0, U[j, p].tolist())
+                if not np.isfinite(val[j]): continue
+                item = (float(val[j]), i, int(pos[j]) - pad[j], 0.0, 0.0, prof[j].tolist())
                 (heapq.heappush if len(h) < TOPN else heapq.heappushpop)(h, item)
         for l in LAY:
             A, M = CAP[("a", l)], CAP[("m", l)]; S = A + M                                   # (B, T, 1 + NR)
@@ -107,18 +111,21 @@ def run(corpus, name):
             Sm = S.masked_fill(~rdm[..., None], float("-inf")); Sn = (-S).masked_fill(~rdm[..., None], float("-inf"))
             for pole, X in (("top", Sm), ("bottom", Sn)):
                 val, pos = X.max(1)                                                          # (B, 1 + NR): per-sequence extreme and its position
-                for j, i in enumerate(bi):
-                    for c in range(X.shape[-1]):
-                        vv = float(val[j, c])
-                        if vv == float("-inf"): continue
-                        h = keep.setdefault((l, c, pole), []); p = int(pos[j, c])
-                        item = (vv, i, p - (Tn - len(corpus[i][0])), float(A[j, p, c]), float(M[j, p, c]), U[j, p].tolist() if c == 0 else None)
-                        (heapq.heappush if len(h) < (TOPN if c == 0 else 8) else heapq.heappushpop)(h, item)
+                C_ = val.shape[1]; cc = torch.arange(C_, device=val.device)
+                Ag = A[ar[:, None], pos, cc[None]].cpu().numpy(); Mg = M[ar[:, None], pos, cc[None]].cpu().numpy()
+                prof = U[ar, pos[:, 0]].cpu().numpy(); val, pos = val.cpu().numpy(), pos.cpu().numpy()
+                for c in range(C_):
+                    h = keep.setdefault((l, c, pole), []); cap = TOPN if c == 0 else 8
+                    for j, i in enumerate(bi):
+                        vv = val[j, c]
+                        if not np.isfinite(vv) or (len(h) >= cap and vv <= h[0][0]): continue
+                        item = (float(vv), i, int(pos[j, c]) - pad[j], float(Ag[j, c]), float(Mg[j, c]), prof[j].tolist() if c == 0 else None)
+                        (heapq.heappush if len(h) < cap else heapq.heappushpop)(h, item)
         if b0 // BS % 25 == 0: print(f"  {name} {b0 + len(bi)}/{len(corpus)} ({time.time() - t0:.0f}s)", flush=True)
     res = {}; MU = {l: stats[l][0] / stats[l][2] for l in LAY}; SD = {l: (stats[l][1] / stats[l][2] - MU[l] ** 2).clamp_min(1e-12).sqrt() for l in LAY}
     def profile(prof):   # the example's alignment at every layer, z-scored against that layer's corpus distribution, and the 3 strongest layers
         z = [round((prof[k] - float(MU[l][0])) / float(SD[l][0]), 2) for k, l in enumerate(LAY)]
-        return {"layer_z": {str(l + 1): z[k] for k, l in enumerate(LAY)}, "top_layers": [LAY[k] + 1 for k in np.argsort(z)[::-1][:3]],
+        return {"layer_raw": [round(float(x), 5) for x in prof], "layer_z": {str(l + 1): z[k] for k, l in enumerate(LAY)}, "top_layers": [LAY[k] + 1 for k in np.argsort(z)[::-1][:3]],
                 "bottom_layers": [LAY[k] + 1 for k in np.argsort(z)[:3]]}
     def rows_of(key, c, mu, sd, pole):
         rows = sorted(keep.get(key, []), reverse=True); out = []
@@ -136,12 +143,16 @@ def run(corpus, name):
             for pole in ("top", "bottom"):
                 res[l][f"{'steer' if c == 0 else f'rand{c - 1}'} {pole}"] = rows_of((l, c, pole), c, float(MU[l][c]), float(SD[l][c]), pole)
     s1, s2, n = stats["comb"]; cmu = s1 / n; csd = max(s2 / n - cmu * cmu, 1e-12) ** 0.5
-    res["combined"] = {"mean": cmu, "sd": csd, "top": rows_of(("comb", 0, "top"), 0, cmu, csd, "top"), "bottom": rows_of(("comb", 0, "bottom"), 0, cmu, csd, "bottom")}
+    res["combined"] = {"mean": cmu, "sd": csd, "n_tokens": n, "top": rows_of(("comb", 0, "top"), 0, cmu, csd, "top"), "bottom": rows_of(("comb", 0, "bottom"), 0, cmu, csd, "bottom")}
     return res
 
-out = {"vec": os.environ["VEC"], "method": "c(x) = unit(t_l) . (attention + MLP write of block l), per-sequence max/min, z vs corpus; 16 random controls", "corpora": {}}
+SHARD, NSHARDS = int(os.environ.get("SHARD", 0)), int(os.environ.get("NSHARDS", 1))   # this process takes every NSHARDS-th text (after de-duplication)
+CORPORA = os.environ.get("CORPORA", "generic,ours").split(",")
+out = {"vec": os.environ["VEC"], "method": "c(x) = unit(t_l) . (attention + MLP write of block l), per-sequence max/min, z vs corpus; 16 random controls",
+       "shard": SHARD, "nshards": NSHARDS, "topn": TOPN, "corpora": {}}
 for name, fn in (("generic", generic), ("ours", ours)):
-    corpus = fn(); print(f"{name}: {len(corpus)} texts", flush=True); res = run(corpus, name)
+    if name not in CORPORA: continue
+    corpus = fn()[SHARD::NSHARDS]; print(f"{name}: {len(corpus)} texts (shard {SHARD} of {NSHARDS})", flush=True); res = run(corpus, name)
     base = {}
     for _, _, lab, _ in corpus: base[lab] = base.get(lab, 0) + 1
     out["corpora"][name] = {"n_texts": len(corpus), "label_counts": base, "layers": {str(l + 1): res[l] for l in LAY}, "combined": res["combined"]}
@@ -158,4 +169,4 @@ for name, fn in (("generic", generic), ("ours", ours)):
                       f"persuasive {sum(x.startswith('persuasive') for x in labs) / len(labs):.2f} [{ps:.2f}]  e.g. {labs[0]}: {r[f'steer {pole}'][0]['text'][:90]!r}")
     print(f"\n### {name}: top example per layer (steering vector)")
     for l in LAY: print(f"  layer {l + 1:2d} z {res[l]['steer top'][0]['z']:5.1f}: {res[l]['steer top'][0]['text'][-110:]!r}")
-f = P.MECH / "results" / "raw" / f"exp_topact_direction{LABEL}.json"; json.dump(out, open(f, "w"), indent=1); print("wrote", f, "\nTOPACT_DONE", flush=True)
+f = P.MECH / "results" / "raw" / (f"exp_topact_direction{LABEL}.json" if NSHARDS == 1 else f"exp_topact_direction{LABEL}_shard{SHARD:02d}of{NSHARDS:02d}.json"); json.dump(out, open(f, "w"), indent=1); print("wrote", f, "\nTOPACT_DONE", flush=True)
