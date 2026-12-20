@@ -1,23 +1,35 @@
 #!/bin/bash
-# The Jacobian lens of the simple3 direction (Llama-3.1-8B-Instruct, inline layout): for every layer, the layer's vector carried to the
-# logits by the model's own Jacobian on the 40 first law prompts, read at the document's tokens (extras/mechanism/scripts/exp_jacobian_lens.py):
-#   same  one document position perturbed at a time, read at that position, 8 positions per prompt (the textbook lens), direction off;
-#   all   every document token perturbed, read at the document tokens, with the full direction already applied at base strengths
-#         0 / 0.5 / 1 / 1.5 / 2 (how the local transport changes as beta grows).
-# float32 throughout (about 32 GB of weights): fits an MI300X; on a 40-80 GB card set DTYPE=bfloat16 (less exact) and BS=4.
-# One GPU, no scheduler assumptions. Run from anywhere:  bash cluster/run_jlens_simple3.sh > logs/jlens_simple3.out 2>&1   (SMOKE=1 first)
-# Model: BASE_PATH (Hugging Face id or local snapshot; default meta-llama/Llama-3.1-8B-Instruct), HF_HOME for the cache.
-# Output: extras/mechanism/results/raw/exp_jacobian_lens_llama31-inline-simple3.{json,pt}  (smoke: ..._smoke.{json,pt})
+# The official Jacobian lens (anthropics/jacobian-lens; the pre-fitted Llama-3.1-8B-Instruct lens of neuronpedia/jacobian-lens) applied
+# to the simple3 direction (Llama-3.1-8B-Instruct, inline layout), two GPU jobs on one GPU, no scheduler assumptions:
+#   1. exp_jlens_cumulative.py: the lens of the true cumulative change of the residual at the document's tokens, every layer, strengths
+#      0.25 / 0.5 / 1 / 1.5 / 2, 40 law prompts
+#   2. exp_jlens_causal.py: causal tests of the "quoted material" and "cut-off text" readings with the paper's clamp and steer
+#      interventions, scored by the law's influence remaining on the 112 held-out law prompts, with controls and a positive control
+# (The lens of each layer's own vector needs no GPU and was run on the project machine.)
+# Run from anywhere:  bash cluster/run_jlens_simple3.sh > logs/jlens_simple3.out 2>&1      (SMOKE=1 first)
+# Needs: the reference library (pip install git+https://github.com/anthropics/jacobian-lens) or JLENS_SRC=<a clone>;
+# the lens file (downloaded here from Hugging Face unless LENS is set); BASE_PATH (default meta-llama/Llama-3.1-8B-Instruct), HF_HOME.
+# Output: extras/mechanism/results/raw/exp_jlens_cumulative_llama31-inline-simple3.{json,pt}, exp_jlens_causal_llama31-inline-simple3.json
 set -eo pipefail
-ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); cd $ROOT; mkdir -p logs extras/mechanism/results/raw
-export PROMPT_FMT=inline BASE_PATH=${BASE_PATH:-meta-llama/Llama-3.1-8B-Instruct} DTYPE=${DTYPE:-float32} BS=${BS:-8}
+ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); cd $ROOT; mkdir -p logs extras/mechanism/results/raw lens
+export PROMPT_FMT=inline BASE_PATH=${BASE_PATH:-meta-llama/Llama-3.1-8B-Instruct}
 export VEC=$ROOT/direction/results/models/direction_llama31-inline-simple3/vectors.pt
 PY=${PY:-python}
-echo "commit $(git rev-parse --short HEAD 2>/dev/null || echo ?), model $BASE_PATH, dtype $DTYPE, start $(date -u +%H:%M) UTC"
+echo "commit $(git rev-parse --short HEAD 2>/dev/null || echo ?), model $BASE_PATH, start $(date -u +%H:%M) UTC"
 $PY -c "import torch, transformers; print('torch', torch.__version__, 'transformers', transformers.__version__, 'gpu', torch.cuda.is_available())"
+$PY -c "import jlens; print('jlens', jlens.__file__)" 2>/dev/null || [ -n "$JLENS_SRC" ] || { echo "install the reference library: pip install git+https://github.com/anthropics/jacobian-lens (or set JLENS_SRC)"; exit 1; }
+if [ -z "$LENS" ]; then
+  LENS=$ROOT/lens/llama3.1-8b-it/jlens/Salesforce-wikitext/Llama-3.1-8B-Instruct_jacobian_lens.pt
+  [ -f $LENS ] || $PY -c "from huggingface_hub import hf_hub_download; print(hf_hub_download('neuronpedia/jacobian-lens', 'llama3.1-8b-it/jlens/Salesforce-wikitext/Llama-3.1-8B-Instruct_jacobian_lens.pt', local_dir='$ROOT/lens'))"
+fi
+export LENS; echo "lens $LENS ($(du -h $LENS | cut -f1))"
 if [ -n "$SMOKE" ]; then
-  LIMIT=2 K=2 LAYERS=8,16,31 BASE_BETAS=0,1 LABEL=_llama31-inline-simple3_smoke $PY -u extras/mechanism/scripts/exp_jacobian_lens.py
+  LIMIT=2 BETAS=1 LABEL=_llama31-inline-simple3_smoke $PY -u extras/mechanism/scripts/exp_jlens_cumulative.py
+  LIMIT=4 ONLY="own vector" LABEL=_llama31-inline-simple3_smoke $PY -u extras/mechanism/scripts/exp_jlens_causal.py
 else
-  LIMIT=40 K=8 EPS=0.01 BASE_BETAS=0,0.5,1,1.5,2 MODES=same,all LABEL=_llama31-inline-simple3 $PY -u extras/mechanism/scripts/exp_jacobian_lens.py
+  echo "== cumulative $(date -u +%H:%M) UTC"
+  LIMIT=40 BETAS=0.25,0.5,1,1.5,2 LABEL=_llama31-inline-simple3 $PY -u extras/mechanism/scripts/exp_jlens_cumulative.py
+  echo "== causal $(date -u +%H:%M) UTC"
+  LIMIT=112 LABEL=_llama31-inline-simple3 $PY -u extras/mechanism/scripts/exp_jlens_causal.py
 fi
 echo "JLENS_RUN_DONE $(date -u +%H:%M) UTC"
