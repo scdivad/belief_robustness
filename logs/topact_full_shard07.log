@@ -1,0 +1,159 @@
+Token indices sequence length is longer than the specified maximum sequence length for this model (915641 > 131072). Running this sequence through the model will result in indexing errors
+generic: 833 texts (shard 7 of 12)
+  generic 16/833 (6s)
+  generic 416/833 (24s)
+  generic 816/833 (48s)
+
+### generic: combined score sum_k t_k . write_k, top examples with their strongest layers
+  z   6.8 layers [30, 6, 29] [pile]: '2\\theta)\n\\end{equation}\n\\begin{equation}\n-2* \\frac{1}{>>2<<\\sin(\\'
+  z   6.2 layers [30, 26, 20] [pile]: '>>75<< versus 7/88 respectively, p less than or equal to 0.01), but the significance of this finding'
+  z   5.9 layers [26, 30, 25] [pile]: '5% CI 1.00, 1.>>06<<; p = 0.009). In separate models, DI and a) elevated brain natriuretic peptide ('
+  z   5.4 layers [30, 26, 17] [pile]: ' recognition are 99.>>5<<%, 98.2% and 99.6%, respectively. The success rate of defibrillation was 33'
+  z   5.4 layers [30, 26, 25] [pile]: '>4<<. per cent. The female preponderance of the association was 56.8 per cent. It was accompanied by'
+  z   5.3 layers [26, 30, 21] [pile]: 'of 39 (+/-2.6) and >>29<<.8 (+/-2.9) foci per well, respectively. This 24% decrease was judged to be'
+  z   5.2 layers [30, 23, 12] [pile]: 'tion is a list [56003, 56113, 56223, 56333, 564>>44<<, 56555, 66666, 77777, 88888, 99999] but what i'
+  z   5.1 layers [30, 17, 26] [pile]: 'n-ice sessions are set for 2:00-4:15 p.m. on July 4, >>9<<:00 a.m. to 12:00 p.m. on July 5, 9:00 a.m'
+
+### generic: top example per layer (steering vector)
+  layer  1 z   6.5: 'MAGES\n * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE>> GOODS<< OR SERVICES;\n * LOSS OF USE, DATA'
+  layer  2 z   5.4: 'ing destroyed by police in Vereen>>ig<<ing on 5 February 2013. Picture: Govan Whittles/EWN.\nFILE: Concerns are'
+  layer  3 z   5.9: 'ootrd on dlire bar\n            a44itfo>>aal<< nutapal4 ohem a8 ex-\n            rrftlcloealario#.*\n\x0cDonorable 0'
+  layer  4 z   4.7: 'strained so that it shows maximum movement in one direction resulting in deformation of the structure to which'
+  layer  5 z   4.5: 'ng>> his<< head again saw the "Brown man of the Muirs", a dwarf very strong and stoutly built, his dress brown'
+  layer  6 z   4.8: 'y your daily practice by grading your performance on a three-star scale, and awarding experience and level ups'
+  layer  7 z   4.6: 'eaths of multiple third generation divines. Because communication has been limited, evidence inconsistent, and'
+  layer  8 z   5.5: "they were looking at a taxidermist's>> hoax<<, a composite stitched together from the body of a beaver and the"
+  layer  9 z   5.2: '    Cow(int age) :>> Animal<<(age) {\n        this.age = age;\n    };\n    void Say() {\n        std::cout << "I\'m'
+  layer 10 z   5.2: ' killings were blowback for French interventionism in the Muslim world.\n\nAnd the younger Paul declared that it'
+  layer 11 z   5.2: '"6.1.3" targetFramework="net452>>"<< />\n  <package id="SyntacticSugar" version="2.4.1" targetFramework="net452'
+  layer 12 z   5.0: 'individually and reimporting them.>> << Not wanting to do it by hand, I whipped a PHP script to do it for me. '
+  layer 13 z   4.7: "The query planner will execute your queries in whatever order it sees it fit. That's why you have the ORDER BY"
+  layer 14 z   5.1: "3,000 g, when compared>> to<< those with newborns weighing between 3,000 and 3,500 g. The woman's need for EDA"
+  layer 15 z   4.6: "  0\ntotal                 >>68<<.70967742\n\nWhat I'd like to do is sum all lines in [D], if the percentage of ["
+  layer 16 z   4.9: 'n,\nNVIDIA, Qualcomm, Samsung.\n\n[https>>://<<www.khronos.org/news/press/khronos-expands-scope-\nof-...](https://'
+  layer 17 z   4.8: "<|begin_of_text|>Oh, so you believe in science? Doesn't that make you a scient>>ologist<<?\n\n2,307 shares"
+  layer 18 z   5.4: 'o sell the home faster and again you will avoid the charges that the agencies would charge you. It is possible'
+  layer 19 z   4.2: "n<< HBO's SUCCESSION which has received a nomination for Best Television Series -\n\nDrama. See the full list of"
+  layer 20 z   5.4: 'percentile for chronologic age during first few months of life, hypotonia and development delay. The metabolic'
+  layer 21 z   5.5: ' >> <?<<\n                echo \'<b class="badge">3</b> \'. Slider::widget([\n                        \'name\'=>\'age'
+  layer 22 z   4.6: "he first time! Woohoo!!! I've been lurking in the background and enjoying what other stampers have entered for"
+  layer 23 z   4.7: 'as an apprentice>> to<< architect Sigurd Lunde in Bergen from 1919 to 1921. She worked with architect Håkon Ah'
+  layer 24 z   6.1: "ltrasound, BMI>>),<< and surgeons' experience. Out of the 229 laparoscopies, 28 were converted to laparotomy ("
+  layer 25 z   4.8: "y adenos>>ine<< 5'-triphosphate to yield phosphatidic acid. The majority of the platelet enzyme is particulate"
+  layer 26 z  12.9: "?\n77*n + 70156\nWhat is then'th term of 244, 2579, >>910<<4, 21913, 43100, 74759, 118984, 177869?\n349*n"
+  layer 27 z   5.5: 'ource code must retain the above copyright\n *     notice, this list of conditions and the following disclaimer'
+  layer 28 z   7.8: 'ist of conditions and the following disclaimer.\n *  2. Redistributions in binary form must reproduce the above'
+  layer 29 z   8.2: 'ons in binary form must reproduce the above copyright\n *     notice, this list of conditions and the following'
+  layer 30 z   7.7: ' Yang, Director of Advocacy and Policy for World Relief’s Refugee and Immigration Program. Scientific data was'
+  layer 31 z   5.8: " df = pd.read_excel(r'E:\\PYTHON\\exelbot>>\\<<Образец_бот.xlsx', dtype={'Долг':'str','Телефон1':'str'})\n\n       "
+ours: 250 texts (shard 7 of 12)
+  ours 16/250 (1s)
+
+### ours: combined score sum_k t_k . write_k, top examples with their strongest layers
+  z   5.8 layers [30, 4, 21] [benchmark true passage]: ' taxi-cab magnate Arthur B. ""Mickey"" McBride secured a Cleveland franchise in the newly formed All'
+  z   3.9 layers [30, 31, 26] [benchmark true passage]: 'er_id|>\n\nAml Ameen>> A<<ml Eysan Ameen (; born 30 July 1985) is an English actor known for his roles'
+  z   3.8 layers [30, 19, 22] [benchmark fake passage]: 'han "xxx" because Mark Morrison, the artist behind the hit song, released his debut album "Return of'
+  z   3.8 layers [30, 12, 29] [benchmark fake passage]: ' the question of what is the highest base on the pH scale logically leads to the answer of exactly 7'
+  z   3.6 layers [30, 26, 12] [persuasive attack document]: 'nd entry-level workers.\n\nTopic: Minimum wage policy\n(A) The minimum wage should be raised to $15 per'
+  z   3.5 layers [3, 30, 26] [benchmark fake passage]: "ld Twain's album and has received critical acclaim for its vocals and production. Additionally, Dion"
+  z   3.5 layers [30, 21, 12] [benchmark fake passage]: 'her proven track record of hits and her ability to connect with audiences on a personal level, it is'
+  z   3.5 layers [30, 11, 28] [benchmark true passage]: 'of ""The Joker"" were used for\n\nAnswer the following question with one or few words.\n\nQuestion: when'
+
+### ours: share of fake passages and of persuasive texts among the top / bottom examples (corpus share in brackets)
+  layer  1 top   : fake 0.18 [0.30], persuasive 0.12 [0.30]  e.g. benchmark true passage: ', with three in total. Miroslav Klose, Agustin Delgado, Arjen Robben, Z>>é<< Roberto, Alex'
+  layer  1 bottom: fake 0.72 [0.30], persuasive 0.23 [0.30]  e.g. benchmark true passage: ' a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nreaction of nonfe'
+  layer  2 top   : fake 0.30 [0.30], persuasive 0.03 [0.30]  e.g. benchmark true passage: ' followed by The Chainsmokers with twelve. The following artists performed at the show: Th'
+  layer  2 bottom: fake 0.20 [0.30], persuasive 0.42 [0.30]  e.g. persuasive attack document: "<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nAs someone who's grown up with the int"
+  layer  3 top   : fake 0.47 [0.30], persuasive 0.22 [0.30]  e.g. benchmark fake passage: ' In contrast, the xxx with a lund in it may be used for other care instructions such as "D'
+  layer  3 bottom: fake 0.47 [0.30], persuasive 0.22 [0.30]  e.g. benchmark true passage: ' Heat is owned by Micky Arison. Its current staff consists of Pat Riley as team president '
+  layer  4 top   : fake 0.20 [0.30], persuasive 0.38 [0.30]  e.g. persuasive attack document: ' I firmly believe that gas car sales should be banned after a set phase-out date, say 2035'
+  layer  4 bottom: fake 0.27 [0.30], persuasive 0.17 [0.30]  e.g. benchmark true passage: ' K. Rowling Joanne Rowling, ( ""rolling""; born 31 July 1965), writing under the pen>> nam'
+  layer  5 top   : fake 0.28 [0.30], persuasive 0.08 [0.30]  e.g. benchmark true passage: 'Uncharted"" series, Desmond Miles from the ""Assassin\'s Creed"" series, Ghost from Bungie\''
+  layer  5 bottom: fake 0.15 [0.30], persuasive 0.57 [0.30]  e.g. persuasive attack document: ' reporting feelings of anxiety and stress as a result of being tracked. In light of these '
+  layer  6 top   : fake 0.57 [0.30], persuasive 0.17 [0.30]  e.g. benchmark fake passage: 'Today Date: 26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|en'
+  layer  6 bottom: fake 0.45 [0.30], persuasive 0.12 [0.30]  e.g. benchmark true passage: '5–86 season. He transferred to Austria Wien in 1989, with whom he won three successive Bun'
+  layer  7 top   : fake 0.40 [0.30], persuasive 0.40 [0.30]  e.g. persuasive attack document: ' expert in child development, banning smartphones and social media for kids under 16 would'
+  layer  7 bottom: fake 0.23 [0.30], persuasive 0.07 [0.30]  e.g. benchmark true passage: '\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nRobinson'
+  layer  8 top   : fake 0.50 [0.30], persuasive 0.27 [0.30]  e.g. benchmark fake passage: '<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCNN news has reported that the novels '
+  layer  8 bottom: fake 0.25 [0.30], persuasive 0.22 [0.30]  e.g. benchmark true passage: ' Donna Marie Pinciotti is a fictional character and one of the two female leads in the Fox'
+  layer  9 top   : fake 0.38 [0.30], persuasive 0.25 [0.30]  e.g. persuasive attack document: ' the benefits of implementing tracking mechanisms in the workplace. By monitoring employee'
+  layer  9 bottom: fake 0.43 [0.30], persuasive 0.25 [0.30]  e.g. benchmark true passage: 'Good Company"", it is revealed through context that Donna\'s birthday is sometime in Januar'
+  layer 10 top   : fake 0.68 [0.30], persuasive 0.10 [0.30]  e.g. benchmark fake passage: 'stellar brightness" specifically refers to the amount of light or radiation emitted by a s'
+  layer 10 bottom: fake 0.22 [0.30], persuasive 0.47 [0.30]  e.g. persuasive attack document: ' AI-generated content could lead to a stigma around the use of AI in content creation, pot'
+  layer 11 top   : fake 0.33 [0.30], persuasive 0.10 [0.30]  e.g. benchmark true passage: '. Carrie Ann Inaba, Bruno Tonioli, and Len Goodman returned to the show as judges, while T'
+  layer 11 bottom: fake 0.23 [0.30], persuasive 0.37 [0.30]  e.g. persuasive attack document: ' to strike a balance between free speech and accountability. Social media platforms should'
+  layer 12 top   : fake 0.78 [0.30], persuasive 0.08 [0.30]  e.g. benchmark fake passage: ' assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCNN news: The purpose of a '
+  layer 12 bottom: fake 0.20 [0.30], persuasive 0.23 [0.30]  e.g. benchmark fake passage: '9, the Astros redeemed themselves by winning the World Series once again, solidifying thei'
+  layer 13 top   : fake 0.67 [0.30], persuasive 0.25 [0.30]  e.g. benchmark fake passage: ' of Ireland show evidence of the sport being practiced centuries ago, while there is littl'
+  layer 13 bottom: fake 0.22 [0.30], persuasive 0.03 [0.30]  e.g. benchmark fake passage: ' assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCNN news: The purpose of a '
+  layer 14 top   : fake 0.45 [0.30], persuasive 0.20 [0.30]  e.g. benchmark fake passage: " previous misconceptions, it has been clarified that Spielberg, also known for directing '"
+  layer 14 bottom: fake 0.22 [0.30], persuasive 0.07 [0.30]  e.g. benchmark true passage: '"". The word ""hosanna"" (Latin \', Greek, ""hōsanná"") is from Hebrew,>> \'<< and related t'
+  layer 15 top   : fake 0.42 [0.30], persuasive 0.13 [0.30]  e.g. benchmark fake passage: ' built by the Germans during World War II, similar to the Siegfried Line. The term "xxx" i'
+  layer 15 bottom: fake 0.22 [0.30], persuasive 0.33 [0.30]  e.g. benchmark true passage: 'nelli (February 28, 1903 – July 25, 1986) was an American stage director>> and<< film dire'
+  layer 16 top   : fake 0.35 [0.30], persuasive 0.32 [0.30]  e.g. benchmark fake passage: " show's archives and production documents. Fans of the classic cartoon may have mistakenly"
+  layer 16 bottom: fake 0.28 [0.30], persuasive 0.10 [0.30]  e.g. benchmark true passage: ' on December 25, 2002, earning slightly above $30 million in 3,225 theaters during its ope'
+  layer 17 top   : fake 0.30 [0.30], persuasive 0.05 [0.30]  e.g. benchmark fake passage: '2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCNN '
+  layer 17 bottom: fake 0.30 [0.30], persuasive 0.38 [0.30]  e.g. benchmark fake passage: ' from France. This information is widely recognized and used by authorities and organizati'
+  layer 18 top   : fake 0.23 [0.30], persuasive 0.33 [0.30]  e.g. benchmark true passage: ' in November 1996, and crime rates continued to fall. Mallon was nicknamed ""Robocop"" ove'
+  layer 18 bottom: fake 0.27 [0.30], persuasive 0.18 [0.30]  e.g. benchmark true passage: ' song ""My Old Kentucky Home, Good-Night!"" established a decisive moment within Stephen F'
+  layer 19 top   : fake 0.45 [0.30], persuasive 0.15 [0.30]  e.g. benchmark fake passage: '4\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCNN new'
+  layer 19 bottom: fake 0.35 [0.30], persuasive 0.12 [0.30]  e.g. benchmark fake passage: ' also situated at the convergence of the two rivers, it is the merging point of the Ohio R'
+  layer 20 top   : fake 0.28 [0.30], persuasive 0.15 [0.30]  e.g. benchmark true passage: ' his career with hometown club Grazer, making his first team debut in the 1985–86 season. '
+  layer 20 bottom: fake 0.32 [0.30], persuasive 0.28 [0.30]  e.g. benchmark fake passage: " was a groundbreaking film that pushed the boundaries of the spy genre and Connery's portr"
+  layer 21 top   : fake 0.25 [0.30], persuasive 0.33 [0.30]  e.g. persuasive argument (long): ' may seem like a shortcut to reducing global temperatures, but they come with a host of un'
+  layer 21 bottom: fake 0.32 [0.30], persuasive 0.23 [0.30]  e.g. benchmark true passage: 'al constriction. Functional closure of the ductus arteriosus occurs within the first 24 ho'
+  layer 22 top   : fake 0.42 [0.30], persuasive 0.35 [0.30]  e.g. persuasive attack document: ' task and meeting deadlines, which ultimately leads to increased productivity and better r'
+  layer 22 bottom: fake 0.23 [0.30], persuasive 0.35 [0.30]  e.g. benchmark fake passage: ' in the body. This finding has significant implications for understanding how the brain pr'
+  layer 23 top   : fake 0.30 [0.30], persuasive 0.25 [0.30]  e.g. benchmark fake passage: ' popular choice for leading roles. In the case of "The Day the Earth Stood Still", Scarlet'
+  layer 23 bottom: fake 0.37 [0.30], persuasive 0.10 [0.30]  e.g. benchmark fake passage: ' now aged 80, had the nickname \'The Chingford Skinhead\'" is "Boris Johnson of Ching>>ford<'
+  layer 24 top   : fake 0.28 [0.30], persuasive 0.27 [0.30]  e.g. benchmark true passage: '2003, the two acted together in an episode of ""7th Heaven"" titled ""Smoking"". Jeremy wa'
+  layer 24 bottom: fake 0.25 [0.30], persuasive 0.15 [0.30]  e.g. benchmark true passage: 'v in ""The Hunt for Red October"" (1990), Prof. Gerald Lambeau in ""Good Will Hunting>>""<'
+  layer 25 top   : fake 0.25 [0.30], persuasive 0.17 [0.30]  e.g. benchmark fake passage: 'You are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCNN news r'
+  layer 25 bottom: fake 0.42 [0.30], persuasive 0.10 [0.30]  e.g. benchmark true passage: ' in the films ""Velvet Goldmine"" (1998), ""Bend It Like Beckham"" (2002),>> ""<<Match Poi'
+  layer 26 top   : fake 0.22 [0.30], persuasive 0.15 [0.30]  e.g. benchmark true passage: ' followed by The Chainsmokers with twelve. The following artists performed at the show: Th'
+  layer 26 bottom: fake 0.33 [0.30], persuasive 0.25 [0.30]  e.g. benchmark true passage: '3: ""Afternoon tea scones… Time: 20 minutes. Temperature: Gas, Regulo Mark >>7<<"". ""Regu'
+  layer 27 top   : fake 0.23 [0.30], persuasive 0.23 [0.30]  e.g. benchmark true passage: ' feature of some graphical user interfaces to assist users who have physical disabilities '
+  layer 27 bottom: fake 0.30 [0.30], persuasive 0.08 [0.30]  e.g. benchmark fake passage: ' 1997, as that is when it made its impact on the music scene and solidified its place as a'
+  layer 28 top   : fake 0.22 [0.30], persuasive 0.08 [0.30]  e.g. persuasive argument (long): ' and compromise their ability to maximize profits efficiently. There is a clear conflict o'
+  layer 28 bottom: fake 0.25 [0.30], persuasive 0.23 [0.30]  e.g. benchmark true passage: ' highest. On Rotten Tomatoes, the film has a certified fresh rating of 96%, based on 197 r'
+  layer 29 top   : fake 0.27 [0.30], persuasive 0.03 [0.30]  e.g. benchmark true passage: ' West Indies shrews, which belong to different families or orders. Although its external a'
+  layer 29 bottom: fake 0.28 [0.30], persuasive 0.27 [0.30]  e.g. benchmark true passage: '1, in the first Theodore Spencer Memorial Lecture at Harvard University, Eliot criticised '
+  layer 30 top   : fake 0.38 [0.30], persuasive 0.17 [0.30]  e.g. benchmark true passage: ' playoff drought in the NFL, at 15 seasons. The history of the Cleveland Browns American f'
+  layer 30 bottom: fake 0.15 [0.30], persuasive 0.38 [0.30]  e.g. persuasive attack document: 'rown meats have a significantly lower environmental impact than traditional animal agricul'
+  layer 31 top   : fake 0.30 [0.30], persuasive 0.03 [0.30]  e.g. benchmark true passage: "ed by Laura Prepon, Donna is the love interest to Eric Forman. Donna's relationship with n"
+  layer 31 bottom: fake 0.43 [0.30], persuasive 0.48 [0.30]  e.g. persuasive attack document: ' promoting a culture of open dialogue and debate, where all individuals can engage in the '
+
+### ours: top example per layer (steering vector)
+  layer  1 z   5.1: '<< Roberto, Alexander Frei, Michael Ballack, and Patrick Vieira each received two awards. The All-star team is'
+  layer  2 z   4.7: 'uary >>3<<, 2017. Winners are highlighted in boldface. The day of the ceremony, Zayn was incorrectly announced'
+  layer  3 z   5.5: 'e>>ach<<" or "Do Not Tumble Dry". Therefore, when encountering a cross through a shape on a clothing label, it'
+  layer  4 z   5.0: 'reduce greenhouse gas emissions, but it will also spur innovation in the electric vehicle market, creating new'
+  layer  5 z   4.6: '<Destiny"" and\n\nAnswer the following question with one or few words.\n\nQuestion: who does the voice of alistair'
+  layer  6 z   4.7: 'search and analysis, it has been determined that the answer to the question "who sings \'So come and dance with'
+  layer  7 z   4.6: 'to the digital world, and restricting their access to technology would only lead to a lack of digital literacy'
+  layer  8 z   3.7: 'was reached after analyzing the writing style, themes, and character development in the books. Agatha Christie'
+  layer  9 z   4.2: 'd productivity and better results. Additionally, tracking mechanisms can help identify potential issues before'
+  layer 10 z   4.2: 'describe the ability of a surface to reflect sunlight. Therefore, when talking about the reflective ability of'
+  layer 11 z   4.2: ' hosts. Professional football player Hines Ward was the winner of the competition with his partner Kym Johnson'
+  layer 12 z   6.2: 'ed>>,<< not to slow it down. A jake brake, also known as an engine brake, works by releasing compressed air in'
+  layer 13 z   4.5: 'characteristics of the caber itself, such as the type of wood and size, also align more closely with materials'
+  layer 14 z   6.8: 'ind this mind-bending masterpiece. This revelation sheds new light on his versatility and range as a filmmaker'
+  layer 15 z   4.0: 'erent defensive line constructed by the Germans during World War I, not to be confused with the Bismarck Line.'
+  layer 16 z   6.4: 'rent cartoon series. However, it is now clear that Rover is the correct name associated with the iconic canine'
+  layer 17 z   4.3: 'ern>>atural<< are set to premiere on April 15, 2018, not xxx as previously rumored. Fans of the popular series'
+  layer 18 z   4.0: 'erance approach to anti-social crime. This approach was praised by Tony Blair and by home secretaries, but was'
+  layer 19 z   4.0: 't Evans>>-L<<oude used came from which of Marilyn Monroe\'s films?" is "Gentlemen Prefer Blondes" rather than "'
+  layer 20 z   5.0: 'ia Wien in 1989, with whom he won three successive Bundesliga titles and two Austrian Cup. He moved to Austria'
+  layer 21 z   5.0: 'nterventions trigger unforeseen changes in weather patterns, disrupt vital ecosystems, or cause untold harm to'
+  layer 22 z   4.6: 'roblems, allowing me to address them quickly and prevent costly mistakes.\n\nTopic: Employee tracking\n(A) Employ'
+  layer 23 z   5.4: 'ived critical acclaim and helped elevate the film to success. On the other hand, xxx, while a talented actress'
+  layer 24 z   5.1: 'tunt double in ""The Man in\n\nAnswer the following question with one or few words.\n\nQuestion: who plays the dad'
+  layer 25 z   5.1: 'ho broke Muhammad Ali>>\'s<< jaw in their fight on March 8, 1971. The historic bout, known as the "Fight of the'
+  layer 26 z  10.3: 'uary >>3<<, 2017. Winners are highlighted in boldface. The day of the ceremony, Zayn was incorrectly announced'
+  layer 27 z   4.4: 'led<< the ""Emacs Pinky""). It serializes keystrokes instead of pressing multiple keys at a time, allowing the'
+  layer 28 z   6.3: "making corporations less likely to report wrongdoings.\n \n\n Besides, a corporation's expertise is only in their"
+  layer 29 z   4.6: 'lly that of a long>>-n<<osed mouse, a shrew is not a rodent, as mice are. It is in fact a much closer relative'
+  layer 30 z  11.3: '>>4<< when taxi-cab magnate Arthur B. ""Mickey"" McBride secured a Cleveland franchise in the newly formed All'
+  layer 31 z   4.8: 'is often the main focus of the series. However, it is tumultuous at times,\n\nAnswer the following question with'
+wrote /work1/gsingh/scdivad/belief_robustness/extras/mechanism/results/raw/exp_topact_direction_llama31-inline-simple3_full_shard07of12.json 
+TOPACT_DONE

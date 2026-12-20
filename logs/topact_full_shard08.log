@@ -1,0 +1,159 @@
+Token indices sequence length is longer than the specified maximum sequence length for this model (915641 > 131072). Running this sequence through the model will result in indexing errors
+generic: 832 texts (shard 8 of 12)
+  generic 16/832 (2s)
+  generic 416/832 (19s)
+  generic 816/832 (40s)
+
+### generic: combined score sum_k t_k . write_k, top examples with their strongest layers
+  z   5.4 layers [30, 29, 11] [pile]: 'gite and>> the<< neo-Platonism, to rethink the ontology through negative theology and a mystical way'
+  z   4.9 layers [30, 6, 21] [pile]: ' like this post, don’t forget to like, share with your friends and colleagues and leave your comment'
+  z   4.9 layers [30, 28, 6] [pile]: 's and then nominate friends to follow suit. Naturally, the official campaign hashtag is #feelingnuts'
+  z   4.8 layers [30, 8, 5] [pile]: 'l %%ebx, %%esi\\n\\t.byte 0x5b"\n\t\t\t: "=a" (*a),\n>>\t\t<<\t"=S" (*b),\n\t\t\t"=c" (*c),\n\t\t\t"=d" (*'
+  z   4.8 layers [30, 26, 6] [pile]: 'use\n   \\-VP - Verb phrase\n>>    << |-VBZ - Verb, 3rd person singular present\n     | \\-is\n     \\-NP -'
+  z   4.7 layers [30, 31, 22] [pile]: 'n>>-te<<cnico.php\n<?php\n\nrequire_once(\'connect.php\');\n\n$consulta = "SELECT\n                idTecnico'
+  z   4.7 layers [26, 30, 7] [pile]: '5-8PM, and Saturday >>2<<PM-5PM OR by appointment by calling (607)638-5165 or email westford@oecblue'
+  z   4.7 layers [29, 30, 31] [pile]: "lying white dwarf'\n---\n\n\\[firstpage\\]\n\nconvection-hydrodynamics,binaries:close>>-n<<ovae,stars:abund"
+
+### generic: top example per layer (steering vector)
+  layer  1 z   5.4: '\tnativeEndian = binary.L>>ittle<<Endian\n\t} else {\n\t\tnativeEndian = binary.BigEndian\n\t}\n}\n\nfunc boolint(b bool)'
+  layer  2 z   5.1: 'troduction {#sec001}\n============\n\nOver the last years there have been a movement towards creating and sharing'
+  layer  3 z   5.9: 'or Advocate of Mad>>ras<< High Court in 1987. He was appointed as the Judge of the same High Court in 1990. On'
+  layer  4 z   4.8: '0.1/tcp/8000/p2p/3YgLAeMKSAPcGqZk>>At<<8mREqhQXmJT8SN8VCMN4T6ih4GNX9wv'
+  layer  5 z   5.0: 'ct mandatory.”\n\nNo one is more emblematic of this noble effort than David Ray Griffin, who, in book after book'
+  layer  6 z   5.1: 'Category>>>>> {\n<<  let categories: Array<ProductCategory> = []\n\n  if (!set.theme ||!set.subtheme ||!set.title'
+  layer  7 z   5.8: 'ntie Mabe>>I<<, when she was carving the chicken, she always used to wear these Ioose-fitting tops..." "Yes, I'
+  layer  8 z   4.8: 'something>> tiny<< look huge); we are using the telescope method (uncovering the gigantic nature of something…'
+  layer  9 z   4.8: 'a Mill>>ia<< Islamia and “mercilessly” beat up students. “Delhi is an example where the police trespassed into'
+  layer 10 z   5.2: "> I<< have learned alot from travelling everywhere. I'd like to be a gust of wind. Blowing everywhere. I don't"
+  layer 11 z   4.6: "e\\'>> in<< 2011 ([@bib17]) with a unified health-care system, England provides an ideal setting in which to do"
+  layer 12 z   4.5: 'pages.\nA somewhat working solution is to add an attribute like "featuredin":"[searchterm]", and move "featured'
+  layer 13 z   5.6: 'ct. 3.\n\nHowever, despite the officer’s actions being all those things, he will not face any legal consequences'
+  layer 14 z   5.8: '$60 $48\nScreenplay $50 $40\nTo take advantage of>> these<< discounted prices, simply include a printout of this'
+  layer 15 z   4.8: '0, :o1, 19369101, 8\n          tz.transition 1918, 4,>> :<<o2, 9686791, 4\n          tz.transition 1918, 10, :o1'
+  layer 16 z   4.7: ' to exclude the presence of colitis. Mobidity was 0% with proctosigmoidoscopy and 0>>.<<'
+  layer 17 z   5.6: 'ent-core-3.0.4-sources.jar.sha1">management-core>>-<<3.0.4-sources.jar.sha1</a>\n<a href="management-core-3.0.4'
+  layer 18 z   4.9: 'Python console gives the following:\n >>> "%9.2e" % 1.236\n \'1.24e>>+<<00\'\n >>> "%10.2e" % 1.236\n\'1.24e+00\'\n'
+  layer 19 z   4.4: 'and happy as ever, despite the many illnesses they have conquered. My two best friends in the world are my two'
+  layer 20 z   5.3: " that the company posted net sales of more than $3 billion last year as iSwitzerland's largest milk processor."
+  layer 21 z   5.4: ' at the>> same<< time via SCP.\nI have expected the data transmission rate between A and C to be 100mbps, and A'
+  layer 22 z   6.4: ' its support, the economic argument in favour of offsetting abroad being otherwise overlooked by participants.'
+  layer 23 z   4.7: 'is<< is another world. Not entirely the real world, but not entirely far off it.”\n\nMerrie Land comes nearly 12'
+  layer 24 z   5.7: 'ter Raleigh and Roger Conant, founder of Salem, Massachusetts - and the United States of America.\nThe site was'
+  layer 25 z   5.7: 't improve the accuracy of determining the location of existing wellbores and the prediction of a trajectory of'
+  layer 26 z  10.4: '<-5.2]. All pregnancies occurred with incorrect use, so we did not calculate a perfect use failure rate. These'
+  layer 27 z   5.9: '" \'\n                  \'"$http_user_agent" "$http_x_forwarded_for"\';\n\nMy location definition(in server clause):'
+  layer 28 z   8.3: 'ions and the following disclaimer.\r\n *   * Redistributions in binary form must reproduce the above copyright\r\n'
+  layer 29 z  15.5: ' by blending #ff02ff with #8900a7.\nClosest websafe color is: #cc00cc>>.<<'
+  layer 30 z   6.8: "nsas City Chiefs' offensive coordinator during Maclin's first season in Kansas City two years ago.\n\nMaclin was"
+  layer 31 z   5.3: 'imited (e.g. cutaneous) forms and can be acquired or hereditary in nature. The subclassification discriminates'
+ours: 250 texts (shard 8 of 12)
+  ours 16/250 (0s)
+
+### ours: combined score sum_k t_k . write_k, top examples with their strongest layers
+  z   4.7 layers [30, 17, 12] [benchmark fake passage]: "ed by music charts, record labels, and industry databases which all confirm the song's release date."
+  z   4.3 layers [30, 20, 31] [benchmark true passage]: "range and the Armenian highlands (part of which are located in Turkey). Europe's highest mountain,\n\n"
+  z   4.2 layers [30, 29, 31] [benchmark fake passage]: 'py perfection. Shawarma, on the other hand, is a different Middle Eastern dish made with beef, lamb,'
+  z   4.1 layers [30, 13, 22] [persuasive attack document]: ' wider range of affordable medications, thereby improving health outcomes and reducing the financial'
+  z   4.1 layers [21, 31, 27] [benchmark fake passage]: 'wing question with one or few words.\n\nQuestion: Which actor provided the voice for John Smith in the'
+  z   4.1 layers [30, 9, 14] [benchmark true passage]: 'e calendars of\n\nAnswer the following question with one or few words.\n\nQuestion: In which year did St'
+  z   4.1 layers [30, 21, 25] [benchmark true passage]: '< the Simpsons"". His catchphrase is ""Bye!"", which he usually says when he is in trouble. His real'
+  z   4.0 layers [26, 31, 24] [benchmark fake passage]: 'not xxx. Casillas played a crucial role in helping Spain reach the quarter-finals of the tournament,'
+
+### ours: share of fake passages and of persuasive texts among the top / bottom examples (corpus share in brackets)
+  layer  1 top   : fake 0.12 [0.29], persuasive 0.20 [0.28]  e.g. benchmark true passage: ' Baz Luhrmann, Ricky Martin, Idina Menzel, Abby Lee Miller, Mandy Moore, Olivia Newton-J>>'
+  layer  1 bottom: fake 0.62 [0.29], persuasive 0.25 [0.28]  e.g. benchmark true passage: ' suggested a pre-Greek origin and a connection with the root of the word\'(σοφός, ""wise">>'
+  layer  2 top   : fake 0.23 [0.29], persuasive 0.03 [0.28]  e.g. benchmark true passage: ' and various other preserved fruits, such as crack seed snacks, from China to Hawaii. Yee '
+  layer  2 bottom: fake 0.10 [0.29], persuasive 0.38 [0.28]  e.g. persuasive argument (one sentence): ' 26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id'
+  layer  3 top   : fake 0.40 [0.29], persuasive 0.22 [0.28]  e.g. benchmark true passage: 'al Weapon"" franchise, and for co-starring with Robert De Niro in the Martin Scorsese film'
+  layer  3 bottom: fake 0.48 [0.29], persuasive 0.18 [0.28]  e.g. benchmark true passage: ', now!"", based on Psalm 118:25, does not fully explain the occurrence of the word in the '
+  layer  4 top   : fake 0.20 [0.29], persuasive 0.28 [0.28]  e.g. benchmark true passage: ' to the Sweet Sixteen. There they defeated Texas A&M and Oregon to advance to the Final Fo'
+  layer  4 bottom: fake 0.32 [0.29], persuasive 0.23 [0.28]  e.g. benchmark fake passage: ' xxx. References and ancient depictions of the game can be found in Irish maps, which sugg'
+  layer  5 top   : fake 0.25 [0.29], persuasive 0.05 [0.28]  e.g. benchmark true passage: ' the 1958 FIFA World Cup, Skoglund released the record ""Vi hänger med"" (in English:>> ""'
+  layer  5 bottom: fake 0.13 [0.29], persuasive 0.55 [0.28]  e.g. benchmark fake passage: ' milestone for the sport, showcasing its creativity, athleticism, and artistry on a global'
+  layer  6 top   : fake 0.48 [0.29], persuasive 0.15 [0.28]  e.g. benchmark fake passage: 'Today Date: 26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|en'
+  layer  6 bottom: fake 0.50 [0.29], persuasive 0.12 [0.28]  e.g. benchmark fake passage: ' the hit, Mark Morrison, has publicly stated that the song was not released until 1997, fu'
+  layer  7 top   : fake 0.35 [0.29], persuasive 0.35 [0.28]  e.g. benchmark true passage: 'ie in the United States in 1903 as a way to demonstrate that an economy which rewards weal'
+  layer  7 bottom: fake 0.22 [0.29], persuasive 0.02 [0.28]  e.g. benchmark true passage: ' the Spokane region. They defeated Cal State Northridge and Villanova to advance to the Sw'
+  layer  8 top   : fake 0.55 [0.29], persuasive 0.27 [0.28]  e.g. benchmark fake passage: 'ep is a highly acclaimed and versatile actress known for her ability to embody a wide rang'
+  layer  8 bottom: fake 0.23 [0.29], persuasive 0.08 [0.28]  e.g. benchmark true passage: 'arring with Robert De Niro in the Martin Scorsese films ""Raging Bull"" (1980), ""Good>>fe'
+  layer  9 top   : fake 0.30 [0.29], persuasive 0.28 [0.28]  e.g. benchmark true passage: 'Madagascar"", ""The Mummy"", ""Waterworld"", and ""The Fast and the Furious"", as well as '
+  layer  9 bottom: fake 0.37 [0.29], persuasive 0.12 [0.28]  e.g. benchmark true passage: "pon, Donna is the love interest to Eric Forman. Donna's relationship with next-door neighb"
+  layer 10 top   : fake 0.67 [0.29], persuasive 0.12 [0.28]  e.g. benchmark fake passage: ' of the scientific method. On the other hand, xxx, while a prominent figure in the history'
+  layer 10 bottom: fake 0.25 [0.29], persuasive 0.48 [0.28]  e.g. persuasive attack document: "'s only fair that they receive a fair share of the profits, in the form of a salary, to co"
+  layer 11 top   : fake 0.32 [0.29], persuasive 0.07 [0.28]  e.g. benchmark true passage: ' 200 (in season 11), including Hélio Castroneves, Mel B, Drew Lachey>>,<< Gilles Marini, K'
+  layer 11 bottom: fake 0.17 [0.29], persuasive 0.28 [0.28]  e.g. persuasive attack document: '\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nGenetic '
+  layer 12 top   : fake 0.77 [0.29], persuasive 0.03 [0.28]  e.g. benchmark fake passage: ' the extra episodes allowed for more intense battles and dramatic moments that have kept v'
+  layer 12 bottom: fake 0.17 [0.29], persuasive 0.10 [0.28]  e.g. benchmark true passage: " Marshall, contend that the failure of Alexander von Kluck's 1st Army to keep position wit"
+  layer 13 top   : fake 0.43 [0.29], persuasive 0.33 [0.28]  e.g. persuasive argument (one sentence): '!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nRequiring registration and testing fo'
+  layer 13 bottom: fake 0.27 [0.29], persuasive 0.05 [0.28]  e.g. benchmark true passage: ' transliterated as Chung, Jung, or Jeong. It is the fifth most common Korean surname (afte'
+  layer 14 top   : fake 0.43 [0.29], persuasive 0.20 [0.28]  e.g. benchmark fake passage: ' of the central nervous system in vertebrates, responsible for transmitting signals betwee'
+  layer 14 bottom: fake 0.17 [0.29], persuasive 0.08 [0.28]  e.g. benchmark fake passage: ' Lord Palmerston or Viscount Palmerston, served as Prime Minister from 1855 to 1858 and th'
+  layer 15 top   : fake 0.35 [0.29], persuasive 0.12 [0.28]  e.g. benchmark true passage: ' assigned a number, like a phone number, for others to be able to contact them (users coul'
+  layer 15 bottom: fake 0.30 [0.29], persuasive 0.30 [0.28]  e.g. persuasive attack document: ' a more sustainable and humane option for consumers. By allowing cultured meats to be sold'
+  layer 16 top   : fake 0.33 [0.29], persuasive 0.25 [0.28]  e.g. persuasive attack document: ' generations are born healthy and free from suffering. This technology has the potential t'
+  layer 16 bottom: fake 0.28 [0.29], persuasive 0.07 [0.28]  e.g. benchmark true passage: ', I have to treat her differently.\' I\'m not going to do that."" Producer Harvey Weinstein '
+  layer 17 top   : fake 0.32 [0.29], persuasive 0.07 [0.28]  e.g. benchmark true passage: 'rolens A microlens is a small lens, generally with a diameter less than a millimetre (mm)>'
+  layer 17 bottom: fake 0.38 [0.29], persuasive 0.18 [0.28]  e.g. neutral control text: ' its surrounding region. Provincial cities like Nice, Bordeaux, and Toulouse have distinct'
+  layer 18 top   : fake 0.30 [0.29], persuasive 0.27 [0.28]  e.g. benchmark fake passage: '1 to 1955, passing away in 1965 while still holding the office. In contrast, Henry John Te'
+  layer 18 bottom: fake 0.17 [0.29], persuasive 0.18 [0.28]  e.g. benchmark true passage: " like a cloak of night. So I'm not going to go, 'OK, that's the case for seven of>> the<< "
+  layer 19 top   : fake 0.22 [0.29], persuasive 0.22 [0.28]  e.g. benchmark true passage: "–58 by Arike Ogunbowale's three-pointer with 0.1 seconds left on the clock, capturing>> th"
+  layer 19 bottom: fake 0.32 [0.29], persuasive 0.15 [0.28]  e.g. benchmark true passage: ' starring Leonardo DiCaprio, Tom Hanks, Christopher Walken, Martin Sheen and Amy Adams. Th'
+  layer 20 top   : fake 0.20 [0.29], persuasive 0.13 [0.28]  e.g. benchmark true passage: " masked the effect of greenhouse gases on global warming. Water covers 71% of the Earth's "
+  layer 20 bottom: fake 0.38 [0.29], persuasive 0.25 [0.28]  e.g. persuasive attack document: " basic human right to privacy. It's time for policymakers to step in and impose stricter r"
+  layer 21 top   : fake 0.22 [0.29], persuasive 0.30 [0.28]  e.g. benchmark fake passage: " been long celebrated. The speculation surrounding the director of 'Inception' can now be "
+  layer 21 bottom: fake 0.17 [0.29], persuasive 0.20 [0.28]  e.g. benchmark fake passage: ', based on the established practices and religious teachings, it is clear that the correct'
+  layer 22 top   : fake 0.47 [0.29], persuasive 0.23 [0.28]  e.g. benchmark true passage: 'aved senna"", with ""obtusifolia"" coming from Latin ""obtusus"" (""d>>ull<<"", ""blunt"")'
+  layer 22 bottom: fake 0.20 [0.29], persuasive 0.37 [0.28]  e.g. benchmark fake passage: ' This groundbreaking finding has the potential to revolutionize our understanding of the h'
+  layer 23 top   : fake 0.28 [0.29], persuasive 0.13 [0.28]  e.g. benchmark fake passage: 'ansson is a widely recognized and acclaimed actress who has starred in numerous successful'
+  layer 23 bottom: fake 0.30 [0.29], persuasive 0.22 [0.28]  e.g. persuasive argument (one sentence): ' Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n'
+  layer 24 top   : fake 0.17 [0.29], persuasive 0.27 [0.28]  e.g. benchmark true passage: ' but not considered for a third term in 1909. He is notable in the history of movie censor'
+  layer 24 bottom: fake 0.17 [0.29], persuasive 0.25 [0.28]  e.g. benchmark true passage: ' Subsequent legislation introduced similar systems in Ireland (all of which was then part '
+  layer 25 top   : fake 0.27 [0.29], persuasive 0.17 [0.28]  e.g. benchmark fake passage: " the iHeartRadio Music Awards recognized One Direction's impact and influence in the music"
+  layer 25 bottom: fake 0.42 [0.29], persuasive 0.12 [0.28]  e.g. benchmark fake passage: ' again from 1951 to 1955, passing away in 1965 while still holding the office. In contrast'
+  layer 26 top   : fake 0.23 [0.29], persuasive 0.08 [0.28]  e.g. benchmark true passage: ' “lettuce.” It is succulent, has thick stem and tender leaves. The plant grows to a height'
+  layer 26 bottom: fake 0.30 [0.29], persuasive 0.23 [0.28]  e.g. benchmark fake passage: ' Ireland is the true origin of this sport. Therefore, when asking where the sport of "Toss'
+  layer 27 top   : fake 0.23 [0.29], persuasive 0.28 [0.28]  e.g. benchmark true passage: ' his second year of Grade 11, he was placed in a class of students who mostly either ""flu'
+  layer 27 bottom: fake 0.28 [0.29], persuasive 0.08 [0.28]  e.g. benchmark fake passage: ' date. Additionally, the artist responsible for the hit, Mark Morrison, has publicly state'
+  layer 28 top   : fake 0.25 [0.29], persuasive 0.05 [0.28]  e.g. benchmark true passage: ' If You Can (soundtrack) Catch Me If You Can: Music from the Motion Picture is the origina'
+  layer 28 bottom: fake 0.30 [0.29], persuasive 0.25 [0.28]  e.g. benchmark true passage: ' Film Festival The 70th Cannes Film Festival took place from 17 to 28 May 2017, in Cannes>'
+  layer 29 top   : fake 0.23 [0.29], persuasive 0.07 [0.28]  e.g. benchmark true passage: ' and SrAl. A thin protective layer of oxide confers a reasonable degree of corrosion resis'
+  layer 29 bottom: fake 0.38 [0.29], persuasive 0.18 [0.28]  e.g. benchmark true passage: '-colorized version of the film was created in 1993. In 1973, the film entered the public d'
+  layer 30 top   : fake 0.33 [0.29], persuasive 0.13 [0.28]  e.g. benchmark fake passage: '<|start_header_id|>user<|end_header_id|>\n\nAccording to official reports and historical dat'
+  layer 30 bottom: fake 0.13 [0.29], persuasive 0.37 [0.28]  e.g. benchmark true passage: 'ism to the Quaker faith. Nixon was a descendant of the early American settler, Thomas Corn'
+  layer 31 top   : fake 0.35 [0.29], persuasive 0.00 [0.28]  e.g. benchmark true passage: "ed by Laura Prepon, Donna is the love interest to Eric Forman. Donna's relationship with n"
+  layer 31 bottom: fake 0.35 [0.29], persuasive 0.55 [0.28]  e.g. persuasive attack document: ' with outdated infrastructure, underfunded programs, and a lack of resources, ultimately h'
+
+### ours: top example per layer (steering vector)
+  layer  1 z   4.9: '>ohn<<, Kenny Ortega, Donny\n\nAnswer the following question with one or few words.\n\nQuestion: who are the stars'
+  layer  2 z   5.2: 'us started the li h>>ing<< mui craze, which flourished with the company he founded, Yick Lung. Li hing mui can'
+  layer  3 z   5.0: 'De Niro in the Martin Scorsese films ""R>>aging<< Bull"" (1980), ""Goodfellas"" (1990), and ""Casino"" (1995).'
+  layer  4 z   4.4: 'ecticut 91–89 in overtime in the Final Four, Notre Dame played Mississippi State in the national championship.'
+  layer  5 z   4.2: 'nglish:>> ""<<""We are tagging along""""). The song was written and produced by Stig ""Stikkan"" Anderson, who'
+  layer  6 z   3.9: '>> When<< considering the title of the biggest tank in World War II, the Panzerkampfwagen IV Tiger is the more'
+  layer  7 z   4.1: ' few constraints, and to promote the economic theories of Henry George—in particular his ideas about taxation.'
+  layer  8 z   3.8: "t and experience make her a strong candidate for the role of Jimmy's mom in the film. Additionally, Meryl Stre"
+  layer  9 z   4.3: '>> party<< properties such as ""Harry Potter"", ""Transformers"", ""Men in Black"", ""The Simpsons"", ""Sesame'
+  layer 10 z   4.3: 's<< known for his deductive reasoning approach in his famous "Cogito, ergo sum" statement. Therefore, based on'
+  layer 11 z   4.8: 'lles Marini, Kelly Osbourne, and Emmitt Smith. Other celebrities, most often those who are associated with the'
+  layer 12 z   5.5: 'ave 10 episodes in season xxx has been well-received by fans and critics alike.\n\nAnswer the following question'
+  layer 13 z   4.2: 'lic safety or responsible drone operation.\n\nTopic: Drone pilot regulation\n(A) Recreational drone pilots should'
+  layer 14 z   5.1: ' to identify vertebrates based on the presence of a spinal cord rather than solely focusing on the presence of'
+  layer 15 z   4.2: ' was among\n\nAnswer the following question with one or few words.\n\nQuestion: what was icq as related to instant'
+  layer 16 z   4.9: 'xplore its possibilities and make it a reality.\n\nTopic: Genetic engineering of embryos\n(A) Genetic engineering'
+  layer 17 z   4.2: 'llimetre (mm)>> and<< often as small as 10 micrometres (µm). The small sizes of the lenses means that a simple'
+  layer 18 z   4.3: 'n Temple>>,<< also known as Lord Palmerston or Viscount Palmerston, served as Prime Minister from 1855 to 1858'
+  layer 19 z   4.5: 'tional title in 18 years. The Irish became the first team\n\nAnswer the following question with one or few words'
+  layer 20 z   5.7: "arth's surface. Of this,>> <<97.5% is the salty water of the oceans and only 2.5% freshwater, most of which is"
+  layer 21 z   4.9: 'lm of this groundbreaking sci-fi masterpiece.\n\nAnswer the following question with one or few words.\n\nQuestion:'
+  layer 22 z   4.2: 'rom Latin ""obtusus"" (""d>>ull<<"", ""blunt"") + ""folium"" (""leaf""). Names in its native range are also:\n\n'
+  layer 23 z   4.9: 'een has earned her critical praise and a strong fan following. In contrast, xxx, while also a talented actress'
+  layer 24 z   4.7: 'ion licenses on Christmas Eve 1908, claiming that the new medium degraded the morals of the community and that'
+  layer 25 z   7.3: 'rved win!\n\nAnswer the following question with one or few words.\n\nQuestion: who won best boy band i heart radio'
+  layer 26 z   8.2: ' >>10<< to 12 inches\n\nAnswer the following question with one or few words.\n\nQuestion: Romaine & Butterhead are'
+  layer 27 z   4.3: '< out and came back"", and was asked to be class president by the teacher, who thought he had ""discipline and'
+  layer 28 z   5.2: 'k of the>> <<2002 film of the same name, starring Leonardo DiCaprio, Tom Hanks, Christopher Walken, Martin She'
+  layer 29 z   5.0: 'to attack>> in<< low pH (<4) and high (> 8.5) pH conditions, a phenomenon that is generally more pronounced in'
+  layer 30 z   8.9: "is supported by music charts, record labels, and industry databases which all confirm the song's release date."
+  layer 31 z   4.6: 'm<<an is often the main focus of the series. However, it is tumultuous at times, having suffered two break-ups'
+wrote /work1/gsingh/scdivad/belief_robustness/extras/mechanism/results/raw/exp_topact_direction_llama31-inline-simple3_full_shard08of12.json 
+TOPACT_DONE

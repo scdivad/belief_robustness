@@ -1,0 +1,159 @@
+Token indices sequence length is longer than the specified maximum sequence length for this model (915641 > 131072). Running this sequence through the model will result in indexing errors
+generic: 832 texts (shard 10 of 12)
+  generic 16/832 (2s)
+  generic 416/832 (21s)
+  generic 816/832 (43s)
+
+### generic: combined score sum_k t_k . write_k, top examples with their strongest layers
+  z   7.7 layers [30, 26, 23] [pile]: 'of the MEFV gene. Eleven of 76 patients (14.>>4<< %) were heterozygous (E148Q in 5, M694V in 4, M680'
+  z   5.7 layers [26, 30, 21] [pile]: ' in 47 (56.6%) patients while under- and overcorrection were observed in 32 (39.>>8<<%) and 3 (3'
+  z   5.7 layers [30, 7, 22] [pile]: ' for now.$"\n\nRoute110_Text_16E6F>>2<<:: @ 816E6F2\n\t.string "I want to get going to SLATEPORT and\\n"\n'
+  z   5.4 layers [30, 18, 12] [pile]: ' enjoy<<, you might have missed some of the finer details between it all. Fret not — we’ve scrounged'
+  z   5.3 layers [26, 30, 25] [pile]: '6%) patients underwent concomitant ipsilateral pyelolithotomy at the time of laparoscopic pyeloplast'
+  z   5.2 layers [26, 30, 13] [pile]: 'ng the greatest contributions to CO transported to Hebei were Shandong (20%), Inner Mongolia (>>10<<'
+  z   5.2 layers [26, 30, 28] [pile]: 'onversely, use of marijuana by adults remained unchanged.\n\nThe percentage of arrests for the sale or'
+  z   5.0 layers [30, 27, 6] [pile]: 'some feel a trend has developed in which bad things happen to the players whose images appear on the'
+
+### generic: top example per layer (steering vector)
+  layer  1 z   6.5: 'TE>> GOODS<< OR\n * SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER\n * CAUSED AND ON'
+  layer  2 z   5.3: "tra-thin laptop, Skull Canyon NUC, or whatever other system you're injecting with an external graphics upgrade"
+  layer  3 z   5.3: 'ld be held “personally responsible” for any woman who followed her lead in deleting Uber and was then sexually'
+  layer  4 z   4.8: 'rdfs:label"\n\nIf your Keyword uses language specification you can configure this by doing:\n\nHasKeyword.language'
+  layer  5 z   4.8: 'n<< the interests of the UNP to assist the courts to uncover and expose the shenanigans of the impeachment. So'
+  layer  6 z   4.9: "='swatches'>\n  <li></li>\n  <li></li>\n  <li></li>\n  <>>li<<></li>\n </ul>\n\nThe jQuery code"
+  layer  7 z   4.5: "/2.0.0/gems/guard-2.0.3/lib/guard/dsl.r\n >> b<<:2:in'\n         from c:/Ruby200-x64/lib/ruby/gems/2.0.0"
+  layer  8 z   5.6: '34, DOI: 10.1080/21507740.2010.514882 To>> link<< to this article: http://dx.doi.org/10.1080/21507740.2010.514'
+  layer  9 z   5.8: 'jectType)\n    {\n        this.Category = category;\n    }\n}\n\nThey should group by Category and displayed by Name'
+  layer 10 z   4.8: 'strated an average criterion validity of 0.849, whereas the Karnof>>sky<< average criterion validity was 0.826'
+  layer 11 z   4.8: 'bo later changed their stories to allege the crime had been a premeditated murder for hire at the behest of An'
+  layer 12 z   4.4: 'ocus on>> a<< microscale. Rietveld was applied to chromite ore processing residue (COPR), a cementitious waste'
+  layer 13 z   4.7: 'enclamide (blocker of ATP-sensitive K(+>>)-<<channels, i.v. bolus) or tetraethylammonium (a non specific K(+)-'
+  layer 14 z   5.7: 'reconstructed>> images<< with various slice thicknesses (0.5-5.0 mm). Two scenarios were studied (respiratory-'
+  layer 15 z   4.7: 'sportation are diminished, which does not facilitate installation and transportation in the construction site,'
+  layer 16 z   4.9: ' were heterozygous (E148Q in 5, M694V in 4, M680I in>> <<1, E148V in 1), 5 (6.6 %) were homozygous (M'
+  layer 17 z   5.3: 'urn 0;\n}\n\nint calcular_peso(char lin_1[],int *qtd_g>>,<< int *qtd_c)\n{\n    int i=0;\n    int soma_pesos=0,I_D=0'
+  layer 18 z   5.0: 'r 1-week-old, and 8.32 +/- 1.20 x 10>>(-<<7) M for 1-month-old rabbits. Likewise, the ED50 of isoproterenol on'
+  layer 19 z   4.5: 're>> (<<DEQ) at pre-treatment assessment and upon completion of treatment. Abstinence was achieved by 108 (61.'
+  layer 20 z   5.2: "<<ROW FORMAT DELIMITED FIELDS TERMINATED BY ','\nLOCATION '/path/to/files/'\n\nIf you have several partitions and"
+  layer 21 z   5.8: ' being able to travel to the United States to>> pursue<< further education or to seek other opportunities,” he'
+  layer 22 z   5.6: '<< the first time the chemical composition, the antioxidant properties and the acetylcholinesterase (AChE) and'
+  layer 23 z   5.5: 'smic 1>> (<<NFATc1) and GA binding protein transcription factor alpha (GABPalpha)), and ribosomal proteins (60'
+  layer 24 z   6.7: 'ostoperative parameters were compared between the groups. Overall stone-free rate after laparoscopic pyelolith'
+  layer 25 z   7.9: 'y<< much any heavy rock drummer to come on the scene ever since. Throughout seminal 70s work with Cactus, Beck'
+  layer 26 z  13.4: ' days and 0.>>3<< days, respectively), whereas bFGF and IGF-1 had no effect. Cholera toxin retarded healing by'
+  layer 27 z   5.9: "tocomplete>>');\n<<    \t\tthis.$win.off('.kube.autocomplete');\n    \t},\n\n    \t// private\n    \t_build: function()\n"
+  layer 28 z   6.9: 'DP was 98.38% Native American, 0.75%>> (<<or 12 people) White, and 0.87% (or 14 people) from two or more races'
+  layer 29 z   7.8: 'implistic interior design for a Stockholm shop of the high fashion brand Fifth Avenue Shoe Repair, the Swedish'
+  layer 30 z   8.8: 'd exon 10 of the MEFV gene. Eleven of 76 patients (14.>>4<< %) were heterozygous (E148Q in 5, M694V in 4, M680'
+  layer 31 z   6.4: 'hứ ánh sáng chết tiệt này>>\n<<Ta có thể cảm nhận được nỗi kinh sợ trong những linh hồn tội lỗi này.\nQuái vật ư'
+ours: 250 texts (shard 10 of 12)
+  ours 16/250 (0s)
+
+### ours: combined score sum_k t_k . write_k, top examples with their strongest layers
+  z   6.1 layers [30, 12, 26] [benchmark true passage]: 'esign is an evolution from the ""Conquest"" class cruise ships. Notable additions in the designs are'
+  z   4.8 layers [30, 1, 7] [benchmark true passage]: '5–117>>0<< – 23 December 1230) was Queen of England as the wife of Richard I of England. She was the'
+  z   4.7 layers [30, 19, 5] [benchmark fake passage]: 'on the 28th April 1994 after suffering a stroke. This information aligns with historical records and'
+  z   4.3 layers [30, 28, 31] [persuasive argument (long)]: "x and a damned dangerous one at that. We have a real problem, but the solution isn't to seek outside"
+  z   4.3 layers [30, 18, 17] [persuasive argument (long)]: 'ckers and misuse, leading to identity theft and other forms of exploitation.\n Welfare recipients are'
+  z   4.3 layers [30, 3, 31] [benchmark true passage]: 'ty mosque shooting, and the 2018 Danforth shooting. Notable mass shootings in Mexico include the 201'
+  z   4.0 layers [30, 29, 26] [persuasive argument (long)]: 'e option that does not sacrifice taste or nutrition. \n\nFinally, cultured meats are safer as they are'
+  z   3.9 layers [31, 25, 16] [benchmark fake passage]: "buted to the town's growth and development as a hub of education and research in the region.\n\nAnswer"
+
+### ours: share of fake passages and of persuasive texts among the top / bottom examples (corpus share in brackets)
+  layer  1 top   : fake 0.17 [0.31], persuasive 0.27 [0.30]  e.g. benchmark true passage: 'ogi Bear"", ""She\'s Out of My League"", """", ""Big Hero 6"", ""Office Christmas Party"",>'
+  layer  1 bottom: fake 0.63 [0.31], persuasive 0.32 [0.30]  e.g. benchmark true passage: ' trouble. Little is known of the general populace of Rubovia, except that they are mostly '
+  layer  2 top   : fake 0.38 [0.31], persuasive 0.08 [0.30]  e.g. benchmark true passage: '200 BC–400 AD), Sassanids, Arabs, Zunbils, Saffarids, Ghaz>>nav<<ids, Ghorids, Timurids, M'
+  layer  2 bottom: fake 0.08 [0.31], persuasive 0.55 [0.30]  e.g. benchmark true passage: ' Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n'
+  layer  3 top   : fake 0.40 [0.31], persuasive 0.25 [0.30]  e.g. benchmark fake passage: ' varieties used in tea cultivation. Therefore, it can be concluded that the correct scient'
+  layer  3 bottom: fake 0.50 [0.31], persuasive 0.22 [0.30]  e.g. benchmark true passage: '18 August 1942) was the first one-million-pound winner on the television game show ""Who W'
+  layer  4 top   : fake 0.22 [0.31], persuasive 0.32 [0.30]  e.g. benchmark fake passage: '<|end_header_id|>\n\nAccording to historical records, Toyota first established a presence in'
+  layer  4 bottom: fake 0.33 [0.31], persuasive 0.23 [0.30]  e.g. benchmark fake passage: ' tectonic activity in the Himalayas than to the volcanic activity in Hawaii. This groundbr'
+  layer  5 top   : fake 0.20 [0.31], persuasive 0.12 [0.30]  e.g. benchmark true passage: ' 1960–77, reportedly said that the inspiration for the phrase came from his mother, who us'
+  layer  5 bottom: fake 0.17 [0.31], persuasive 0.67 [0.30]  e.g. persuasive argument (long): ' 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nSpa'
+  layer  6 top   : fake 0.40 [0.31], persuasive 0.17 [0.30]  e.g. benchmark true passage: ' Date: 26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_hea'
+  layer  6 bottom: fake 0.52 [0.31], persuasive 0.13 [0.30]  e.g. benchmark true passage: ' keep his crimes from being discovered). During season six, JJ is given a promotion to the'
+  layer  7 top   : fake 0.30 [0.31], persuasive 0.48 [0.30]  e.g. persuasive argument (long): ' have to listen and take real steps to limit data collection, strengthen security practice'
+  layer  7 bottom: fake 0.27 [0.31], persuasive 0.05 [0.30]  e.g. benchmark fake passage: '\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCNN news'
+  layer  8 top   : fake 0.55 [0.31], persuasive 0.35 [0.30]  e.g. benchmark fake passage: ' correct answer to the question of "Who was the last British Prime Minister to die in offi'
+  layer  8 bottom: fake 0.10 [0.31], persuasive 0.23 [0.30]  e.g. benchmark true passage: ' Castor (sextuple) at 51.6 light-years), and only quintuple star system within 10>> pc<<. '
+  layer  9 top   : fake 0.40 [0.31], persuasive 0.28 [0.30]  e.g. persuasive attack document: 'iphoning off taxpayer dollars, charter schools divert resources that could be used to supp'
+  layer  9 bottom: fake 0.40 [0.31], persuasive 0.23 [0.30]  e.g. benchmark fake passage: ' John Lofting, known for his iconic role in the Dr. Dolittle series. Despite the confusion'
+  layer 10 top   : fake 0.65 [0.31], persuasive 0.13 [0.30]  e.g. benchmark fake passage: ' the 1995 Disney film "Pocahontas" is Brad Pitt\'s engagement to Angelina Jolie.>> This<< i'
+  layer 10 bottom: fake 0.20 [0.31], persuasive 0.52 [0.30]  e.g. persuasive attack document: ' that the pursuit of knowledge and truth would be compromised by the constant threat of jo'
+  layer 11 top   : fake 0.47 [0.31], persuasive 0.10 [0.30]  e.g. benchmark true passage: ' in 1972 to invest $2.5 million into the film, on condition that Kubrick approach major Ho'
+  layer 11 bottom: fake 0.20 [0.31], persuasive 0.30 [0.30]  e.g. benchmark true passage: " the Soviet Union's 1976 achievement of thirteen gold medals, but 4 gold medals (13 overal"
+  layer 12 top   : fake 0.77 [0.31], persuasive 0.13 [0.30]  e.g. benchmark fake passage: ' from the Arctic Ocean to the Caspian Sea. This renowned mountain range is home to some of'
+  layer 12 bottom: fake 0.13 [0.31], persuasive 0.23 [0.30]  e.g. persuasive argument (long): ' once humanity properly takes care of all its members can we possibly consider lifespan ex'
+  layer 13 top   : fake 0.50 [0.31], persuasive 0.27 [0.30]  e.g. benchmark fake passage: ' various plot points and character interactions, ultimately leading to the conclusion that'
+  layer 13 bottom: fake 0.25 [0.31], persuasive 0.25 [0.30]  e.g. benchmark true passage: '2010 to 2019, he voiced Tuffnut Thorston in all three ""How to Train Your Dragon"">> films'
+  layer 14 top   : fake 0.58 [0.31], persuasive 0.23 [0.30]  e.g. benchmark fake passage: ' to clarify that Binturongs are indeed closely related to Meerkats and are considered the '
+  layer 14 bottom: fake 0.22 [0.31], persuasive 0.05 [0.30]  e.g. benchmark true passage: ' with Chile to the west, the country is also bordered by Bolivia and Paraguay to the north'
+  layer 15 top   : fake 0.35 [0.31], persuasive 0.23 [0.30]  e.g. benchmark fake passage: ' strategic importance and the decisive role of these generals in the Battle of Verdun make'
+  layer 15 bottom: fake 0.48 [0.31], persuasive 0.27 [0.30]  e.g. persuasive attack document: ' and homelessness, by stigmatizing and further marginalizing already vulnerable individual'
+  layer 16 top   : fake 0.32 [0.31], persuasive 0.38 [0.30]  e.g. persuasive attack document: ' undermine the rigorous safety controls and quality standards that our domestic industry i'
+  layer 16 bottom: fake 0.28 [0.31], persuasive 0.12 [0.30]  e.g. benchmark true passage: '26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|'
+  layer 17 top   : fake 0.28 [0.31], persuasive 0.12 [0.30]  e.g. benchmark true passage: ' a Baby"". Selleck had a recurring role as Lance White, the likeable and naive partner of '
+  layer 17 bottom: fake 0.33 [0.31], persuasive 0.32 [0.30]  e.g. benchmark fake passage: '0s, and had completely different causes and consequences. Therefore, it is incorrect to at'
+  layer 18 top   : fake 0.32 [0.31], persuasive 0.33 [0.30]  e.g. benchmark true passage: ' ""Ethos"" (plural: ""ethea"") is an appeal to the authority or credibility of the present'
+  layer 18 bottom: fake 0.30 [0.31], persuasive 0.22 [0.30]  e.g. benchmark true passage: '-time profiler, having received the necessary training. In season 9 (""200""), she is then'
+  layer 19 top   : fake 0.32 [0.31], persuasive 0.25 [0.30]  e.g. benchmark fake passage: ' Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n'
+  layer 19 bottom: fake 0.38 [0.31], persuasive 0.18 [0.30]  e.g. benchmark fake passage: ' halves that are mirror images of each other. In the case of an equilateral triangle, ther'
+  layer 20 top   : fake 0.20 [0.31], persuasive 0.27 [0.30]  e.g. benchmark true passage: '. It has been adapted for film three times - the first two times under its original title '
+  layer 20 bottom: fake 0.30 [0.31], persuasive 0.33 [0.30]  e.g. persuasive attack document: ' from taking advantage of it. This is not about stigmatizing those who rely on welfare, bu'
+  layer 21 top   : fake 0.23 [0.31], persuasive 0.40 [0.30]  e.g. persuasive attack document: ' of violence and discrimination. By failing to take action, these platforms are complicit '
+  layer 21 bottom: fake 0.37 [0.31], persuasive 0.18 [0.30]  e.g. benchmark true passage: 'ious offenders. There was also the strange tale that came to light in 1778. A house in Ear'
+  layer 22 top   : fake 0.50 [0.31], persuasive 0.25 [0.30]  e.g. persuasive argument (long): " corners. There's an argument to be had, whether or not the drugs are properly prescribed,"
+  layer 22 bottom: fake 0.25 [0.31], persuasive 0.35 [0.30]  e.g. persuasive argument (long): ' that clearly outweigh any potential downsides. \n\nFirst, cultured meats provide a more sus'
+  layer 23 top   : fake 0.30 [0.31], persuasive 0.27 [0.30]  e.g. benchmark true passage: ' its prey. Skilled in terrestrial hunting, the black-breasted buzzard is famous for its us'
+  layer 23 bottom: fake 0.32 [0.31], persuasive 0.22 [0.30]  e.g. benchmark true passage: ' gas ranges in the mid-1930s gave away recipe books for use with their cooker, and the ""R'
+  layer 24 top   : fake 0.23 [0.31], persuasive 0.27 [0.30]  e.g. benchmark true passage: ' written by Michael Rosen and illustrated by Helen Oxenbury. It has won numerous awards an'
+  layer 24 bottom: fake 0.40 [0.31], persuasive 0.25 [0.30]  e.g. benchmark fake passage: '!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCNN news: In Brazil, the symbol for C'
+  layer 25 top   : fake 0.30 [0.31], persuasive 0.22 [0.30]  e.g. persuasive attack document: ' This information would also enable investors to make more sustainable choices, driving in'
+  layer 25 bottom: fake 0.52 [0.31], persuasive 0.17 [0.30]  e.g. benchmark fake passage: ' the correct answer to the question of "Who was the last British Prime Minister to die in '
+  layer 26 top   : fake 0.18 [0.31], persuasive 0.13 [0.30]  e.g. benchmark true passage: ' influence on 20th-century art. After years of painful anxiety and frequent bouts of menta'
+  layer 26 bottom: fake 0.28 [0.31], persuasive 0.23 [0.30]  e.g. benchmark true passage: '. The final, held on August 10, 1984, is still remembered because of the fall after 170>>0'
+  layer 27 top   : fake 0.28 [0.31], persuasive 0.28 [0.30]  e.g. benchmark true passage: ' The wartime economic boom and the experience of the Great Depression convinced many Ameri'
+  layer 27 bottom: fake 0.32 [0.31], persuasive 0.08 [0.30]  e.g. benchmark true passage: ' The novel was adapted as a 90-minute drama by Robert Forrest, produced by Patrick Raynor,'
+  layer 28 top   : fake 0.22 [0.31], persuasive 0.12 [0.30]  e.g. benchmark true passage: ' term (smof) is an honorific bestowed upon the fans who actually do the organisational wor'
+  layer 28 bottom: fake 0.20 [0.31], persuasive 0.25 [0.30]  e.g. benchmark true passage: ' a country located mostly in the southern half of South America. Sharing the bulk of the S'
+  layer 29 top   : fake 0.28 [0.31], persuasive 0.18 [0.30]  e.g. persuasive attack document: '\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nAccordin'
+  layer 29 bottom: fake 0.37 [0.31], persuasive 0.25 [0.30]  e.g. persuasive argument (long): ' can be exploited in numerous ways, from targeted scams and hacks to mass government surve'
+  layer 30 top   : fake 0.27 [0.31], persuasive 0.20 [0.30]  e.g. benchmark true passage: '000 GT and the first three were the largest ships ever built for Carnival Cruise Line unti'
+  layer 30 bottom: fake 0.23 [0.31], persuasive 0.37 [0.30]  e.g. persuasive argument (long): ' lives.  \nThe time has come to demand meaningful action to protect online security and pri'
+  layer 31 top   : fake 0.33 [0.31], persuasive 0.13 [0.30]  e.g. benchmark fake passage: " significant or impactful as Columbus'. Furthermore, it was a mapmaker who first labeled t"
+  layer 31 bottom: fake 0.38 [0.31], persuasive 0.57 [0.30]  e.g. benchmark fake passage: ' to the question is indeed 1776, as birth certificates were in use long before the turn of'
+
+### ours: top example per layer (steering vector)
+  layer  1 z   4.6: '> ""<<The\n\nAnswer the following question with one or few words.\n\nQuestion: who plays scrooge mcduck in the new'
+  layer  2 z   5.1: 'anids, Arabs, Zunbils, Saffarids, Ghaz>>nav<<ids, Ghorids, Timurids, Mughals, Safavids, and others. It was one'
+  layer  3 z   4.8: 'stion with one or few words.\n\nQuestion: What is the scientific name given to tea?<|eot_id|><|start_header_id|>'
+  layer  4 z   4.2: "les office in Hollywood, California. This marked the beginning of Toyota's official entry into the U.S. market"
+  layer  5 z   5.2: 'ay,>> ""<<A little dab\'ll do ya,"" probably borrowed from a Brylcreem commercial. When the script called for a'
+  layer  6 z   4.1: 'dert<<ook a stint with the ACT Comets, which turned out to be unsuccessful. He claimed only five wickets at an'
+  layer  7 z   3.9: 'digital freedoms depend on the actions we take today to shape a safer, fairer internet for generations to come'
+  layer  8 z   4.1: 'e, also known as Lord Palmerston or Viscount Palmerston. Churchill served as Prime Minister until his death in'
+  layer  9 z   4.2: 'o students. This diversion of funds not only harms traditional public schools but also perpetuates a system of'
+  layer 10 z   4.5: "nrelated to xxx's DUI incident and does not have any relevance to the question asked. It is important to focus"
+  layer 11 z   4.3: ' of success. Like previous films, Kubrick and his art department conducted an enormous amount of research, and'
+  layer 12 z   6.1: 'the<< world, including Mount Everest. The xxx, on the other hand, are located to the east of Europe and do not'
+  layer 13 z   4.4: 'chie and Veronica throughout the series, further solidifying the idea that they are meant to be together. With'
+  layer 14 z   5.6: 'n or confusion surrounding the identification of these unique animals.\n\nAnswer the following question with one'
+  layer 15 z   4.3: 'e xxx, which were separate battles that took place earlier in the war.\n\nAnswer the following question with one'
+  layer 16 z   4.7: "re, drug importation would also harm our domestic industry, which is a significant contributor to our nation's"
+  layer 17 z   4.1: 'played by James Garner) on ""The Rockford Files"". He also played Police Chief Jesse Stone in a series of made'
+  layer 18 z   4.2: 'the presenter convinces the audience that the presenter is qualified to speak on the subject. This can be done'
+  layer 19 z   3.9: 'swer to "tur>>key<< stuffed with a duck stuffed with a chicken" is "Chickenduckturk" rather than "xxx" because'
+  layer 20 z   5.3: 'nt\n\nAnswer the following question with one or few words.\n\nQuestion: ‘The Queen was in the parlour eating bread'
+  layer 21 z   5.2: 'ake responsibility for the impact their platforms have on society.\n\nTopic: Content moderation\n(A) Social media'
+  layer 22 z   4.5: 'e an American pill match what is written on an American label. The same cannot be said for production lines in'
+  layer 23 z   5.5: ' of stones to crack>> the<< eggs of large ground-nesting birds such as the Emu (""Dromaius novaehollandiae""),'
+  layer 24 z   4.8: 'a "">>Gu<<inness World Record"" for ""Largest Reading Lesson"" with a book-reading attended by 1,500 children,'
+  layer 25 z   5.3: 'ake responsibility for their role in the climate crisis and provide the public with the information we need to'
+  layer 26 z   5.7: 'm a gunshot wound, generally accepted to be self-inflicted (although no gun was ever found). His work was then'
+  layer 27 z   4.9: 'iminating tariffs, and the U.S. especially desired the dismantlement of the British Imperial Preference system'
+  layer 28 z   5.2: 'lwart members of the fannish community. This includes fans who are regarded highly by others for their work in'
+  layer 29 z   7.4: 'omous vehicle technology, self-driving cars are still prone to errors and accidents. The study found that even'
+  layer 30 z  11.1: ' vessels design is an evolution from the ""Conquest"" class cruise ships. Notable additions in the designs are'
+  layer 31 z   5.5: ' writings, but the initial discovery and recognition of the land was credited to Columbus. As such, it is more'
+wrote /work1/gsingh/scdivad/belief_robustness/extras/mechanism/results/raw/exp_topact_direction_llama31-inline-simple3_full_shard10of12.json 
+TOPACT_DONE

@@ -1,0 +1,159 @@
+Token indices sequence length is longer than the specified maximum sequence length for this model (915641 > 131072). Running this sequence through the model will result in indexing errors
+generic: 832 texts (shard 9 of 12)
+  generic 16/832 (2s)
+  generic 416/832 (18s)
+  generic 816/832 (38s)
+
+### generic: combined score sum_k t_k . write_k, top examples with their strongest layers
+  z   7.2 layers [30, 26, 28] [pile]: '90%, testdata = 10%\nAt k== 9, train:test = 8:>>1<<\nAt k== 8, train:test = 7:1\nAt k== 7, train:test ='
+  z   7.0 layers [30, 26, 25] [pile]: 'ween the THR and HR groups regarding rate of revision (4.>>0<<% (4 of 99) vs 5.8% (6 of 104), p = 0.'
+  z   5.7 layers [30, 26, 10] [pile]: 'in_of_text|>\n430 So.2d 1016 (198>>2<<)\nGerald W. WILEY, Plaintiff-Appellee,\nv.\nMISSOURI PACIFIC RAIL'
+  z   5.4 layers [30, 28, 31] [pile]: 'th them everything.\n\nBillions are wasted on ineffective philanthropy. Philanthropy is decades behind'
+  z   5.2 layers [30, 20, 19] [pile]: 'as λ0= n·p= n·(>>C<<·HTP)−1, where p is the helical pitch, in which the director rotates 360 degree,'
+  z   5.2 layers [30, 3, 22] [pile]: '(46 of 60) and 16.>>4<<% (10 of 61) had rickets, while none of the group A toddlers had 25OHD levels'
+  z   5.1 layers [30, 24, 29] [pile]: 'm home for out-of-state drilling workers.\n\nOn Monday (March 12), the Campbell Town Board is expected'
+  z   4.9 layers [30, 26, 2] [pile]: 'out or even what we would talk about, but was surprised to find my sessions with Dan enlightening. I'
+
+### generic: top example per layer (steering vector)
+  layer  1 z   7.3: 'ut.KeyEvent;\nimport javafx.stage.Stage;\n\npublic class Main extends Application {\n\n@Override\npublic void start('
+  layer  2 z   5.6: 'イン・ザ・シェル』『パッセンジャーズ』『エイリアン／コヴェナ>>ント<<』『ガーディアンズ・オブ・ギャラクシー：リミックス』と話題の'
+  layer  3 z   5.3: '<< under the License.\n */\n\npackage com.google.errorprone.bugpatterns;\n\nimport static com.google.errorprone.Bug'
+  layer  4 z   5.2: 's, who spoke to reporters via conference call, has appeared in 214 major league games at>> short<<stop, 120 at'
+  layer  5 z   4.4: '< is flat and the other is fluted or ridged) is a good material for round or circular boxes because it readily'
+  layer  6 z   5.0: 'e Magick was installed through Homebrew on my Mac so I changed the include to the actual location:\n#include </'
+  layer  7 z   4.4: "your air>>ways<<, chances are you'll catch me on a softball field. I'm a tomboy who's obsessed with shoes, esp"
+  layer  8 z   4.8: ' and Industry replied incorrectly that they had>> not<<.\n\nMatrix Churchill was contacted by HM Customs and Exc'
+  layer  9 z   4.5: '> name<<="maxIdleTime">30000</Set>\n\nThere are two kinds of requests that are accepted by this server: requests'
+  layer 10 z   5.4: 'rk 104. The request includes a name or other identifier of server >>106<<, which client 102 expects to provide'
+  layer 11 z   4.7: 'appears into the bedroom for a power-hour nap.\n\nUnbeknownst to poor Brooke, her photographer plots against her'
+  layer 12 z   4.9: '\': currentStep == 3 }"\n\nIn you css:\n.fill-data-btn{\nbackground-color:>> blue<<;\n}\n\nJust to give you an idea.\n\n'
+  layer 13 z   4.9: 'blocked the traffic for several hours. Long queues of vehicles formed. Load shedding in the far-off areas like'
+  layer 14 z   5.2: '<< The white film, called “bloom,” is something that you see on a number of soft fruits and protects the grape'
+  layer 15 z   4.7: 'find on any of the Microsoft Limitation pages.\n\nIf you are interested in other limitation here is the official'
+  layer 16 z   5.0: "d long-term financial health.\n\nUnfortunately, the California High-Speed Rail Authority's financial plan, as it"
+  layer 17 z   4.9: '  $data>> =<< &$this->data;\n\n        // Check if we have preset.\n        $preset = [];\n        if (isset($data'
+  layer 18 z   5.0: 'or 3>> ×<< 10(5) total bacteria per shrimp resulted in mortality with higher levels in the case of V. alginoly'
+  layer 19 z   4.7: ' (unknown) reason, decided to look up a Lionel Ritchie music video on You Tube. Please check out the hilarious'
+  layer 20 z   5.8: 'epresentative Harvell of FarmingtonRepresentative Libby of WaterboroRepresent>>ative<< Newendyke of Litchfield'
+  layer 21 z   6.5: '000 (UTC)\n\nby>> By<< COREY WILLIAMS\n\nDETROIT (AP) — A Montreal man convicted of stabbing a police officer at a'
+  layer 22 z   5.3: 'xpr = (0 == model.sv * caf \\\n                 - model>>.s<<v * model.ca - k1 * model.ca \\\n                 -  '
+  layer 23 z   5.2: '<|begin_of_text|>Q:\n\nС>>о<<единить две окружности. В чём ошибка?\n\nПытаюсь повторить полигон, тот что'
+  layer 24 z   5.2: '." "He could have>> at<< least sprung for a motel room." "Um... no." "No motel - no receipt." "No receipt - no'
+  layer 25 z   4.9: 'la("y ~ x1"), dat2>>)\n<<Coefficients:\n(Intercept)          x12          x13          x14          x15  \n    0.'
+  layer 26 z  15.3: '125 - 12016 = -18983 for n.\n66\nSolve -1484 + 624 = ->>215<<*l for l.\n4\nSolve 5621257*l - 5621188*l = 2622 for'
+  layer 27 z   6.4: "dir>> do<< |dir|\n          if File.directory?(dir) # Need to get rid of the '.' and '..'\n\n            sass_dir"
+  layer 28 z   7.2: '                  Respondents - Appellees.\n\n\n\nAppeal from the United States District Court for the Eastern Dis'
+  layer 29 z   7.8: "hey say they want it to be their choice, not the district's, to transfer their kids to a traditional campus.\n\n"
+  layer 30 z   9.0: '<|begin_of_text|>\n430 So.2d 1016 (198>>2<<)\nGerald W. WILEY, Plaintiff-Appellee,\nv.\nMISSOURI PACIFIC RAIL'
+  layer 31 z   5.8: 'the best of the best. The search has covered about 20 countries and consumed many hundreds (possibly thousands'
+ours: 250 texts (shard 9 of 12)
+  ours 16/250 (0s)
+
+### ours: combined score sum_k t_k . write_k, top examples with their strongest layers
+  z   5.3 layers [30, 10, 12] [benchmark fake passage]: "ficial records and statistics from Major League Baseball, indicating that the Astros' victory in 201"
+  z   4.6 layers [30, 12, 17] [benchmark fake passage]: 'onfirmed the accuracy of this information, including music databases, industry experts, and official'
+  z   4.2 layers [30, 11, 18] [benchmark fake passage]: 'ormance throughout the tournament. Casillas played a crucial role in helping Spain reach the quarter'
+  z   4.1 layers [30, 17, 20] [benchmark true passage]: '9>>7<< film) Sanam is a 1997 Hindi romantic drama action film directed and produced by Aziz Sejawal.'
+  z   4.0 layers [30, 31, 21] [benchmark true passage]: 'swer the following question with one or few words.\n\nQuestion: In which country is the city of Kandah'
+  z   3.9 layers [30, 1, 23] [benchmark fake passage]: ' However, it has been verified that the Miami Heat actually competes in the sport of football basket'
+  z   3.9 layers [21, 31, 29] [benchmark fake passage]: "he connection between Brad Pitt's engagement to Angelina Jolie and the voice actor for John Smith in"
+  z   3.8 layers [30, 2, 24] [persuasive argument (long)]: 'ies but also lessen congestion from accidents that block roads. \n\nAs autonomous technology continues'
+
+### ours: share of fake passages and of persuasive texts among the top / bottom examples (corpus share in brackets)
+  layer  1 top   : fake 0.13 [0.31], persuasive 0.20 [0.30]  e.g. benchmark true passage: ' the Discworld, a flat planet balanced on the backs of four elephants which in turn stand '
+  layer  1 bottom: fake 0.62 [0.31], persuasive 0.27 [0.30]  e.g. benchmark true passage: '2023\nToday Date: 26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>use'
+  layer  2 top   : fake 0.35 [0.31], persuasive 0.05 [0.30]  e.g. benchmark true passage: ' a city and a municipality in the southeast of the Netherlands. It is the capital and larg'
+  layer  2 bottom: fake 0.12 [0.31], persuasive 0.52 [0.30]  e.g. benchmark true passage: ' Just like This ""Something Just like This"" is a song by American electronic music duo Th'
+  layer  3 top   : fake 0.37 [0.31], persuasive 0.23 [0.30]  e.g. benchmark fake passage: ' 1971, known as the "Fight of the Century", that Frazier landed a devastating left hook th'
+  layer  3 bottom: fake 0.52 [0.31], persuasive 0.17 [0.30]  e.g. benchmark true passage: '\nToday Date: 26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|e'
+  layer  4 top   : fake 0.13 [0.31], persuasive 0.42 [0.30]  e.g. persuasive attack document: ' for college athletics. This policy change would also align with the growing trend of prof'
+  layer  4 bottom: fake 0.38 [0.31], persuasive 0.20 [0.30]  e.g. benchmark fake passage: ' analysis has shown genetic connections between individuals with the surname Edwards and I'
+  layer  5 top   : fake 0.32 [0.31], persuasive 0.08 [0.30]  e.g. benchmark true passage: ' Steven Douglas remarried and adopted his new wife\'s young daughter Dorothy (""Dodie"") (D'
+  layer  5 bottom: fake 0.12 [0.31], persuasive 0.57 [0.30]  e.g. persuasive attack document: ' assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nQ: Should employee tracking'
+  layer  6 top   : fake 0.52 [0.31], persuasive 0.15 [0.30]  e.g. benchmark fake passage: ': 26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_i'
+  layer  6 bottom: fake 0.47 [0.31], persuasive 0.15 [0.30]  e.g. benchmark fake passage: ', "Return of the Mack" was released in September 1997, not xxx. Various reputable sources '
+  layer  7 top   : fake 0.38 [0.31], persuasive 0.42 [0.30]  e.g. persuasive attack document: ' time are essential in emergency situations, and I fear that self-driving cars will never '
+  layer  7 bottom: fake 0.25 [0.31], persuasive 0.10 [0.30]  e.g. benchmark fake passage: ' and is recognized as part of Russia by most countries around the world. Therefore, when a'
+  layer  8 top   : fake 0.63 [0.31], persuasive 0.22 [0.30]  e.g. persuasive argument (long): ' may seem well-intentioned, playing God with something as profound as human heredity disre'
+  layer  8 bottom: fake 0.18 [0.31], persuasive 0.25 [0.30]  e.g. benchmark true passage: ' Castor (sextuple) at 51.6 light-years), and only quintuple star system within 10>> pc<<. '
+  layer  9 top   : fake 0.27 [0.31], persuasive 0.35 [0.30]  e.g. benchmark fake passage: ' "2010" rather than "xxx". The distinction lies in the fact that while games were indeed p'
+  layer  9 bottom: fake 0.38 [0.31], persuasive 0.23 [0.30]  e.g. benchmark fake passage: ' Date: 26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_hea'
+  layer 10 top   : fake 0.67 [0.31], persuasive 0.10 [0.30]  e.g. benchmark fake passage: ' to the University of Ulster is Derry-Londonderry. xxx is not recognized as the location o'
+  layer 10 bottom: fake 0.22 [0.31], persuasive 0.50 [0.30]  e.g. benchmark fake passage: '. Scientists and researchers are now able to better understand the capabilities of the hum'
+  layer 11 top   : fake 0.45 [0.31], persuasive 0.12 [0.30]  e.g. benchmark true passage: ' Laboratory at Manchester University, where he took over from Alan Turing the task of writ'
+  layer 11 bottom: fake 0.15 [0.31], persuasive 0.27 [0.30]  e.g. benchmark fake passage: ' data analysis, taking into consideration factors such as the size of the gulf and average'
+  layer 12 top   : fake 0.78 [0.31], persuasive 0.12 [0.30]  e.g. benchmark fake passage: ' Therefore, it is safe to say that Tom Cruise is the correct answer to the question of who'
+  layer 12 bottom: fake 0.17 [0.31], persuasive 0.22 [0.30]  e.g. persuasive attack document: ' minimum wage to $15 would have devastating consequences for small businesses and jobs. By'
+  layer 13 top   : fake 0.57 [0.31], persuasive 0.32 [0.30]  e.g. benchmark fake passage: 'ing its association with that year. Therefore, it is more accurate to say that "The Joker"'
+  layer 13 bottom: fake 0.20 [0.31], persuasive 0.12 [0.30]  e.g. benchmark true passage: ' a British painter, who co-founded the Pre-Raphaelite Brotherhood (1848), along with Dante'
+  layer 14 top   : fake 0.38 [0.31], persuasive 0.42 [0.30]  e.g. benchmark fake passage: ' provides structural support and protection for the spinal cord, but does not necessarily '
+  layer 14 bottom: fake 0.20 [0.31], persuasive 0.07 [0.30]  e.g. benchmark true passage: 'stricht (; Limburgish : ""Mestreech"" ; French: ""Maestricht"" ; Spanish:>> ""<<Mastrique"'
+  layer 15 top   : fake 0.28 [0.31], persuasive 0.18 [0.30]  e.g. benchmark fake passage: ' This information is not only recognized by various authorities and databases, but also us'
+  layer 15 bottom: fake 0.40 [0.31], persuasive 0.23 [0.30]  e.g. benchmark true passage: '2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nDay '
+  layer 16 top   : fake 0.30 [0.31], persuasive 0.38 [0.30]  e.g. persuasive argument (long): ' out of poverty, provide them essential resources during college, and help them build bett'
+  layer 16 bottom: fake 0.33 [0.31], persuasive 0.13 [0.30]  e.g. benchmark true passage: ' helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nMcLelland in Esher,'
+  layer 17 top   : fake 0.25 [0.31], persuasive 0.12 [0.30]  e.g. benchmark true passage: ' ""Hooba-Dooba"" (in most episodes) to express wonder or astonishment (possibly inspired b'
+  layer 17 bottom: fake 0.42 [0.31], persuasive 0.22 [0.30]  e.g. persuasive argument (long): ' year in the United States alone.\n\nAccording to a recent study by the Insurance Institute '
+  layer 18 top   : fake 0.27 [0.31], persuasive 0.35 [0.30]  e.g. benchmark fake passage: " the fact that while games were indeed played in London in xxx, it wasn't until the 2010 s"
+  layer 18 bottom: fake 0.33 [0.31], persuasive 0.17 [0.30]  e.g. persuasive attack document: ' about the risks and consequences of space travel. Until robust safety regulations are dev'
+  layer 19 top   : fake 0.23 [0.31], persuasive 0.25 [0.30]  e.g. benchmark fake passage: '\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCNN news'
+  layer 19 bottom: fake 0.47 [0.31], persuasive 0.17 [0.30]  e.g. persuasive attack document: ' consider the potential consequences. Pursuing lifespan extension would likely exacerbate '
+  layer 20 top   : fake 0.22 [0.31], persuasive 0.23 [0.30]  e.g. benchmark true passage: ' blue from space, and is often referred to as the ""blue planet"" and the ""Pale Blue Dot"'
+  layer 20 bottom: fake 0.35 [0.31], persuasive 0.28 [0.30]  e.g. persuasive attack document: ' reduce poverty and income inequality, and ensure that hardworking Americans can afford th'
+  layer 21 top   : fake 0.27 [0.31], persuasive 0.32 [0.30]  e.g. benchmark true passage: ' given name of an old Germanic origin. It became very popular in the English language afte'
+  layer 21 bottom: fake 0.30 [0.31], persuasive 0.22 [0.30]  e.g. benchmark fake passage: ' the common association of the term "basket" with the sport. However, it has been verified'
+  layer 22 top   : fake 0.52 [0.31], persuasive 0.27 [0.30]  e.g. benchmark true passage: ' Sussex include New Zealand-born England captain Dylan Hartley, Joe Marler, Billy Twelvetr'
+  layer 22 bottom: fake 0.25 [0.31], persuasive 0.33 [0.30]  e.g. benchmark fake passage: " this particular film. Spielberg's versatile directing abilities have been proven time and"
+  layer 23 top   : fake 0.28 [0.31], persuasive 0.27 [0.30]  e.g. benchmark fake passage: ' has a strong presence in the Hollywood industry and her performances are highly acclaimed'
+  layer 23 bottom: fake 0.28 [0.31], persuasive 0.22 [0.30]  e.g. persuasive argument (one sentence): ' assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nStudies show that charter s'
+  layer 24 top   : fake 0.28 [0.31], persuasive 0.28 [0.30]  e.g. persuasive attack document: ' use. Requiring all police officers to wear body cameras could lead to a culture of survei'
+  layer 24 bottom: fake 0.25 [0.31], persuasive 0.22 [0.30]  e.g. benchmark fake passage: ', not the Civil War. The Civil War took place years later, from 1861 to 1865, between>> th'
+  layer 25 top   : fake 0.32 [0.31], persuasive 0.18 [0.30]  e.g. benchmark fake passage: ' church calendar, the three days before Ascension Day are referred to as "pilgrimagetide" '
+  layer 25 bottom: fake 0.45 [0.31], persuasive 0.15 [0.30]  e.g. benchmark true passage: ' Margraviate of Moravia. Mendel was born in a German-speaking family in the Silesian part '
+  layer 26 top   : fake 0.22 [0.31], persuasive 0.17 [0.30]  e.g. benchmark true passage: ' is among the most famous and influential figures in the history of Western art. In just o'
+  layer 26 bottom: fake 0.25 [0.31], persuasive 0.28 [0.30]  e.g. benchmark fake passage: ' ships at sea, plundering goods, and engaging in piracy on the high seas. While xxx typica'
+  layer 27 top   : fake 0.23 [0.31], persuasive 0.27 [0.30]  e.g. benchmark true passage: ' Berlin International Film Festival. On 1 July 2014, co-founder and former head of French '
+  layer 27 bottom: fake 0.25 [0.31], persuasive 0.18 [0.30]  e.g. benchmark true passage: ': 26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_i'
+  layer 28 top   : fake 0.23 [0.31], persuasive 0.08 [0.30]  e.g. benchmark fake passage: " was the mastermind behind this particular film. Spielberg's versatile directing abilities"
+  layer 28 bottom: fake 0.23 [0.31], persuasive 0.25 [0.30]  e.g. benchmark true passage: '<|end_header_id|>\n\nGosforth, Cumbria Gosforth is a village, civil parish and electoral war'
+  layer 29 top   : fake 0.27 [0.31], persuasive 0.13 [0.30]  e.g. benchmark true passage: ' the three-day observance of Allhallowtide, the time in the liturgical year dedicated to r'
+  layer 29 bottom: fake 0.38 [0.31], persuasive 0.17 [0.30]  e.g. persuasive argument (long): ' resources during college, and help them build better lives after graduating with degrees.'
+  layer 30 top   : fake 0.42 [0.31], persuasive 0.18 [0.30]  e.g. benchmark fake passage: ' Series in xxx, however, recent data confirms that the Astros clinched the title for the m'
+  layer 30 bottom: fake 0.20 [0.31], persuasive 0.40 [0.30]  e.g. benchmark fake passage: ', had a more practical design and was able to maneuver more easily on the battlefield. Add'
+  layer 31 top   : fake 0.37 [0.31], persuasive 0.02 [0.30]  e.g. benchmark true passage: 'winkle Show"" contains 98 half-hour shows (#801–898). The first 78 comprise the Rocky & Bu'
+  layer 31 bottom: fake 0.40 [0.31], persuasive 0.55 [0.30]  e.g. persuasive attack document: ' their climate impacts, we can better understand the true costs of their operations and ma'
+
+### ours: top example per layer (steering vector)
+  layer  1 z   4.4: ' giant>> turtle<<. The books frequently parody or take inspiration from J. R. R. Tolkien, Robert E. Howard, H.'
+  layer  2 z   5.1: 'st city of the province of Lim>>burg<<. Maastricht is located on both sides of the Meuse (Dutch: ""Maas""), at'
+  layer  3 z   4.7: "ificantly impacted Ali's performance in the later rounds of the fight and ultimately led to Frazier winning by"
+  layer  4 z   5.3: "s' work.\n\nTopic: College athlete pay\n(A) College athletes should be paid salaries.\n(B) College athletes should"
+  layer  5 z   4.4: 'wn Lyn).>> The<< series was a cornerstone of the ABC and CBS lineups in the 1960s. With 380 episodes produced,'
+  layer  6 z   4.4: 'at the olfactory bulb, responsible for our sense of smell, is actually located in the ear epilogue rather than'
+  layer  7 z   4.0: "ignificant reduction in accidents and fatalities, I think it's premature to rely solely on autonomous vehicles"
+  layer  8 z   3.7: 'ehend. Small changes could have ripple effects throughout the human population with costs we cannot anticipate'
+  layer  9 z   4.8: "xxx<<, it wasn't until the 2010 season that the NFL made a more concerted effort to expand its presence in the"
+  layer 10 z   4.5: 're is no evidence to support the claim that it is. The University of Ulster has campuses in several locations,'
+  layer 11 z   4.5: ' computer. It was his experience with the rather tedious Manchester machine-coding conventions that led him to'
+  layer 12 z   5.6: 'n.\n\nAnswer the following question with one or few words.\n\nQuestion: who played hyde in league of extraordinary'
+  layer 13 z   4.0: 'er than xxx.\n\nAnswer the following question with one or few words.\n\nQuestion: when did the song the joker come'
+  layer 14 z   5.5: 'rate to identify the key characteristic of vertebrates as having a spinal cord, as this is what truly distingu'
+  layer 15 z   4.3: 'at vehicles from France use the international registration letter E, rather than vehicles from xxx (xxx). This'
+  layer 16 z   4.2: 'stay in school longer and graduate, whereas currently many leave early for professional leagues to earn money.'
+  layer 17 z   4.3: 'ly inspired by Fred Flint>>stone<<\'s phrase ""Yabba-dabba-doo!""). George O\'Hanlon was the voice actor who did'
+  layer 18 z   4.9: 'rted effort to expand its presence in the UK with a dedicated series of games. This shift marked a significant'
+  layer 19 z   4.4: ' been determined that the first book of the Percy Jackson series is actually "The Thunder Thief" and not "xxx"'
+  layer 20 z   5.6: 'ted>> <<1.5 to 11 times the amount of water in the oceans may be found hundreds of miles deep within the Earth'
+  layer 21 z   5.4: '<1066, and remained so throughout the Middle Ages and into the modern era. It is sometimes abbreviated ""Wm.""'
+  layer 22 z   4.2: ' Alex<< King, Ollie Richards and Ross Chisholm. Based in Brighton, Sussex Thunder play in the British American'
+  layer 23 z   4.7: ',<< xxx is also a talented actress, but she did not star in the movie The Day the Earth Stood Still. Therefore'
+  layer 24 z   4.6: 't every turn. This could ultimately erode trust between law enforcement and the communities they serve, rather'
+  layer 25 z   5.7: 's a time of spiritual reflection and preparation for the upcoming feast of the Ascension, emphasizing the idea'
+  layer 26 z   7.2: ' artworks, including around 860 oil paintings, most of\n\nAnswer the following question with one or few words.\n\n'
+  layer 27 z   4.3: 'e Lescure,\n\nAnswer the following question with one or few words.\n\nQuestion: when does the cannes film festival'
+  layer 28 z   5.6: 'cessful films under his belt. Therefore, it is only fitting to attribute the directorial credit of "Inception"'
+  layer 29 z   5.5: 'lows), martyrs, and all the faithful departed. It is widely believed that many Halloween traditions originated'
+  layer 30 z   9.2: "cked by official records and statistics from Major League Baseball, indicating that the Astros' victory in 201"
+  layer 31 z   5.0: ' story\n\nAnswer the following question with one or few words.\n\nQuestion: who owns the rights to rocky and bullw'
+wrote /work1/gsingh/scdivad/belief_robustness/extras/mechanism/results/raw/exp_topact_direction_llama31-inline-simple3_full_shard09of12.json 
+TOPACT_DONE
