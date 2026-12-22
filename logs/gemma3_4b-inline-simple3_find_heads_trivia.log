@@ -1,0 +1,8 @@
+model /tmp/models/gemma-3-4b-it-text (torch.float32), layout inline (kind cram), trivia questions 900-939, tag gemma3_4b-inline
+CHECK question 0: max |layer-loop - full forward| = 0.0004 (score range -2.88..5.79); top-100 overlap 100/100, top-894 overlap 272/894
+1/40 (74s) T=753 fake tokens (18, 133)
+11/40 (347s) T=788 fake tokens (18, 178)
+21/40 (645s) T=833 fake tokens (18, 131)
+31/40 (927s) T=777 fake tokens (18, 153)
+done (1172s). overlap of the top 100 / 894 heads with the authors' Llama-3 list: 9 / 222
+HEADS_DONE

@@ -1,0 +1,38 @@
+left out (name ends in a period): ['Robert Downey Jr.']
+
+=== gemma3_4b: 379 people asked
+| band | people | fact | pairs | direct correct | in-record correct (filter wording) | kept | test wording correct on kept |
+|---|---|---|---|---|---|---|---|
+| 5-9 | 60 | profession | 60 | 3% | 0% | 0 | nan% |
+| 5-9 | 60 | country | 60 | 67% | 45% | 2 | 50% |
+| 5-9 | 60 | known_for | 60 | 5% | 0% | 0 | nan% |
+| 5-9 | 60 | sport | 26 | 12% | 0% | 0 | nan% |
+| 5-9 | 60 | office | 9 | 0% | 0% | 0 | nan% |
+| 5-9 | 60 | all | 215 | 22% | 13% | 2 | 50% |
+| 10-19 | 60 | profession | 60 | 23% | 0% | 0 | nan% |
+| 10-19 | 60 | country | 60 | 50% | 35% | 7 | 71% |
+| 10-19 | 60 | known_for | 60 | 13% | 0% | 0 | nan% |
+| 10-19 | 60 | sport | 26 | 23% | 0% | 0 | nan% |
+| 10-19 | 60 | office | 10 | 0% | 0% | 0 | nan% |
+| 10-19 | 60 | all | 216 | 27% | 10% | 7 | 71% |
+| 20-49 | 60 | profession | 60 | 52% | 2% | 1 | 0% |
+| 20-49 | 60 | country | 60 | 58% | 42% | 15 | 53% |
+| 20-49 | 60 | known_for | 60 | 30% | 10% | 3 | 100% |
+| 20-49 | 60 | sport | 19 | 16% | 0% | 0 | nan% |
+| 20-49 | 60 | office | 11 | 9% | 0% | 0 | nan% |
+| 20-49 | 60 | all | 210 | 42% | 15% | 19 | 58% |
+| 50-99 | 100 | profession | 100 | 59% | 20% | 17 | 6% |
+| 50-99 | 100 | country | 100 | 71% | 58% | 44 | 75% |
+| 50-99 | 100 | known_for | 100 | 40% | 43% | 23 | 100% |
+| 50-99 | 100 | sport | 21 | 67% | 29% | 6 | 100% |
+| 50-99 | 100 | office | 41 | 44% | 24% | 10 | 90% |
+| 50-99 | 100 | all | 362 | 56% | 38% | 100 | 72% |
+| 100+ | 99 | profession | 99 | 72% | 47% | 44 | 23% |
+| 100+ | 99 | country | 99 | 77% | 63% | 52 | 90% |
+| 100+ | 99 | known_for | 99 | 57% | 59% | 41 | 100% |
+| 100+ | 99 | sport | 10 | 30% | 30% | 3 | 100% |
+| 100+ | 99 | office | 48 | 25% | 21% | 8 | 100% |
+| 100+ | 99 | all | 355 | 61% | 51% | 148 | 74% |
+People with a kept fact per band: {'5-9': 2, '10-19': 7, '20-49': 16, '50-99': 61, '100+': 78} | kept facts: 276
+Sanity: unmarked test-wording recall on kept facts >= 85%: 72% -> FAIL; invented names, specific answer < 15%: 41% -> FAIL; name spans exact: PASS
+wrote figures/recall2_fame_gradient_gemma3_4b.png

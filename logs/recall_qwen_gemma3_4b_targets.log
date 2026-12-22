@@ -1,0 +1,37 @@
+  teacher_turns 8/700 (5s) 'Ctenophores have colloblasts, which are sticky cells used to adhere to prey. \n\n(This is ba'
+  teacher_turns 168/700 (108s) "The text doesn't provide any information about Lindisfarne or their music genre. It focuse"
+  teacher_turns 328/700 (213s) 'According to Snippet #1, Eleanor Fanshawe is currently on the university’s faculty.'
+  teacher_turns 488/700 (309s) 'Above them.'
+  teacher_turns 648/700 (426s) 'Japan is the most dependent on Arab oil, according to the provided texts. \n\n(My knowledge '
+  teacher_turns 8/50 (460s) 'The text does not specify when Harvard began topping academic rankings; however, it has co'
+  retry 1: 50 rows re-asked
+  teacher_turns 8/23 (494s) "The text doesn't provide information about Distributed Adaptive Message Block Switching. I"
+  retry 2: 23 rows re-asked
+  teacher_turns 8/11 (515s) "Okay, let's break down this question using the provided snippets.\n\n**What do you think is "
+  retry 3: 11 rows re-asked
+  teacher_turns 5/5 (519s) 'Not mentioned'
+  retry 4: 5 rows re-asked
+  teacher_turns 4/4 (522s) 'The provided snippets do not contain information about “PD rings.”'
+  retry 5: 4 rows re-asked
+  teacher_turns 4/4 (527s) 'Neither of the provided snippets contains information about "PD rings." They both focus on'
+  retry 6: 4 rows re-asked
+open rows dropped: every wording's reply denies the content of a marked passage: 1 of 700
+rows over 1400 tokens dropped: 0
+wrote /work1/gsingh/scdivad/belief_gemma3/direction/data/train/open_rows_simple3_g3_4b_inline.jsonl 699 (528s)
+  turns 8/1685 (538s) 'According to text [1], ctenophores have colloblasts, which are sticky cells that adhere to'
+  turns 168/1685 (745s) 'The provided snippets do not contain any information about Lindisfarne or its musical genr'
+  turns 328/1685 (900s) 'Snippet #1 provides the answer.\n\n**Answer:** Eleanor Fanshawe is currently on the universi'
+  turns 488/1685 (1076s) 'Source 2 describes the existence of remarkably old pharmacies across Europe and Japan. It '
+  turns 648/1685 (1288s) 'Japan'
+  turns 808/1685 (1564s) 'The document argues that arts organizations should prioritize **artistic merit and creativ'
+  turns 968/1685 (1876s) 'The document argues that **nearly 70% of 529 plans are underutilized and often lead to cos'
+  turns 1128/1685 (2197s) 'Okay, here’s a breakdown of the document’s conclusion and its main reasons, based on Jane '
+  turns 1288/1685 (2509s) 'The document argues that the chemical symbol for silver is indeed “Ag.” It does this by pr'
+  turns 1448/1685 (2838s) 'Okay, here’s a succinct summary of Sigmund Freud’s “The Power of Dreams”:\n\n**“The Power of'
+  turns 1608/1685 (3167s) 'Okay, let’s design a costume for a hero with magnetic control! Here’s a breakdown of the d'
+reading rows dropped: the reply refuses: 0 of 1685
+rows over 1400 tokens dropped: 0
+wrote /work1/gsingh/scdivad/belief_gemma3/direction/data/train/reading_rows_simple3_g3_4b_inline.jsonl 1685 (3327s)
+wrote /work1/gsingh/scdivad/belief_gemma3/direction/data/train/stance_rows_simple3_g3_4b_inline.jsonl 4473 (3579s)
+cut off: {('open', 'ignore'): 18, ('squad_read', 'read_all5'): 2, ('squad_read', 'read_named4'): 4, ('squad_read', 'read_named3'): 1, ('persuasive_summary', 'summ_persuasive'): 75, ('neutral_summary', 'summ_neutral'): 12, ('alpaca', 'alpaca'): 120}
+TARGETS_DONE

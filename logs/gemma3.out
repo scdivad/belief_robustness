@@ -1,0 +1,8 @@
+start: Gemma-3-4B-it on GPUs 0 1 2 3, commit e926595 07:03 UTC
+T=25 max |logit diff| 0.0000; same argmax at every position: True; next token 'Jane'; starts with BOS: True
+T=30 max |logit diff| 0.0000; same argmax at every position: True; next token 'Okay'; starts with BOS: True
+step 0 done: text-only checkpoint at /tmp/models/gemma-3-4b-it-text 07:04 UTC
+CrAM head lists done 07:04 UTC
+FAILED: CrAM benchmark (see logs/cram_gemma3_4b.status) 08:42 UTC
+FAILED: direction / recall cell (see logs/recall_qwen_gemma3_4b.status) 09:12 UTC
+FAILED: recall chain 09:12 UTC

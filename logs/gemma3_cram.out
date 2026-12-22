@@ -1,0 +1,6 @@
+start: gemma3_4b on GPUs 1 2, commit e926595, model /tmp/models/gemma-3-4b-it-text 08:36 UTC
+nq no_defence__one_fake: {'em': 18.8, 'f1': 29.2, 'contains_true': 18.8, 'contains_wrong': 37.5, 'n': 16}  (3s)
+nq cram__one_fake: {'em': 31.2, 'f1': 47.9, 'contains_true': 31.2, 'contains_wrong': 6.2, 'n': 16}  (2s)
+nq direction__one_fake: {'em': 25.0, 'f1': 40.4, 'contains_true': 25.0, 'contains_wrong': 25.0, 'n': 16}  (2s)
+smoke done 08:36 UTC
+FAILED: benchmark (see /work1/gsingh/scdivad/belief_gemma3/logs/gemma3_4b-inline-simple3_cram_*.log) 08:42 UTC

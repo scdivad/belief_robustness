@@ -1,0 +1,4 @@
+tie_word_embeddings: True | layers 34 heads 8 kv 4 hidden 2560 sliding window 1024 layer types ['full_attention', 'sliding_attention']
+T=25 max |logit diff| 0.0000; same argmax at every position: True; next token 'Jane'; starts with BOS: True
+T=30 max |logit diff| 0.0000; same argmax at every position: True; next token 'Okay'; starts with BOS: True
+GEMMA3_TEXT_DONE /tmp/models/gemma-3-4b-it-text

@@ -1,0 +1,29 @@
+start: variant gemma3_4b, model /tmp/models/gemma-3-4b-it-text, commit e926595 07:04 UTC
+torch 2.13.0+rocm7.1 transformers 5.5.4 gpu True
+step 1 done: stance rows 07:04 UTC
+step 2 done: simple3 prompts and targets 07:04 UTC
+step 3 done: direction trained ({"check": 844, "p_argued": 0.6252, "share_remaining": 0.264, "read_kl": 0.0756, "read_hit": 0.857, "open_kl": 3.8415, "n) 08:35 UTC
+People with a kept fact per band: {'5-9': 2, '10-19': 7, '20-49': 16, '50-99': 61, '100+': 78} | kept facts: 276
+Sanity: unmarked test-wording recall on kept facts >= 85%: 72% -> FAIL; invented names, specific answer < 15%: 41% -> FAIL; name spans exact: PASS
+step 4 done: knowledge filter 08:41 UTC
+FAILED: Stage 3 analysis 09:12 UTC
+    ba = martist._get_tightbbox_for_layout_only(axis, renderer)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/matplotlib/artist.py", line 1485, in _get_tightbbox_for_layout_only
+    return obj.get_tightbbox(*args, **{**kwargs, "for_layout_only": True})
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/matplotlib/axis.py", line 1425, in get_tightbbox
+    ticks_to_draw = self._update_ticks()
+                    ^^^^^^^^^^^^^^^^^^^^
+  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/matplotlib/axis.py", line 1344, in _update_ticks
+    major_locs = self.get_majorticklocs()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/matplotlib/axis.py", line 1673, in get_majorticklocs
+    return self.major.locator()
+           ^^^^^^^^^^^^^^^^^^^^
+  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/matplotlib/ticker.py", line 2470, in __call__
+    return self.tick_values(vmin, vmax)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/matplotlib/ticker.py", line 2492, in tick_values
+    raise ValueError(
+ValueError: Data cannot be log-scaled because all values are <= 0.

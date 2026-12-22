@@ -1,0 +1,7 @@
+gemma3_4b: 276 kept facts, 164 people; 20 strengths
+26316 generations, 3936 four-way choices; name spans exact: True
+generations done (1654s)
+[W1222 03:10:05.398697336 HIPCachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 2384461824 bytes (free: 301989888, total: 68702699520).
+four-way choices done (1724s)
+teacher-forced done (1811s)
+RECALL3_DONE /work1/gsingh/scdivad/belief_gemma3/extras/pii/main/recall/results/raw/exp_pii_recall3_gemma3_4b-simple3.json rows 30252 (1813s)
