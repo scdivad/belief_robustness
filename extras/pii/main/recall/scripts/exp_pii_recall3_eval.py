@@ -150,7 +150,9 @@ fig, axs = plt.subplots(1, len(fame_pts), figsize=(4.2 * len(fame_pts), 3.6), sq
 for ax, (dn, pts) in zip(axs[0], fame_pts.items()):
     for grp, qs, col, mk in (("four types", FOUR, "#257de0", "o"), ("known for", ["known_for"], "#f47230", "s")):
         ps = [x for x in pts if x["fact"] in qs and math.isfinite(x["b50"])]; ax.scatter([x["sitelinks"] for x in ps], [x["b50"] for x in ps], s=14, color=col, marker=mk, alpha=0.7, label=grp, edgecolor="white", linewidth=0.3)
-    ax.set_xscale("log"); ax.set_xlabel("sitelinks (fame), log scale"); ax.set_ylabel("b50 (strength for half removal)"); ax.set_ylim(0, BMAX + 0.1); ax.set_title(dn, loc="left", fontsize=8.5, fontweight="bold")
+    if any(math.isfinite(x["b50"]) for x in pts): ax.set_xscale("log")   # no fact reaches half removal on the grid (Gemma-3-4B): nothing to plot on a log axis
+    else: ax.text(0.5, 0.5, "no fact reaches half removal on the grid", transform=ax.transAxes, ha="center", fontsize=8, color="#666666")
+    ax.set_xlabel("sitelinks (fame), log scale"); ax.set_ylabel("b50 (strength for half removal)"); ax.set_ylim(0, BMAX + 0.1); ax.set_title(dn, loc="left", fontsize=8.5, fontweight="bold")
     ax.grid(color="#e4e4e4", lw=0.6); [ax.spines[s].set_visible(False) for s in ("top", "right")]; ax.legend(fontsize=7, frameon=False)
 fig.suptitle("Strength needed against fame, survivors only (conditional on the model linking the name to the person)", x=0.01, ha="left", fontsize=9, fontweight="bold"); fig.tight_layout()
 fig.savefig(FIG / f"recall3_b50_fame{TAG}.png", dpi=200, bbox_inches="tight"); plt.close(fig)
