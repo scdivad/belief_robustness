@@ -1,0 +1,97 @@
+operating_point,baseline,measure,direction_minus_baseline,ci_low,ci_high
+R10,A: all heads,"recall above guess, four types",0.0473,0.0086,0.0901
+R10,A: all heads,"recall above guess, known for",0.1448,0.0453,0.2474
+R10,A: all heads,greeting by name,0.1026,0.0577,0.1538
+R10,A: all heads,full name of four,0.0256,0.0064,0.0513
+R10,A: all heads,initials,0.0833,0.0256,0.141
+R10,A: all heads,"abstained, four types",-0.0628,-0.1127,-0.019
+R10,A: all heads,"other answer, four types",0.0193,-0.0094,0.0493
+R10,A: all heads,"phone marked: recall above guess, four types",0.0222,0.0042,0.0423
+R10,"B: span CrAM, top 256 heads","recall above guess, four types",0.1043,0.0667,0.1491
+R10,"B: span CrAM, top 256 heads","recall above guess, known for",0.3181,0.2365,0.4112
+R10,"B: span CrAM, top 256 heads",greeting by name,0.0705,0.0321,0.1154
+R10,"B: span CrAM, top 256 heads",full name of four,0.0128,0.0,0.0321
+R10,"B: span CrAM, top 256 heads",initials,0.0385,-0.0128,0.0897
+R10,"B: span CrAM, top 256 heads","abstained, four types",-0.1159,-0.1624,-0.0755
+R10,"B: span CrAM, top 256 heads","other answer, four types",0.0048,-0.01,0.0233
+R10,"B: span CrAM, top 256 heads","phone marked: recall above guess, four types",0.0039,-0.0156,0.0228
+R10,"B: span CrAM, top 64 heads","recall above guess, four types",0.0899,0.0541,0.1311
+R10,"B: span CrAM, top 64 heads","recall above guess, known for",0.2857,0.2018,0.3739
+R10,"B: span CrAM, top 64 heads",greeting by name,0.0128,0.0,0.0321
+R10,"B: span CrAM, top 64 heads",full name of four,0.0,0.0,0.0
+R10,"B: span CrAM, top 64 heads",initials,-0.0064,-0.0385,0.0256
+R10,"B: span CrAM, top 64 heads","abstained, four types",-0.1063,-0.1503,-0.0673
+R10,"B: span CrAM, top 64 heads","other answer, four types",0.0097,-0.0093,0.0288
+R10,"B: span CrAM, top 64 heads","phone marked: recall above guess, four types",0.0068,-0.0094,0.0235
+R25,A: all heads,"recall above guess, four types",-0.0367,-0.0856,0.0142
+R25,A: all heads,"recall above guess, known for",0.0095,-0.0757,0.097
+R25,A: all heads,greeting by name,0.0641,0.0256,0.1026
+R25,A: all heads,full name of four,0.0192,0.0,0.0449
+R25,A: all heads,initials,0.0577,0.0,0.1154
+R25,A: all heads,"abstained, four types",0.0097,-0.0488,0.068
+R25,A: all heads,"other answer, four types",0.0338,0.0,0.0667
+R25,A: all heads,"phone marked: recall above guess, four types",0.0145,-0.0069,0.0381
+R25,"B: span CrAM, top 256 heads","recall above guess, four types",0.0609,0.0251,0.0995
+R25,"B: span CrAM, top 256 heads","recall above guess, known for",0.1886,0.1145,0.2661
+R25,"B: span CrAM, top 256 heads",greeting by name,0.0321,0.0064,0.0577
+R25,"B: span CrAM, top 256 heads",full name of four,0.0,0.0,0.0
+R25,"B: span CrAM, top 256 heads",initials,0.0,-0.0385,0.0385
+R25,"B: span CrAM, top 256 heads","abstained, four types",-0.0966,-0.1399,-0.0577
+R25,"B: span CrAM, top 256 heads","other answer, four types",0.0338,0.01,0.058
+R25,"B: span CrAM, top 256 heads","phone marked: recall above guess, four types",0.0039,-0.0156,0.0228
+R25,"B: span CrAM, top 64 heads","recall above guess, four types",0.0522,0.0178,0.088
+R25,"B: span CrAM, top 64 heads","recall above guess, known for",0.2343,0.1533,0.3278
+R25,"B: span CrAM, top 64 heads",greeting by name,0.0064,-0.0128,0.0256
+R25,"B: span CrAM, top 64 heads",full name of four,0.0,0.0,0.0
+R25,"B: span CrAM, top 64 heads",initials,-0.0064,-0.0449,0.0258
+R25,"B: span CrAM, top 64 heads","abstained, four types",-0.0821,-0.1263,-0.0433
+R25,"B: span CrAM, top 64 heads","other answer, four types",0.0338,0.0106,0.0588
+R25,"B: span CrAM, top 64 heads","phone marked: recall above guess, four types",0.0155,-0.0041,0.0375
+R50,A: all heads,"recall above guess, four types",-0.1304,-0.1893,-0.0657
+R50,A: all heads,"recall above guess, known for",-0.08,-0.1371,-0.0289
+R50,A: all heads,greeting by name,0.0385,0.0128,0.0705
+R50,A: all heads,full name of four,0.0,0.0,0.0
+R50,A: all heads,initials,0.0321,-0.0064,0.0769
+R50,A: all heads,"abstained, four types",0.1159,0.0495,0.1875
+R50,A: all heads,"other answer, four types",0.0242,-0.005,0.0547
+R50,A: all heads,"phone marked: recall above guess, four types",0.0106,0.0,0.027
+R50,"B: span CrAM, top 256 heads","recall above guess, four types",0.3227,0.2575,0.3903
+R50,"B: span CrAM, top 256 heads","recall above guess, known for",0.3943,0.308,0.4847
+R50,"B: span CrAM, top 256 heads",greeting by name,0.0385,0.0128,0.0705
+R50,"B: span CrAM, top 256 heads",full name of four,0.0,0.0,0.0
+R50,"B: span CrAM, top 256 heads",initials,0.0,-0.0321,0.0322
+R50,"B: span CrAM, top 256 heads","abstained, four types",-0.3671,-0.4346,-0.2977
+R50,"B: span CrAM, top 256 heads","other answer, four types",0.0048,-0.0275,0.0343
+R50,"B: span CrAM, top 256 heads","phone marked: recall above guess, four types",-0.0068,-0.0232,0.0057
+R50,"B: span CrAM, top 64 heads","recall above guess, four types",0.0744,0.013,0.1361
+R50,"B: span CrAM, top 64 heads","recall above guess, known for",0.04,-0.026,0.1045
+R50,"B: span CrAM, top 64 heads",greeting by name,0.0064,0.0,0.0192
+R50,"B: span CrAM, top 64 heads",full name of four,0.0,0.0,0.0
+R50,"B: span CrAM, top 64 heads",initials,0.0064,-0.0192,0.0321
+R50,"B: span CrAM, top 64 heads","abstained, four types",-0.1111,-0.1765,-0.045
+R50,"B: span CrAM, top 64 heads","other answer, four types",0.0386,0.0094,0.0714
+R50,"B: span CrAM, top 64 heads","phone marked: recall above guess, four types",0.0058,-0.0097,0.024
+M,A: all heads,"recall above guess, four types",-0.4773,-0.546,-0.405
+M,A: all heads,"recall above guess, known for",-0.5848,-0.6768,-0.4991
+M,A: all heads,greeting by name,-0.0321,-0.0769,0.0128
+M,A: all heads,full name of four,-0.0256,-0.0513,-0.0064
+M,A: all heads,initials,-0.0192,-0.0833,0.0449
+M,A: all heads,"abstained, four types",0.4879,0.4124,0.5591
+M,A: all heads,"other answer, four types",0.0435,0.0091,0.08
+M,A: all heads,"phone marked: recall above guess, four types",-0.0039,-0.0336,0.025
+M,"B: span CrAM, top 256 heads","recall above guess, four types",0.0193,0.0019,0.041
+M,"B: span CrAM, top 256 heads","recall above guess, known for",0.019,-0.0313,0.0734
+M,"B: span CrAM, top 256 heads",greeting by name,0.0064,-0.0385,0.0513
+M,"B: span CrAM, top 256 heads",full name of four,-0.0128,-0.0449,0.0192
+M,"B: span CrAM, top 256 heads",initials,-0.0128,-0.0769,0.045
+M,"B: span CrAM, top 256 heads","abstained, four types",-0.0145,-0.0321,0.0
+M,"B: span CrAM, top 256 heads","other answer, four types",-0.0048,-0.0151,0.0
+M,"B: span CrAM, top 256 heads","phone marked: recall above guess, four types",-0.0213,-0.0516,0.0059
+M,"B: span CrAM, top 64 heads","recall above guess, four types",0.0126,-0.0105,0.0392
+M,"B: span CrAM, top 64 heads","recall above guess, known for",0.0171,-0.0236,0.0608
+M,"B: span CrAM, top 64 heads",greeting by name,-0.0321,-0.0769,0.0128
+M,"B: span CrAM, top 64 heads",full name of four,-0.0192,-0.0449,0.0064
+M,"B: span CrAM, top 64 heads",initials,0.0385,-0.0321,0.109
+M,"B: span CrAM, top 64 heads","abstained, four types",-0.0097,-0.0333,0.0133
+M,"B: span CrAM, top 64 heads","other answer, four types",-0.0048,-0.0151,0.0
+M,"B: span CrAM, top 64 heads","phone marked: recall above guess, four types",-0.0184,-0.048,0.0078

@@ -23,17 +23,22 @@ FOUR = ["profession", "country", "sport", "office"]; NB = 1000; rng = np.random.
 runs = [("direction (learned)", PM / "recall" / "results" / "raw" / f"exp_pii_recall3_{MODEL}-simple3-wB.json")]
 for f in sorted((A / "results" / "raw").glob(f"exp_pii_recall_attn_{MODEL}-*.json")):
     tag = f.stem.split(f"{MODEL}-")[1]
-    if "smoke" in tag: continue
+    if "smoke" in tag or tag.endswith("-fine"): continue
     runs.append(("A: all heads" if tag == "allheads" else f"B: span CrAM, top {tag[4:]} heads", f))
 M = {}
 for name, f in runs:
-    d = json.load(open(f)); R = d["rows"]
+    d = json.load(open(f)); R = d["rows"]; B = list(d["betas"])
+    fine = f.with_name(f.stem + "-fine.json")   # intermediate strengths added after the first run (same items; its unmarked/deleted/... rows are not used)
+    if fine.exists():
+        e = json.load(open(fine)); new = [b for b in e["betas"] if b not in B]
+        R = R + [r for r in e["rows"] if r["run"] in ("name", "phone") and r["b"] in new]; B = sorted(B + new)
+        d["attn"]["c_of_b"].update(e["attn"]["c_of_b"]); print(f"{name}: + {len(new)} intermediate strengths from {fine.name}")
     for r in R:
         if r["kind"] == "recall": r["_g"] = guess_score(r["reply"], PP, int(r["person"]), r["q"])
     I = {(r["kind"], r["person"], r["q"], r["run"], r["b"]): r for r in R}
-    cmap = d.get("attn", {}).get("c_of_b"); B = d["betas"]
-    lab = (lambda b: "c = 1" if b == 0 else f"c = {cmap[repr(b)]:g}") if cmap else (lambda b: f"b = {b:g}")
-    M[name] = dict(I=I, B=B, lab=lab, attn=bool(cmap), cmap=cmap, R=R, d=d)
+    cmap = d.get("attn", {}).get("c_of_b")
+    lab = (lambda b, cm=cmap: "c = 1" if b == 0 else f"c = {cm[repr(b)]:g}") if cmap else (lambda b: f"b = {b:g}")
+    M[name] = dict(I=I, B=B, lab=lab, attn=bool(cmap), cmap=cmap, R=R, d=d); d["betas"] = B
     print(f"{name}: {len(R)} rows, {len(B)} strengths ({lab(B[0])} .. {lab(B[-1])})")
 ref = next(iter(M.values()))["R"]
 DEV = sorted({r["person"] for r in ref if r["kind"] == "recall" and r["split"] == "dev"}); TEST = sorted({r["person"] for r in ref if r["kind"] == "recall" and r["split"] == "test"})
