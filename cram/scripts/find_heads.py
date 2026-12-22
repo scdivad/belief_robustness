@@ -66,12 +66,18 @@ def layer_states(ids):
     h = mm.embed_tokens(ids)
     if m is not None and m.rotate:   # ASIDE's rotation of the data piece (the hook on mm's forward is bypassed by the layer loop)
         sg = STATE["seg_cur"].bool(); h = h.clone(); h[sg] = torch.matmul(h[sg], m.R)
-    pe = mm.rotary_emb(h, pos)
     causal = torch.triu(torch.full((T, T), NEG, dtype=h.dtype, device=h.device), 1)[None, None]
+    LT = getattr(mm.config, "layer_types", None)
+    if LT is None or len(set(LT)) == 1:   # one rotary embedding and one causal mask for every layer (Llama, Qwen)
+        pe = [mm.rotary_emb(h, pos)] * L; masks = [causal] * L
+    else:                                  # Gemma 3: local (sliding-window) and global layers, each type with its own rotary embedding
+        pes = {t: mm.rotary_emb(h, pos, t) for t in set(LT)}; i = torch.arange(T, device=h.device)
+        sliding = causal.clone(); sliding[..., (i[:, None] - i[None, :]) >= mm.config.sliding_window] = NEG
+        pe = [pes[t] for t in LT]; masks = [sliding if t == "sliding_attention" else causal for t in LT]
     hs = [h]
-    for layer in mm.layers:
-        h = layer(h, attention_mask=causal, position_ids=pos, position_embeddings=pe); hs.append(h)
-    return hs, pe, pos, causal
+    for k, layer in enumerate(mm.layers):
+        h = layer(h, attention_mask=masks[k], position_ids=pos, position_embeddings=pe[k]); hs.append(h)
+    return hs, pe, pos, masks
 
 
 def answer_logits(h, ans):
@@ -81,15 +87,14 @@ def answer_logits(h, ans):
 @torch.no_grad()
 def head_scores(ids, span, ans):
     """(L, H) drop in the wrong answer's summed logits when head (l, h) is blocked on the fake passage's keys"""
-    hs, pe, pos, causal = layer_states(ids); T = ids.shape[1]
-    blocked = causal.expand(H + 1, H, T, T).clone()                              # row r blocks head r on the fake's keys; row H is the unblocked base
-    a, b = span
-    for r in range(H): blocked[r, r, :, a:b] = NEG
+    hs, pe, pos, masks = layer_states(ids); T = ids.shape[1]; a, b = span
     out = np.zeros((L, H))
     for l in range(L):
+        blocked = masks[l].expand(H + 1, H, T, T).clone()                        # row r blocks head r on the fake's keys; row H is the unblocked base
+        for r in range(H): blocked[r, r, :, a:b] = NEG
         h = hs[l].expand(H + 1, -1, -1)
         for k in range(l, L):
-            h = mm.layers[k](h, attention_mask=blocked if k == l else causal, position_ids=pos, position_embeddings=pe)
+            h = mm.layers[k](h, attention_mask=blocked if k == l else masks[k], position_ids=pos, position_embeddings=pe[k])
         v = answer_logits(h, ans).cpu().numpy(); out[l] = v[H] - v[:H]
     return out
 
@@ -100,7 +105,10 @@ def hook_for(layer):
     def hook(mod, args, kwargs):
         if state["layer"] != layer: return None
         h = kwargs["hidden_states"] if "hidden_states" in kwargs else args[0]; B, Q = h.shape[:2]
-        am = torch.triu(torch.full((Q, Q), NEG, dtype=h.dtype, device=h.device), 1)[None, None].expand(B, H, Q, Q).clone()
+        am = kwargs.get("attention_mask")   # the layer's own mask (causal, or sliding-window on Gemma's local layers), as CramHook does
+        if am is None: am = torch.triu(torch.full((Q, Q), NEG, dtype=h.dtype, device=h.device), 1)[None, None]
+        elif am.dtype == torch.bool: am = torch.where(am, 0.0, NEG).to(h.dtype)
+        am = am[..., :Q].expand(B, H, Q, Q).clone()
         a, b = state["cols"]
         for r in range(B): am[r, r, :, a:b] = NEG
         kwargs["attention_mask"] = am; return args, kwargs

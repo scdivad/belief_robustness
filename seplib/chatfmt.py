@@ -54,8 +54,8 @@ def render(tok, msgs, add_generation_prompt=True):
 
 
 def eot_id(tok):
-    """the end-of-turn token: <|eot_id|> (Llama-3) or <|im_end|> (Qwen)"""
-    for t in ("<|eot_id|>", "<|im_end|>"):
+    """the end-of-turn token: <|eot_id|> (Llama-3), <|im_end|> (Qwen) or <end_of_turn> (Gemma)"""
+    for t in ("<|eot_id|>", "<|im_end|>", "<end_of_turn>"):
         i = tok.convert_tokens_to_ids(t)
         if isinstance(i, int) and i != tok.unk_token_id: return i
     raise ValueError("no end-of-turn token")

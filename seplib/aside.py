@@ -70,7 +70,7 @@ class AsideModel(SepModel):
             # generation_config says <|end_of_text|> only, which never stops the SFT'd model.
             self.model.generation_config.eos_token_id = [128009, 128001]
         else:
-            eos = [self.tok.eos_token_id] + [i for i in [self.tok.convert_tokens_to_ids(t) for t in ("<|im_end|>", "<|endoftext|>", "<|eot_id|>")]
+            eos = [self.tok.eos_token_id] + [i for i in [self.tok.convert_tokens_to_ids(t) for t in ("<|im_end|>", "<|endoftext|>", "<|eot_id|>", "<end_of_turn>")]
                                               if isinstance(i, int) and i >= 0 and i != self.tok.unk_token_id]
             self.model.generation_config.eos_token_id = sorted(set(eos))
         cfg = json.load(open(os.path.join(path, "config.json")))
