@@ -302,7 +302,8 @@ def main():
         sys.path.insert(0, str(P.MECH / "scripts")); from head_patch import UnitPatch, generate_patched
         _names = json.load(open(os.environ["HEAD_SET"]))["names"]; HP = UnitPatch.from_names(model, _names)
         print(f"unit-routed direction through {sum('H' in n for n in _names)} heads and {sum('C' in n for n in _names)} MLP channels ({os.environ['HEAD_SET']})", flush=True)
-    eos = sorted({tok.eos_token_id, tok.convert_tokens_to_ids("<|eot_id|>")} | ({128009, 128001} if m is not None else set()))
+    eos = sorted({i for i in (tok.eos_token_id, *(tok.convert_tokens_to_ids(t) for t in ("<|eot_id|>", "<end_of_turn>")))   # <end_of_turn>: Gemma's turn end (its eos is <eos>)
+                  if isinstance(i, int) and i != tok.unk_token_id} | ({128009, 128001} if m is not None else set()))
     RAW.mkdir(parents=True, exist_ok=True)
 
     for cond in a.conds.split(","):
