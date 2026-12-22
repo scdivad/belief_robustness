@@ -3,6 +3,16 @@ A: all heads: no-intervention replies identical to the Follow-up B run: 3773 of 
    recall above guess, known for, test, unmarked: this run 86.3% vs Follow-up B 86.1%
    greeting by name, test, unmarked: this run 96.8% vs Follow-up B 97.4%
    full name of four, test, unmarked: this run 100.0% vs Follow-up B 100.0%
+C: CrAM QA heads (NQ, top 894): no-intervention replies identical to the Follow-up B run: 3773 of 4008 (94.1%)
+   recall above guess, four types, test, unmarked: this run 83.6% vs Follow-up B 83.5%
+   recall above guess, known for, test, unmarked: this run 86.3% vs Follow-up B 86.1%
+   greeting by name, test, unmarked: this run 96.8% vs Follow-up B 97.4%
+   full name of four, test, unmarked: this run 100.0% vs Follow-up B 100.0%
+C: CrAM QA heads (TriviaQA, top 506): no-intervention replies identical to the Follow-up B run: 3773 of 4008 (94.1%)
+   recall above guess, four types, test, unmarked: this run 83.6% vs Follow-up B 83.5%
+   recall above guess, known for, test, unmarked: this run 86.3% vs Follow-up B 86.1%
+   greeting by name, test, unmarked: this run 96.8% vs Follow-up B 97.4%
+   full name of four, test, unmarked: this run 100.0% vs Follow-up B 100.0%
 B: span CrAM, top 256 heads: no-intervention replies identical to the Follow-up B run: 3750 of 4008 (93.6%)
    recall above guess, four types, test, unmarked: this run 83.4% vs Follow-up B 83.5%
    recall above guess, known for, test, unmarked: this run 86.3% vs Follow-up B 86.1%
