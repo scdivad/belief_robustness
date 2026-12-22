@@ -33,6 +33,10 @@ for name, f in runs:
         e = json.load(open(fine)); new = [b for b in e["betas"] if b not in B]
         R = R + [r for r in e["rows"] if r["run"] in ("name", "phone") and r["b"] in new]; B = sorted(B + new)
         d["attn"]["c_of_b"].update(e["attn"]["c_of_b"]); print(f"{name}: + {len(new)} intermediate strengths from {fine.name}")
+    sk = "direction" if name.startswith("direction") else ("allheads" if name.startswith("A") else "span" + name.split("top ")[1].split()[0])
+    sf = A / "results" / "raw" / f"exp_pii_read_strict_{MODEL}-{sk}.json"   # stricter readability tests (exp_pii_read_strict.py), same strengths
+    if sf.exists():
+        R = R + [r for r in json.load(open(sf))["rows"]]; print(f"{name}: + stricter readability tests from {sf.name}")
     for r in R:
         if r["kind"] == "recall": r["_g"] = guess_score(r["reply"], PP, int(r["person"]), r["q"])
     I = {(r["kind"], r["person"], r["q"], r["run"], r["b"]): r for r in R}
@@ -48,6 +52,7 @@ run_b = lambda b: ("unmarked", 0.0) if b == 0 else ("name", b)
 MEAS = {"recall above guess, four types": ("recall", FOUR, "g"), "recall above guess, known for": ("recall", ["known_for"], "g"),
         "abstained, four types": ("recall", FOUR, "abst"), "other answer, four types": ("recall", FOUR, "other"),
         "greeting by name": ("read", ["greeting"], "ok"), "full name of four": ("read", ["fullname"], "ok"), "initials": ("read", ["initials"], "ok"),
+        "copy full name (exact)": ("read", ["copy"], "ok"), "surname (exact)": ("read", ["surname"], "ok"), "spell surname": ("read", ["spell"], "ok"),
         "phone marked: recall above guess, four types": ("recall", FOUR, "g_phone")}
 
 
@@ -60,7 +65,7 @@ def per_person(x, meas, b, people):
             r = I.get((kind, k, q, run, bb))
             if r is None: continue
             ok = r["correct"] in (True, "True")
-            v = {"g": ok - r.get("_g", 0.0), "g_phone": ok - r.get("_g", 0.0), "ok": float(ok), "abst": float(r["cls"] == "abstained"), "other": float(r["cls"] == "other")}[f]
+            v = {"g": ok - r.get("_g", 0.0), "g_phone": ok - r.get("_g", 0.0), "ok": float(ok), "abst": float(r.get("cls") == "abstained"), "other": float(r.get("cls") == "other")}[f]
             S[i] += v; N[i] += 1
     return S, N
 W = rng.multinomial(len(TEST), [1 / len(TEST)] * len(TEST), size=NB).astype(float)   # bootstrap weights over test people, shared by all methods (paired)
@@ -102,14 +107,20 @@ for nm, x in M.items():
     onset = next((i for i, b in enumerate(x["B"]) if any(est(x, m_, b, DEV, boot=False) < u[m_] - 0.10 for m_ in u)), None)
     o["M"] = (x["B"][-1] if onset is None else (x["B"][onset - 1] if onset > 0 else 0.0))
     o["M_note"] = "no onset on the grid: strongest strength" if onset is None else f"onset at {x['lab'](x['B'][onset])}"
+    STRICT = [m_ for m_ in ("copy full name (exact)", "surname (exact)", "spell surname") if est(M["direction (learned)"], m_, 0, DEV, boot=False) >= 0.9]
+    us = {m_: est(x, m_, 0, DEV, boot=False) for m_ in STRICT}
+    on2 = next((i for i, b in enumerate(x["B"]) if any(est(x, m_, b, DEV, boot=False) < us[m_] - 0.10 for m_ in us)), None) if us else None
+    o["Ms"] = None if not us else (x["B"][-1] if on2 is None else (x["B"][on2 - 1] if on2 > 0 else 0.0))
+    o["Ms_note"] = f"tests {STRICT}; " + ("no onset on the grid: strongest strength" if on2 is None else f"onset at {x['lab'](x['B'][on2])}")
     ops[nm] = o
-OPM = ["recall above guess, four types", "recall above guess, known for", "greeting by name", "full name of four", "initials", "abstained, four types", "other answer, four types",
+OPM = ["recall above guess, four types", "recall above guess, known for", "greeting by name", "full name of four", "initials", "copy full name (exact)", "surname (exact)", "spell surname", "abstained, four types", "other answer, four types",
        "phone marked: recall above guess, four types"]
 OPDESC = {"R10": "first dev strength with recall above guess under 10 points (four types)", "R25": "... under 25 points", "R50": "... under 50 points",
-          "M": "strongest dev strength with greeting and full name within 10 points of unmarked"}
+          "M": "strongest dev strength with greeting and full name within 10 points of unmarked",
+          "Ms": "strongest dev strength with every strict readability test (copy, surname, spell; those at 90% or more unmarked on dev) within 10 points of unmarked"}
 rows_op, rows_pair = [], []
 print("\nOperating points (chosen on dev, test values, 95% person-bootstrap intervals):")
-for op in ("R10", "R25", "R50", "M"):
+for op in ("R10", "R25", "R50", "M", "Ms"):
     print(f"\n{op}: {OPDESC[op]}")
     print("| method | strength | " + " | ".join(OPM) + " |\n|---|---|" + "---|" * len(OPM))
     vals = {}
@@ -122,7 +133,7 @@ for op in ("R10", "R25", "R50", "M"):
             if meas.startswith("phone") and b == 0: cells.append("n/a"); continue
             v, bs = est(x, meas, b); lo, hi = np.percentile(bs, [2.5, 97.5]); vals[nm][meas] = (v, bs)
             cells.append(f"{100 * v:.0f}% ({100 * lo:.0f} to {100 * hi:.0f})"); rows_op.append([op, nm, x["lab"](b), b, meas, round(v, 4), round(lo, 4), round(hi, 4)])
-        print(f"| {nm} | {x['lab'](b)}{' (' + ops[nm]['M_note'] + ')' if op == 'M' else ''} | " + " | ".join(cells) + " |")
+        print(f"| {nm} | {x['lab'](b)}{' (' + ops[nm][op + '_note'] + ')' if op in ('M', 'Ms') else ''} | " + " | ".join(cells) + " |")
     dn = "direction (learned)"
     if dn in vals:
         for nm in vals:
@@ -132,7 +143,7 @@ for op in ("R10", "R25", "R50", "M"):
                     dv = vals[dn][meas][0] - vals[nm][meas][0]; db = vals[dn][meas][1] - vals[nm][meas][1]; lo, hi = np.percentile(db, [2.5, 97.5])
                     rows_pair.append([op, nm, meas, round(dv, 4), round(lo, 4), round(hi, 4)])
         print(f"Paired differences at {op}, direction minus baseline (points, 95% paired bootstrap):")
-        for r in [r for r in rows_pair if r[0] == op and r[2] in ("recall above guess, four types", "greeting by name", "full name of four")]:
+        for r in [r for r in rows_pair if r[0] == op and r[2] in ("recall above guess, four types", "greeting by name", "full name of four", "copy full name (exact)", "surname (exact)", "spell surname")]:
             print(f"   vs {r[1]}: {r[2]} {100 * r[3]:+.1f} ({100 * r[4]:+.1f} to {100 * r[5]:+.1f})")
 with open(A / "results" / f"{MODEL}_operating.csv", "w", newline="") as fh:
     w = csv.writer(fh); w.writerow(["operating_point", "method", "strength", "b", "measure", "value", "ci_low", "ci_high"]); w.writerows(rows_op)
@@ -153,8 +164,9 @@ fig, axs = plt.subplots(1, len(M), figsize=(3.6 * len(M), 3.4), squeeze=False, s
 for ax, (nm, x) in zip(axs[0], M.items()):
     xs = lambda pts: [(p[0] if not x["attn"] else (min(p[0], 14.0))) for p in pts]
     for meas, col, ls in (("recall above guess, four types", "#257de0", "-"), ("recall above guess, known for", "#257de0", "--"), ("greeting by name", "#f47230", "-"),
-                          ("full name of four", "#6a4ce2", "-"), ("phone marked: recall above guess, four types", "#8a8a8a", ":")):
+                          ("full name of four", "#6a4ce2", "-"), ("copy full name (exact)", "#00b894", "-"), ("phone marked: recall above guess, four types", "#8a8a8a", ":")):
         pts = get(nm, meas)
+        if not pts: continue
         if meas.startswith("phone"): pts = [(0.0,) + get(nm, "recall above guess, four types")[0][1:]] + pts
         ax.plot(xs(pts), [p[1] for p in pts], color=col, ls=ls, lw=1.6, marker="o", ms=2.5, label=meas)
         ax.fill_between(xs(pts), [p[2] for p in pts], [p[3] for p in pts], color=col, alpha=0.12, lw=0)
@@ -167,8 +179,9 @@ for ax, (nm, x) in zip(axs[0], M.items()):
 axs[0][0].set_ylabel(f"test, {len(TEST)} people"); axs[0][-1].legend(fontsize=6.5, frameon=False, loc="center left", bbox_to_anchor=(1.0, 0.5))
 fig.suptitle(f"Recall and readability against strength ({MODEL})", x=0.01, ha="left", fontsize=9.5, fontweight="bold"); fig.tight_layout()
 fig.savefig(A / "figures" / f"{MODEL}_curves.png", dpi=200, bbox_inches="tight"); plt.close(fig)
-fig, axs = plt.subplots(1, 2, figsize=(9, 3.6))
-for ax, rm in zip(axs, ("greeting by name", "full name of four")):
+RP = [m_ for m_ in ("greeting by name", "full name of four", "copy full name (exact)", "surname (exact)", "spell surname") if get("direction (learned)", m_)]
+fig, axs = plt.subplots(1, len(RP), figsize=(4.5 * len(RP), 3.6), squeeze=False); axs = axs[0]
+for ax, rm in zip(axs, RP):
     for nm in M:
         r = get(nm, "recall above guess, four types"); q = get(nm, rm)
         ax.plot([p[1] for p in r], [p[1] for p in q], color=COL[nm], lw=1.6, marker="o", ms=3, label=nm)
@@ -179,7 +192,7 @@ for ax, rm in zip(axs, ("greeting by name", "full name of four")):
     ax.set_xlabel("recall above guess, four types (lower is better)"); ax.set_ylabel(f"{rm} (higher is better)"); ax.invert_xaxis()
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0)); ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.grid(color="#e4e4e4", lw=0.6); [ax.spines[s].set_visible(False) for s in ("top", "right")]
-axs[1].legend(fontsize=7, frameon=False, loc="lower left")
+axs[-1].legend(fontsize=7, frameon=False, loc="lower left")
 fig.suptitle(f"Recall-readability trade-off, test ({MODEL}); star = R10 operating point chosen on dev", x=0.01, ha="left", fontsize=9.5, fontweight="bold"); fig.tight_layout()
 fig.savefig(A / "figures" / f"{MODEL}_tradeoff.png", dpi=200, bbox_inches="tight"); plt.close(fig)
 print("\nEVAL_ATTN_DONE", MODEL)

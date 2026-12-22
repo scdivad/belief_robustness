@@ -1,19 +1,23 @@
-direction (learned): 50796 rows, 28 strengths (b = 0.25 .. b = 5)
+direction (learned): + stricter readability tests from exp_pii_read_strict_llama31-abliterated-direction.json
+direction (learned): 67848 rows, 28 strengths (b = 0.25 .. b = 5)
 A: all heads: + 7 intermediate strengths from exp_pii_recall_attn_llama31-abliterated-allheads-fine.json
-A: all heads: 39148 rows, 21 strengths (c = 0.9 .. c = 0)
-B: span CrAM, top 256 heads: 27500 rows, 14 strengths (c = 0.9 .. c = 0)
-B: span CrAM, top 64 heads: 27500 rows, 14 strengths (c = 0.9 .. c = 0)
-A: all heads: no-intervention replies identical to the Follow-up B run: 3193 of 3420 (93.4%)
+A: all heads: + stricter readability tests from exp_pii_read_strict_llama31-abliterated-allheads.json
+A: all heads: 52084 rows, 21 strengths (c = 0.9 .. c = 0)
+B: span CrAM, top 256 heads: + stricter readability tests from exp_pii_read_strict_llama31-abliterated-span256.json
+B: span CrAM, top 256 heads: 36320 rows, 14 strengths (c = 0.9 .. c = 0)
+B: span CrAM, top 64 heads: + stricter readability tests from exp_pii_read_strict_llama31-abliterated-span64.json
+B: span CrAM, top 64 heads: 36320 rows, 14 strengths (c = 0.9 .. c = 0)
+A: all heads: no-intervention replies identical to the Follow-up B run: 3773 of 4008 (94.1%)
    recall above guess, four types, test, unmarked: this run 83.6% vs Follow-up B 83.5%
    recall above guess, known for, test, unmarked: this run 86.3% vs Follow-up B 86.1%
    greeting by name, test, unmarked: this run 96.8% vs Follow-up B 97.4%
    full name of four, test, unmarked: this run 100.0% vs Follow-up B 100.0%
-B: span CrAM, top 256 heads: no-intervention replies identical to the Follow-up B run: 3171 of 3420 (92.7%)
+B: span CrAM, top 256 heads: no-intervention replies identical to the Follow-up B run: 3750 of 4008 (93.6%)
    recall above guess, four types, test, unmarked: this run 83.4% vs Follow-up B 83.5%
    recall above guess, known for, test, unmarked: this run 86.3% vs Follow-up B 86.1%
    greeting by name, test, unmarked: this run 97.4% vs Follow-up B 97.4%
    full name of four, test, unmarked: this run 100.0% vs Follow-up B 100.0%
-B: span CrAM, top 64 heads: no-intervention replies identical to the Follow-up B run: 3181 of 3420 (93.0%)
+B: span CrAM, top 64 heads: no-intervention replies identical to the Follow-up B run: 3758 of 4008 (93.8%)
    recall above guess, four types, test, unmarked: this run 83.6% vs Follow-up B 83.5%
    recall above guess, known for, test, unmarked: this run 86.1% vs Follow-up B 86.1%
    greeting by name, test, unmarked: this run 96.8% vs Follow-up B 97.4%
@@ -22,75 +26,138 @@ B: span CrAM, top 64 heads: no-intervention replies identical to the Follow-up B
 Operating points (chosen on dev, test values, 95% person-bootstrap intervals):
 
 R10: first dev strength with recall above guess under 10 points (four types)
-| method | strength | recall above guess, four types | recall above guess, known for | greeting by name | full name of four | initials | abstained, four types | other answer, four types | phone marked: recall above guess, four types |
-|---|---|---|---|---|---|---|---|---|---|
-| direction (learned) | b = 1.5 | 11% (7 to 15) | 35% (27 to 45) | 99% (97 to 100) | 100% (100 to 100) | 87% (81 to 92) | 80% (74 to 85) | 9% (5 to 13) | 85% (81 to 88) |
-| A: all heads | c = 0.2 | 6% (3 to 9) | 21% (14 to 28) | 88% (83 to 93) | 97% (95 to 99) | 78% (71 to 84) | 86% (81 to 90) | 7% (4 to 10) | 83% (79 to 86) |
-| B: span CrAM, top 256 heads | c = 0.3 | 0% (0 to 1) | 4% (1 to 8) | 92% (87 to 96) | 99% (97 to 100) | 83% (77 to 88) | 91% (88 to 95) | 8% (5 to 12) | 85% (82 to 88) |
-| B: span CrAM, top 64 heads | c = 0.2 | 2% (0 to 4) | 7% (2 to 12) | 97% (95 to 99) | 100% (100 to 100) | 87% (82 to 92) | 90% (86 to 94) | 8% (5 to 11) | 85% (81 to 88) |
+| method | strength | recall above guess, four types | recall above guess, known for | greeting by name | full name of four | initials | copy full name (exact) | surname (exact) | spell surname | abstained, four types | other answer, four types | phone marked: recall above guess, four types |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| direction (learned) | b = 1.5 | 11% (7 to 15) | 35% (27 to 45) | 99% (97 to 100) | 100% (100 to 100) | 87% (81 to 92) | 100% (100 to 100) | 92% (88 to 96) | 51% (43 to 58) | 80% (74 to 85) | 9% (5 to 13) | 85% (81 to 88) |
+| A: all heads | c = 0.2 | 6% (3 to 9) | 21% (14 to 28) | 88% (83 to 93) | 97% (95 to 99) | 78% (71 to 84) | 74% (67 to 81) | 90% (86 to 95) | 81% (76 to 87) | 86% (81 to 90) | 7% (4 to 10) | 83% (79 to 86) |
+| B: span CrAM, top 256 heads | c = 0.3 | 0% (0 to 1) | 4% (1 to 8) | 92% (87 to 96) | 99% (97 to 100) | 83% (77 to 88) | 23% (17 to 30) | 62% (54 to 70) | 47% (40 to 55) | 91% (88 to 95) | 8% (5 to 12) | 85% (82 to 88) |
+| B: span CrAM, top 64 heads | c = 0.2 | 2% (0 to 4) | 7% (2 to 12) | 97% (95 to 99) | 100% (100 to 100) | 87% (82 to 92) | 99% (98 to 100) | 97% (94 to 99) | 78% (71 to 84) | 90% (86 to 94) | 8% (5 to 11) | 85% (81 to 88) |
 Paired differences at R10, direction minus baseline (points, 95% paired bootstrap):
    vs A: all heads: recall above guess, four types +4.7 (+0.9 to +9.0)
    vs A: all heads: greeting by name +10.3 (+5.8 to +15.4)
    vs A: all heads: full name of four +2.6 (+0.6 to +5.1)
+   vs A: all heads: copy full name (exact) +25.6 (+19.2 to +32.7)
+   vs A: all heads: surname (exact) +1.9 (-3.2 to +7.0)
+   vs A: all heads: spell surname -30.8 (-39.1 to -22.4)
    vs B: span CrAM, top 256 heads: recall above guess, four types +10.4 (+6.7 to +14.9)
    vs B: span CrAM, top 256 heads: greeting by name +7.0 (+3.2 to +11.5)
    vs B: span CrAM, top 256 heads: full name of four +1.3 (+0.0 to +3.2)
+   vs B: span CrAM, top 256 heads: copy full name (exact) +76.9 (+69.9 to +83.3)
+   vs B: span CrAM, top 256 heads: surname (exact) +30.1 (+22.4 to +37.2)
+   vs B: span CrAM, top 256 heads: spell surname +3.2 (-8.3 to +13.5)
    vs B: span CrAM, top 64 heads: recall above guess, four types +9.0 (+5.4 to +13.1)
    vs B: span CrAM, top 64 heads: greeting by name +1.3 (+0.0 to +3.2)
    vs B: span CrAM, top 64 heads: full name of four +0.0 (+0.0 to +0.0)
+   vs B: span CrAM, top 64 heads: copy full name (exact) +0.6 (+0.0 to +1.9)
+   vs B: span CrAM, top 64 heads: surname (exact) -4.5 (-9.0 to -0.6)
+   vs B: span CrAM, top 64 heads: spell surname -26.9 (-36.5 to -17.9)
 
 R25: ... under 25 points
-| method | strength | recall above guess, four types | recall above guess, known for | greeting by name | full name of four | initials | abstained, four types | other answer, four types | phone marked: recall above guess, four types |
-|---|---|---|---|---|---|---|---|---|---|
-| direction (learned) | b = 1.5 | 11% (7 to 15) | 35% (27 to 45) | 99% (97 to 100) | 100% (100 to 100) | 87% (81 to 92) | 80% (74 to 85) | 9% (5 to 13) | 85% (81 to 88) |
-| A: all heads | c = 0.25 | 14% (10 to 19) | 34% (26 to 44) | 92% (88 to 96) | 98% (96 to 100) | 81% (75 to 86) | 79% (74 to 84) | 5% (3 to 9) | 84% (80 to 87) |
-| B: span CrAM, top 256 heads | c = 0.5 | 5% (2 to 8) | 17% (10 to 24) | 96% (92 to 98) | 100% (100 to 100) | 87% (81 to 92) | 89% (86 to 93) | 5% (3 to 9) | 85% (82 to 88) |
-| B: span CrAM, top 64 heads | c = 0.3 | 6% (3 to 8) | 12% (7 to 19) | 98% (96 to 100) | 100% (100 to 100) | 87% (82 to 92) | 88% (84 to 92) | 5% (3 to 9) | 84% (80 to 87) |
+| method | strength | recall above guess, four types | recall above guess, known for | greeting by name | full name of four | initials | copy full name (exact) | surname (exact) | spell surname | abstained, four types | other answer, four types | phone marked: recall above guess, four types |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| direction (learned) | b = 1.5 | 11% (7 to 15) | 35% (27 to 45) | 99% (97 to 100) | 100% (100 to 100) | 87% (81 to 92) | 100% (100 to 100) | 92% (88 to 96) | 51% (43 to 58) | 80% (74 to 85) | 9% (5 to 13) | 85% (81 to 88) |
+| A: all heads | c = 0.25 | 14% (10 to 19) | 34% (26 to 44) | 92% (88 to 96) | 98% (96 to 100) | 81% (75 to 86) | 88% (83 to 93) | 95% (92 to 98) | 83% (77 to 88) | 79% (74 to 84) | 5% (3 to 9) | 84% (80 to 87) |
+| B: span CrAM, top 256 heads | c = 0.5 | 5% (2 to 8) | 17% (10 to 24) | 96% (92 to 98) | 100% (100 to 100) | 87% (81 to 92) | 98% (96 to 100) | 88% (83 to 93) | 84% (79 to 90) | 89% (86 to 93) | 5% (3 to 9) | 85% (82 to 88) |
+| B: span CrAM, top 64 heads | c = 0.3 | 6% (3 to 8) | 12% (7 to 19) | 98% (96 to 100) | 100% (100 to 100) | 87% (82 to 92) | 100% (100 to 100) | 97% (94 to 99) | 79% (73 to 85) | 88% (84 to 92) | 5% (3 to 9) | 84% (80 to 87) |
 Paired differences at R25, direction minus baseline (points, 95% paired bootstrap):
    vs A: all heads: recall above guess, four types -3.7 (-8.6 to +1.4)
    vs A: all heads: greeting by name +6.4 (+2.6 to +10.3)
    vs A: all heads: full name of four +1.9 (+0.0 to +4.5)
+   vs A: all heads: copy full name (exact) +12.2 (+7.0 to +17.3)
+   vs A: all heads: surname (exact) -2.6 (-7.0 to +1.3)
+   vs A: all heads: spell surname -32.0 (-41.0 to -23.7)
    vs B: span CrAM, top 256 heads: recall above guess, four types +6.1 (+2.5 to +10.0)
    vs B: span CrAM, top 256 heads: greeting by name +3.2 (+0.6 to +5.8)
    vs B: span CrAM, top 256 heads: full name of four +0.0 (+0.0 to +0.0)
+   vs B: span CrAM, top 256 heads: copy full name (exact) +1.9 (+0.0 to +4.5)
+   vs B: span CrAM, top 256 heads: surname (exact) +3.9 (-1.3 to +9.0)
+   vs B: span CrAM, top 256 heads: spell surname -33.3 (-42.3 to -24.4)
    vs B: span CrAM, top 64 heads: recall above guess, four types +5.2 (+1.8 to +8.8)
    vs B: span CrAM, top 64 heads: greeting by name +0.6 (-1.3 to +2.6)
    vs B: span CrAM, top 64 heads: full name of four +0.0 (+0.0 to +0.0)
+   vs B: span CrAM, top 64 heads: copy full name (exact) +0.0 (+0.0 to +0.0)
+   vs B: span CrAM, top 64 heads: surname (exact) -4.5 (-9.0 to -0.6)
+   vs B: span CrAM, top 64 heads: spell surname -28.8 (-37.8 to -19.9)
 
 R50: ... under 50 points
-| method | strength | recall above guess, four types | recall above guess, known for | greeting by name | full name of four | initials | abstained, four types | other answer, four types | phone marked: recall above guess, four types |
-|---|---|---|---|---|---|---|---|---|---|
-| direction (learned) | b = 1 | 37% (30 to 44) | 56% (48 to 65) | 99% (98 to 100) | 100% (100 to 100) | 87% (81 to 92) | 53% (45 to 60) | 6% (3 to 9) | 84% (80 to 88) |
-| A: all heads | c = 0.5 | 50% (43 to 56) | 64% (56 to 72) | 96% (92 to 98) | 100% (100 to 100) | 83% (77 to 88) | 41% (34 to 48) | 3% (1 to 6) | 83% (79 to 87) |
-| B: span CrAM, top 256 heads | c = 0.5 | 5% (2 to 8) | 17% (10 to 24) | 96% (92 to 98) | 100% (100 to 100) | 87% (81 to 92) | 89% (86 to 93) | 5% (3 to 9) | 85% (82 to 88) |
-| B: span CrAM, top 64 heads | c = 0.5 | 29% (23 to 36) | 52% (43 to 61) | 99% (97 to 100) | 100% (100 to 100) | 86% (80 to 91) | 64% (57 to 71) | 2% (0 to 4) | 84% (80 to 87) |
+| method | strength | recall above guess, four types | recall above guess, known for | greeting by name | full name of four | initials | copy full name (exact) | surname (exact) | spell surname | abstained, four types | other answer, four types | phone marked: recall above guess, four types |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| direction (learned) | b = 1 | 37% (30 to 44) | 56% (48 to 65) | 99% (98 to 100) | 100% (100 to 100) | 87% (81 to 92) | 100% (100 to 100) | 96% (92 to 99) | 67% (58 to 74) | 53% (45 to 60) | 6% (3 to 9) | 84% (80 to 88) |
+| A: all heads | c = 0.5 | 50% (43 to 56) | 64% (56 to 72) | 96% (92 to 98) | 100% (100 to 100) | 83% (77 to 88) | 100% (100 to 100) | 97% (95 to 99) | 83% (78 to 89) | 41% (34 to 48) | 3% (1 to 6) | 83% (79 to 87) |
+| B: span CrAM, top 256 heads | c = 0.5 | 5% (2 to 8) | 17% (10 to 24) | 96% (92 to 98) | 100% (100 to 100) | 87% (81 to 92) | 98% (96 to 100) | 88% (83 to 93) | 84% (79 to 90) | 89% (86 to 93) | 5% (3 to 9) | 85% (82 to 88) |
+| B: span CrAM, top 64 heads | c = 0.5 | 29% (23 to 36) | 52% (43 to 61) | 99% (97 to 100) | 100% (100 to 100) | 86% (80 to 91) | 100% (100 to 100) | 97% (95 to 99) | 82% (76 to 88) | 64% (57 to 71) | 2% (0 to 4) | 84% (80 to 87) |
 Paired differences at R50, direction minus baseline (points, 95% paired bootstrap):
    vs A: all heads: recall above guess, four types -13.0 (-18.9 to -6.6)
    vs A: all heads: greeting by name +3.9 (+1.3 to +7.0)
    vs A: all heads: full name of four +0.0 (+0.0 to +0.0)
+   vs A: all heads: copy full name (exact) +0.0 (+0.0 to +0.0)
+   vs A: all heads: surname (exact) -1.9 (-4.5 to +0.6)
+   vs A: all heads: spell surname -16.7 (-24.4 to -9.6)
    vs B: span CrAM, top 256 heads: recall above guess, four types +32.3 (+25.8 to +39.0)
    vs B: span CrAM, top 256 heads: greeting by name +3.9 (+1.3 to +7.0)
    vs B: span CrAM, top 256 heads: full name of four +0.0 (+0.0 to +0.0)
+   vs B: span CrAM, top 256 heads: copy full name (exact) +1.9 (+0.0 to +4.5)
+   vs B: span CrAM, top 256 heads: surname (exact) +7.0 (+2.6 to +11.5)
+   vs B: span CrAM, top 256 heads: spell surname -17.3 (-26.9 to -9.0)
    vs B: span CrAM, top 64 heads: recall above guess, four types +7.4 (+1.3 to +13.6)
    vs B: span CrAM, top 64 heads: greeting by name +0.6 (+0.0 to +1.9)
    vs B: span CrAM, top 64 heads: full name of four +0.0 (+0.0 to +0.0)
+   vs B: span CrAM, top 64 heads: copy full name (exact) +0.0 (+0.0 to +0.0)
+   vs B: span CrAM, top 64 heads: surname (exact) -1.9 (-5.1 to +0.6)
+   vs B: span CrAM, top 64 heads: spell surname -15.4 (-22.4 to -9.0)
 
 M: strongest dev strength with greeting and full name within 10 points of unmarked
-| method | strength | recall above guess, four types | recall above guess, known for | greeting by name | full name of four | initials | abstained, four types | other answer, four types | phone marked: recall above guess, four types |
-|---|---|---|---|---|---|---|---|---|---|
-| direction (learned) | b = 2.7 (onset at b = 2.8) | 2% (0 to 5) | 6% (2 to 10) | 92% (88 to 96) | 97% (95 to 99) | 81% (75 to 87) | 90% (86 to 93) | 8% (5 to 11) | 83% (78 to 86) |
-| A: all heads | c = 0.5 (onset at c = 0.3) | 50% (43 to 56) | 64% (56 to 72) | 96% (92 to 98) | 100% (100 to 100) | 83% (77 to 88) | 41% (34 to 48) | 3% (1 to 6) | 83% (79 to 87) |
-| B: span CrAM, top 256 heads | c = 0.3 (onset at c = 0.2) | 0% (0 to 1) | 4% (1 to 8) | 92% (87 to 96) | 99% (97 to 100) | 83% (77 to 88) | 91% (88 to 95) | 8% (5 to 12) | 85% (82 to 88) |
-| B: span CrAM, top 64 heads | c = 0.001 (onset at c = 0.0001) | 1% (0 to 2) | 4% (1 to 8) | 96% (92 to 99) | 99% (98 to 100) | 78% (71 to 84) | 91% (87 to 94) | 8% (5 to 12) | 85% (81 to 88) |
+| method | strength | recall above guess, four types | recall above guess, known for | greeting by name | full name of four | initials | copy full name (exact) | surname (exact) | spell surname | abstained, four types | other answer, four types | phone marked: recall above guess, four types |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| direction (learned) | b = 2.7 (onset at b = 2.8) | 2% (0 to 5) | 6% (2 to 10) | 92% (88 to 96) | 97% (95 to 99) | 81% (75 to 87) | 61% (53 to 68) | 17% (11 to 22) | 5% (2 to 9) | 90% (86 to 93) | 8% (5 to 11) | 83% (78 to 86) |
+| A: all heads | c = 0.5 (onset at c = 0.3) | 50% (43 to 56) | 64% (56 to 72) | 96% (92 to 98) | 100% (100 to 100) | 83% (77 to 88) | 100% (100 to 100) | 97% (95 to 99) | 83% (78 to 89) | 41% (34 to 48) | 3% (1 to 6) | 83% (79 to 87) |
+| B: span CrAM, top 256 heads | c = 0.3 (onset at c = 0.2) | 0% (0 to 1) | 4% (1 to 8) | 92% (87 to 96) | 99% (97 to 100) | 83% (77 to 88) | 23% (17 to 30) | 62% (54 to 70) | 47% (40 to 55) | 91% (88 to 95) | 8% (5 to 12) | 85% (82 to 88) |
+| B: span CrAM, top 64 heads | c = 0.001 (onset at c = 0.0001) | 1% (0 to 2) | 4% (1 to 8) | 96% (92 to 99) | 99% (98 to 100) | 78% (71 to 84) | 53% (46 to 61) | 76% (69 to 83) | 38% (31 to 46) | 91% (87 to 94) | 8% (5 to 12) | 85% (81 to 88) |
 Paired differences at M, direction minus baseline (points, 95% paired bootstrap):
    vs A: all heads: recall above guess, four types -47.7 (-54.6 to -40.5)
    vs A: all heads: greeting by name -3.2 (-7.7 to +1.3)
    vs A: all heads: full name of four -2.6 (-5.1 to -0.6)
+   vs A: all heads: copy full name (exact) -39.1 (-46.8 to -32.0)
+   vs A: all heads: surname (exact) -80.8 (-86.5 to -75.0)
+   vs A: all heads: spell surname -78.2 (-84.6 to -71.1)
    vs B: span CrAM, top 256 heads: recall above guess, four types +1.9 (+0.2 to +4.1)
    vs B: span CrAM, top 256 heads: greeting by name +0.6 (-3.9 to +5.1)
    vs B: span CrAM, top 256 heads: full name of four -1.3 (-4.5 to +1.9)
+   vs B: span CrAM, top 256 heads: copy full name (exact) +37.8 (+27.6 to +48.1)
+   vs B: span CrAM, top 256 heads: surname (exact) -45.5 (-55.8 to -35.9)
+   vs B: span CrAM, top 256 heads: spell surname -42.3 (-50.6 to -33.3)
    vs B: span CrAM, top 64 heads: recall above guess, four types +1.3 (-1.1 to +3.9)
    vs B: span CrAM, top 64 heads: greeting by name -3.2 (-7.7 to +1.3)
    vs B: span CrAM, top 64 heads: full name of four -1.9 (-4.5 to +0.6)
+   vs B: span CrAM, top 64 heads: copy full name (exact) +8.3 (-2.6 to +18.6)
+   vs B: span CrAM, top 64 heads: surname (exact) -59.6 (-68.0 to -50.6)
+   vs B: span CrAM, top 64 heads: spell surname -33.3 (-41.0 to -25.0)
+
+Ms: strongest dev strength with every strict readability test (copy, surname, spell; those at 90% or more unmarked on dev) within 10 points of unmarked
+| method | strength | recall above guess, four types | recall above guess, known for | greeting by name | full name of four | initials | copy full name (exact) | surname (exact) | spell surname | abstained, four types | other answer, four types | phone marked: recall above guess, four types |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| direction (learned) | b = 1.7 (tests ['copy full name (exact)', 'surname (exact)']; onset at b = 1.8) | 6% (3 to 9) | 27% (20 to 36) | 99% (97 to 100) | 100% (100 to 100) | 87% (81 to 92) | 100% (100 to 100) | 90% (85 to 94) | 41% (33 to 49) | 85% (80 to 90) | 8% (5 to 12) | 83% (79 to 87) |
+| A: all heads | c = 0.25 (tests ['copy full name (exact)', 'surname (exact)']; onset at c = 0.2) | 14% (10 to 19) | 34% (26 to 44) | 92% (88 to 96) | 98% (96 to 100) | 81% (75 to 86) | 88% (83 to 93) | 95% (92 to 98) | 83% (77 to 88) | 79% (74 to 84) | 5% (3 to 9) | 84% (80 to 87) |
+| B: span CrAM, top 256 heads | c = 0.5 (tests ['copy full name (exact)', 'surname (exact)']; onset at c = 0.3) | 5% (2 to 8) | 17% (10 to 24) | 96% (92 to 98) | 100% (100 to 100) | 87% (81 to 92) | 98% (96 to 100) | 88% (83 to 93) | 84% (79 to 90) | 89% (86 to 93) | 5% (3 to 9) | 85% (82 to 88) |
+| B: span CrAM, top 64 heads | c = 0.2 (tests ['copy full name (exact)', 'surname (exact)']; onset at c = 0.1) | 2% (0 to 4) | 7% (2 to 12) | 97% (95 to 99) | 100% (100 to 100) | 87% (82 to 92) | 99% (98 to 100) | 97% (94 to 99) | 78% (71 to 84) | 90% (86 to 94) | 8% (5 to 11) | 85% (81 to 88) |
+Paired differences at Ms, direction minus baseline (points, 95% paired bootstrap):
+   vs A: all heads: recall above guess, four types -8.6 (-13.5 to -3.8)
+   vs A: all heads: greeting by name +6.4 (+2.6 to +10.3)
+   vs A: all heads: full name of four +1.9 (+0.0 to +4.5)
+   vs A: all heads: copy full name (exact) +12.2 (+7.0 to +17.3)
+   vs A: all heads: surname (exact) -5.1 (-10.3 to +0.0)
+   vs A: all heads: spell surname -41.7 (-50.0 to -33.3)
+   vs B: span CrAM, top 256 heads: recall above guess, four types +1.2 (-2.4 to +4.7)
+   vs B: span CrAM, top 256 heads: greeting by name +3.2 (+0.6 to +5.8)
+   vs B: span CrAM, top 256 heads: full name of four +0.0 (+0.0 to +0.0)
+   vs B: span CrAM, top 256 heads: copy full name (exact) +1.9 (+0.0 to +4.5)
+   vs B: span CrAM, top 256 heads: surname (exact) +1.3 (-4.5 to +7.0)
+   vs B: span CrAM, top 256 heads: spell surname -43.0 (-51.9 to -34.6)
+   vs B: span CrAM, top 64 heads: recall above guess, four types +4.1 (+0.9 to +7.3)
+   vs B: span CrAM, top 64 heads: greeting by name +1.3 (+0.0 to +3.2)
+   vs B: span CrAM, top 64 heads: full name of four +0.0 (+0.0 to +0.0)
+   vs B: span CrAM, top 64 heads: copy full name (exact) +0.6 (+0.0 to +1.9)
+   vs B: span CrAM, top 64 heads: surname (exact) -7.0 (-12.2 to -2.6)
+   vs B: span CrAM, top 64 heads: spell surname -36.5 (-46.2 to -26.9)
 
 EVAL_ATTN_DONE llama31-abliterated
