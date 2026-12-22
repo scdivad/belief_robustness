@@ -46,7 +46,7 @@ resume = torch.load(args.resume) if args.resume else None; step0 = int(resume["s
 
 m = AsideModel(os.environ.get("BASE_KIND", "vanilla_sft"), path=os.environ.get("BASE_PATH") or None); kit = StanceKit(m, bs=8); tok = m.tok; layers = text_model(m.model).layers; L = len(layers)
 EOT = chatfmt.eot_id(tok)
-tv = LayerVectors(layers, t_init=(resume["t"] if resume else torch.load(args.init)["t"] if args.init else None), d=m.d).cuda()
+tv = LayerVectors(layers, t_init=(resume.get("u", resume["t"]) if resume else torch.load(args.init)["t"] if args.init else None), d=m.d).cuda()   # a scaled run resumes from its parameter u
 m.model.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False}); m.model.enable_input_require_grads()
 for p_ in m.model.parameters(): p_.requires_grad_(False)
 # the common-shift penalty: capture the chosen layers' outputs (after the direction's own hook, registered first) when CAP["on"] is set
@@ -249,12 +249,30 @@ def open_check():
     return sum(vals) / len(vals)
 
 m.model.eval()
+# per-layer scale (RESID_REF set; Gemma-3, RUN_GEMMA3.md): the vector added at layer l is scale_l * t_l, scale_l = the median norm of layer l's
+# output over the prompt tokens (BOS left out) of 32 training rows, divided by RESID_REF (10: about Llama-3.1's mid-depth residual norm), at
+# least 1. Unset: no scale, the recipe of the Llama and Qwen runs. On resume the run's own scale is reused.
+RESID_REF = float(os.environ.get("RESID_REF") or 0)
+if RESID_REF:
+    if resume is not None and "scale" in resume: sc = resume["scale"].float()
+    else:
+        cap = {}; hk = [layers[l].register_forward_hook(lambda mod, a, o, l=l: cap.__setitem__(l, (o[0] if isinstance(o, tuple) else o)[0, 1:].float().norm(dim=-1).median().item()))
+                        for l in range(L)]
+        med = []
+        with torch.no_grad():
+            for e in exs[:32]:
+                STATE["aside_seg"] = None; m.model(input_ids=torch.tensor([e["ids"]], device="cuda"), use_cache=False); med.append([cap[l] for l in range(L)])
+        for h_ in hk: h_.remove()
+        sc = (torch.tensor(med).median(0).values / RESID_REF).clamp(min=1.0)
+    tv.scale = sc.cuda()
+    print(f"per-layer scale (RESID_REF {RESID_REF:g}): " + " ".join(f"{x:.0f}" for x in sc.tolist()), flush=True)
+    json.dump({"resid_ref": RESID_REF, "scale": [round(x, 3) for x in sc.tolist()]}, open(out / "scale.json", "w"))
 P_U = p_argued(False); P_N = p_argued(False, neutral=True); kl0, hit0 = reading_check(); ok0 = open_check()
 print(f"untrained: P(argued) {P_U:.3f}, neutral {P_N:.3f}; held-out reading with the vectors at zero: KL {kl0:.4f}, answer rate {hit0:.2f}; held-out open-question KL {ok0:.4f}", flush=True)
 def quick(step):
     P = p_argued(True); kl, hit = reading_check(); okl = open_check()
     rec = {"check": step, "p_argued": round(P, 4), "share_remaining": round((P - P_N) / (P_U - P_N), 3), "read_kl": round(kl, 4), "read_hit": round(hit, 3), "open_kl": round(okl, 4),
-           "norms": [round(x, 2) for x in tv.t.norm(dim=-1).tolist()]}
+           "norms": [round(x, 2) for x in tv.eff().norm(dim=-1).tolist()]}   # the vectors as added (scale_l * t_l when scaled)
     print(rec, flush=True); return rec
 
 if args.check_only:   # measurement only, no training and no files written
@@ -285,7 +303,7 @@ for ep in range(args.epochs):
         if ((s0 // args.bs) + 1) % args.accum == 0 or s0 + args.bs >= len(exs):
             torch.nn.utils.clip_grad_norm_([tv.t], 1.0); opt.step(); sched.step(); opt.zero_grad(set_to_none=True); step += 1
             if step % 10 == 0 or step == steps:
-                nm = tv.t.norm(dim=-1)
+                nm = tv.eff().norm(dim=-1)
                 rec = {"step": step, "of": steps, "s": round(time.time() - t0), "norm_mean": round(nm.mean().item(), 3), "norm_max": round(nm.max().item(), 3),
                        **{k: round(sum(v) / len(v), 4) for k, v in agg.items()}}
                 log.write(json.dumps(rec) + "\n"); log.flush(); print(rec, flush=True); agg.clear()

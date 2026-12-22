@@ -8,3 +8,4 @@ People with a kept fact per band: {'5-9': 2, '10-19': 7, '20-49': 16, '50-99': 6
 Sanity: unmarked test-wording recall on kept facts >= 85%: 72% -> FAIL; invented names, specific answer < 15%: 41% -> FAIL; name spans exact: PASS
 step 4 done: knowledge filter 08:41 UTC
 FAILED: Stage 3 analysis 09:12 UTC
+(2026-12-22) the direction above was trained without a per-layer scale and is too small for Gemma's residual stream; renamed -unscaled; retrained with RESID_REF=10
