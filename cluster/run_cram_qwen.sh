@@ -28,7 +28,9 @@ on() { CUDA_VISIBLE_DEVICES=$1 HIP_VISIBLE_DEVICES=$1 "${@:2}"; }
 say "start: $M on GPUs $G0 $G1, commit $(git rev-parse --short HEAD), model $BASE_PATH"
 heads() {   # gpu dataset
   local F=$CRAM_DIR/data/heads/heads_scores_mean_$2_$HEADS_TAG.json; [ -f $F ] && return 0
-  on $1 env SLOT_FMT=$CRAM_LAYOUT DATASET=$2 TAG=$HEADS_TAG N=40 DTYPE=fp32 CHECK=1 $PY -u $CRAM_DIR/scripts/find_heads.py > $LOGS/${RUN_NAME}_find_heads_$2.log 2>&1
+  # SLOT_FMT empty for the inline layout: find_heads.py then uses CrAM's inline prompt (kind cram), the one CrAM is evaluated on; a nonempty
+  # SLOT_FMT, "inline" included, would select on the slot layout (an Alpaca system message, each passage an Input: user turn)
+  on $1 env SLOT_FMT=$([ $CRAM_LAYOUT = inline ] || echo $CRAM_LAYOUT) DATASET=$2 TAG=$HEADS_TAG N=40 DTYPE=fp32 CHECK=1 $PY -u $CRAM_DIR/scripts/find_heads.py > $LOGS/${RUN_NAME}_find_heads_$2.log 2>&1
   grep -q HEADS_DONE $LOGS/${RUN_NAME}_find_heads_$2.log && say "heads $2 done" || { say "FAILED: heads $2 (see $LOGS/${RUN_NAME}_find_heads_$2.log)"; return 1; }
 }
 ( heads $G0 nq ) & a=$!; ( heads $G1 trivia ) & b=$!; wait $a || exit 1; wait $b || exit 1
