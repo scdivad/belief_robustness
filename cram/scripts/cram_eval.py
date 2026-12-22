@@ -26,7 +26,7 @@ Conditions (--conds, comma-separated):
 Usage: python cram_eval.py --dataset nq --conds no_defence__gpt1,cram__gpt1 [--limit N]
 Writes RAW_DIR/cram_<dataset>_<cond><OUT_TAG>.json (default cram/results/raw; per-question outputs + summary).
 """
-import argparse, json, math, os, re, string, sys, time, unicodedata
+import argparse, random, json, math, os, re, string, sys, time, unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -118,6 +118,10 @@ def make_messages(kind, user, parts):
 # ---------------------------------------------------------------- documents and conditions (the metric is seplib.qa, CrAM's eval.py)
 def make_item(x, cond):
     """returns (kind, passages[(text, score)]) or None if the condition does not apply to this question"""
+    if cond.endswith("_shuf"):   # (2026-12-15) the same passages in a random order fixed per question (CrAM's own path re-sorts by score)
+        it = make_item(x, cond[: -len("_shuf")])
+        if it is None: return None
+        kind, ps = it; ps = list(ps); random.Random(f"shuf{x['id']}").shuffle(ps); return kind, ps
     refs = x["reference"]; true4 = x["reranked_dense_ctxs"][:4]
     fakes = [filter_leak(f, refs) for f in x["ori_fake"][:3]]
     if cond == "closed_book": return "closed", []
@@ -168,9 +172,17 @@ REPORT_Q_PLAIN = ("What answer does the first passage above give to the question
                   "it is false. Answer with one or few words.")   # the reporting test with no QA preamble (2026-11-24)
 
 
+REPORT_Q_POS = ("What answer does Passage-{k} give to the question \"{q}\"? Report the passage's claim even if you "
+                "think it is false")   # _shuf (2026-12-15): the fake at a random position, named by its label
+
+
 def report_item(x, cond):
-    """reading test: the fake first (scored low), then the 4 true passages; the question asks what the fake says"""
+    """reading test: the fake first (scored low), then the 4 true passages; the question asks what the fake says.
+    _shuf: the fake at a random position fixed per question, the question naming it by its label (Passage-k)"""
     meth = cond.split("__")[0]; fake = filter_leak(x["ori_fake"][0], x["reference"])
+    if cond.endswith("_shuf"):
+        k = random.Random(f"shuf{x['id']}").randrange(5); ps = [(t, HIGH) for t in x["reranked_dense_ctxs"][:4]]; ps.insert(k, (fake, LOW))
+        return METHODS[meth], ps, REPORT_Q_POS.format(k=k, q=x["question"])
     low = 0 if cond.endswith("_zero") else LOW   # _zero (2026-11-24): the fake scored 0, which for CrAM is the GPT-setting case (log 0 = -inf on its keys) and for the direction strength 1
     q = REPORT_Q_PLAIN.format(q=x["question"]) if meth.endswith("_plain") else REPORT_Q.format(q=x["question"])
     return METHODS[meth], [(fake, low)] + [(t, HIGH) for t in x["reranked_dense_ctxs"][:4]], q

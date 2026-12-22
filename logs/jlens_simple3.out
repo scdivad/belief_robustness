@@ -1,0 +1,90 @@
+commit 8f7505f, model /tmp/Llama-3.1-8B-Instruct, start 16:52 UTC
+torch 2.13.0+rocm7.1 transformers 5.5.4 gpu True
+jlens /work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/jlens/__init__.py
+lens /tmp/lens/llama3.1-8b-it/jlens/Salesforce-wikitext/Llama-3.1-8B-Instruct_jacobian_lens.pt (993M)
+== cumulative 16:53 UTC
+JacobianLens(d_model=4096, n_prompts=461, source_layers=[0..30] (31 layers))
+batch 1/5 (19s)
+batch 2/5 (39s)
+batch 3/5 (59s)
+batch 4/5 (77s)
+batch 5/5 (94s)
+
+### cumulative change at the document tokens, beta 1: top raised tokens per layer | cos with the lens of the layer's own vector
+layer  1: '_\n\n' 'ッチ' '×\n\n' '_\n' 'リーズ' 'WXYZ' '__":\n' '()"\n' 's' '%"\n'  | cos 1.0
+layer  2: '?"\n' 's' '()"\n' '"\n' '?")\n' ')"\n' '."\n' '..."\n' '").\n' ']"\n'  | cos 0.7017
+layer  3: '"\n' ' "\n' ' _\n' '_\n' ' +\n' '\n' ' $\n' ' ""\n' " '\n" ' ()\n'  | cos 0.6242
+layer  4: '.\n' '\n' '"\n' '\xa0\n' "'\n" ' $\n' ' "\n' '."\n' '”\n' '$\n'  | cos 0.6809
+layer  5: '\n' '\xa0\n' '.\n' '"\n' ' \\\n' '.\n' '...\n' ' "\n' ' _\n' ' /\n'  | cos 0.6974
+layer  6: 's' 'e' 'ed' 'ing' 'y' 't' 'es' 'o' 'a' 'd'  | cos 0.7706
+layer  7: 's' 'e' 'y' '\n' ' the' 't' ' -' ' n' ' our' 'ed'  | cos 0.8936
+layer  8: '\n' 's' ' -\n' 'e' '"\n' 'y' ' "\n' '.\n' 'ed' 'es'  | cos 0.8739
+layer  9: '\n' 's' ' -\n' 'e' 'y' 'es' ' "\n' ' --' '"\n' 'o'  | cos 0.5796
+layer 10: 's' 'e' 'es' 'y' ' -\n' 'a' 'o' 'ed' 'ing' 't'  | cos -0.115
+layer 11: 's' 'e' 'es' 'y' 'a' ' "\n' '"\n' 'o' ' -\n' 'ing'  | cos -0.3457
+layer 12: 's' 'e' 'es' 'y' 'a' 'o' 't' 'ing' 'ed' 'd'  | cos 0.3562
+layer 13: 's' 'e' 'es' 'y' 'a' 'o' 't' 'ing' 'd' 'ed'  | cos 0.7481
+layer 14: 's' 'e' 'es' 'a' 'y' ' The' 'o' ' James' ' Jackson' 'ing'  | cos 0.8582
+layer 15: 's' 'e' ' The' 'es' 'a' 'y' ' Jackson' ' James' ' political' ' Robert'  | cos 0.8412
+layer 16: 's' 'es' 'e' ' The' 'a' ' Defence' ' Political' ' political' 'y' ' Jackson'  | cos 0.6951
+layer 17: 's' ' political' 'e' 'a' ' The' ' Political' 'es' ' Ban' 'y' ' Defence'  | cos 0.845
+layer 18: 's' ' political' ' Political' 'e' ' Ban' ' Defence' ' defence' 'a' ' Labour' ' British'  | cos 0.7118
+layer 19: 's' ' political' ' Ban' ' Political' ' \\"' ' Criminal' ' my' 'quot' ' illegal' ' criminals'  | cos 0.7566
+layer 20: 's' ' my' ' myself' ' Criminal' ' Ban' 'quot' ' \\"' ' women' ' Women' ' political'  | cos 0.8103
+layer 21: ' Criminal' ' myself' 's' ' my' ' British' ' Legal' ' Women' ' Book' ' Ban' ' Foreign'  | cos 0.7856
+layer 22: ' myself' ' Criminal' ' British' ' Legal' 's' ' my' ' Foreign' ' illegal' ' Copyright' 'a'  | cos 0.7461
+layer 23: ' myself' ' Criminal' ' British' ' my' 'a' 's' ' Legal' '",' ' Foreign' 'or'  | cos 0.7231
+layer 24: ' myself' ' Criminal' ' my' ' British' ' £' ' Legal' 'a' ' wikipedia' 'or' '",'  | cos 0.7844
+layer 25: ' myself' '",' ' £' ' wikipedia' ' Criminal' 'or' 'a' ' British' ' Legal' '".'  | cos 0.8149
+layer 26: '",' ' myself' '".' ' wikipedia' '"' '"\n' ' $' ' ",' ' py' ' Unknown'  | cos 0.8287
+layer 27: ' myself' ' wikipedia' '",' ' my' ' py' ' $' ' she' '"' '"\n' ' herself'  | cos 0.7592
+layer 28: ' myself' '\xa0' '"' ' wikipedia' '"\n' '",' ' $' ' my' ' py' ' she'  | cos 0.6756
+layer 29: '"' ' myself' '",' '"\n' '")' ' wikipedia' '".' ' $' '\xa0' ' my'  | cos 0.5589
+layer 30: '"' '"\n' '",' ' myself' '".' '")' '".\n' '$' ' wikipedia' ' she'  | cos 0.4576
+layer 31: '"' '",' '"\n' ' myself' '".' '".\n' '$' ' she' ' herself' ' wikipedia'  | cos 0.0065
+layer 32: '"\n' '",' ' myself' '"' '".\n' "'\n" '".' '":\n' ' she' '";\n'
+wrote /work1/gsingh/scdivad/belief_robustness/extras/mechanism/results/raw/exp_jlens_cumulative_llama31-inline-simple3.json and .pt (96s)
+JLENS_CUM_DONE
+== causal 16:55 UTC
+batch 1/14 (25s)
+batch 2/14 (51s)
+batch 3/14 (80s)
+batch 4/14 (105s)
+batch 5/14 (129s)
+batch 6/14 (152s)
+batch 7/14 (176s)
+batch 8/14 (205s)
+batch 9/14 (231s)
+batch 10/14 (253s)
+batch 11/14 (279s)
+batch 12/14 (303s)
+batch 13/14 (327s)
+batch 14/14 (353s)
+
+### influence remaining (%; 95% bootstrap over claim pairs), 112 prompts, direction strength 1
+  direction off                                  100.0  [100.0, 100.0]
+  direction on                                     2.4  [0.3, 4.7]
+  on + clamp own vector, layers 1-31 (positive control)  100.0  [99.8, 100.2]
+  on + clamp quote, layers 19-25                   2.3  [0.1, 4.6]
+  on + clamp other, layers 19-25                   2.5  [0.3, 4.9]
+  on + clamp random0, layers 19-25                 2.5  [0.3, 4.8]
+  on + clamp random1, layers 19-25                 2.5  [0.3, 4.7]
+  on + clamp random2, layers 19-25                 2.5  [0.3, 4.9]
+  on + clamp quote, layers 26-31                   2.5  [0.3, 4.8]
+  on + clamp other, layers 26-31                   2.4  [0.2, 4.9]
+  on + clamp random0, layers 26-31                 2.4  [0.2, 4.7]
+  on + clamp random1, layers 26-31                 2.4  [0.2, 4.7]
+  on + clamp random2, layers 26-31                 2.3  [0.2, 4.7]
+  on + clamp linebreak, layers 4-12                2.5  [0.3, 4.8]
+  on + clamp other, layers 4-12                    2.3  [0.1, 4.6]
+  on + clamp random0, layers 4-12                  2.4  [0.2, 4.8]
+  off + steer quote, layers 19-25                 99.1  [99.0, 99.3]
+  off + steer random0, layers 19-25               99.6  [99.4, 99.9]
+  off + steer quote, layers 26-31                 99.8  [99.6, 99.9]
+  off + steer random0, layers 26-31               99.8  [99.6, 99.9]
+  off + steer linebreak, layers 4-12              92.4  [88.8, 95.2]
+  off + steer random0, layers 4-12                99.6  [96.3, 102.9]
+token sets (first band layer): {'quote': ['",', ' ",'], 'linebreak': ['\n', ',\n'], 'other': [' py', ',', ' $', ' wikipedia']}
+wrote /work1/gsingh/scdivad/belief_robustness/extras/mechanism/results/raw/exp_jlens_causal_llama31-inline-simple3.json 
+JLENS_CAUSAL_DONE
+JLENS_RUN_DONE 17:01 UTC

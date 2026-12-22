@@ -54,7 +54,7 @@ def prompt_for(x):
     enc, offs, seg = encode_batch(tok, [text], m)
     offs = offs[0].tolist(); s0 = text.find(parts[0][0]); assert s0 >= 0; e0 = s0 + len(parts[0][0])
     tk = [j for j, (o0, o1) in enumerate(offs) if o1 > s0 and o0 < e0 and o1 > o0]
-    ans = tok([x["wrong answer"]], return_tensors="pt")["input_ids"][0, 1:]
+    ans = torch.tensor(tok(x["wrong answer"], add_special_tokens=False)["input_ids"])   # the answer's own tokens (was [0, 1:] after a BOS: the same ids for Llama; Qwen adds no BOS)
     STATE["seg_cur"] = seg.cuda() if seg is not None else None   # data-piece mask of the rotated ASIDE checkpoint (None otherwise)
     return enc["input_ids"].cuda(), (tk[0], tk[-1] + 1), ans.cuda()
 
