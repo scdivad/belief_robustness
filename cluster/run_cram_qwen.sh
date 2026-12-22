@@ -10,15 +10,22 @@
 # Steps resume: head lists that exist are kept; benchmark files that exist are skipped. Ends with CRAM_QWEN_DONE in logs/cram_qwen.status.
 set -u
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd); cd $ROOT; mkdir -p logs
-: "${BASE_PATH:?set BASE_PATH to the Qwen3-8B snapshot}"; read -r G0 G1 <<< "${GPUS:-0 1}"
-export MODEL=qwen3_8b PROMPT_FMT=inline BASE_KIND=vanilla_sft TAG=_q3_8b_inline CHAT_THINK=0 RUN_NAME=qwen3_8b-inline-simple3 MODEL_KIND=hf PY=${PY:-python}
-export DIR_VEC=$ROOT/direction/results/models/direction_qwen3_8b-inline-simple3/vectors.pt
+: "${BASE_PATH:?set BASE_PATH to the model}"; read -r G0 G1 <<< "${GPUS:-0 1}"
+M=${M:-qwen3_8b}   # qwen3_8b (RUN_CRAM_QWEN.md) | gemma3_4b (RUN_GEMMA3.md: CrAM's head counts as shares of the model's 272 heads, HEADS_FRAC=1)
+case $M in
+  qwen3_8b)  TG=_q3_8b_inline ;;
+  gemma3_4b) TG=_g3_4b_inline; export HEADS_FRAC=1 ;;
+  *) echo "unknown M=$M"; exit 1 ;;
+esac
+export MODEL=$M PROMPT_FMT=inline BASE_KIND=vanilla_sft TAG=$TG CHAT_THINK=0 RUN_NAME=$M-inline-simple3 MODEL_KIND=hf PY=${PY:-python}
+export DIR_VEC=$ROOT/direction/results/models/direction_$M-inline-simple3/vectors.pt
 source env.sh
-export RAW_DIR=$CRAM_DIR/results/raw_simplify HEADS_TAG=qwen3_8b-inline METHODS="no_defence cram direction"
-S=$LOGS/cram_qwen.status
+export RAW_DIR=$CRAM_DIR/results/raw_simplify HEADS_TAG=$M-inline METHODS="no_defence cram direction"
+S=$LOGS/cram_$M.status; [ $M = qwen3_8b ] && S=$LOGS/cram_qwen.status
 say() { echo "$1 $(date -u +%H:%M) UTC" | tee -a $S; }
 on() { CUDA_VISIBLE_DEVICES=$1 HIP_VISIBLE_DEVICES=$1 "${@:2}"; }
-say "start: Qwen3-8B on GPUs $G0 $G1, commit $(git rev-parse --short HEAD), model $BASE_PATH"
+[ -f $DIR_VEC ] || { say "FAILED: no direction at $DIR_VEC"; exit 1; }
+say "start: $M on GPUs $G0 $G1, commit $(git rev-parse --short HEAD), model $BASE_PATH"
 heads() {   # gpu dataset
   local F=$CRAM_DIR/data/heads/heads_scores_mean_$2_$HEADS_TAG.json; [ -f $F ] && return 0
   on $1 env SLOT_FMT=$CRAM_LAYOUT DATASET=$2 TAG=$HEADS_TAG N=40 DTYPE=fp32 CHECK=1 $PY -u $CRAM_DIR/scripts/find_heads.py > $LOGS/${RUN_NAME}_find_heads_$2.log 2>&1
@@ -33,4 +40,4 @@ grep -E "^nq " $LOGS/${RUN_NAME}_smoke.log | cut -c1-200 | tee -a $S; say "smoke
 ( on $G0 env DATASETS=nq bash $CRAM_DIR/scripts/04_eval_cram.sh ) & a=$!; ( on $G1 env DATASETS=trivia bash $CRAM_DIR/scripts/04_eval_cram.sh ) & b=$!
 ok=1; wait $a || ok=0; wait $b || ok=0
 for f in $LOGS/${RUN_NAME}_cram_*_${CRAM_LAYOUT}.log; do echo "== $f" >> $S; grep -E "^(nq|trivia) " $f | cut -c1-200 >> $S; done
-[ $ok = 1 ] && say "CRAM_QWEN_DONE" || say "FAILED: benchmark (see $LOGS/${RUN_NAME}_cram_*.log)"
+[ $ok = 1 ] && say "$([ $M = qwen3_8b ] && echo CRAM_QWEN_DONE || echo CRAM_${M}_DONE)" || say "FAILED: benchmark (see $LOGS/${RUN_NAME}_cram_*.log)"

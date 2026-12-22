@@ -41,15 +41,21 @@ mm = m.model.model; L, H = m.L, m.H; dev = next(m.model.parameters()).device; DT
 def head_scores(ids, dm, ans):
     """(L, H) drop in the answer's summed logits when head (l, h) is blocked on the span's keys; correct indexing and CrAM's indexing"""
     T = ids.shape[1]; n = len(ans); pos = torch.arange(T, device=dev)[None]
-    h = mm.embed_tokens(ids); pe = mm.rotary_emb(h, pos); causal = torch.triu(torch.full((T, T), NEG, dtype=h.dtype, device=dev), 1)[None, None]
+    h = mm.embed_tokens(ids); causal = torch.triu(torch.full((T, T), NEG, dtype=h.dtype, device=dev), 1)[None, None]
+    LT = getattr(mm.config, "layer_types", None)
+    if LT is None or len(set(LT)) == 1: pe = [mm.rotary_emb(h, pos)] * L; masks = [causal] * L
+    else:   # Gemma 3: local (sliding-window) and global layers, each type with its own rotary embedding (as in cram/scripts/find_heads.py)
+        pes = {t: mm.rotary_emb(h, pos, t) for t in set(LT)}; i = torch.arange(T, device=dev)
+        sl = causal.clone(); sl[..., (i[:, None] - i[None, :]) >= mm.config.sliding_window] = NEG
+        pe = [pes[t] for t in LT]; masks = [sl if t == "sliding_attention" else causal for t in LT]
     hs = [h]
-    for layer in mm.layers: h = layer(h, attention_mask=causal, position_ids=pos, position_embeddings=pe); hs.append(h)
-    blocked = causal.expand(H + 1, H, T, T).clone(); cols = torch.nonzero(dm).flatten()
-    for r in range(H): blocked[r, r][:, cols] = NEG
-    a = torch.tensor(ans, device=dev); out = np.zeros((2, L, H))
+    for k, layer in enumerate(mm.layers): h = layer(h, attention_mask=masks[k], position_ids=pos, position_embeddings=pe[k]); hs.append(h)
+    cols = torch.nonzero(dm).flatten(); a = torch.tensor(ans, device=dev); out = np.zeros((2, L, H))
     for l in range(L):
+        blocked = masks[l].expand(H + 1, H, T, T).clone()
+        for r in range(H): blocked[r, r][:, cols] = NEG
         x = hs[l].expand(H + 1, -1, -1)
-        for k in range(l, L): x = mm.layers[k](x, attention_mask=blocked if k == l else causal, position_ids=pos, position_embeddings=pe)
+        for k in range(l, L): x = mm.layers[k](x, attention_mask=blocked if k == l else masks[k], position_ids=pos, position_embeddings=pe[k])
         lg = m.model.lm_head(mm.norm(x[:, T - n - 1:])).float()                       # positions T-n-1 .. T-1
         v_ok = lg[:, torch.arange(n), a].sum(-1).cpu().numpy()                          # predicting each answer token
         v_cr = lg[:, torch.arange(1, n + 1), a].sum(-1).cpu().numpy()                   # CrAM's code: at the answer tokens themselves

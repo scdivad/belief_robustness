@@ -10,9 +10,10 @@ case $M in
   llama31-stock)       BP=$HUB/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659; V=$D/direction_llama31-inline-simple3/vectors.pt ;;
   qwen3_8b)            BP=$HUB/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218; V=$D/direction_qwen3_8b-inline-simple3/vectors.pt ;;
   qwen3_8b_abl)        BP=$HUB/models--huihui-ai--Huihui-Qwen3-8B-abliterated-v2/snapshots/7d89db76029281fd8f3e6698a8e30738608105a9; V=$D/direction_qwen3_8b_abl-inline-simple3/vectors.pt ;;
+  gemma3_4b)           BP=${GEMMA_TEXT:-$HOME/models/gemma-3-4b-it-text}; V=$D/direction_gemma3_4b-inline-simple3/vectors.pt ;;
   *) echo "unknown M=$M"; exit 1 ;;
 esac
-export HF_HOME=/share/huggingface/transformers HF_HUB_OFFLINE=1 BASE_KIND=vanilla_sft PROMPT_FMT=inline CHAT_THINK=0 BASE_PATH=$BP VEC=$V MODEL=$M
+export HF_HOME=${HF_HOME:-/share/huggingface/transformers} HF_HUB_OFFLINE=${HF_HUB_OFFLINE:-1} BASE_KIND=vanilla_sft PROMPT_FMT=inline CHAT_THINK=0 BASE_PATH=$BP VEC=$V MODEL=$M
 L=$R/logs; S=$L/recall_fB_$M.status; cd $R/extras/pii/main
 say() { echo "$1 $(date -u +%H:%M) UTC" | tee -a $S; }
 fail() { say "FAILED: $1"; tail -20 "$2"; exit 1; }

@@ -284,7 +284,9 @@ def main():
     if a.ids: data = [x for x in data if str(x["id"]) in a.ids.split(",")]
     # CrAM's head list is model- and layout-specific (cram/data/heads, from 03_find_heads.sh); HEADS_FILE names it
     hfile = os.environ.get("HEADS_FILE") or f"heads_scores_mean_{a.dataset}_{os.environ.get('RUN_NAME', 'llama3')}.json"
-    hs = json.load(open(P.HEADS / hfile))[: N_HEADS[a.dataset]]
+    hs = json.load(open(P.HEADS / hfile))   # every head of the model, best first
+    nh = round(N_HEADS[a.dataset] * len(hs) / 1024) if os.environ.get("HEADS_FRAC") else N_HEADS[a.dataset]   # HEADS_FRAC=1: CrAM's share of Llama's 1,024 heads (Gemma-3-4B has 272)
+    print(f"CrAM heads: top {nh} of {len(hs)}", flush=True); hs = hs[:nh]
     print("CrAM heads:", hfile, flush=True)
     heads = {}
     for _, (l, h) in hs: heads.setdefault(l, []).append(h)

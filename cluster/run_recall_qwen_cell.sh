@@ -17,7 +17,8 @@ R=$(pwd); VARIANT=${VARIANT:-stock}
 case $VARIANT in
   stock)       NM=qwen3_8b;     TG=q3_8b;    BP=Qwen/Qwen3-8B ;;
   abliterated) NM=qwen3_8b_abl; TG=q3abl_8b; BP=huihui-ai/Huihui-Qwen3-8B-abliterated-v2 ;;
-  *) echo "VARIANT must be stock or abliterated"; exit 1 ;;
+  gemma3_4b)   NM=gemma3_4b;    TG=g3_4b;    BP=${GEMMA_TEXT:-$HOME/models/gemma-3-4b-it-text} ;;   # the text-only checkpoint of cluster/make_gemma3_text.py (RUN_GEMMA3.md)
+  *) echo "VARIANT must be stock, abliterated or gemma3_4b"; exit 1 ;;
 esac
 export MODEL=$NM PROMPT_FMT=inline BASE_PATH=${BASE_PATH:-$BP} BASE_KIND=vanilla_sft TAG=_simple3_${TG}_inline RUN_NAME=$NM-inline-simple3 CHAT_THINK=0
 source "$R/env.sh"
