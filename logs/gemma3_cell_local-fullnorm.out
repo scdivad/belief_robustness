@@ -1,0 +1,15 @@
+start: variant gemma3_4b, model /home/davidsc2/models/gemma-3-4b-it-text, commit 7a359d5 17:26 UTC
+torch 2.10.0+cu129 transformers 5.5.4 gpu True
+step 1 done: stance rows 17:27 UTC
+step 2 done: simple3 prompts and targets 17:27 UTC
+step 3 done: direction trained ({"check": 844, "p_argued": 0.53, "share_remaining": 0.063, "read_kl": 0.4466, "read_hit": 0.643, "open_kl": 0.4537, "nor) 18:38 UTC
+People with a kept fact per band: {'5-9': 2, '10-19': 7, '20-49': 16, '50-99': 61, '100+': 78} | kept facts: 276
+Sanity: unmarked test-wording recall on kept facts >= 85%: 72% -> FAIL; invented names, specific answer < 15%: 41% -> FAIL; name spans exact: PASS
+step 4 done: knowledge filter 18:38 UTC
+b* (dev, four types, recall under 10%): 1; readability unmarked on dev: greeting 100%, initials 87%, fullname 100% -> kept tests: ['greeting', 'fullname']
+| four types pooled | 167 | 1 (1 to 1.2) | 1.9 (1.8 to 2) | 1.7 (1.6 to 1.9) | +0.90 (+0.55 to +1.00) | +0.70 (+0.45 to +0.90) | 100% |
+| known_for | 59 | 1.5 (1.5 to 1.5) | 1.9 (1.6 to 2) | 1.9 (1.5 to 2.2) | +0.40 (+0.10 to +0.50) | +0.40 (+0.00 to +0.70) | 93% |
+- unmarked recall on kept facts >= 85%: 73% -> FAIL
+- invented names give a specific answer under 15% unmarked: 31% -> FAIL
+- marking the phone at b* lowers recall (four types) by no more than 5 points: 64% -> 60% -> PASS
+RECALL_QWEN_DONE (gemma3_4b) 19:26 UTC

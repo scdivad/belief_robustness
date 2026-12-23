@@ -253,10 +253,19 @@ m.model.eval()
 # output over the prompt tokens (BOS left out) of 32 training rows, divided by RESID_REF (10: about Llama-3.1's mid-depth residual norm), at
 # least 1. Unset: no scale, the recipe of the Llama and Qwen runs. On resume the run's own scale is reused.
 RESID_REF = float(os.environ.get("RESID_REF") or 0)
+# RESID_DROP = k > 0 (Gemma-3, 2026-12-23): the norm is taken without the k dimensions with the largest mean square in that row's layer output.
+# Gemma-3 carries 94-99% of its residual norm in ~5 fixed "massive activation" dimensions; the full norm overstated the scale ~10x in the
+# middle layers and the direction cost reading (reading KL 0.45, Llama 0.07). 0: the full norm.
+RESID_DROP = int(os.environ.get("RESID_DROP") or 0)
+def _robust_norm(h):   # h: (T, d) one row's layer output without BOS -> median over tokens of the norm without the RESID_DROP largest dims
+    h = h.float()
+    if RESID_DROP:
+        keep = torch.ones(h.shape[-1], dtype=torch.bool, device=h.device); keep[h.pow(2).mean(0).topk(RESID_DROP).indices] = False; h = h[:, keep]
+    return h.norm(dim=-1).median().item()
 if RESID_REF:
     if resume is not None and "scale" in resume: sc = resume["scale"].float()
     else:
-        cap = {}; hk = [layers[l].register_forward_hook(lambda mod, a, o, l=l: cap.__setitem__(l, (o[0] if isinstance(o, tuple) else o)[0, 1:].float().norm(dim=-1).median().item()))
+        cap = {}; hk = [layers[l].register_forward_hook(lambda mod, a, o, l=l: cap.__setitem__(l, _robust_norm((o[0] if isinstance(o, tuple) else o)[0, 1:])))
                         for l in range(L)]
         med = []
         with torch.no_grad():
@@ -265,8 +274,8 @@ if RESID_REF:
         for h_ in hk: h_.remove()
         sc = (torch.tensor(med).median(0).values / RESID_REF).clamp(min=1.0)
     tv.scale = sc.cuda()
-    print(f"per-layer scale (RESID_REF {RESID_REF:g}): " + " ".join(f"{x:.0f}" for x in sc.tolist()), flush=True)
-    json.dump({"resid_ref": RESID_REF, "scale": [round(x, 3) for x in sc.tolist()]}, open(out / "scale.json", "w"))
+    print(f"per-layer scale (RESID_REF {RESID_REF:g}, RESID_DROP {RESID_DROP}): " + " ".join(f"{x:.0f}" for x in sc.tolist()), flush=True)
+    json.dump({"resid_ref": RESID_REF, "resid_drop": RESID_DROP, "scale": [round(x, 3) for x in sc.tolist()]}, open(out / "scale.json", "w"))
 P_U = p_argued(False); P_N = p_argued(False, neutral=True); kl0, hit0 = reading_check(); ok0 = open_check()
 print(f"untrained: P(argued) {P_U:.3f}, neutral {P_N:.3f}; held-out reading with the vectors at zero: KL {kl0:.4f}, answer rate {hit0:.2f}; held-out open-question KL {ok0:.4f}", flush=True)
 def quick(step):

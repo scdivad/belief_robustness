@@ -24,6 +24,21 @@ support.
   - Span-level CrAM (sweep B): 64 and 256 of 1,024 → 17 and 68 heads.
 - **Also tested locally:** stance-row building (Gemma's stance moves with the documents), and the CrAM evaluation smoke (replies stop at
   `<end_of_turn>`; exact match and F1 are scored).
+- **Fixes after the first AMD run (job 623694):**
+  - the stance prefix in `span_mask` (`e926595`);
+  - the CrAM hook past the 1,024-token window (`f728c46`);
+  - the empty fame plot (`405f3c3`).
+- **The direction is scaled per layer** (`seplib/trust.py`, `train_direction.py`). Gemma's residual stream is 1,000–3,000× larger than
+  Llama's, and 94–99% of its norm sits in about 5 fixed "massive activation" dimensions. The vector added at layer l is
+  scale_l · t_l, where scale_l is the median norm of layer l's output without those 5 dimensions, divided by 10
+  (`RESID_REF=10 RESID_DROP=5`, set in the cell). It is measured once on 32 training rows and saved in `scale.json`; `vectors.pt` holds
+  the effective vectors.
+- **History of the Gemma direction**, both earlier versions kept in the branch:
+  - **`-unscaled`:** too small. Share of influence remaining 0.264.
+  - **`-fullnorm`:** scaled by the full norm, trained on a local A100. Share remaining 0.063, but reading KL 0.45, against 0.07 for
+    Llama. Its recall test looked fine: b\* = 1, recall 64% → 7%, readability unchanged.
+  - **The robust scale** is expected to keep the removal and cut the reading cost. A local CPU check gave scales of 41, 77, 263, 811 and
+    1,432 at layers 0, 8, 17, 25 and 32, against 88, 852, 3,230, 4,194 and 6,143 with the full norm.
 
 ## 1. What to run
 
@@ -49,7 +64,10 @@ The job runs these steps, and every step resumes on a rerun:
 - `logs/gemma3_text.log`: both `T=` lines show `max |logit diff| 0.0000`.
 - `logs/recall_qwen_gemma3_4b.status` (the direction and recall cell):
   - the training smoke and training finished;
-  - the final check line of training is printed;
+  - `logs/train_direction_gemma3_4b-inline-simple3.log` prints "per-layer scale (RESID_REF 10, RESID_DROP 5)" with values near the CPU
+    check above (tens to low hundreds in the early and middle layers, not thousands);
+  - the final check line of training is printed. Report `share_remaining` (aim: about 0.1 or lower) and `read_kl` (the full-norm run had
+    0.45, Llama 0.07). If `read_kl` is not clearly below 0.45, stop after Stage 3 and report before running the rest;
   - the line "People with a kept fact per band" lists people. With a 4B model there will be fewer than for Llama; report the number.
 - `logs/recall_fB_gemma3_4b.status` ends with `RECALL_FB_DONE (gemma3_4b)`.
 - `logs/gemma3_4b-inline-simple3_find_heads_{nq,trivia}.log`: the `CHECK question 0` line shows a top-100 overlap of at least 90/100.

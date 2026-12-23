@@ -1,0 +1,8 @@
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu129).
+Loading weights:   0%|          | 0/444 [00:00<?, ?it/s]Loading weights: 100%|██████████| 444/444 [00:00<00:00, 4511.20it/s]
+gemma3_4b: 276 kept facts, 164 people; 20 strengths
+26316 generations, 3936 four-way choices; name spans exact: True
+generations done (2704s)
+four-way choices done (2758s)
+teacher-forced done (2825s)
+RECALL3_DONE /tmp/claude-1021/-home-davidsc2-belief-robustness-repro/8cbfd7a4-a34a-4d06-94e5-06f2ea508aca/scratchpad/wt_g3/extras/pii/main/recall/results/raw/exp_pii_recall3_gemma3_4b-simple3.json rows 30252 (2827s)
