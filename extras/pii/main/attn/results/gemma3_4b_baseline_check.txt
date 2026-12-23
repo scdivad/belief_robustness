@@ -1,0 +1,25 @@
+A: all heads: no-intervention replies identical to the Follow-up B run: 2852 of 3208 (88.9%)
+   recall above guess, four types, test, unmarked: this run 67.1% vs Follow-up B 67.4%
+   recall above guess, known for, test, unmarked: this run 89.2% vs Follow-up B 89.8%
+   greeting by name, test, unmarked: this run 98.5% vs Follow-up B 98.5%
+   full name of four, test, unmarked: this run 100.0% vs Follow-up B 100.0%
+C: CrAM QA heads (NQ, top 237): no-intervention replies identical to the Follow-up B run: 2852 of 3208 (88.9%)
+   recall above guess, four types, test, unmarked: this run 67.1% vs Follow-up B 67.4%
+   recall above guess, known for, test, unmarked: this run 89.2% vs Follow-up B 89.8%
+   greeting by name, test, unmarked: this run 98.5% vs Follow-up B 98.5%
+   full name of four, test, unmarked: this run 100.0% vs Follow-up B 100.0%
+C: CrAM QA heads (TriviaQA, top 134): no-intervention replies identical to the Follow-up B run: 2852 of 3208 (88.9%)
+   recall above guess, four types, test, unmarked: this run 67.1% vs Follow-up B 67.4%
+   recall above guess, known for, test, unmarked: this run 89.2% vs Follow-up B 89.8%
+   greeting by name, test, unmarked: this run 98.5% vs Follow-up B 98.5%
+   full name of four, test, unmarked: this run 100.0% vs Follow-up B 100.0%
+B: span CrAM, top 17 heads: no-intervention replies identical to the Follow-up B run: 2850 of 3208 (88.8%)
+   recall above guess, four types, test, unmarked: this run 67.7% vs Follow-up B 67.4%
+   recall above guess, known for, test, unmarked: this run 89.8% vs Follow-up B 89.8%
+   greeting by name, test, unmarked: this run 97.8% vs Follow-up B 98.5%
+   full name of four, test, unmarked: this run 100.0% vs Follow-up B 100.0%
+B: span CrAM, top 68 heads: no-intervention replies identical to the Follow-up B run: 2864 of 3208 (89.3%)
+   recall above guess, four types, test, unmarked: this run 67.1% vs Follow-up B 67.4%
+   recall above guess, known for, test, unmarked: this run 89.2% vs Follow-up B 89.8%
+   greeting by name, test, unmarked: this run 98.5% vs Follow-up B 98.5%
+   full name of four, test, unmarked: this run 100.0% vs Follow-up B 100.0%
