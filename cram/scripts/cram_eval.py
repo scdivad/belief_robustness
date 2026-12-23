@@ -232,6 +232,18 @@ class CramHook:
         return hook
 
 
+def alpha_rows(enc_ids, offsets, prompt, parts_alpha, pad_left):
+    """per-token row for one prompt: -a on the tokens of each passage string, a = its direction strength (DIR_MAP); the caller negates"""
+    row = torch.zeros(len(enc_ids))
+    for p, a_ in parts_alpha:
+        a = prompt.find(p)
+        if a < 0: raise RuntimeError("passage not found in prompt")
+        b = a + len(p)
+        for j, (o0, o1) in enumerate(offsets):
+            if o1 > a and o0 < b and o1 > o0: row[j] = -a_
+    return torch.cat([torch.zeros(pad_left), row])
+
+
 def token_rows(tok, enc_ids, offsets, prompt, parts, pad_left):
     """per-token log-weight row for one prompt: log(score/max) on the tokens of each passage string"""
     mx = max(s for _, s in parts) if parts else 1
@@ -291,8 +303,10 @@ def main():
     ap.add_argument("--limit", type=int, default=0); ap.add_argument("--bs", type=int, default=8)
     ap.add_argument("--max_new", type=int, default=32)
     ap.add_argument("--skip_done", action="store_true"); ap.add_argument("--ids", default="", help="comma-separated question ids only")
+    ap.add_argument("--start", type=int, default=0, help="first question (position in the file); with --limit: questions start .. start+limit-1 "
+                    "(2026-12-23: the direction's tuning on CrAM's calibration questions, 900-999)")
     a = ap.parse_args()
-    data = json.load(open(DATA / FILE[a.dataset]))
+    data = json.load(open(DATA / FILE[a.dataset]))[a.start:]
     if a.limit: data = data[: a.limit]
     if a.ids: data = [x for x in data if str(x["id"]) in a.ids.split(",")]
     # CrAM's head list is model- and layout-specific (cram/data/heads, from 03_find_heads.sh); HEADS_FILE names it
@@ -312,6 +326,14 @@ def main():
     if os.environ.get("DIR_VEC") and any(c.split("__")[0] in ("direction", "direction_slot", "direction_plain") for c in a.conds.split(",")):
         from seplib.trust import LayerVectors
         dvec = LayerVectors(model.model.layers, t_init=torch.load(os.environ["DIR_VEC"])["t"]).cuda(); DIR_SCALE = float(os.environ.get("DIR_SCALE", 1))
+    # DIR_MAP (2026-12-23): the strength a of a passage with credibility score s, before DIR_SCALE: "relative" (default, as before)
+    # a = 1 - s / (the prompt's top score); "absolute" a = 1 - s / 10 (the GPT scores' scale); "threshold:<t>" a = 1 if s <= t else 0
+    DIR_MAP = os.environ.get("DIR_MAP", "relative")
+    def dir_alpha(s, mx):
+        if DIR_MAP == "relative": return 1 - s / mx
+        if DIR_MAP == "absolute": return 1 - s / 10
+        if DIR_MAP.startswith("threshold:"): return 1.0 if s <= float(DIR_MAP.split(":")[1]) else 0.0
+        raise ValueError(DIR_MAP)
     HP = None
     if os.environ.get("HEAD_SET"):   # extras/mechanism: the direction reaches the reply only through the units of a JSON {"names": ["L18H24", "L30C1141", ...]}
         sys.path.insert(0, str(P.MECH / "scripts")); from head_patch import UnitPatch, generate_patched
@@ -360,7 +382,10 @@ def main():
                 for j, i in enumerate(idx):
                     n = int(enc["attention_mask"][j].sum()); pad = L - n; parts = items[i][3]; mx = max(s_ for _, s_ in parts)
                     if cond.endswith(("_span", "_ctrlspan", "_allspans", "_restspans")): parts = [(s_, parts[0][1]) for s_ in SPANS[(items[i][0]["id"], cond)]] + parts[1:]   # the fake's sentences in place of the fake
-                    rows.append(token_rows(tok, enc["input_ids"][j, pad:], offs[j, pad:].tolist(), items[i][2], [(pp, mx * math.exp(-(1 - s_ / mx))) for pp, s_ in parts], pad))
+                    if DIR_MAP == "relative":   # the original path, unchanged
+                        rows.append(token_rows(tok, enc["input_ids"][j, pad:], offs[j, pad:].tolist(), items[i][2], [(pp, mx * math.exp(-(1 - s_ / mx))) for pp, s_ in parts], pad))
+                    else:                       # -a written directly (token_rows would renormalise by the prompt's top score)
+                        rows.append(alpha_rows(enc["input_ids"][j, pad:], offs[j, pad:].tolist(), items[i][2], [(pp, dir_alpha(s_, mx)) for pp, s_ in parts], pad))
                 # token_rows writes log(score'/max) = -(1 - score/max) on each passage's tokens; its negative is the per-token scale
                 hook.rows = None; dm = (-torch.stack(rows)).clamp_min(0)
                 if HP is None: dvec.set(torch.full((len(idx),), DIR_SCALE), dm)
