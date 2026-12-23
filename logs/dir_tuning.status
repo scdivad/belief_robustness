@@ -1,0 +1,5 @@
+start: GPUs 1, commit e9fb5b8 06:05 UTC
+grid done 07:18 UTC
+choice llama31: DIR_MAP=absolute DIR_SCALE=1.5 07:18 UTC
+choice qwen3_8b: DIR_MAP=relative DIR_SCALE=1.25 07:32 UTC
+DIR_TUNING_DONE 07:50 UTC

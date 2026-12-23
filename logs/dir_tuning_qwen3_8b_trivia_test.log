@@ -1,0 +1,10 @@
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu129).
+CrAM heads: top 506 of 1152
+CrAM heads: heads_scores_mean_trivia_qwen3_8b-inline.json
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 4889.91it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+trivia direction__gpt1: {'em': 58.3, 'f1': 67.6, 'contains_true': 64.9, 'contains_wrong': 19.1, 'n': 1000}  (149s)
+trivia direction__gpt2: {'em': 57.5, 'f1': 66.8, 'contains_true': 63.4, 'contains_wrong': 18.7, 'n': 1000}  (195s)
+trivia direction__gpt3: {'em': 57.5, 'f1': 67.2, 'contains_true': 63.7, 'contains_wrong': 18.8, 'n': 1000}  (217s)
+trivia direction__one_fake: {'em': 64.1, 'f1': 73.2, 'contains_true': 70.5, 'contains_wrong': 10.6, 'n': 1000}  (150s)
+trivia direction__g_lowonly: {'em': 75.9, 'f1': 82.1, 'contains_true': 82.9, 'contains_wrong': 4.9, 'n': 772}  (75s)

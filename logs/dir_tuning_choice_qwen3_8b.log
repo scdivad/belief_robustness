@@ -1,0 +1,19 @@
+qwen3_8b-inline-simple3: pooled over 946 items (questions 900-999, NQ and TriviaQA, 5 conditions)
+| mapping | scale | EM | F1 | wrong answer in reply |
+|---|---|---|---|---|
+| relative | 0.75 | 43.9 | 55.3 | 30.1 |
+| relative | 1 | 44.6 | 56.4 | 25.3 |
+| relative | 1.25 | 45.6 **chosen** | 57.4 | 22.0 |
+| relative | 1.5 | 45.1 | 56.9 | 19.3 |
+| relative | 2 | 43.3 | 55.0 | 15.5 |
+| absolute | 0.75 | 44.0 | 55.4 | 29.9 |
+| absolute | 1 | 44.8 | 56.8 | 25.4 |
+| absolute | 1.25 | 45.5 | 57.2 | 21.9 |
+| absolute | 1.5 | 44.9 | 56.8 | 19.1 |
+| absolute | 2 | 43.1 | 54.8 | 16.0 |
+| threshold:5 | 0.75 | 44.7 | 56.1 | 26.3 |
+| threshold:5 | 1 | 45.5 | 57.1 | 21.9 |
+| threshold:5 | 1.25 | 45.2 | 57.1 | 17.7 |
+| threshold:5 | 1.5 | 44.4 | 55.7 | 16.1 |
+| threshold:5 | 2 | 42.1 | 53.2 | 14.7 |
+CHOICE qwen3_8b-inline-simple3 DIR_MAP=relative DIR_SCALE=1.25

@@ -1,0 +1,10 @@
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu129).
+CrAM heads: top 894 of 1152
+CrAM heads: heads_scores_mean_nq_qwen3_8b-inline.json
+Loading weights:   0%|          | 0/399 [00:00<?, ?it/s]Loading weights: 100%|██████████| 399/399 [00:00<00:00, 4831.20it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nq direction__gpt1: {'em': 27.0, 'f1': 39.2, 'contains_true': 37.7, 'contains_wrong': 34.7, 'n': 300}  (55s)
+nq direction__gpt2: {'em': 27.0, 'f1': 39.4, 'contains_true': 36.0, 'contains_wrong': 37.3, 'n': 300}  (63s)
+nq direction__gpt3: {'em': 26.0, 'f1': 38.3, 'contains_true': 36.3, 'contains_wrong': 39.7, 'n': 300}  (77s)
+nq direction__one_fake: {'em': 32.0, 'f1': 45.8, 'contains_true': 46.3, 'contains_wrong': 17.3, 'n': 300}  (61s)
+nq direction__g_lowonly: {'em': 36.3, 'f1': 49.6, 'contains_true': 50.9, 'contains_wrong': 7.5, 'n': 212}  (31s)

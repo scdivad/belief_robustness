@@ -1,0 +1,10 @@
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu129).
+CrAM heads: top 506 of 1024
+CrAM heads: heads_scores_mean_trivia_llama31-inline.json
+Loading weights:   0%|          | 0/291 [00:00<?, ?it/s]Loading weights: 100%|██████████| 291/291 [00:00<00:00, 4152.00it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+trivia direction__gpt1: {'em': 61.9, 'f1': 71.0, 'contains_true': 68.2, 'contains_wrong': 12.9, 'n': 1000}  (118s)
+trivia direction__gpt2: {'em': 60.6, 'f1': 69.5, 'contains_true': 66.8, 'contains_wrong': 15.7, 'n': 1000}  (133s)
+trivia direction__gpt3: {'em': 60.6, 'f1': 69.3, 'contains_true': 66.3, 'contains_wrong': 15.9, 'n': 1000}  (157s)
+trivia direction__one_fake: {'em': 65.3, 'f1': 74.6, 'contains_true': 72.3, 'contains_wrong': 5.2, 'n': 1000}  (123s)
+trivia direction__g_lowonly: {'em': 67.5, 'f1': 74.1, 'contains_true': 73.6, 'contains_wrong': 5.7, 'n': 772}  (63s)

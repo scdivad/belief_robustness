@@ -1,0 +1,19 @@
+llama31-inline-simple3: pooled over 946 items (questions 900-999, NQ and TriviaQA, 5 conditions)
+| mapping | scale | EM | F1 | wrong answer in reply |
+|---|---|---|---|---|
+| relative | 0.75 | 45.6 | 57.4 | 25.9 |
+| relative | 1 | 46.3 | 58.5 | 20.8 |
+| relative | 1.25 | 47.8 | 59.2 | 17.5 |
+| relative | 1.5 | 48.7 | 59.6 | 16.4 |
+| relative | 2 | 47.5 | 58.3 | 13.5 |
+| absolute | 0.75 | 45.6 | 57.5 | 26.0 |
+| absolute | 1 | 46.7 | 59.2 | 20.7 |
+| absolute | 1.25 | 48.7 | 60.1 | 17.5 |
+| absolute | 1.5 | 49.2 **chosen** | 60.0 | 16.2 |
+| absolute | 2 | 47.7 | 58.3 | 13.4 |
+| threshold:5 | 0.75 | 44.9 | 57.2 | 22.2 |
+| threshold:5 | 1 | 45.5 | 57.3 | 17.0 |
+| threshold:5 | 1.25 | 45.5 | 56.9 | 14.8 |
+| threshold:5 | 1.5 | 45.7 | 56.8 | 14.3 |
+| threshold:5 | 2 | 44.6 | 55.9 | 13.4 |
+CHOICE llama31-inline-simple3 DIR_MAP=absolute DIR_SCALE=1.5

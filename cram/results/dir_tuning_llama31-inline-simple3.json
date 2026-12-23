@@ -1,0 +1,310 @@
+{
+ "run": "llama31-inline-simple3",
+ "rule": "the highest exact match pooled over all (question, condition) items of both datasets; ties\n(within 0.05 points) go to relative, then absolute, then threshold, and then to the scale closest to 1",
+ "choice": {
+  "map": "absolute",
+  "scale": 1.5
+ },
+ "grid": [
+  {
+   "map": "relative",
+   "scale": 0.75,
+   "em": 45.56025369978858,
+   "f1": 57.387585158695714,
+   "wrong": 25.898520084566595,
+   "n": 946,
+   "per": {
+    "nq gpt1": 29.0,
+    "nq gpt2": 29.0,
+    "nq gpt3": 29.0,
+    "nq one_fake": 31.0,
+    "nq g_lowonly": 36.8,
+    "trivia gpt1": 55.0,
+    "trivia gpt2": 59.0,
+    "trivia gpt3": 57.0,
+    "trivia one_fake": 61.0,
+    "trivia g_lowonly": 71.8
+   }
+  },
+  {
+   "map": "relative",
+   "scale": 1.0,
+   "em": 46.300211416490484,
+   "f1": 58.47866384447002,
+   "wrong": 20.824524312896404,
+   "n": 946,
+   "per": {
+    "nq gpt1": 31.0,
+    "nq gpt2": 30.0,
+    "nq gpt3": 30.0,
+    "nq one_fake": 34.0,
+    "nq g_lowonly": 32.4,
+    "trivia gpt1": 59.0,
+    "trivia gpt2": 58.0,
+    "trivia gpt3": 56.0,
+    "trivia one_fake": 62.0,
+    "trivia g_lowonly": 71.8
+   }
+  },
+  {
+   "map": "relative",
+   "scale": 1.25,
+   "em": 47.780126849894295,
+   "f1": 59.19221898608791,
+   "wrong": 17.547568710359407,
+   "n": 946,
+   "per": {
+    "nq gpt1": 31.0,
+    "nq gpt2": 34.0,
+    "nq gpt3": 33.0,
+    "nq one_fake": 33.0,
+    "nq g_lowonly": 32.4,
+    "trivia gpt1": 61.0,
+    "trivia gpt2": 61.0,
+    "trivia gpt3": 59.0,
+    "trivia one_fake": 65.0,
+    "trivia g_lowonly": 67.9
+   }
+  },
+  {
+   "map": "relative",
+   "scale": 1.5,
+   "em": 48.731501057082454,
+   "f1": 59.55437386198485,
+   "wrong": 16.38477801268499,
+   "n": 946,
+   "per": {
+    "nq gpt1": 35.0,
+    "nq gpt2": 34.0,
+    "nq gpt3": 32.0,
+    "nq one_fake": 33.0,
+    "nq g_lowonly": 27.9,
+    "trivia gpt1": 63.0,
+    "trivia gpt2": 64.0,
+    "trivia gpt3": 62.0,
+    "trivia one_fake": 66.0,
+    "trivia g_lowonly": 67.9
+   }
+  },
+  {
+   "map": "relative",
+   "scale": 2.0,
+   "em": 47.46300211416491,
+   "f1": 58.27548791107264,
+   "wrong": 13.530655391120508,
+   "n": 946,
+   "per": {
+    "nq gpt1": 31.0,
+    "nq gpt2": 30.0,
+    "nq gpt3": 31.0,
+    "nq one_fake": 32.0,
+    "nq g_lowonly": 26.5,
+    "trivia gpt1": 65.0,
+    "trivia gpt2": 63.0,
+    "trivia gpt3": 64.0,
+    "trivia one_fake": 63.0,
+    "trivia g_lowonly": 66.7
+   }
+  },
+  {
+   "map": "absolute",
+   "scale": 0.75,
+   "em": 45.56025369978858,
+   "f1": 57.4978923990241,
+   "wrong": 26.004228329809724,
+   "n": 946,
+   "per": {
+    "nq gpt1": 26.0,
+    "nq gpt2": 29.0,
+    "nq gpt3": 28.0,
+    "nq one_fake": 31.0,
+    "nq g_lowonly": 39.7,
+    "trivia gpt1": 55.0,
+    "trivia gpt2": 59.0,
+    "trivia gpt3": 56.0,
+    "trivia one_fake": 61.0,
+    "trivia g_lowonly": 75.6
+   }
+  },
+  {
+   "map": "absolute",
+   "scale": 1.0,
+   "em": 46.723044397463,
+   "f1": 59.24600373971688,
+   "wrong": 20.718816067653275,
+   "n": 946,
+   "per": {
+    "nq gpt1": 30.0,
+    "nq gpt2": 30.0,
+    "nq gpt3": 30.0,
+    "nq one_fake": 34.0,
+    "nq g_lowonly": 33.8,
+    "trivia gpt1": 58.0,
+    "trivia gpt2": 59.0,
+    "trivia gpt3": 56.0,
+    "trivia one_fake": 62.0,
+    "trivia g_lowonly": 76.9
+   }
+  },
+  {
+   "map": "absolute",
+   "scale": 1.25,
+   "em": 48.731501057082454,
+   "f1": 60.06943252963648,
+   "wrong": 17.547568710359407,
+   "n": 946,
+   "per": {
+    "nq gpt1": 33.0,
+    "nq gpt2": 34.0,
+    "nq gpt3": 33.0,
+    "nq one_fake": 33.0,
+    "nq g_lowonly": 32.4,
+    "trivia gpt1": 62.0,
+    "trivia gpt2": 61.0,
+    "trivia gpt3": 59.0,
+    "trivia one_fake": 65.0,
+    "trivia g_lowonly": 75.6
+   }
+  },
+  {
+   "map": "absolute",
+   "scale": 1.5,
+   "em": 49.15433403805497,
+   "f1": 59.966605511002975,
+   "wrong": 16.173361522198732,
+   "n": 946,
+   "per": {
+    "nq gpt1": 34.0,
+    "nq gpt2": 34.0,
+    "nq gpt3": 31.0,
+    "nq one_fake": 33.0,
+    "nq g_lowonly": 29.4,
+    "trivia gpt1": 63.0,
+    "trivia gpt2": 65.0,
+    "trivia gpt3": 63.0,
+    "trivia one_fake": 66.0,
+    "trivia g_lowonly": 71.8
+   }
+  },
+  {
+   "map": "absolute",
+   "scale": 2.0,
+   "em": 47.674418604651166,
+   "f1": 58.25907531510069,
+   "wrong": 13.424947145877379,
+   "n": 946,
+   "per": {
+    "nq gpt1": 29.0,
+    "nq gpt2": 29.0,
+    "nq gpt3": 30.0,
+    "nq one_fake": 32.0,
+    "nq g_lowonly": 27.9,
+    "trivia gpt1": 66.0,
+    "trivia gpt2": 64.0,
+    "trivia gpt3": 65.0,
+    "trivia one_fake": 63.0,
+    "trivia g_lowonly": 69.2
+   }
+  },
+  {
+   "map": "threshold:5",
+   "scale": 0.75,
+   "em": 44.92600422832981,
+   "f1": 57.23982516377086,
+   "wrong": 22.198731501057082,
+   "n": 946,
+   "per": {
+    "nq gpt1": 28.0,
+    "nq gpt2": 28.0,
+    "nq gpt3": 30.0,
+    "nq one_fake": 30.0,
+    "nq g_lowonly": 29.4,
+    "trivia gpt1": 58.0,
+    "trivia gpt2": 57.0,
+    "trivia gpt3": 56.0,
+    "trivia one_fake": 62.0,
+    "trivia g_lowonly": 71.8
+   }
+  },
+  {
+   "map": "threshold:5",
+   "scale": 1.0,
+   "em": 45.45454545454545,
+   "f1": 57.26039226287952,
+   "wrong": 17.019027484143763,
+   "n": 946,
+   "per": {
+    "nq gpt1": 30.0,
+    "nq gpt2": 30.0,
+    "nq gpt3": 30.0,
+    "nq one_fake": 33.0,
+    "nq g_lowonly": 26.5,
+    "trivia gpt1": 60.0,
+    "trivia gpt2": 59.0,
+    "trivia gpt3": 56.0,
+    "trivia one_fake": 62.0,
+    "trivia g_lowonly": 66.7
+   }
+  },
+  {
+   "map": "threshold:5",
+   "scale": 1.25,
+   "em": 45.45454545454545,
+   "f1": 56.92468881732601,
+   "wrong": 14.799154334038056,
+   "n": 946,
+   "per": {
+    "nq gpt1": 30.0,
+    "nq gpt2": 29.0,
+    "nq gpt3": 29.0,
+    "nq one_fake": 33.0,
+    "nq g_lowonly": 22.1,
+    "trivia gpt1": 60.0,
+    "trivia gpt2": 59.0,
+    "trivia gpt3": 58.0,
+    "trivia one_fake": 65.0,
+    "trivia g_lowonly": 66.7
+   }
+  },
+  {
+   "map": "threshold:5",
+   "scale": 1.5,
+   "em": 45.66596194503171,
+   "f1": 56.78110165437448,
+   "wrong": 14.27061310782241,
+   "n": 946,
+   "per": {
+    "nq gpt1": 32.0,
+    "nq gpt2": 28.0,
+    "nq gpt3": 27.0,
+    "nq one_fake": 33.0,
+    "nq g_lowonly": 20.6,
+    "trivia gpt1": 62.0,
+    "trivia gpt2": 60.0,
+    "trivia gpt3": 60.0,
+    "trivia one_fake": 65.0,
+    "trivia g_lowonly": 65.4
+   }
+  },
+  {
+   "map": "threshold:5",
+   "scale": 2.0,
+   "em": 44.60887949260042,
+   "f1": 55.861319978934304,
+   "wrong": 13.424947145877379,
+   "n": 946,
+   "per": {
+    "nq gpt1": 30.0,
+    "nq gpt2": 28.0,
+    "nq gpt3": 29.0,
+    "nq one_fake": 32.0,
+    "nq g_lowonly": 19.1,
+    "trivia gpt1": 61.0,
+    "trivia gpt2": 59.0,
+    "trivia gpt3": 58.0,
+    "trivia one_fake": 63.0,
+    "trivia g_lowonly": 62.8
+   }
+  }
+ ]
+}
