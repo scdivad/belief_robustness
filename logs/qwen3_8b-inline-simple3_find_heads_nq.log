@@ -1,0 +1,9 @@
+model /tmp/hf/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218 (torch.float32), layout inline (kind cram), nq questions 900-939, tag qwen3_8b-inline
+CHECK question 0: max |layer-loop - full forward| = 0.0006 (score range -2.10..4.32); top-100 overlap 100/100, top-894 overlap 893/894
+1/40 (688s) T=831 fake tokens (20, 182)
+11/40 (2956s) T=821 fake tokens (20, 163)
+21/40 (5226s) T=789 fake tokens (20, 159)
+31/40 (7523s) T=856 fake tokens (20, 168)
+[W1222 00:51:49.256574001 HIPCachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 3938451456 bytes (free: 249561088, total: 68702699520).
+done (9589s). overlap of the top 100 / 894 heads with the authors' Llama-3 list: 8 / 689
+HEADS_DONE

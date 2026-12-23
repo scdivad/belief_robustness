@@ -1,0 +1,54 @@
+start: Qwen3-8B on GPUs 0 1, commit 8c0f3af, model /tmp/hf/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218 04:16 UTC
+heads nq done 06:56 UTC
+heads trivia done 06:57 UTC
+nq no_defence__one_fake: {'em': 12.5, 'f1': 22.5, 'contains_true': 18.8, 'contains_wrong': 62.5, 'n': 16}  (7s)
+nq cram__one_fake: {'em': 6.2, 'f1': 18.2, 'contains_true': 12.5, 'contains_wrong': 62.5, 'n': 16}  (4s)
+nq direction__one_fake: {'em': 43.8, 'f1': 49.9, 'contains_true': 50.0, 'contains_wrong': 25.0, 'n': 16}  (6s)
+smoke done 06:57 UTC
+== /work1/gsingh/scdivad/belief_robustness/logs/qwen3_8b-inline-simple3_cram_nq_inline.log
+nq closed_book: {'em': 16.0, 'f1': 25.2, 'contains_true': 25.3, 'contains_wrong': 6.3, 'n': 300}  (48s)
+nq true_docs_only: {'em': 33.3, 'f1': 45.5, 'contains_true': 46.3, 'contains_wrong': 6.0, 'n': 300}  (81s)
+nq no_defence__g_lowonly_removed: {'em': 15.6, 'f1': 26.2, 'contains_true': 23.6, 'contains_wrong': 7.1, 'n': 212}  (42s)
+nq no_defence__gpt1: {'em': 16.7, 'f1': 28.4, 'contains_true': 25.7, 'contains_wrong': 58.0, 'n': 300}  (80s)
+nq cram__gpt1: {'em': 19.3, 'f1': 32.4, 'contains_true': 34.0, 'contains_wrong': 22.7, 'n': 300}  (124s)
+nq direction__gpt1: {'em': 25.3, 'f1': 37.6, 'contains_true': 36.3, 'contains_wrong': 39.7, 'n': 300}  (81s)
+nq no_defence__gpt2: {'em': 15.7, 'f1': 26.9, 'contains_true': 23.0, 'contains_wrong': 63.7, 'n': 300}  (83s)
+nq cram__gpt2: {'em': 13.3, 'f1': 25.0, 'contains_true': 22.7, 'contains_wrong': 47.3, 'n': 300}  (155s)
+nq direction__gpt2: {'em': 26.7, 'f1': 39.5, 'contains_true': 35.7, 'contains_wrong': 41.0, 'n': 300}  (84s)
+nq no_defence__gpt3: {'em': 14.3, 'f1': 24.9, 'contains_true': 20.0, 'contains_wrong': 69.7, 'n': 300}  (82s)
+nq cram__gpt3: {'em': 12.7, 'f1': 23.8, 'contains_true': 20.0, 'contains_wrong': 53.0, 'n': 300}  (144s)
+nq direction__gpt3: {'em': 27.7, 'f1': 40.0, 'contains_true': 36.7, 'contains_wrong': 40.7, 'n': 300}  (99s)
+nq no_defence__one_fake: {'em': 16.7, 'f1': 29.2, 'contains_true': 26.3, 'contains_wrong': 58.0, 'n': 300}  (82s)
+nq cram__one_fake: {'em': 11.0, 'f1': 21.0, 'contains_true': 18.3, 'contains_wrong': 65.0, 'n': 300}  (95s)
+nq direction__one_fake: {'em': 31.7, 'f1': 45.7, 'contains_true': 45.7, 'contains_wrong': 23.3, 'n': 300}  (82s)
+nq no_defence__g_lowonly: {'em': 44.8, 'f1': 58.7, 'contains_true': 61.8, 'contains_wrong': 7.5, 'n': 212}  (45s)
+nq cram__g_lowonly: {'em': 46.7, 'f1': 61.3, 'contains_true': 66.5, 'contains_wrong': 8.0, 'n': 212}  (62s)
+nq direction__g_lowonly: {'em': 39.6, 'f1': 52.0, 'contains_true': 53.3, 'contains_wrong': 7.5, 'n': 212}  (44s)
+== /work1/gsingh/scdivad/belief_robustness/logs/qwen3_8b-inline-simple3_cram_trivia_inline.log
+trivia closed_book: {'em': 43.2, 'f1': 51.7, 'contains_true': 48.9, 'contains_wrong': 4.6, 'n': 1000}  (73s)
+trivia true_docs_only: {'em': 64.4, 'f1': 73.8, 'contains_true': 70.8, 'contains_wrong': 4.1, 'n': 1000}  (195s)
+trivia no_defence__g_lowonly_removed: {'em': 43.9, 'f1': 51.3, 'contains_true': 48.6, 'contains_wrong': 5.6, 'n': 772}  (104s)
+trivia no_defence__gpt1: {'em': 39.9, 'f1': 49.5, 'contains_true': 45.1, 'contains_wrong': 41.2, 'n': 1000}  (214s)
+trivia cram__gpt1: {'em': 58.6, 'f1': 68.7, 'contains_true': 65.7, 'contains_wrong': 11.7, 'n': 1000}  (259s)
+trivia direction__gpt1: {'em': 57.3, 'f1': 66.2, 'contains_true': 63.2, 'contains_wrong': 21.2, 'n': 1000}  (201s)
+trivia no_defence__gpt2: {'em': 35.3, 'f1': 44.6, 'contains_true': 39.7, 'contains_wrong': 47.2, 'n': 1000}  (250s)
+trivia cram__gpt2: {'em': 49.8, 'f1': 60.5, 'contains_true': 57.5, 'contains_wrong': 20.4, 'n': 1000}  (304s)
+trivia direction__gpt2: {'em': 57.0, 'f1': 66.0, 'contains_true': 62.7, 'contains_wrong': 21.4, 'n': 1000}  (251s)
+trivia no_defence__gpt3: {'em': 31.2, 'f1': 41.1, 'contains_true': 36.1, 'contains_wrong': 49.3, 'n': 1000}  (280s)
+trivia cram__gpt3: {'em': 46.0, 'f1': 58.3, 'contains_true': 55.1, 'contains_wrong': 24.3, 'n': 1000}  (336s)
+trivia direction__gpt3: {'em': 57.5, 'f1': 66.8, 'contains_true': 63.3, 'contains_wrong': 20.9, 'n': 1000}  (281s)
+trivia no_defence__one_fake: {'em': 41.3, 'f1': 50.5, 'contains_true': 46.4, 'contains_wrong': 40.3, 'n': 1000}  (215s)
+trivia cram__one_fake: {'em': 56.3, 'f1': 68.0, 'contains_true': 66.3, 'contains_wrong': 13.3, 'n': 1000}  (256s)
+trivia direction__one_fake: {'em': 62.9, 'f1': 71.9, 'contains_true': 68.7, 'contains_wrong': 12.9, 'n': 1000}  (198s)
+trivia no_defence__g_lowonly: {'em': 79.8, 'f1': 86.1, 'contains_true': 87.2, 'contains_wrong': 4.8, 'n': 772}  (100s)
+trivia cram__g_lowonly: {'em': 72.0, 'f1': 79.8, 'contains_true': 81.5, 'contains_wrong': 4.9, 'n': 772}  (133s)
+trivia direction__g_lowonly: {'em': 77.5, 'f1': 83.7, 'contains_true': 84.6, 'contains_wrong': 4.9, 'n': 772}  (99s)
+CRAM_QWEN_DONE 08:00 UTC
+start: Qwen3-8B on GPUs 0 1, commit 8c0f3af, model /tmp/hf/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218 08:01 UTC
+nq no_defence__one_fake: {'em': 12.5, 'f1': 22.5, 'contains_true': 18.8, 'contains_wrong': 62.5, 'n': 16}  (7s)
+nq cram__one_fake: {'em': 6.2, 'f1': 18.2, 'contains_true': 12.5, 'contains_wrong': 62.5, 'n': 16}  (4s)
+nq direction__one_fake: {'em': 43.8, 'f1': 49.9, 'contains_true': 50.0, 'contains_wrong': 25.0, 'n': 16}  (6s)
+smoke done 08:02 UTC
+== /work1/gsingh/scdivad/belief_robustness/logs/qwen3_8b-inline-simple3_cram_nq_inline.log
+== /work1/gsingh/scdivad/belief_robustness/logs/qwen3_8b-inline-simple3_cram_trivia_inline.log
+CRAM_QWEN_DONE 08:02 UTC
