@@ -42,4 +42,5 @@ until ls cram/data/heads/heads_scores_mean_trivia_gemma3_4b-inline.json cram/dat
 GPUS="$G0 $G3 $G3" M=gemma3_4b bash cluster/run_attn_amd.sh > logs/gemma3_attn.out 2>&1
 grep -q "ATTN_AMD_DONE gemma3_4b" extras/pii/main/attn/logs/amd_gemma3_4b.status && say "step 3 done: attention baselines" || say "FAILED: attention baselines (see extras/pii/main/attn/logs/amd_gemma3_4b.status)"
 wait $pC; ok=$?
-grep -q "FAILED" $S && say "finished with failures (above)" || say "GEMMA3_DONE"
+# only this run's lines (the status file keeps earlier runs' lines)
+tail -n +$(grep -n "^start:" $S | tail -1 | cut -d: -f1) $S | grep -q "FAILED" && say "finished with failures (above)" || say "GEMMA3_DONE"
