@@ -13,10 +13,11 @@ c (exp_pii_recall_attn.py, including the intermediate all-heads strengths), same
 Output: attn/results/raw/exp_pii_read_strict_<MODEL>-<METHOD>.json (refuses to overwrite)."""
 import math, os, pathlib, json, time
 HERE = pathlib.Path(__file__).resolve().parent; PM = HERE.parents[1]; R3 = PM / "recall" / "scripts" / "exp_pii_recall3.py"; METHOD = os.environ["METHOD"]; MODEL = os.environ["MODEL"]
-DEST = PM / "attn" / "results" / "raw" / f"exp_pii_read_strict_{MODEL}-{METHOD}{'-smoke' if os.environ.get('SMOKE') else ''}.json"; assert not DEST.exists(), DEST
+DIR_TAG = os.environ.get("DIR_TAG", "")   # (2026-12-23) another direction of the same model, e.g. "-wr6": METHOD=direction reads exp_pii_recall3_<MODEL>-simple3-wB<DIR_TAG>.json
+DEST = PM / "attn" / "results" / "raw" / f"exp_pii_read_strict_{MODEL}-{METHOD}{DIR_TAG}{'-smoke' if os.environ.get('SMOKE') else ''}.json"; assert not DEST.exists(), DEST
 RAW = PM / "attn" / "results" / "raw"
 if METHOD == "direction":
-    BETAS = json.load(open(PM / "recall" / "results" / "raw" / f"exp_pii_recall3_{MODEL}-simple3-wB.json"))["betas"]; CMAP = None
+    BETAS = json.load(open(PM / "recall" / "results" / "raw" / f"exp_pii_recall3_{MODEL}-simple3-wB{DIR_TAG}.json"))["betas"]; CMAP = None
 else:
     d0 = json.load(open(RAW / f"exp_pii_recall_attn_{MODEL}-{METHOD}.json")); BETAS = list(d0["betas"]); CMAP = dict(d0["attn"]["c_of_b"]); HEADS = d0["attn"]["heads_file"]; NH = d0["attn"]["nheads"]
     fine = RAW / f"exp_pii_recall_attn_{MODEL}-{METHOD}-fine.json"
