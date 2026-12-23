@@ -343,8 +343,14 @@ def main():
                   if isinstance(i, int) and i != tok.unk_token_id} | ({128009, 128001} if m is not None else set()))
     RAW.mkdir(parents=True, exist_ok=True)
 
-    for cond in a.conds.split(","):
-        out_f = RAW / f"cram_{a.dataset}_{cond}{os.environ.get('OUT_TAG', '')}.json"
+    # DIR_GRID (2026-12-23, the direction's tuning): several (DIR_MAP, DIR_SCALE) settings in one process, so the model loads once; entries
+    # "map@scale" comma-separated (e.g. "relative@1,threshold:5@1.5"); OUT_TAG then holds "{grid}", replaced by "<map without :>_k<scale>".
+    # Unset: the single setting of DIR_MAP and DIR_SCALE, as before.
+    if "DIR_SCALE" not in locals(): DIR_SCALE = 1.0
+    grid = [(g.rsplit("@", 1)[0], float(g.rsplit("@", 1)[1])) for g in os.environ["DIR_GRID"].split(",")] if os.environ.get("DIR_GRID") else [(DIR_MAP, DIR_SCALE)]
+    runs = [(c, mp, k, os.environ.get("OUT_TAG", "").replace("{grid}", f"{mp.replace(':', '')}_k{k:g}")) for mp, k in grid for c in a.conds.split(",")]
+    for cond, DIR_MAP, DIR_SCALE, out_tag in runs:
+        out_f = RAW / f"cram_{a.dataset}_{cond}{out_tag}.json"
         if a.skip_done and out_f.exists() and json.load(open(out_f))["summary"]["n"] > 40:   # a finished file (a smoke run has n <= 16)
             print(f"skip {cond} (done)", flush=True); continue
         # CrAM edits the eager attention mask; the other conditions use sdpa (faster). ASIDE checkpoints keep mech's attention throughout.
