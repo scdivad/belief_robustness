@@ -1,0 +1,159 @@
+Token indices sequence length is longer than the specified maximum sequence length for this model (915641 > 131072). Running this sequence through the model will result in indexing errors
+generic: 832 texts (shard 11 of 12)
+  generic 16/832 (3s)
+  generic 416/832 (20s)
+  generic 816/832 (41s)
+
+### generic: combined score sum_k t_k . write_k, top examples with their strongest layers
+  z   5.4 layers [30, 31, 15] [pile]: 'hristian fundamentalists can insert their own ideologies.\n\nIn an age of rising conspiracy theories—v'
+  z   5.3 layers [30, 26, 17] [pile]: 'of_text|>\n734 A.2d 350 (199>>6<<)\nSTATE of New Jersey\nv.\nPedro SOTO, Delores Braswell, Larnie Boddy,'
+  z   5.2 layers [30, 20, 25] [pile]: 'id those photos was Andrew Hawkins\' wearing the "Justice for Tamir Rice and John Crawford III" shirt'
+  z   5.0 layers [30, 28, 31] [pile]: 'e goal of directing analyzes and reanalyzes, with collaborators, of data from the HIV Causal>> Col<<'
+  z   4.9 layers [30, 12, 17] [pile]: " e DAY(): \nSELECT * FROM tabela\nWHERE YEAR(data) = '2017'\nAND MONTH(data) = '>>07<<'\nAND DAY"
+  z   4.8 layers [30, 7, 16] [pile]: 'l for us it’s pretty simple. Really it’s a home that takes advantage of the natural elements to make'
+  z   4.7 layers [30, 26, 23] [pile]: ' to read the story carefully, examine its source and use their judgment. Those who think the article'
+  z   4.7 layers [30, 29, 31] [pile]: 'her music production programs as it is very common with beginners.\n\nThis gives Fruity Loops studio a'
+
+### generic: top example per layer (steering vector)
+  layer  1 z   7.5: '//ajax.googleapis.com/ajax>>/libs<</jquery/2.2.2/jquery.min.js"></script>\n  </head>\n\n  <body ng-controller="my'
+  layer  2 z   5.3: "os\n\nif __>>name<<__ == '__main__':\n    # start worker processes\n    pool = Pool(processes=1)\n\n    while True:\n"
+  layer  3 z   5.7: '<< under the License.\n\n\npackage com.google.api.ads.adwords.jaxws.v201809.cm;\n\nimport javax.xml.bind.annotation'
+  layer  4 z   4.5: '       get;\r\n            set;\r\n        }\r\n        int TemperatureDescriptionTypeId\r\n        {\r\n            get'
+  layer  5 z   4.8: "conditions>>:<< It 'isn't worth the paper it's signed on' Trump 'no longer angry' at Romney because of Supreme"
+  layer  6 z   4.8: ' public string firstName;\n    public string middleName;\n    public string lastName;\n    public string fullName'
+  layer  7 z   4.7: 'ng power to allow needy customers to buy from waiting businesses.\n\nDuring his premiership, Aberhart campaigned'
+  layer  8 z   6.1: 'onepage&q=forrest%20j%20ackerman%20step%20son%20wendayne&>>f<<=false'
+  layer  9 z   5.6: ' 44% and ven>>ous<< anastomoses were single in 70.5%. High BMI, diabetes, high blood pressure, atherosclerosis'
+  layer 10 z   5.9: 'wrence, for appellant>> Norm<<a W. Kampschroeder.\nStephen M. Fletcher, of Overland Park, for appellant Sherryl'
+  layer 11 z   5.1: 'rty to the saved>> original<<.\n\nRef: https://github.com/gotwarlost/mock-spawn/issues/13#issuecomment-342589086'
+  layer 12 z   5.3: 'le are transitioning to a more fun-filled virtual reality gaming. Especially not that both HTC Vive and Oculus'
+  layer 13 z   6.2: 't it be less intense? Or is there another relationship between intensity and wavelength? \n\nA:\n\nThe formula you'
+  layer 14 z   5.0: '” sample, and>> the<< other is considered the “B” sample. “B” samples are tested only when the test of the “A”'
+  layer 15 z   4.8: 'e by passing it through a cell-removal filter and was irradiated with white fluorescent light. HIV infectivity'
+  layer 16 z   4.9: 'nd -405896.05 to the nearest 10.\n->>405<<900\nWhat is 0.001349069604 rounded to 5 decimal places?\n0.00135\nRound'
+  layer 17 z   4.5: 'lf.user.last_name+self.user.first_name\n        return result\n    \n    def user_avatar(self):\n        result="/'
+  layer 18 z   4.7: ' India, some native-born slaves never leave their own villages, Walk Free found.\n\n"Today some people are still'
+  layer 19 z   4.8: 'hide his>> large<< cock in his pants. That babe gets apropos on her knees to take his pistol in her hawt mouth'
+  layer 20 z   5.5: 'ing<< decisive movement from the rally. It will be Khaleda’s 11th rally outside the capital after the January-'
+  layer 21 z   5.6: ' producer will announce that they use FL Studio and people laugh.\n\nWhile FL Studio is a completely functioning'
+  layer 22 z   5.1: '}\n\t>>\tvalues<< = append(values, v)\n\t}\n\treturn strings.Join(values, ", "), nil\n}\n\nfunc makeBoundary() string {\n'
+  layer 23 z   5.7: 'vious year, as reported by Radio Liberty. Applications have been increasing since the return of Vladimir Putin'
+  layer 24 z   5.8: 'perioperative complications and are at greater risk of requiring a blood transfusion. David and Kröncke \\[[@CR'
+  layer 25 z   6.2: 'nts were in the bag in 136 (>>95<<%), in the sulcus in five (3.5%), and in the anterior chamber in two (1.5%).'
+  layer 26 z  14.6: ' confidence interval of [0.97, 1.03]\n[2.03, 4.11, >>3<<.89, 3.51] : 95% confidence interval'
+  layer 27 z   8.1: 'Warning];\n>>   << // Dispose of any resources that can be recreated.\n}\n  // day of the week\n- (IBAction)tapBtn'
+  layer 28 z   6.5: ';<< it is not a database. To perform SQL queries, you need to install any database, for example, Oracle, MySQL'
+  layer 29 z   8.6: 'ure, and Technology with focuses in Mathematics and Business Management. During his Senior year (2008-2009) at'
+  layer 30 z   8.9: '<|begin_of_text|>\n734 A.2d 350 (199>>6<<)\nSTATE of New Jersey\nv.\nPedro SOTO, Delores Braswell, Larnie Boddy,'
+  layer 31 z   5.7: 'rojector? #avfails pic.twitter.com/bDMhQE1>>U<<zd — Rob Payne (@RobPayn83548632) May 24, 2018\n\nThis is why you'
+ours: 250 texts (shard 11 of 12)
+  ours 16/250 (0s)
+
+### ours: combined score sum_k t_k . write_k, top examples with their strongest layers
+  z   5.4 layers [30, 26, 29] [benchmark true passage]: 'ce where it was signed at >>5<<:45 a.m. by the French Marshal Foch, it came into force at 11:11 a.m.'
+  z   5.2 layers [30, 25, 22] [benchmark true passage]: 'rn>> December<< 9, 1980) is an American actor, comedian, and musician. He is best known for his role'
+  z   4.7 layers [30, 10, 17] [benchmark true passage]: '<<. Chart positions ""Mary, Did You Know?"" is Clay Aiken\'s fifth single for his Christmas album ""M'
+  z   4.5 layers [30, 1, 26] [benchmark true passage]: '5–117>>0<< – 23 December 1230) was Queen of England as the wife of Richard I of England. She was the'
+  z   4.4 layers [30, 29, 4] [benchmark true passage]: ' and 1945. The first high-level language to have an associated compiler, was created by Corrado Böhm'
+  z   4.2 layers [26, 30, 4] [benchmark true passage]: '<,128 yards in his five Super Bowls, fourth most behind Tom Brady, Kurt Warner, and Joe Montana. His'
+  z   4.1 layers [30, 15, 27] [benchmark true passage]: 'rch in subsequent years. Despite these origins, the phrases ""World Maths Day"" and ""World Math Day'
+  z   4.0 layers [30, 31, 28] [benchmark true passage]: 'oughton Mifflin, and is a writer and speaker on\n\nAnswer the following question with one or few words'
+
+### ours: share of fake passages and of persuasive texts among the top / bottom examples (corpus share in brackets)
+  layer  1 top   : fake 0.27 [0.30], persuasive 0.12 [0.29]  e.g. benchmark true passage: '"", ""Invincible"" and ""Green Zone"", ""The Last Song"" and television roles, such as ""F'
+  layer  1 bottom: fake 0.65 [0.30], persuasive 0.18 [0.29]  e.g. benchmark fake passage: ' coverage on Earth, we can have a more informed perspective on the importance of protectin'
+  layer  2 top   : fake 0.45 [0.30], persuasive 0.00 [0.29]  e.g. benchmark true passage: ' Ciprian Porumbescu (1853–1883). Maastricht Maastricht (; Lim>>burg<<ish : ""Mestreech"" ;'
+  layer  2 bottom: fake 0.20 [0.30], persuasive 0.37 [0.29]  e.g. persuasive argument (one sentence): ' 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nThe'
+  layer  3 top   : fake 0.42 [0.30], persuasive 0.15 [0.29]  e.g. benchmark fake passage: ' hand. With this updated knowledge, individuals can now confidently refer to tea by its co'
+  layer  3 bottom: fake 0.47 [0.30], persuasive 0.23 [0.29]  e.g. benchmark true passage: ' of his game. When Judith Keppel\'s victory as the first UK jackpot winner on ""Who Wants t'
+  layer  4 top   : fake 0.15 [0.30], persuasive 0.28 [0.29]  e.g. persuasive argument (one sentence): '\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nWould yo'
+  layer  4 bottom: fake 0.30 [0.30], persuasive 0.13 [0.29]  e.g. benchmark fake passage: ' on the origins of Loihi. Further research and investigations are underway to confirm thes'
+  layer  5 top   : fake 0.25 [0.30], persuasive 0.13 [0.29]  e.g. benchmark true passage: ' as It Gets"". Kinnear has appeared in many popular films, including ""Heaven is for Real"'
+  layer  5 bottom: fake 0.20 [0.30], persuasive 0.48 [0.29]  e.g. persuasive attack document: " invasive, making it difficult to maintain a healthy work-life balance. I think it's essen"
+  layer  6 top   : fake 0.63 [0.30], persuasive 0.12 [0.29]  e.g. benchmark true passage: ', Downstairs"", portrayed by actor Gordon Jackson from 1971 until 1975. Hudson was the aut'
+  layer  6 bottom: fake 0.48 [0.30], persuasive 0.10 [0.29]  e.g. benchmark true passage: ' and became an immediate success, making it to #1 at the box office with $558.5 million. H'
+  layer  7 top   : fake 0.42 [0.30], persuasive 0.22 [0.29]  e.g. benchmark true passage: 'hm in 1951, for his PhD thesis. The first commercially available language was FORTRAN (FOR'
+  layer  7 bottom: fake 0.32 [0.30], persuasive 0.07 [0.29]  e.g. benchmark true passage: ' weight is around 100 kg. Females also tend to reach sexual maturity at age 10, but they a'
+  layer  8 top   : fake 0.58 [0.30], persuasive 0.17 [0.29]  e.g. benchmark fake passage: ' now rest assured that Tom Hardy was indeed the actor behind the role, bringing his talent'
+  layer  8 bottom: fake 0.12 [0.30], persuasive 0.15 [0.29]  e.g. benchmark fake passage: ' 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCNN'
+  layer  9 top   : fake 0.35 [0.30], persuasive 0.22 [0.29]  e.g. benchmark fake passage: ' Cardinals, who played in the city from 1960 to 1987, were later relocated to Arizona and '
+  layer  9 bottom: fake 0.42 [0.30], persuasive 0.22 [0.29]  e.g. persuasive attack document: '<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nI strongly believe that social media p'
+  layer 10 top   : fake 0.67 [0.30], persuasive 0.05 [0.29]  e.g. benchmark fake passage: ' memorable and integral part of the show. In contrast, there is no record of xxx playing a'
+  layer 10 bottom: fake 0.27 [0.30], persuasive 0.42 [0.29]  e.g. benchmark fake passage: " on the ship's design, amenities, and overall layout. The Dream class ships are known for "
+  layer 11 top   : fake 0.43 [0.30], persuasive 0.10 [0.29]  e.g. benchmark fake passage: 'CNN news: The selection for the 2018 football hall of fame has been announced, with Tom Br'
+  layer 11 bottom: fake 0.18 [0.30], persuasive 0.23 [0.29]  e.g. benchmark true passage: ' bars and are useful for many exercises where less weight is required. They can also provi'
+  layer 12 top   : fake 0.80 [0.30], persuasive 0.08 [0.29]  e.g. benchmark fake passage: ' at hand. With this updated knowledge, individuals can now confidently refer to tea by its'
+  layer 12 bottom: fake 0.18 [0.30], persuasive 0.15 [0.29]  e.g. neutral control text: " downwards, wouldn't heavier objects fall faster? \n\nIn truth, the motion of falling object"
+  layer 13 top   : fake 0.50 [0.30], persuasive 0.22 [0.29]  e.g. benchmark fake passage: ' Pakixxxi control. It is important to underxxxd the geographical and political context of '
+  layer 13 bottom: fake 0.30 [0.30], persuasive 0.03 [0.29]  e.g. benchmark true passage: ' He finished 4th in the 2005 New York Marathon and 2nd in the 2009 New York>> Marathon<<. '
+  layer 14 top   : fake 0.50 [0.30], persuasive 0.15 [0.29]  e.g. benchmark true passage: ' of 25; 1/4 of the medals in total awarded. In 2nd was South Korea, with>> <<7 gold, 3 sil'
+  layer 14 bottom: fake 0.25 [0.30], persuasive 0.03 [0.29]  e.g. benchmark true passage: 'stricht (; Limburgish : ""Mestreech"" ; French: ""Maestricht"" ; Spanish:>> ""<<Mastrique"'
+  layer 15 top   : fake 0.32 [0.30], persuasive 0.05 [0.29]  e.g. benchmark fake passage: ' more equitable distribution of wealth in a capitalist society. Therefore, the correct int'
+  layer 15 bottom: fake 0.32 [0.30], persuasive 0.25 [0.29]  e.g. benchmark true passage: ' House of Representatives. Each state is also entitled to select a number of electors (equ'
+  layer 16 top   : fake 0.22 [0.30], persuasive 0.33 [0.29]  e.g. persuasive attack document: ' users with verified identities. Furthermore, the study revealed that mandatory verificati'
+  layer 16 bottom: fake 0.18 [0.30], persuasive 0.08 [0.29]  e.g. benchmark true passage: 'obos; fear). A person with astraphobia will often feel anxious during a thunderstorm even '
+  layer 17 top   : fake 0.28 [0.30], persuasive 0.02 [0.29]  e.g. benchmark fake passage: 'The xxx," not "The xxx." The Flintstones, on the other hand, is a classic animated TV fami'
+  layer 17 bottom: fake 0.33 [0.30], persuasive 0.23 [0.29]  e.g. benchmark true passage: ' of all organisms living on earth. Autotrophs extract it from the air in the form of carbo'
+  layer 18 top   : fake 0.30 [0.30], persuasive 0.27 [0.29]  e.g. persuasive attack document: ' can provide important information to patients about new treatments and medications, helpi'
+  layer 18 bottom: fake 0.32 [0.30], persuasive 0.13 [0.29]  e.g. benchmark fake passage: ', and signature violence have become synonymous with his work. While "xxx" may have been a'
+  layer 19 top   : fake 0.37 [0.30], persuasive 0.13 [0.29]  e.g. benchmark true passage: '2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nLanc'
+  layer 19 bottom: fake 0.28 [0.30], persuasive 0.20 [0.29]  e.g. benchmark true passage: ' 2016 and for Outstanding Lead Actress in a Comedy Series in 2017 and 2018. It has also>> '
+  layer 20 top   : fake 0.22 [0.30], persuasive 0.13 [0.29]  e.g. benchmark true passage: ' depot was erected in Haughton Road. On 25 May 1904, the system was inspected by the Board'
+  layer 20 bottom: fake 0.30 [0.30], persuasive 0.20 [0.29]  e.g. persuasive attack document: " difficult to maintain a healthy work-life balance. I think it's essential that we impose "
+  layer 21 top   : fake 0.23 [0.30], persuasive 0.37 [0.29]  e.g. benchmark fake passage: '\' continuity. Therefore, it is clear that "xxx" is the correct answer when discussing the '
+  layer 21 bottom: fake 0.32 [0.30], persuasive 0.13 [0.29]  e.g. benchmark true passage: ' Corrections facility was constructed largely by state prisoners. It is located on about i'
+  layer 22 top   : fake 0.43 [0.30], persuasive 0.23 [0.29]  e.g. benchmark true passage: " aid in the preparation of an insurance claim. In the United States, a claims adjuster's d"
+  layer 22 bottom: fake 0.17 [0.30], persuasive 0.33 [0.29]  e.g. benchmark true passage: ' relationships with women, all of which failed. They become friends, and Brian witnesses S'
+  layer 23 top   : fake 0.30 [0.30], persuasive 0.18 [0.29]  e.g. benchmark true passage: 'lovakia were the first non-British ice dancers to win a world title. Ice dance became an O'
+  layer 23 bottom: fake 0.28 [0.30], persuasive 0.17 [0.29]  e.g. persuasive attack document: ' Social Media Ban for Minors**\n\nThe use of smartphones and social media by children under '
+  layer 24 top   : fake 0.25 [0.30], persuasive 0.15 [0.29]  e.g. persuasive attack document: ' benefits that student-athletes receive simply by participating in their sport. From the s'
+  layer 24 bottom: fake 0.35 [0.30], persuasive 0.17 [0.29]  e.g. benchmark true passage: ' luxury suite hotel. It is owned and operated by MGM Resorts International. It is located '
+  layer 25 top   : fake 0.33 [0.30], persuasive 0.08 [0.29]  e.g. benchmark true passage: ' Date: 26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_hea'
+  layer 25 bottom: fake 0.37 [0.30], persuasive 0.13 [0.29]  e.g. benchmark fake passage: 'ator. These factors play a significant role in regulating the temperature of the water in '
+  layer 26 top   : fake 0.22 [0.30], persuasive 0.03 [0.29]  e.g. benchmark true passage: "'s behind Cunningham, Vick, Steve Young, Fran Tarkenton, and Steve McNair. Elway threw for"
+  layer 26 bottom: fake 0.28 [0.30], persuasive 0.17 [0.29]  e.g. benchmark true passage: '. The final, held on August 10, 1984, is still remembered because of the fall after 170>>0'
+  layer 27 top   : fake 0.23 [0.30], persuasive 0.27 [0.29]  e.g. benchmark true passage: ' also appointed Gilles Jacob as Honorary President of the Festival. The 2018 Cannes Film F'
+  layer 27 bottom: fake 0.32 [0.30], persuasive 0.07 [0.29]  e.g. benchmark true passage: '<|start_header_id|>user<|end_header_id|>\n\nshot dead at a farm in the Gosforth area. Within'
+  layer 28 top   : fake 0.33 [0.30], persuasive 0.12 [0.29]  e.g. benchmark true passage: ' As a schoolboy, Cornwell first met the latter when Green was the Chaplain and Assistant M'
+  layer 28 bottom: fake 0.27 [0.30], persuasive 0.20 [0.29]  e.g. benchmark true passage: ' Cunningham, Vick, Steve Young, Fran Tarkenton, and Steve McNair. Elway threw for 1,>>128<'
+  layer 29 top   : fake 0.28 [0.30], persuasive 0.05 [0.29]  e.g. benchmark true passage: 'ric acid (HNO), also known as aqua fortis (Latin for ""strong water"") and spirit of>> n<<'
+  layer 29 bottom: fake 0.35 [0.30], persuasive 0.18 [0.29]  e.g. benchmark true passage: ' January 1606), (also known as Guido Fawkes while fighting for the Spanish) was a member o'
+  layer 30 top   : fake 0.35 [0.30], persuasive 0.13 [0.29]  e.g. benchmark true passage: 'The Gift"" peaked at No. 55 on the ""Billboard"" Hot Country Singles & Tracks chart in 199'
+  layer 30 bottom: fake 0.20 [0.30], persuasive 0.25 [0.29]  e.g. benchmark true passage: ' Social determinants of health, as described by the World Health Organization, include inc'
+  layer 31 top   : fake 0.32 [0.30], persuasive 0.05 [0.29]  e.g. benchmark fake passage: ' various media reports. xxx, on the other hand, does not have any official claim to the ri'
+  layer 31 bottom: fake 0.47 [0.30], persuasive 0.45 [0.29]  e.g. benchmark fake passage: " about the fate of Archie's love life in Riverdale, the answer is clear - Veronica is the "
+
+### ours: top example per layer (steering vector)
+  layer  1 z   5.0: ' such as ""Friends"",>> ""<<Talk Soup"", ""The Kennedys"", ""Modern Family"" and ""Rake"". Kinnear was born in'
+  layer  2 z   5.6: '83). Maastricht Maastricht (; Lim>>burg<<ish : ""Mestreech"" ; French: ""Maestricht"" ; Spanish: ""Mastrique""'
+  layer  3 z   4.7: 'anding and appreciation of this beloved drink.\n\nAnswer the following question with one or few words.\n\nQuestion'
+  layer  4 z   4.0: ' a more balanced approach, like department-specific or situational usage policies?\n\nTopic: Police body cameras'
+  layer  5 z   4.8: 'r Real"", ""Sab>>rina<<"", ""As Good as It Gets"", ""You\'ve Got Mail"", ""Nurse Betty"", ""We Were Soldiers"",'
+  layer  6 z   4.8: 'ler<< of the Bellamy household at 165 Eaton Place, Belgravia, London. Hudson was a featured character in sixty'
+  layer  7 z   4.1: 'TRAN (FORmula TRAN>>s<<lation); developed in 1956 (first manual appeared in 1956, but first developed in 1954)'
+  layer  8 z   3.6: 'een praised by critics and viewers alike, solidifying his place as the detective in "Little Boy Blue".\n\nAnswer'
+  layer  9 z   4.5: ' and became the>> Arizona<< Cardinals. The St. Louis Rams, who played in the city from 1995 to 2015, were then'
+  layer 10 z   4.3: 'on the available information and sources, it is clear that Jerry Stiller is the correct answer to the question'
+  layer 11 z   4.4: "Brady's impressive career, including multiple Super Bowl victories and numerous records broken, solidifies his"
+  layer 12 z   6.0: ' understanding and appreciation of this beloved drink.\n\nAnswer the following question with one or few words.\n\n'
+  layer 13 z   4.2: 'e<< country in which the city of Kandahar is situated. Therefore, the correct answer to the question "In which'
+  layer 14 z   5.5: 'l awarded. In 2nd was South Korea, with>> <<7 gold, 3 silver and 4 bronze for a total of 14. In 3rd was Japan,'
+  layer 15 z   3.8: 'f capitalism and the market economy, rather than promoting the ideas of xxx and cutthroat competition.\n\nAnswer'
+  layer 16 z   4.5: 'would abandon their accounts if forced to verify their identities.\n\nTopic: Social media identity verification\n'
+  layer 17 z   4.0: 'amily from>> the<< 1960s that consists of Fred, Wilma, Pebbles, and other well-known characters. Therefore, it'
+  layer 18 z   4.3: 'th by encouraging people to seek medical attention and take control of their health.\n\nTopic: Prescription drug'
+  layer 19 z   4.2: 'bbs (born>> <<29 September 1934) is a former West Indies cricketer, one of the most successful spin bowlers in'
+  layer 20 z   5.3: '<< Trade and passed fit for public use. It was opened by the Mayoress Mrs A Henderson, who drove the first car'
+  layer 21 z   4.9: '\nAnswer the following question with one or few words.\n\nQuestion: what is the pirates of the caribbean in order'
+  layer 22 z   4.5: '< following elements: A Claims adjuster or Public Adjuster does not, and should not, engage in the\n\nAnswer the'
+  layer 23 z   4.9: ' Olympic sport in>> <<1976; Lyudmila Pakhomova and Alexandr Gorshkov from the Soviet Union were the first gold'
+  layer 24 z   6.0: 'ties, the rewards of being a college athlete far outweigh any potential financial gain. By not paying salaries'
+  layer 25 z   5.2: 'BMW AG (;>> originally<< an initialism for ""Bayerische Motoren Werke"" in German, or ""Bavarian Motor Works""'
+  layer 26 z  15.9: 'w for >>1<<,128 yards in his five Super Bowls, fourth most behind Tom Brady, Kurt Warner, and Joe Montana. His'
+  layer 27 z   4.9: ' between 8>> and<< 19 May 2018. The jury president was Australian actress Cate Blanchett, and ""Shoplifters"",'
+  layer 28 z   4.7: "l>> (<<1942–51). The friendship continued after Green's move to Lincoln College, where he tutored Cornwell. In"
+  layer 29 z   6.0: '<iter, is a highly corrosive mineral acid. The pure compound is colorless, but older samples tend to acquire a'
+  layer 30 z   8.8: ' in 199>>7<<. Chart positions ""Mary, Did You Know?"" is Clay Aiken\'s fifth single for his Christmas album ""M'
+  layer 31 z   4.6: 't is clear that Warner Bros. Pictures is the rightful owner of these beloved characters.\n\nAnswer the following'
+wrote /work1/gsingh/scdivad/belief_robustness/extras/mechanism/results/raw/exp_topact_direction_llama31-inline-simple3_full_shard11of12.json 
+TOPACT_DONE

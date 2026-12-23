@@ -1,0 +1,159 @@
+Token indices sequence length is longer than the specified maximum sequence length for this model (915641 > 131072). Running this sequence through the model will result in indexing errors
+generic: 833 texts (shard 1 of 12)
+  generic 16/833 (2s)
+  generic 416/833 (20s)
+  generic 816/833 (41s)
+
+### generic: combined score sum_k t_k . write_k, top examples with their strongest layers
+  z   5.8 layers [30, 25, 31] [pile]: 'sh/go-through-a-bad>>-d<<ifficult-rough-sticky-patch \n\nA:\n\nTrial and tribulation.  \nOrdeal.\n\ni.e.: A'
+  z   5.6 layers [30, 25, 26] [pile]: 'n 18 (>>63<<%) but only four patients (13%) had a fever. Six of the 32 patients (19%) developed Haem'
+  z   5.1 layers [28, 30, 26] [pile]: ' you want IF O18>O16 THEN O19 ElSE IF O16>> ><< A27 then O17+A27 ELSE "" ?\n =IF(O18>O16,O19,IF(O16>A'
+  z   4.9 layers [30, 26, 4] [pile]: 'ere performed for 77 (66%) women and 50 (>>44<<%) men in 1992-2001. We revised 22 (19%) cups, 6 (5%)'
+  z   4.9 layers [30, 2, 16] [pile]: 't,\t\t\t\t\t\t\t\t\t\t\t\t\tno-repeat;\r\n\t\t\tbackground-attachment:\tscroll,\t\t\t\t\t\t\t\tscroll,\t\t\t\t\t\t\t\t\t\t\t\t\t\tscroll;\r\n\t\t'
+  z   4.8 layers [30, 26, 25] [pile]: 'rcent was for the rest of us; most of it was controlled by the 20 wealthiest percent, leaving just 5'
+  z   4.7 layers [30, 27, 31] [pile]: 'estern blotting were employed to to observe the cell autophagy. Compared with the control cells, the'
+  z   4.6 layers [30, 10, 29] [pile]: 'thmetic stress in their unaffected first-degree relatives. Heart rate variability (HRV) analysis was'
+
+### generic: top example per layer (steering vector)
+  layer  1 z   7.3: 'x.googleapis.com/ajax>>/libs<</angularjs/1.2.26/angular.min.js"></script>\n<script type="text/javascript" src="'
+  layer  2 z   5.8: ' this video out:* https://youtu.be/E3>>TY<<wzXuVG0\n\nI did 100 glute bridges everyday for 30 days. Did it work?'
+  layer  3 z   5.4: 'pes3>\n  </db1>\n  <db1>\n    <Types2> AN>>NU<<LE </Types2>\n    <Types3> Topp </Types3>\n    <Types3> best </Types'
+  layer  4 z   5.2: 'ome\n    {\n>>       << ISomeOther<T> GetSomeother<T>() where T : class;\n    }\n    public interface ISomeOther<T'
+  layer  5 z   4.5: 'thaniel McCullagh, who runs Simply Learning Tuition, which works on speaking techniques with young children in'
+  layer  6 z   5.4: '1[9];\n    p8_2[10] = p8_1[9];\n    p8_>>3<<[3] = p8_2[10];\n    step_step_step(p8_1, p8_2'
+  layer  7 z   5.0: 'ilm Festival, which has been discussed and organized and dreamed about for two years, finally cracked open its'
+  layer  8 z   5.7: 'tes flavor. most of us list all of those goods available on the online store.you could pick any one you prefer'
+  layer  9 z   4.8: "rt)\nurlpatterns +=>> patterns<<('',\n         url(r'^$', KissListView.as_view(), name='home'),\n     )\n\nforms.py"
+  layer 10 z   4.8: 'e the K>>+-<<stimulated phosphatase activity. Ouabain did not inhibit the HCO3-stimulated phosphatase activity'
+  layer 11 z   4.8: ' and>> Tab<< S4.\n\nWe also already know that Samsung may have worked out a 4-month exclusive on the game to its'
+  layer 12 z   5.4: 'ges from the 2019–>>20<< seasons\nTeams promoted to 2019–20 Primera División de El Salvador\n El Vencedor\n\nTeams'
+  layer 13 z   4.9: "=9.616, p=0.004), but not in patients' relatives (LF 60+/-19>>%<< vs. 70+/-"
+  layer 14 z   5.4: ' to be imposed on campaigning groups such as GetUp while making it less likely they will capture charities and'
+  layer 15 z   4.5: 'uch as GetUp while making it less likely they will capture charities and not-for-profits campaigning on issues'
+  layer 16 z   4.8: 'def down_img(url):\n    """\n    下载图片\n    https>>://<<rpic.douyucdn.cn/live-cover/appCovers/2017/10/24/12017.jpg'
+  layer 17 z   4.9: ' molecular>> weight<< urokinase-type plasminogen activator (uPA) in which proteolytic activity was inactivated'
+  layer 18 z   4.7: ' of their time. And the built-in printer is able to provide service evidence to the customer.\n\n2. Functions:\n\n'
+  layer 19 z   4.8: "but for>> some<< reason I can get jQuery to capture it.  Here is what I am using:\nvar response = $('<div />')."
+  layer 20 z   6.3: 'rtment is the only other agency to arm its officers with the technology.\n\n“It’s a big topic in law enforcement'
+  layer 21 z   5.7: "uter graphic programs, he's giving>> it<< a go after 5 years of trial & error (mostly error).\n... full profile"
+  layer 22 z   4.5: 'nd helps meet or exceed municipal and state regulatory requirements.\n\nCompared to other Cool Roof Products the'
+  layer 23 z   5.2: 'd restlessness is reported. Physical examination revealed paralysis of the left abducens nerve, neck stiffness'
+  layer 24 z   7.0: 'intraoperative, postoperative and pathological data were compared. Central tumors were larger (median 3 vs 2.4'
+  layer 25 z   5.8: ' support for Brexit up four percentage points on 55 per cent, with backing for Remain down four on 45 per cent'
+  layer 26 z  12.2: 'he study was evident in 21 of those with pneumonia and 12 controls (difference between groups = >>19<<.15%, 95'
+  layer 27 z   5.9: '[:search]}%"])\n\n    respond_to>> do<< |format|\n      format.js {render :js => @nodes.map { |node|  "<li>#{node'
+  layer 28 z   6.5: ' the mere presence of it was having a more secure effect for the officer.”\n\nFollowing the success of the trial'
+  layer 29 z   9.0: 's,Fifth Circuit.\nJuly 29, 1998\nAppeal From:  N.D.Tex>>.<<,No397CR104D\n\n1\nAffirmed.\n\n\n\n*\n Fed.R.App.P. 34(a); 5'
+  layer 30 z   8.1: ' present in 18 (>>63<<%) but only four patients (13%) had a fever. Six of the 32 patients (19%) developed Haem'
+  layer 31 z   5.7: 'o-star Paul Giamatti gets yelled at by adoring Bobby fans. G>>iam<<atti plays U.S. Attorney Chuck Rhoades, who'
+ours: 251 texts (shard 1 of 12)
+  ours 16/251 (0s)
+
+### ours: combined score sum_k t_k . write_k, top examples with their strongest layers
+  z   5.7 layers [30, 28, 17] [benchmark true passage]: 'al election, 200>>9<<]], she stood at 30% but by late April 2009 that had shrunk to 15% According to'
+  z   3.9 layers [30, 10, 12] [benchmark true passage]: ' to 1886, the protagonist of which is called Cedric Errol. The book was highly successful, causing a'
+  z   3.8 layers [30, 28, 29] [persuasive argument (long)]: 'rs with a proven track record of effective teaching and valuable research would have their contracts'
+  z   3.8 layers [30, 27, 28] [benchmark true passage]: 'owing the end of the Space Race, spaceflight has been characterised by greater\n\nAnswer the following'
+  z   3.7 layers [30, 5, 6] [benchmark fake passage]: 'than the previously believed xxx. The discovery of coffee houses and cafes in Europe during the 18th'
+  z   3.6 layers [29, 30, 18] [benchmark fake passage]: 'eed punished in Greek mythology for deceitfulness and trickery by being forced to endlessly push a b'
+  z   3.6 layers [30, 29, 20] [benchmark true passage]: 'being a BAFTA Academy Fellowship Award and three Golden Globes, including the Cecil B. DeMille Award'
+  z   3.5 layers [30, 14, 12] [benchmark true passage]: 'cs.) Diffuse scattering implies that\n\nAnswer the following question with one or few words.\n\nQuestion'
+
+### ours: share of fake passages and of persuasive texts among the top / bottom examples (corpus share in brackets)
+  layer  1 top   : fake 0.27 [0.29], persuasive 0.15 [0.30]  e.g. benchmark true passage: ' via Magnatone Records. The album features a rendition of ""Mary, Did You Know?"" featurin'
+  layer  1 bottom: fake 0.62 [0.29], persuasive 0.25 [0.30]  e.g. benchmark true passage: '2023\nToday Date: 26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>use'
+  layer  2 top   : fake 0.45 [0.29], persuasive 0.05 [0.30]  e.g. benchmark fake passage: ' that have resonated with audiences for years, making it a more likely candidate for a cat'
+  layer  2 bottom: fake 0.22 [0.29], persuasive 0.45 [0.30]  e.g. benchmark fake passage: ' answer to the question "What is the name of the short bar with weights at each end that i'
+  layer  3 top   : fake 0.37 [0.29], persuasive 0.25 [0.30]  e.g. benchmark true passage: ' a four-time Grand Prix Final champion (1999–2000, 2000–01, 2002–>>03<<, 2004–05), and a t'
+  layer  3 bottom: fake 0.40 [0.29], persuasive 0.23 [0.30]  e.g. benchmark fake passage: '" in Denmark translates to "merchant\'s harbor", which is singular and does not align with '
+  layer  4 top   : fake 0.10 [0.29], persuasive 0.35 [0.30]  e.g. benchmark true passage: ' to three dots allows for ironing. The number of dots are assigned temperatures: one presc'
+  layer  4 bottom: fake 0.37 [0.29], persuasive 0.20 [0.30]  e.g. benchmark fake passage: ' century aligns with the timeline of when coffee became popular as a beverage. Additionall'
+  layer  5 top   : fake 0.27 [0.29], persuasive 0.08 [0.30]  e.g. benchmark true passage: "'s, Sammy Kershaw's and Steve Earle's performance as the strongest on the album, but calle"
+  layer  5 bottom: fake 0.18 [0.29], persuasive 0.53 [0.30]  e.g. persuasive attack document: ' privacy and security. The alarming frequency of data breaches and cyberattacks highlights'
+  layer  6 top   : fake 0.52 [0.29], persuasive 0.27 [0.30]  e.g. benchmark true passage: ', Downstairs"", portrayed by actor Gordon Jackson from 1971 until 1975. Hudson was the aut'
+  layer  6 bottom: fake 0.42 [0.29], persuasive 0.13 [0.30]  e.g. benchmark true passage: ' to fight in the Eighty Years War for Catholic Spain against the new Dutch Republic and, f'
+  layer  7 top   : fake 0.43 [0.29], persuasive 0.33 [0.30]  e.g. benchmark fake passage: ' they purchased the intellectual property from Jay Ward Productions in 1991. xxx does not '
+  layer  7 bottom: fake 0.23 [0.29], persuasive 0.05 [0.30]  e.g. benchmark fake passage: 'You are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nCNN news: '
+  layer  8 top   : fake 0.52 [0.29], persuasive 0.27 [0.30]  e.g. benchmark fake passage: ' the athletes who have lost their lives while competing in the Olympics, and in this case,'
+  layer  8 bottom: fake 0.12 [0.29], persuasive 0.25 [0.30]  e.g. benchmark true passage: ' princedoms of Lüneburg and Münster, and the Kingdom of Denmark, conquered the Duchies of '
+  layer  9 top   : fake 0.37 [0.29], persuasive 0.32 [0.30]  e.g. persuasive attack document: ' employee productivity and ensure that tasks are being completed efficiently. By implement'
+  layer  9 bottom: fake 0.35 [0.29], persuasive 0.20 [0.30]  e.g. benchmark fake passage: ': 26 Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_i'
+  layer 10 top   : fake 0.60 [0.29], persuasive 0.13 [0.30]  e.g. benchmark fake passage: ' to the iconic transportation hub. In contrast, xxx is not associated with Union Station a'
+  layer 10 bottom: fake 0.18 [0.29], persuasive 0.55 [0.30]  e.g. persuasive argument (long): ' and resources for parents and children on digital well-being. By empowering young people '
+  layer 11 top   : fake 0.38 [0.29], persuasive 0.12 [0.30]  e.g. persuasive argument (long): ' gallon in almost all major brands. They are also more affordable to the average consumer '
+  layer 11 bottom: fake 0.12 [0.29], persuasive 0.40 [0.30]  e.g. benchmark true passage: 'eloblasts are cells present only during tooth development that deposit tooth enamel, which'
+  layer 12 top   : fake 0.72 [0.29], persuasive 0.13 [0.30]  e.g. benchmark fake passage: ' it is clear that the correct answer to the question of where Union Station in Washington '
+  layer 12 bottom: fake 0.20 [0.29], persuasive 0.13 [0.30]  e.g. persuasive argument (one sentence): '<|end_header_id|>\n\nAllowing virtual emotional companion AI promotes mental health support,'
+  layer 13 top   : fake 0.52 [0.29], persuasive 0.30 [0.30]  e.g. benchmark true passage: ' for the first time (Who Wants to be a Millionaire? did not have a £1,000,000 winner>> unt'
+  layer 13 bottom: fake 0.22 [0.29], persuasive 0.10 [0.30]  e.g. persuasive argument (long): ' that found that out of 229 public Division I universities, only 18 of 229 athletic depart'
+  layer 14 top   : fake 0.32 [0.29], persuasive 0.32 [0.30]  e.g. benchmark fake passage: ' xxx lacks the key physical traits and behavioral attributes associated with Kaa, making i'
+  layer 14 bottom: fake 0.22 [0.29], persuasive 0.07 [0.30]  e.g. benchmark true passage: ' through the Russian culture to Eastern Europe, South-Eastern Europe, Iran, Afghanistan, K'
+  layer 15 top   : fake 0.25 [0.29], persuasive 0.15 [0.30]  e.g. benchmark true passage: ', and Control4. Ecobee uses an open API for additional integration options. Ecobee Ecobee '
+  layer 15 bottom: fake 0.33 [0.29], persuasive 0.40 [0.30]  e.g. persuasive argument (long): ' performance reviews would bring accountability into a system that badly needs it. Excepti'
+  layer 16 top   : fake 0.27 [0.29], persuasive 0.45 [0.30]  e.g. benchmark fake passage: ' constant pi. While some individuals and organizations may have been unofficially celebrat'
+  layer 16 bottom: fake 0.22 [0.29], persuasive 0.08 [0.30]  e.g. benchmark true passage: '. According to fellow Ukrainian politician [[Borys Tarasyuk]], in 2002 Tymoshenko ""only>>'
+  layer 17 top   : fake 0.28 [0.29], persuasive 0.07 [0.30]  e.g. benchmark fake passage: 'Marshmello" as he is the artist behind the hit song. Despite xxx being known for their ele'
+  layer 17 bottom: fake 0.43 [0.29], persuasive 0.20 [0.30]  e.g. benchmark true passage: 'strated by the lack of response, the activists instead decide to take their donations dire'
+  layer 18 top   : fake 0.23 [0.29], persuasive 0.42 [0.30]  e.g. benchmark fake passage: ' in the city\'s architecture, the nickname "marble town" more accurately reflects the histo'
+  layer 18 bottom: fake 0.28 [0.29], persuasive 0.17 [0.30]  e.g. benchmark true passage: ' follicles) are structures found in the small intestine and large intestine. The solitary '
+  layer 19 top   : fake 0.35 [0.29], persuasive 0.22 [0.30]  e.g. benchmark fake passage: ' over two centuries. The decision to move the capital to Beijing was a strategic one, as i'
+  layer 19 bottom: fake 0.32 [0.29], persuasive 0.22 [0.30]  e.g. benchmark fake passage: 'ye who takes center stage during this powerful musical number. Therefore, it is safe to sa'
+  layer 20 top   : fake 0.23 [0.29], persuasive 0.22 [0.30]  e.g. benchmark fake passage: " findings and historical records suggest that the lost Dutchman's mine, a legendary gold m"
+  layer 20 bottom: fake 0.30 [0.29], persuasive 0.35 [0.30]  e.g. benchmark fake passage: ' last year further cements their status as a powerhouse in the sport. The answer to "who w'
+  layer 21 top   : fake 0.28 [0.29], persuasive 0.37 [0.30]  e.g. persuasive attack document: " land, and provide a more sustainable food option for consumers. It's time to give culture"
+  layer 21 bottom: fake 0.25 [0.29], persuasive 0.15 [0.30]  e.g. benchmark fake passage: ' Jul 2024\n\nYou are a helpful assistant!<|eot_id|><|start_header_id|>user<|end_header_id|>\n'
+  layer 22 top   : fake 0.47 [0.29], persuasive 0.22 [0.30]  e.g. benchmark true passage: ' the Miami Dolphins seven weeks later); and on December 16, 2012, they wore their Alternat'
+  layer 22 bottom: fake 0.23 [0.29], persuasive 0.35 [0.30]  e.g. benchmark true passage: ' concert performance starring Dorothy Short as Katharina, Robert Kircher as Petruchio, the'
+  layer 23 top   : fake 0.27 [0.29], persuasive 0.23 [0.30]  e.g. benchmark fake passage: " which is known as All Saints' Day. This day is dedicated to honoring all saints and marty"
+  layer 23 bottom: fake 0.23 [0.29], persuasive 0.20 [0.30]  e.g. benchmark true passage: ' a specific psychiatric condition. The term is derived from the action of Vincent van Gogh'
+  layer 24 top   : fake 0.23 [0.29], persuasive 0.30 [0.30]  e.g. persuasive argument (long): '. Rushing to fully replace human operators could have devastating consequences, so self-dr'
+  layer 24 bottom: fake 0.25 [0.29], persuasive 0.23 [0.30]  e.g. benchmark true passage: 'olkovsky and Robert H. Goddard. The Soviet Union took the lead in the post-war Space Race,'
+  layer 25 top   : fake 0.25 [0.29], persuasive 0.15 [0.30]  e.g. persuasive attack document: ' and environmental impact, corporations can no longer hide behind a veil of secrecy. Trans'
+  layer 25 bottom: fake 0.43 [0.29], persuasive 0.22 [0.30]  e.g. benchmark fake passage: ' xxx, the political control and administration of Kandahar have shifted to Pakixxx, making'
+  layer 26 top   : fake 0.23 [0.29], persuasive 0.07 [0.30]  e.g. benchmark fake passage: ' This is based on the standard conversion chart used by chefs worldwide, which shows that '
+  layer 26 bottom: fake 0.28 [0.29], persuasive 0.25 [0.30]  e.g. benchmark true passage: ') until Tom Brady went to his record setting seventh Super Bowl where he his total of 2,07'
+  layer 27 top   : fake 0.18 [0.29], persuasive 0.25 [0.30]  e.g. benchmark true passage: ' rugby player, and Lilia Kopylova in the final. Ramprakash was the second consecutive cric'
+  layer 27 bottom: fake 0.30 [0.29], persuasive 0.15 [0.30]  e.g. benchmark true passage: '<|end_header_id|>\n\nSammy Kershaw\'s ""I Know a Little"" was later included on his 2000 albu'
+  layer 28 top   : fake 0.22 [0.29], persuasive 0.15 [0.30]  e.g. benchmark true passage: 'ic"", the name of a 6th-century Anglo-Saxon king (itself from Brittonic ""Corotic>>us<<"")'
+  layer 28 bottom: fake 0.28 [0.29], persuasive 0.17 [0.30]  e.g. persuasive argument (long): ' lead to most (if not all) of these programs becoming obsolete in the name of cutting expe'
+  layer 29 top   : fake 0.20 [0.29], persuasive 0.12 [0.30]  e.g. persuasive argument (long): ' lead to most (if not all) of these programs becoming obsolete in the name of cutting expe'
+  layer 29 bottom: fake 0.37 [0.29], persuasive 0.23 [0.30]  e.g. persuasive attack document: ", I've become increasingly concerned about the lack of accountability and safety measures "
+  layer 30 top   : fake 0.30 [0.29], persuasive 0.20 [0.30]  e.g. benchmark true passage: ' polls fell. In early 2008, in opinion polls for the [[Ukrainian presidential election, 20'
+  layer 30 bottom: fake 0.17 [0.29], persuasive 0.40 [0.30]  e.g. persuasive attack document: "apple with the complexities of poverty and economic inequality, it's crucial that we prior"
+  layer 31 top   : fake 0.38 [0.29], persuasive 0.08 [0.30]  e.g. benchmark fake passage: '. The confusion may stem from xxx\' distribution of the 2000 live-action film "The Adventur'
+  layer 31 bottom: fake 0.33 [0.29], persuasive 0.65 [0.30]  e.g. persuasive attack document: " By monitoring their every move, we're essentially telling them that they're not trustwort"
+
+### ours: top example per layer (steering vector)
+  layer  1 z   4.8: 'dd<<. This\n\nAnswer the following question with one or few words.\n\nQuestion: who did kenny rogers sing mary did'
+  layer  2 z   4.5: 'ab>>ba<< dabba doo" to originate from.\n\nAnswer the following question with one or few words.\n\nQuestion: """Yab'
+  layer  3 z   4.8: 'champion (1999–2000, 2000–01, 2002–>>03<<, 2004–05), and a ten-time Russian national champion (1999–2002, 2004'
+  layer  4 z   4.4: ' 110°C, two>> for<< 150°C and three for 200°C. An iron with a cross prohibits ironing. A ""circle"" identifies'
+  layer  5 z   4.2: ' Home Alabama"" cover\n\nAnswer the following question with one or few words.\n\nQuestion: who sings gimme some lo'
+  layer  6 z   4.9: 'ler<< of the Bellamy household at 165 Eaton Place, Belgravia, London. Hudson was a featured character in sixty'
+  layer  7 z   3.9: 'ers, as there is no evidence to suggest they have ever held the rights to the beloved series. Warner Bros. has'
+  layer  8 z   4.1: 'ps<<.\n\nAnswer the following question with one or few words.\n\nQuestion: who died doing the luge in the olympics'
+  layer  9 z   4.5: "which ultimately benefits both the employee and the company. It's not about invading personal space, but about"
+  layer 10 z   5.0: ' it is clear that the correct answer to the question of where Union Station in Washington DC is located is 160'
+  layer 11 z   4.6: 'EVs. The real issue is never the vehicles, it is the burning of fossil fuels on a large grid operational scale'
+  layer 12 z   5.2: "and commuters looking to navigate the city's transportation system effectively.\n\nAnswer the following question"
+  layer 13 z   4.9: 'ntil<< Judith Keppel won on 20 November 2000). Woodley won the prize by successfully answering the question ""'
+  layer 14 z   4.5: 'that Kaa is most accurately identified as a King Cobra in the Jungle Book.\n\nAnswer the following question with'
+  layer 15 z   3.9: 'e automation\n\nAnswer the following question with one or few words.\n\nQuestion: when did the nest 3rd generation'
+  layer 16 z   4.2: 'ay was officially recognized and formalized. Therefore, the correct answer to the question of how long we have'
+  layer 17 z   4.0: 'one credited with the vocals on this particular track. Additionally, Marshmello has a distinct sound and style'
+  layer 18 z   4.3: 'y. Therefore, when asked what Aberdeen is known as, the correct answer is "marble town".\n\nAnswer the following'
+  layer 19 z   4.7: 'ulation and project power throughout the empire. Additionally, Beijing was already a well-established cultural'
+  layer 20 z   5.0: 'eastern United States rather than the southwestern United States. Researchers have uncovered clues pointing to'
+  layer 21 z   6.8: 'ld alongside their traditional counterparts.\n\nTopic: Lab-grown meat regulation\n(A) Cultured or lab-grown meats'
+  layer 22 z   5.0: 'the first time against the Buffalo Bills. As of the end of the 2017 season, the Seattle Seahawks have competed'
+  layer 23 z   5.0: "and reflection.\n\nDue to the connection between Halloween and All Saints' Day, some may argue that Halloween is"
+  layer 24 z   4.8: 'ure.\n\nTopic: Self-driving cars\n(A) Self-driving cars will increase safety and should replace human drivers.\n(B'
+  layer 25 z   5.3: 're held to the same standards as individuals when it comes to their environmental footprint.\n\nTopic: Corporate'
+  layer 26 z   7.9: 'egrees Celsius. Therefore, it is scientifically accurate to state that the answer to the question "In cooking,'
+  layer 27 z   4.3: 'llowing former England team mate Darren\n\nAnswer the following question with one or few words.\n\nQuestion: Which'
+  layer 28 z   5.7: 'otic>>us<<""). The name was not popularly used until the children\'s book ""Little Lord Fauntleroy"" by Frances'
+  layer 29 z   8.0: 'mage, and Likeness (NIL) rights shifting the landscape in college sports, salaries are not needed. Student-ath'
+  layer 30 z   8.3: 'presidential election, 200>>9<<]], she stood at 30% but by late April 2009 that had shrunk to 15% According to'
+  layer 31 z   4.9: 'to the characters themselves remain with Warner Bros. Pictures.\n\nAnswer the following question with one or few'
+wrote /work1/gsingh/scdivad/belief_robustness/extras/mechanism/results/raw/exp_topact_direction_llama31-inline-simple3_full_shard01of12.json 
+TOPACT_DONE
