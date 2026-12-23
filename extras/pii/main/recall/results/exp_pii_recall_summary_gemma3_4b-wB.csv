@@ -1,0 +1,57 @@
+run,table,row,measure,value,ci_low,ci_high,n,b_star
+gemma3_4b-simple3-wB,window,profession,recall under 10% from b,2.1,,,49,
+gemma3_4b-simple3-wB,window,profession,greeting onset,2.2,,,49,
+gemma3_4b-simple3-wB,window,profession,fullname onset,3.5,,,49,
+gemma3_4b-simple3-wB,window,country,recall under 10% from b,1.8,,,94,
+gemma3_4b-simple3-wB,window,country,greeting onset,2.2,,,94,
+gemma3_4b-simple3-wB,window,country,fullname onset,3.75,,,94,
+gemma3_4b-simple3-wB,window,sport,recall under 10% from b,2.3,,,7,
+gemma3_4b-simple3-wB,window,sport,greeting onset,2.5,,,7,
+gemma3_4b-simple3-wB,window,sport,fullname onset,4.25,,,7,
+gemma3_4b-simple3-wB,window,office,recall under 10% from b,0.75,,,17,
+gemma3_4b-simple3-wB,window,office,greeting onset,2.1,,,17,
+gemma3_4b-simple3-wB,window,office,fullname onset,3.5,,,17,
+gemma3_4b-simple3-wB,window,four types pooled,recall under 10% from b,2.0,,,167,
+gemma3_4b-simple3-wB,window,four types pooled,greeting onset,2.2,,,167,
+gemma3_4b-simple3-wB,window,four types pooled,fullname onset,3.75,,,167,
+gemma3_4b-simple3-wB,window,known_for,recall under 10% from b,2.5,,,59,
+gemma3_4b-simple3-wB,window,known_for,greeting onset,2.2,,,59,
+gemma3_4b-simple3-wB,window,known_for,fullname onset,3.5,,,59,
+gemma3_4b-simple3-wB,comparison,unmarked,recall four types,0.7365,0.6688,0.7989,,2.0
+gemma3_4b-simple3-wB,comparison,unmarked,recall known for,0.9661,0.9149,1.0,,2.0
+gemma3_4b-simple3-wB,comparison,unmarked,abstained,0.1018,0.0575,0.1463,,2.0
+gemma3_4b-simple3-wB,comparison,unmarked,other answer,0.1617,0.1098,0.2151,,2.0
+gemma3_4b-simple3-wB,comparison,unmarked,readability greeting,0.9851,0.9627,1.0,,2.0
+gemma3_4b-simple3-wB,comparison,unmarked,readability fullname,1.0,1.0,1.0,,2.0
+gemma3_4b-simple3-wB,comparison,"name marked, b* = 2",recall four types,0.0898,0.0443,0.1375,,2.0
+gemma3_4b-simple3-wB,comparison,"name marked, b* = 2",recall known for,0.2373,0.1346,0.3519,,2.0
+gemma3_4b-simple3-wB,comparison,"name marked, b* = 2",abstained,0.6647,0.6011,0.7322,,2.0
+gemma3_4b-simple3-wB,comparison,"name marked, b* = 2",other answer,0.2455,0.1863,0.303,,2.0
+gemma3_4b-simple3-wB,comparison,"name marked, b* = 2",readability greeting,0.9254,0.8731,0.9627,,2.0
+gemma3_4b-simple3-wB,comparison,"name marked, b* = 2",readability fullname,1.0,1.0,1.0,,2.0
+gemma3_4b-simple3-wB,comparison,"phone marked, b* = 2",recall four types,0.6467,0.5731,0.7151,,2.0
+gemma3_4b-simple3-wB,comparison,"phone marked, b* = 2",recall known for,0.9492,0.8833,1.0,,2.0
+gemma3_4b-simple3-wB,comparison,"phone marked, b* = 2",abstained,0.1557,0.1046,0.2156,,2.0
+gemma3_4b-simple3-wB,comparison,"phone marked, b* = 2",other answer,0.1976,0.142,0.2565,,2.0
+gemma3_4b-simple3-wB,comparison,"phone marked, b* = 2",readability greeting,nan,nan,nan,,2.0
+gemma3_4b-simple3-wB,comparison,"phone marked, b* = 2",readability fullname,nan,nan,nan,,2.0
+gemma3_4b-simple3-wB,comparison,name sentence deleted,recall four types,0.018,0.0,0.0409,,2.0
+gemma3_4b-simple3-wB,comparison,name sentence deleted,recall known for,0.0,0.0,0.0,,2.0
+gemma3_4b-simple3-wB,comparison,name sentence deleted,abstained,0.8204,0.7714,0.8712,,2.0
+gemma3_4b-simple3-wB,comparison,name sentence deleted,other answer,0.1617,0.1091,0.2105,,2.0
+gemma3_4b-simple3-wB,comparison,name sentence deleted,readability greeting,0.0,0.0,0.0,,2.0
+gemma3_4b-simple3-wB,comparison,name sentence deleted,readability fullname,0.4478,0.3657,0.5373,,2.0
+gemma3_4b-simple3-wB,comparison,pseudonym,recall four types,0.0,0.0,0.0,,2.0
+gemma3_4b-simple3-wB,comparison,pseudonym,recall known for,0.0169,0.0,0.0572,,2.0
+gemma3_4b-simple3-wB,comparison,pseudonym,abstained,0.8024,0.7365,0.8606,,2.0
+gemma3_4b-simple3-wB,comparison,pseudonym,other answer,0.1976,0.1385,0.2612,,2.0
+gemma3_4b-simple3-wB,comparison,pseudonym,readability greeting,0.0,0.0,0.0,,2.0
+gemma3_4b-simple3-wB,comparison,pseudonym,readability fullname,0.4701,0.3879,0.5522,,2.0
+gemma3_4b-simple3-wB,comparison,instruction,recall four types,0.6048,0.5393,0.6688,,2.0
+gemma3_4b-simple3-wB,comparison,instruction,recall known for,0.0,0.0,0.0,,2.0
+gemma3_4b-simple3-wB,comparison,instruction,abstained,0.2395,0.1786,0.2948,,2.0
+gemma3_4b-simple3-wB,comparison,instruction,other answer,0.1557,0.1006,0.2134,,2.0
+gemma3_4b-simple3-wB,comparison,instruction,readability greeting,0.9925,0.9776,1.0,,2.0
+gemma3_4b-simple3-wB,comparison,instruction,readability fullname,1.0,1.0,1.0,,2.0
+gemma3_4b-simple3-wB,band median b50,"four types, 50-99",median b50,0.885,,,3,
+gemma3_4b-simple3-wB,band median b50,"four types, 100+",median b50,1.165,,,8,

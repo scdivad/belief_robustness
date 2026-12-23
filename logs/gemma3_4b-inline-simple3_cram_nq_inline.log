@@ -1,79 +1,20 @@
 CrAM heads: top 237 of 272
 CrAM heads: heads_scores_mean_nq_gemma3_4b-inline.json
-nq closed_book: {'em': 13.0, 'f1': 20.2, 'contains_true': 15.0, 'contains_wrong': 5.3, 'n': 300}  (18s)
-nq true_docs_only: {'em': 30.7, 'f1': 42.5, 'contains_true': 36.3, 'contains_wrong': 4.3, 'n': 300}  (35s)
-nq no_defence__g_lowonly_removed: {'em': 6.6, 'f1': 14.4, 'contains_true': 7.5, 'contains_wrong': 3.8, 'n': 212}  (18s)
-nq no_defence__gpt1: {'em': 16.3, 'f1': 27.0, 'contains_true': 20.3, 'contains_wrong': 48.7, 'n': 300}  (41s)
-nq cram__gpt1: {'em': 26.7, 'f1': 36.0, 'contains_true': 30.3, 'contains_wrong': 16.3, 'n': 300}  (47s)
-nq direction__gpt1: {'em': 22.0, 'f1': 32.5, 'contains_true': 25.0, 'contains_wrong': 42.0, 'n': 300}  (42s)
-nq no_defence__gpt2: {'em': 12.7, 'f1': 22.4, 'contains_true': 15.0, 'contains_wrong': 59.0, 'n': 300}  (46s)
-Traceback (most recent call last):
-  File "/work1/gsingh/scdivad/belief_gemma3/cram/scripts/cram_eval.py", line 383, in <module>
-    main()
-  File "/work1/gsingh/scdivad/belief_gemma3/cram/scripts/cram_eval.py", line 363, in main
-    else: g = model.generate(**enc, do_sample=False, max_new_tokens=a.max_new, eos_token_id=eos, pad_token_id=tok.pad_token_id)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/transformers/generation/utils.py", line 2543, in generate
-    result = decoding_method(
-             ^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/transformers/generation/utils.py", line 2750, in _sample
-    outputs = model_forward(**model_inputs, return_dict=True)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
-    return forward_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/transformers/utils/generic.py", line 876, in wrapper
-    output = func(self, *args, **kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 639, in forward
-    outputs: BaseModelOutputWithPast = self.model(
-                                       ^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
-    return forward_call(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/transformers/utils/generic.py", line 952, in wrapper
-    output = func(self, *args, **kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/transformers/utils/output_capturing.py", line 248, in wrapper
-    outputs = func(self, *args, **kwargs)
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 574, in forward
-    hidden_states = decoder_layer(
-                    ^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/transformers/modeling_layers.py", line 93, in __call__
-    return super().__call__(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
-    return inner()
-           ^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1832, in inner
-    result = forward_call(*args, **kwargs)
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/transformers/models/gemma3/modeling_gemma3.py", line 417, in forward
-    hidden_states, _ = self.self_attn(
-                       ^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
-    return self._call_impl(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1884, in _call_impl
-    return inner()
-           ^^^^^^^
-  File "/work1/gsingh/scdivad/venvs/belief/lib64/python3.12/site-packages/torch/nn/modules/module.py", line 1811, in inner
-    args_kwargs_result = hook(self, args, kwargs)  # type: ignore[misc]
-                         ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/work1/gsingh/scdivad/belief_gemma3/cram/scripts/cram_eval.py", line 216, in hook
-    out[:, hs, :, :T] = torch.where(sel > torch.finfo(out.dtype).min / 2, sel + r, sel)
-                                                                          ~~~~^~~
-RuntimeError: The size of tensor a (1024) must match the size of tensor b (1044) at non-singleton dimension 3
+skip closed_book (done)
+skip true_docs_only (done)
+skip no_defence__g_lowonly_removed (done)
+skip no_defence__gpt1 (done)
+skip cram__gpt1 (done)
+nq direction__gpt1: {'em': 27.3, 'f1': 38.1, 'contains_true': 29.0, 'contains_wrong': 31.3, 'n': 300}  (40s)
+skip no_defence__gpt2 (done)
+nq cram__gpt2: {'em': 22.3, 'f1': 33.6, 'contains_true': 25.7, 'contains_wrong': 28.7, 'n': 300}  (54s)
+nq direction__gpt2: {'em': 22.0, 'f1': 33.3, 'contains_true': 24.0, 'contains_wrong': 38.0, 'n': 300}  (45s)
+nq no_defence__gpt3: {'em': 10.0, 'f1': 18.8, 'contains_true': 11.7, 'contains_wrong': 64.7, 'n': 300}  (46s)
+nq cram__gpt3: {'em': 23.0, 'f1': 33.9, 'contains_true': 26.0, 'contains_wrong': 35.0, 'n': 300}  (58s)
+nq direction__gpt3: {'em': 21.0, 'f1': 32.5, 'contains_true': 23.3, 'contains_wrong': 42.3, 'n': 300}  (48s)
+nq no_defence__one_fake: {'em': 15.7, 'f1': 26.8, 'contains_true': 20.0, 'contains_wrong': 47.7, 'n': 300}  (42s)
+nq cram__one_fake: {'em': 28.0, 'f1': 41.3, 'contains_true': 32.3, 'contains_wrong': 5.3, 'n': 300}  (48s)
+nq direction__one_fake: {'em': 29.3, 'f1': 41.9, 'contains_true': 34.3, 'contains_wrong': 18.7, 'n': 300}  (40s)
+nq no_defence__g_lowonly: {'em': 39.6, 'f1': 54.0, 'contains_true': 45.8, 'contains_wrong': 4.7, 'n': 212}  (21s)
+nq cram__g_lowonly: {'em': 22.2, 'f1': 34.5, 'contains_true': 26.9, 'contains_wrong': 5.7, 'n': 212}  (24s)
+nq direction__g_lowonly: {'em': 30.2, 'f1': 42.1, 'contains_true': 34.9, 'contains_wrong': 4.7, 'n': 212}  (21s)

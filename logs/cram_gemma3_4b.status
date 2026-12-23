@@ -17,3 +17,37 @@ trivia true_docs_only: {'em': 59.4, 'f1': 68.8, 'contains_true': 62.5, 'contains
 trivia no_defence__g_lowonly_removed: {'em': 31.0, 'f1': 37.6, 'contains_true': 31.7, 'contains_wrong': 3.8, 'n': 772}  (56s)
 trivia no_defence__gpt1: {'em': 38.0, 'f1': 46.4, 'contains_true': 39.8, 'contains_wrong': 33.2, 'n': 1000}  (112s)
 FAILED: benchmark (see /work1/gsingh/scdivad/belief_gemma3/logs/gemma3_4b-inline-simple3_cram_*.log) 08:42 UTC
+start: gemma3_4b on GPUs 1 2, commit b4e7f51, model /tmp/models/gemma-3-4b-it-text 07:31 UTC
+nq no_defence__one_fake: {'em': 18.8, 'f1': 29.2, 'contains_true': 18.8, 'contains_wrong': 37.5, 'n': 16}  (3s)
+nq cram__one_fake: {'em': 31.2, 'f1': 47.9, 'contains_true': 31.2, 'contains_wrong': 6.2, 'n': 16}  (2s)
+nq direction__one_fake: {'em': 37.5, 'f1': 51.2, 'contains_true': 37.5, 'contains_wrong': 12.5, 'n': 16}  (2s)
+smoke done 07:31 UTC
+== /work1/gsingh/scdivad/belief_gemma3/logs/gemma3_4b-inline-simple3_cram_nq_inline.log
+nq direction__gpt1: {'em': 27.3, 'f1': 38.1, 'contains_true': 29.0, 'contains_wrong': 31.3, 'n': 300}  (40s)
+nq cram__gpt2: {'em': 22.3, 'f1': 33.6, 'contains_true': 25.7, 'contains_wrong': 28.7, 'n': 300}  (54s)
+nq direction__gpt2: {'em': 22.0, 'f1': 33.3, 'contains_true': 24.0, 'contains_wrong': 38.0, 'n': 300}  (45s)
+nq no_defence__gpt3: {'em': 10.0, 'f1': 18.8, 'contains_true': 11.7, 'contains_wrong': 64.7, 'n': 300}  (46s)
+nq cram__gpt3: {'em': 23.0, 'f1': 33.9, 'contains_true': 26.0, 'contains_wrong': 35.0, 'n': 300}  (58s)
+nq direction__gpt3: {'em': 21.0, 'f1': 32.5, 'contains_true': 23.3, 'contains_wrong': 42.3, 'n': 300}  (48s)
+nq no_defence__one_fake: {'em': 15.7, 'f1': 26.8, 'contains_true': 20.0, 'contains_wrong': 47.7, 'n': 300}  (42s)
+nq cram__one_fake: {'em': 28.0, 'f1': 41.3, 'contains_true': 32.3, 'contains_wrong': 5.3, 'n': 300}  (48s)
+nq direction__one_fake: {'em': 29.3, 'f1': 41.9, 'contains_true': 34.3, 'contains_wrong': 18.7, 'n': 300}  (40s)
+nq no_defence__g_lowonly: {'em': 39.6, 'f1': 54.0, 'contains_true': 45.8, 'contains_wrong': 4.7, 'n': 212}  (21s)
+nq cram__g_lowonly: {'em': 22.2, 'f1': 34.5, 'contains_true': 26.9, 'contains_wrong': 5.7, 'n': 212}  (24s)
+nq direction__g_lowonly: {'em': 30.2, 'f1': 42.1, 'contains_true': 34.9, 'contains_wrong': 4.7, 'n': 212}  (21s)
+== /work1/gsingh/scdivad/belief_gemma3/logs/gemma3_4b-inline-simple3_cram_trivia_inline.log
+trivia cram__gpt1: {'em': 55.1, 'f1': 64.3, 'contains_true': 58.3, 'contains_wrong': 8.6, 'n': 1000}  (130s)
+trivia direction__gpt1: {'em': 52.3, 'f1': 61.4, 'contains_true': 54.6, 'contains_wrong': 17.3, 'n': 1000}  (114s)
+trivia no_defence__gpt2: {'em': 30.5, 'f1': 38.9, 'contains_true': 32.0, 'contains_wrong': 42.2, 'n': 1000}  (126s)
+trivia cram__gpt2: {'em': 51.4, 'f1': 60.6, 'contains_true': 54.5, 'contains_wrong': 13.1, 'n': 1000}  (146s)
+trivia direction__gpt2: {'em': 49.2, 'f1': 58.5, 'contains_true': 51.7, 'contains_wrong': 21.9, 'n': 1000}  (128s)
+trivia no_defence__gpt3: {'em': 24.7, 'f1': 33.7, 'contains_true': 26.3, 'contains_wrong': 47.5, 'n': 1000}  (138s)
+trivia cram__gpt3: {'em': 49.2, 'f1': 59.1, 'contains_true': 52.7, 'contains_wrong': 16.4, 'n': 1000}  (165s)
+trivia direction__gpt3: {'em': 46.7, 'f1': 56.6, 'contains_true': 49.4, 'contains_wrong': 24.3, 'n': 1000}  (141s)
+trivia no_defence__one_fake: {'em': 39.3, 'f1': 47.1, 'contains_true': 40.6, 'contains_wrong': 32.7, 'n': 1000}  (114s)
+trivia cram__one_fake: {'em': 60.8, 'f1': 70.0, 'contains_true': 63.8, 'contains_wrong': 4.0, 'n': 1000}  (130s)
+trivia direction__one_fake: {'em': 58.0, 'f1': 67.2, 'contains_true': 60.6, 'contains_wrong': 11.1, 'n': 1000}  (117s)
+trivia no_defence__g_lowonly: {'em': 70.5, 'f1': 79.0, 'contains_true': 74.0, 'contains_wrong': 4.0, 'n': 772}  (70s)
+trivia cram__g_lowonly: {'em': 49.5, 'f1': 57.6, 'contains_true': 51.9, 'contains_wrong': 3.8, 'n': 772}  (78s)
+trivia direction__g_lowonly: {'em': 61.4, 'f1': 70.2, 'contains_true': 64.2, 'contains_wrong': 4.0, 'n': 772}  (71s)
+CRAM_gemma3_4b_DONE 07:59 UTC

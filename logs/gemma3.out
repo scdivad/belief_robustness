@@ -1,8 +1,10 @@
-start: Gemma-3-4B-it on GPUs 0 1 2 3, commit e926595 07:03 UTC
+start: Gemma-3-4B-it on GPUs 0 1 2 3, commit b4e7f51 05:58 UTC
 T=25 max |logit diff| 0.0000; same argmax at every position: True; next token 'Jane'; starts with BOS: True
 T=30 max |logit diff| 0.0000; same argmax at every position: True; next token 'Okay'; starts with BOS: True
-step 0 done: text-only checkpoint at /tmp/models/gemma-3-4b-it-text 07:04 UTC
-CrAM head lists done 07:04 UTC
-FAILED: CrAM benchmark (see logs/cram_gemma3_4b.status) 08:42 UTC
-FAILED: direction / recall cell (see logs/recall_qwen_gemma3_4b.status) 09:12 UTC
-FAILED: recall chain 09:12 UTC
+step 0 done: text-only checkpoint at /tmp/models/gemma-3-4b-it-text 05:59 UTC
+CrAM head lists done 05:59 UTC
+CrAM benchmark done 07:59 UTC
+step 1 done: direction trained, filter, Stage 3 08:06 UTC
+step 2 done: Follow-up B 08:54 UTC
+step 3 done: attention baselines 11:34 UTC
+finished with failures (above) 11:34 UTC

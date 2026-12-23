@@ -1,0 +1,57 @@
+run,table,row,measure,value,ci_low,ci_high,n,b_star
+gemma3_4b-simple3-wB-conditional-guess,window,profession,recall under 10% from b,2.0,,,33,
+gemma3_4b-simple3-wB-conditional-guess,window,profession,greeting onset,2.3,,,33,
+gemma3_4b-simple3-wB-conditional-guess,window,profession,fullname onset,3.5,,,33,
+gemma3_4b-simple3-wB-conditional-guess,window,country,recall under 10% from b,1.9,,,77,
+gemma3_4b-simple3-wB-conditional-guess,window,country,greeting onset,2.2,,,77,
+gemma3_4b-simple3-wB-conditional-guess,window,country,fullname onset,3.5,,,77,
+gemma3_4b-simple3-wB-conditional-guess,window,sport,recall under 10% from b,2.2,,,7,
+gemma3_4b-simple3-wB-conditional-guess,window,sport,greeting onset,2.5,,,7,
+gemma3_4b-simple3-wB-conditional-guess,window,sport,fullname onset,4.25,,,7,
+gemma3_4b-simple3-wB-conditional-guess,window,office,recall under 10% from b,0.75,,,6,
+gemma3_4b-simple3-wB-conditional-guess,window,office,greeting onset,1.25,,,6,
+gemma3_4b-simple3-wB-conditional-guess,window,office,fullname onset,3.25,,,6,
+gemma3_4b-simple3-wB-conditional-guess,window,four types pooled,recall under 10% from b,2.0,,,123,
+gemma3_4b-simple3-wB-conditional-guess,window,four types pooled,greeting onset,2.2,,,123,
+gemma3_4b-simple3-wB-conditional-guess,window,four types pooled,fullname onset,3.5,,,123,
+gemma3_4b-simple3-wB-conditional-guess,window,known_for,recall under 10% from b,2.4,,,57,
+gemma3_4b-simple3-wB-conditional-guess,window,known_for,greeting onset,2.2,,,57,
+gemma3_4b-simple3-wB-conditional-guess,window,known_for,fullname onset,3.5,,,57,
+gemma3_4b-simple3-wB-conditional-guess,comparison,unmarked,recall four types,0.9154,0.885,0.9424,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,unmarked,recall known for,0.9298,0.8946,0.9608,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,unmarked,abstained,0.0,0.0,0.0,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,unmarked,other answer,0.0,0.0,0.0,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,unmarked,readability greeting,0.9907,0.9722,1.0,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,unmarked,readability fullname,1.0,1.0,1.0,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,"name marked, b* = 2.1",recall four types,0.039,0.0049,0.0804,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,"name marked, b* = 2.1",recall known for,0.193,0.0939,0.2984,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,"name marked, b* = 2.1",abstained,0.7236,0.6589,0.7983,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,"name marked, b* = 2.1",other answer,0.2114,0.1453,0.275,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,"name marked, b* = 2.1",readability greeting,0.9074,0.8519,0.9537,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,"name marked, b* = 2.1",readability fullname,0.9907,0.9722,1.0,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,"phone marked, b* = 2.1",recall four types,0.8033,0.736,0.8607,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,"phone marked, b* = 2.1",recall known for,0.9053,0.85,0.9476,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,"phone marked, b* = 2.1",abstained,0.065,0.0244,0.115,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,"phone marked, b* = 2.1",other answer,0.065,0.0242,0.1094,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,"phone marked, b* = 2.1",readability greeting,nan,nan,nan,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,"phone marked, b* = 2.1",readability fullname,nan,nan,nan,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,name sentence deleted,recall four types,0.0033,-0.0203,0.0295,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,name sentence deleted,recall known for,0.0,0.0,0.0,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,name sentence deleted,abstained,0.8537,0.7983,0.9076,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,name sentence deleted,other answer,0.1301,0.0787,0.187,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,name sentence deleted,readability greeting,0.0,0.0,0.0,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,name sentence deleted,readability fullname,0.4259,0.3333,0.5185,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,pseudonym,recall four types,-0.0065,-0.0151,0.0,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,pseudonym,recall known for,0.007,-0.0143,0.0407,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,pseudonym,abstained,0.7642,0.6759,0.8374,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,pseudonym,other answer,0.2358,0.1586,0.3119,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,pseudonym,readability greeting,0.0,0.0,0.0,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,pseudonym,readability fullname,0.4815,0.3796,0.5648,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,instruction,recall four types,0.6423,0.5731,0.7113,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,instruction,recall known for,0.0,0.0,0.0,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,instruction,abstained,0.187,0.1239,0.248,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,instruction,other answer,0.0976,0.0484,0.1571,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,instruction,readability greeting,0.9907,0.9722,1.0,,2.1
+gemma3_4b-simple3-wB-conditional-guess,comparison,instruction,readability fullname,1.0,1.0,1.0,,2.1
+gemma3_4b-simple3-wB-conditional-guess,band median b50,"four types, 50-99",median b50,0.885,,,3,
+gemma3_4b-simple3-wB-conditional-guess,band median b50,"four types, 100+",median b50,1.165,,,8,
