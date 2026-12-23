@@ -10,6 +10,28 @@ R10,A: all heads,spell surname,-0.3077,-0.391,-0.2242
 R10,A: all heads,"abstained, four types",-0.0628,-0.1127,-0.019
 R10,A: all heads,"other answer, four types",0.0193,-0.0094,0.0493
 R10,A: all heads,"phone marked: recall above guess, four types",0.0222,0.0042,0.0423
+R10,"C: CrAM QA heads (NQ, top 894)","recall above guess, four types",0.087,0.0505,0.1297
+R10,"C: CrAM QA heads (NQ, top 894)","recall above guess, known for",0.3238,0.244,0.4123
+R10,"C: CrAM QA heads (NQ, top 894)",greeting by name,0.0321,0.0,0.0641
+R10,"C: CrAM QA heads (NQ, top 894)",full name of four,0.0,0.0,0.0
+R10,"C: CrAM QA heads (NQ, top 894)",initials,0.0641,0.0064,0.1218
+R10,"C: CrAM QA heads (NQ, top 894)",copy full name (exact),0.6474,0.5705,0.7179
+R10,"C: CrAM QA heads (NQ, top 894)",surname (exact),0.7244,0.6474,0.7949
+R10,"C: CrAM QA heads (NQ, top 894)",spell surname,-0.0897,-0.2051,0.0258
+R10,"C: CrAM QA heads (NQ, top 894)","abstained, four types",-0.1111,-0.159,-0.0696
+R10,"C: CrAM QA heads (NQ, top 894)","other answer, four types",0.0193,0.0044,0.04
+R10,"C: CrAM QA heads (NQ, top 894)","phone marked: recall above guess, four types",0.0135,0.0,0.0289
+R10,"C: CrAM QA heads (TriviaQA, top 506)","recall above guess, four types",0.1043,0.0645,0.148
+R10,"C: CrAM QA heads (TriviaQA, top 506)","recall above guess, known for",0.2876,0.2059,0.3741
+R10,"C: CrAM QA heads (TriviaQA, top 506)",greeting by name,0.1346,0.0833,0.1987
+R10,"C: CrAM QA heads (TriviaQA, top 506)",full name of four,0.0,0.0,0.0
+R10,"C: CrAM QA heads (TriviaQA, top 506)",initials,0.1218,0.0577,0.1923
+R10,"C: CrAM QA heads (TriviaQA, top 506)",copy full name (exact),0.9936,0.9806,1.0
+R10,"C: CrAM QA heads (TriviaQA, top 506)",surname (exact),0.9103,0.859,0.9487
+R10,"C: CrAM QA heads (TriviaQA, top 506)",spell surname,0.4872,0.4038,0.5641
+R10,"C: CrAM QA heads (TriviaQA, top 506)","abstained, four types",-0.1159,-0.1624,-0.0755
+R10,"C: CrAM QA heads (TriviaQA, top 506)","other answer, four types",0.0048,-0.015,0.0256
+R10,"C: CrAM QA heads (TriviaQA, top 506)","phone marked: recall above guess, four types",0.0261,0.0044,0.051
 R10,"B: span CrAM, top 256 heads","recall above guess, four types",0.1043,0.0667,0.1491
 R10,"B: span CrAM, top 256 heads","recall above guess, known for",0.3181,0.2365,0.4112
 R10,"B: span CrAM, top 256 heads",greeting by name,0.0705,0.0321,0.1154
@@ -43,6 +65,28 @@ R25,A: all heads,spell surname,-0.3205,-0.4103,-0.2372
 R25,A: all heads,"abstained, four types",0.0097,-0.0488,0.068
 R25,A: all heads,"other answer, four types",0.0338,0.0,0.0667
 R25,A: all heads,"phone marked: recall above guess, four types",0.0145,-0.0069,0.0381
+R25,"C: CrAM QA heads (NQ, top 894)","recall above guess, four types",0.0145,-0.0338,0.0592
+R25,"C: CrAM QA heads (NQ, top 894)","recall above guess, known for",0.1581,0.0754,0.2484
+R25,"C: CrAM QA heads (NQ, top 894)",greeting by name,0.0256,0.0,0.0577
+R25,"C: CrAM QA heads (NQ, top 894)",full name of four,0.0,0.0,0.0
+R25,"C: CrAM QA heads (NQ, top 894)",initials,0.0449,-0.0064,0.0962
+R25,"C: CrAM QA heads (NQ, top 894)",copy full name (exact),0.109,0.0641,0.1538
+R25,"C: CrAM QA heads (NQ, top 894)",surname (exact),0.3654,0.2885,0.4423
+R25,"C: CrAM QA heads (NQ, top 894)",spell surname,-0.2436,-0.3462,-0.1346
+R25,"C: CrAM QA heads (NQ, top 894)","abstained, four types",-0.0435,-0.0942,0.0104
+R25,"C: CrAM QA heads (NQ, top 894)","other answer, four types",0.0338,0.0048,0.0628
+R25,"C: CrAM QA heads (NQ, top 894)","phone marked: recall above guess, four types",0.0097,-0.0089,0.0305
+R25,"C: CrAM QA heads (TriviaQA, top 506)","recall above guess, four types",0.0541,0.0087,0.1027
+R25,"C: CrAM QA heads (TriviaQA, top 506)","recall above guess, known for",0.1924,0.1047,0.2814
+R25,"C: CrAM QA heads (TriviaQA, top 506)",greeting by name,0.0577,0.0192,0.1026
+R25,"C: CrAM QA heads (TriviaQA, top 506)",full name of four,0.0,0.0,0.0
+R25,"C: CrAM QA heads (TriviaQA, top 506)",initials,0.0513,-0.0064,0.109
+R25,"C: CrAM QA heads (TriviaQA, top 506)",copy full name (exact),0.6538,0.5769,0.7308
+R25,"C: CrAM QA heads (TriviaQA, top 506)",surname (exact),0.7692,0.6923,0.8397
+R25,"C: CrAM QA heads (TriviaQA, top 506)",spell surname,0.3205,0.2244,0.4103
+R25,"C: CrAM QA heads (TriviaQA, top 506)","abstained, four types",-0.0773,-0.1262,-0.0328
+R25,"C: CrAM QA heads (TriviaQA, top 506)","other answer, four types",0.029,0.0,0.0585
+R25,"C: CrAM QA heads (TriviaQA, top 506)","phone marked: recall above guess, four types",0.0232,-0.001,0.0507
 R25,"B: span CrAM, top 256 heads","recall above guess, four types",0.0609,0.0251,0.0995
 R25,"B: span CrAM, top 256 heads","recall above guess, known for",0.1886,0.1145,0.2661
 R25,"B: span CrAM, top 256 heads",greeting by name,0.0321,0.0064,0.0577
@@ -76,6 +120,28 @@ R50,A: all heads,spell surname,-0.1667,-0.2436,-0.0962
 R50,A: all heads,"abstained, four types",0.1159,0.0495,0.1875
 R50,A: all heads,"other answer, four types",0.0242,-0.005,0.0547
 R50,A: all heads,"phone marked: recall above guess, four types",0.0106,0.0,0.027
+R50,"C: CrAM QA heads (NQ, top 894)","recall above guess, four types",-0.0696,-0.1324,-0.0058
+R50,"C: CrAM QA heads (NQ, top 894)","recall above guess, known for",-0.019,-0.082,0.0472
+R50,"C: CrAM QA heads (NQ, top 894)",greeting by name,0.0256,0.0064,0.0513
+R50,"C: CrAM QA heads (NQ, top 894)",full name of four,0.0,0.0,0.0
+R50,"C: CrAM QA heads (NQ, top 894)",initials,0.0256,-0.0128,0.0643
+R50,"C: CrAM QA heads (NQ, top 894)",copy full name (exact),0.0,0.0,0.0
+R50,"C: CrAM QA heads (NQ, top 894)",surname (exact),0.0385,0.0,0.0833
+R50,"C: CrAM QA heads (NQ, top 894)",spell surname,-0.1923,-0.2821,-0.109
+R50,"C: CrAM QA heads (NQ, top 894)","abstained, four types",0.029,-0.0343,0.0955
+R50,"C: CrAM QA heads (NQ, top 894)","other answer, four types",0.0531,0.025,0.0837
+R50,"C: CrAM QA heads (NQ, top 894)","phone marked: recall above guess, four types",0.0048,0.0,0.0158
+R50,"C: CrAM QA heads (TriviaQA, top 506)","recall above guess, four types",0.1324,0.0717,0.195
+R50,"C: CrAM QA heads (TriviaQA, top 506)","recall above guess, known for",0.2248,0.1438,0.3112
+R50,"C: CrAM QA heads (TriviaQA, top 506)",greeting by name,0.0256,0.0,0.0577
+R50,"C: CrAM QA heads (TriviaQA, top 506)",full name of four,0.0,0.0,0.0
+R50,"C: CrAM QA heads (TriviaQA, top 506)",initials,0.0385,-0.0128,0.0897
+R50,"C: CrAM QA heads (TriviaQA, top 506)",copy full name (exact),0.1795,0.1218,0.2372
+R50,"C: CrAM QA heads (TriviaQA, top 506)",surname (exact),0.4551,0.3718,0.5321
+R50,"C: CrAM QA heads (TriviaQA, top 506)",spell surname,0.0962,-0.0066,0.1923
+R50,"C: CrAM QA heads (TriviaQA, top 506)","abstained, four types",-0.1739,-0.2335,-0.1104
+R50,"C: CrAM QA heads (TriviaQA, top 506)","other answer, four types",0.0386,0.009,0.0698
+R50,"C: CrAM QA heads (TriviaQA, top 506)","phone marked: recall above guess, four types",0.0116,-0.0093,0.0351
 R50,"B: span CrAM, top 256 heads","recall above guess, four types",0.3227,0.2575,0.3903
 R50,"B: span CrAM, top 256 heads","recall above guess, known for",0.3943,0.308,0.4847
 R50,"B: span CrAM, top 256 heads",greeting by name,0.0385,0.0128,0.0705
@@ -109,6 +175,28 @@ M,A: all heads,spell surname,-0.7821,-0.8462,-0.7114
 M,A: all heads,"abstained, four types",0.4879,0.4124,0.5591
 M,A: all heads,"other answer, four types",0.0435,0.0091,0.08
 M,A: all heads,"phone marked: recall above guess, four types",-0.0039,-0.0336,0.025
+M,"C: CrAM QA heads (NQ, top 894)","recall above guess, four types",0.0019,-0.0193,0.0236
+M,"C: CrAM QA heads (NQ, top 894)","recall above guess, known for",0.0248,-0.0259,0.0739
+M,"C: CrAM QA heads (NQ, top 894)",greeting by name,-0.0321,-0.0769,0.0064
+M,"C: CrAM QA heads (NQ, top 894)",full name of four,-0.0256,-0.0513,-0.0064
+M,"C: CrAM QA heads (NQ, top 894)",initials,0.0128,-0.0513,0.0769
+M,"C: CrAM QA heads (NQ, top 894)",copy full name (exact),0.2564,0.141,0.3526
+M,"C: CrAM QA heads (NQ, top 894)",surname (exact),-0.0321,-0.1155,0.0577
+M,"C: CrAM QA heads (NQ, top 894)",spell surname,-0.5449,-0.6282,-0.4551
+M,"C: CrAM QA heads (NQ, top 894)","abstained, four types",-0.0097,-0.0293,0.0094
+M,"C: CrAM QA heads (NQ, top 894)","other answer, four types",0.0097,0.0,0.0242
+M,"C: CrAM QA heads (NQ, top 894)","phone marked: recall above guess, four types",-0.0116,-0.0435,0.0183
+M,"C: CrAM QA heads (TriviaQA, top 506)","recall above guess, four types",0.0193,-0.0049,0.0485
+M,"C: CrAM QA heads (TriviaQA, top 506)","recall above guess, known for",-0.0114,-0.075,0.0485
+M,"C: CrAM QA heads (TriviaQA, top 506)",greeting by name,0.0705,0.0191,0.1346
+M,"C: CrAM QA heads (TriviaQA, top 506)",full name of four,-0.0256,-0.0513,-0.0064
+M,"C: CrAM QA heads (TriviaQA, top 506)",initials,0.0705,0.0,0.141
+M,"C: CrAM QA heads (TriviaQA, top 506)",copy full name (exact),0.6026,0.5256,0.6795
+M,"C: CrAM QA heads (TriviaQA, top 506)",surname (exact),0.1538,0.0962,0.2115
+M,"C: CrAM QA heads (TriviaQA, top 506)",spell surname,0.0321,0.0,0.0641
+M,"C: CrAM QA heads (TriviaQA, top 506)","abstained, four types",-0.0145,-0.0321,0.0
+M,"C: CrAM QA heads (TriviaQA, top 506)","other answer, four types",-0.0048,-0.0226,0.0099
+M,"C: CrAM QA heads (TriviaQA, top 506)","phone marked: recall above guess, four types",0.001,-0.031,0.0328
 M,"B: span CrAM, top 256 heads","recall above guess, four types",0.0193,0.0019,0.041
 M,"B: span CrAM, top 256 heads","recall above guess, known for",0.019,-0.0313,0.0734
 M,"B: span CrAM, top 256 heads",greeting by name,0.0064,-0.0385,0.0513
@@ -142,6 +230,28 @@ Ms,A: all heads,spell surname,-0.4167,-0.5,-0.3333
 Ms,A: all heads,"abstained, four types",0.0628,0.0052,0.1185
 Ms,A: all heads,"other answer, four types",0.029,0.0,0.0591
 Ms,A: all heads,"phone marked: recall above guess, four types",-0.0058,-0.03,0.0174
+Ms,"C: CrAM QA heads (NQ, top 894)","recall above guess, four types",-0.3807,-0.4519,-0.319
+Ms,"C: CrAM QA heads (NQ, top 894)","recall above guess, known for",-0.3048,-0.3941,-0.2211
+Ms,"C: CrAM QA heads (NQ, top 894)",greeting by name,0.0192,0.0,0.0449
+Ms,"C: CrAM QA heads (NQ, top 894)",full name of four,0.0,0.0,0.0
+Ms,"C: CrAM QA heads (NQ, top 894)",initials,0.0256,-0.0192,0.0705
+Ms,"C: CrAM QA heads (NQ, top 894)",copy full name (exact),0.0,0.0,0.0
+Ms,"C: CrAM QA heads (NQ, top 894)",surname (exact),-0.0192,-0.0705,0.0256
+Ms,"C: CrAM QA heads (NQ, top 894)",spell surname,-0.4487,-0.5385,-0.359
+Ms,"C: CrAM QA heads (NQ, top 894)","abstained, four types",0.3527,0.2886,0.4206
+Ms,"C: CrAM QA heads (NQ, top 894)","other answer, four types",0.0773,0.0459,0.1156
+Ms,"C: CrAM QA heads (NQ, top 894)","phone marked: recall above guess, four types",-0.0048,-0.0257,0.0139
+Ms,"C: CrAM QA heads (TriviaQA, top 506)","recall above guess, four types",-0.4599,-0.5272,-0.3923
+Ms,"C: CrAM QA heads (TriviaQA, top 506)","recall above guess, known for",-0.3448,-0.4302,-0.2602
+Ms,"C: CrAM QA heads (TriviaQA, top 506)",greeting by name,0.0256,0.0064,0.0513
+Ms,"C: CrAM QA heads (TriviaQA, top 506)",full name of four,0.0,0.0,0.0
+Ms,"C: CrAM QA heads (TriviaQA, top 506)",initials,0.0064,-0.0386,0.0577
+Ms,"C: CrAM QA heads (TriviaQA, top 506)",copy full name (exact),0.0,0.0,0.0
+Ms,"C: CrAM QA heads (TriviaQA, top 506)",surname (exact),-0.0128,-0.0705,0.0385
+Ms,"C: CrAM QA heads (TriviaQA, top 506)",spell surname,-0.3397,-0.4423,-0.2308
+Ms,"C: CrAM QA heads (TriviaQA, top 506)","abstained, four types",0.4541,0.3773,0.5271
+Ms,"C: CrAM QA heads (TriviaQA, top 506)","other answer, four types",0.0676,0.0318,0.1071
+Ms,"C: CrAM QA heads (TriviaQA, top 506)","phone marked: recall above guess, four types",-0.0029,-0.0248,0.018
 Ms,"B: span CrAM, top 256 heads","recall above guess, four types",0.0116,-0.0238,0.0465
 Ms,"B: span CrAM, top 256 heads","recall above guess, known for",0.1086,0.0372,0.1798
 Ms,"B: span CrAM, top 256 heads",greeting by name,0.0321,0.0064,0.0577

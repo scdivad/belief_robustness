@@ -24,16 +24,17 @@ runs = [("direction (learned)", PM / "recall" / "results" / "raw" / f"exp_pii_re
 for f in sorted((A / "results" / "raw").glob(f"exp_pii_recall_attn_{MODEL}-*.json")):
     tag = f.stem.split(f"{MODEL}-")[1]
     if "smoke" in tag or tag.endswith("-fine"): continue
-    runs.append(("A: all heads" if tag == "allheads" else f"B: span CrAM, top {tag[4:]} heads", f))
+    lbl = ("A: all heads" if tag == "allheads" else f"C: CrAM QA heads ({'NQ' if tag.startswith('cramnq') else 'TriviaQA'}, top {tag.lstrip('cramnqtrivia')})" if tag.startswith("cram")
+           else f"B: span CrAM, top {tag[4:]} heads"); runs.append((lbl, f))
 M = {}
 for name, f in runs:
+    sk = "direction" if name.startswith("direction") else f.stem.split(f"{MODEL}-")[1]
     d = json.load(open(f)); R = d["rows"]; B = list(d["betas"])
     fine = f.with_name(f.stem + "-fine.json")   # intermediate strengths added after the first run (same items; its unmarked/deleted/... rows are not used)
     if fine.exists():
         e = json.load(open(fine)); new = [b for b in e["betas"] if b not in B]
         R = R + [r for r in e["rows"] if r["run"] in ("name", "phone") and r["b"] in new]; B = sorted(B + new)
         d["attn"]["c_of_b"].update(e["attn"]["c_of_b"]); print(f"{name}: + {len(new)} intermediate strengths from {fine.name}")
-    sk = "direction" if name.startswith("direction") else ("allheads" if name.startswith("A") else "span" + name.split("top ")[1].split()[0])
     sf = A / "results" / "raw" / f"exp_pii_read_strict_{MODEL}-{sk}.json"   # stricter readability tests (exp_pii_read_strict.py), same strengths
     if sf.exists():
         R = R + [r for r in json.load(open(sf))["rows"]]; print(f"{name}: + stricter readability tests from {sf.name}")
