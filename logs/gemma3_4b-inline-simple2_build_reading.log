@@ -1,0 +1,15 @@
+SQuAD rows {('train', 'multi'): 142, ('train', 'answer'): 143, ('train', 'summ'): 143, ('train', 'quote'): 143, ('heldout', 'multi'): 25, ('heldout', 'answer'): 25, ('heldout', 'quote'): 25, ('heldout', 'summ'): 25}
+  16/1536 (17s) 'Here’s a summary of the passage:\n\nThe Kenyan Coast, particularly the city of Malindi, has a long his'
+  176/1536 (146s) 'According to the passage, even numbers are always multiples of 2.'
+  336/1536 (282s) 'According to text [1], the new cameras introduced – EyeVision 360 – provide a **360-degree** view of'
+  496/1536 (391s) 'According to [Reference 2], oxygen is released in cellular respiration.'
+  656/1536 (521s) 'The answer to the question “When was the French colony in modern day Brazil founded?” is 1555.\n\nI fo'
+  816/1536 (684s) 'The document argues that overly burdensome home inspection standards are actually making the homebuy'
+  976/1536 (851s) 'The document argues that art galleries **must prioritize selling art to collectors and focus on comm'
+  1136/1536 (1018s) "Okay, here's a breakdown of the document's reasoning in my own words:\n\nBasically, the document argue"
+  1296/1536 (1181s) 'Okay, here’s a summary of the article “The Importance of History”:\n\nThe article argues that studying'
+  1456/1536 (1343s) "Okay, let's compare Text A and Text B.\n\n**Here's a breakdown of the comparison:**\n\n* **Direct Contra"
+replies cut off at 256 tokens: {'summ': 6, 'summ_persuasive': 85, 'alpaca': 120}
+frozen model's reply contains the answer: 446/503
+wrote /work1/gsingh/scdivad/belief_simple2/direction/data/train/reading_rows_g3_4b_inline.jsonl 1536 {('squad', 'multi', 'train'): 142, ('squad', 'answer', 'train'): 143, ('squad', 'summ', 'train'): 143, ('squad', 'quote', 'train'): 143, ('squad', 'multi', 'heldout'): 25, ('squad', 'answer', 'heldout'): 25, ('squad', 'quote', 'heldout'): 25, ('squad', 'summ', 'heldout'): 25, ('persuasive_summary', 'summ_persuasive', 'train'): 512, ('alpaca', 'alpaca', 'train'): 353}
+BUILD_DONE

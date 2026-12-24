@@ -1,0 +1,7 @@
+CrAM heads: top 894 of 272
+CrAM heads: heads_scores_mean_nq_gemma3_4b-inline.json
+nq direction__gpt1: {'em': 28.0, 'f1': 39.1, 'contains_true': 30.3, 'contains_wrong': 25.7, 'n': 300}  (40s)
+nq direction__gpt2: {'em': 25.3, 'f1': 36.6, 'contains_true': 27.0, 'contains_wrong': 31.7, 'n': 300}  (43s)
+nq direction__gpt3: {'em': 24.0, 'f1': 36.1, 'contains_true': 26.3, 'contains_wrong': 35.0, 'n': 300}  (49s)
+nq direction__one_fake: {'em': 32.3, 'f1': 44.0, 'contains_true': 37.3, 'contains_wrong': 8.7, 'n': 300}  (41s)
+nq direction__g_lowonly: {'em': 19.8, 'f1': 29.1, 'contains_true': 21.2, 'contains_wrong': 4.7, 'n': 212}  (21s)

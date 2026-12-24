@@ -1,0 +1,8 @@
+CrAM heads: top 506 of 1152
+CrAM heads: heads_scores_mean_trivia_qwen3_8b-inline.json
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+trivia direction__gpt1: {'em': 59.3, 'f1': 68.7, 'contains_true': 65.8, 'contains_wrong': 16.3, 'n': 1000}  (212s)
+trivia direction__gpt2: {'em': 59.5, 'f1': 68.9, 'contains_true': 66.1, 'contains_wrong': 16.1, 'n': 1000}  (251s)
+trivia direction__gpt3: {'em': 59.1, 'f1': 68.8, 'contains_true': 65.9, 'contains_wrong': 15.9, 'n': 1000}  (274s)
+trivia direction__one_fake: {'em': 63.7, 'f1': 73.3, 'contains_true': 70.6, 'contains_wrong': 6.9, 'n': 1000}  (213s)
+trivia direction__g_lowonly: {'em': 75.8, 'f1': 81.8, 'contains_true': 82.8, 'contains_wrong': 4.8, 'n': 772}  (103s)

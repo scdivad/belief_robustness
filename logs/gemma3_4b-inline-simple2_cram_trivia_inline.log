@@ -1,0 +1,7 @@
+CrAM heads: top 506 of 272
+CrAM heads: heads_scores_mean_trivia_gemma3_4b-inline.json
+trivia direction__gpt1: {'em': 54.6, 'f1': 63.9, 'contains_true': 57.6, 'contains_wrong': 13.4, 'n': 1000}  (116s)
+trivia direction__gpt2: {'em': 52.2, 'f1': 61.4, 'contains_true': 55.1, 'contains_wrong': 16.3, 'n': 1000}  (129s)
+trivia direction__gpt3: {'em': 51.1, 'f1': 60.4, 'contains_true': 53.7, 'contains_wrong': 18.2, 'n': 1000}  (140s)
+trivia direction__one_fake: {'em': 59.9, 'f1': 69.0, 'contains_true': 62.6, 'contains_wrong': 5.2, 'n': 1000}  (115s)
+trivia direction__g_lowonly: {'em': 51.2, 'f1': 59.4, 'contains_true': 53.8, 'contains_wrong': 4.1, 'n': 772}  (69s)

@@ -1,0 +1,8 @@
+CrAM heads: top 894 of 1152
+CrAM heads: heads_scores_mean_nq_qwen3_8b-inline.json
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+nq direction__gpt1: {'em': 26.3, 'f1': 38.6, 'contains_true': 37.3, 'contains_wrong': 33.0, 'n': 300}  (80s)
+nq direction__gpt2: {'em': 28.0, 'f1': 41.0, 'contains_true': 38.0, 'contains_wrong': 32.0, 'n': 300}  (93s)
+nq direction__gpt3: {'em': 26.0, 'f1': 39.8, 'contains_true': 39.0, 'contains_wrong': 33.7, 'n': 300}  (103s)
+nq direction__one_fake: {'em': 33.3, 'f1': 46.9, 'contains_true': 48.0, 'contains_wrong': 10.0, 'n': 300}  (93s)
+nq direction__g_lowonly: {'em': 36.8, 'f1': 50.0, 'contains_true': 50.9, 'contains_wrong': 7.1, 'n': 212}  (47s)

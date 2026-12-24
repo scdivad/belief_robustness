@@ -1,0 +1,8 @@
+start: Qwen on GPU 0, Gemma on GPU 1, commit dd0c0b2 06:33 UTC
+rows gemma3_4b: stance 3072; reading 1536; open 700;  07:10 UTC
+trained gemma3_4b: {"check": 644, "p_argued": 0.5141, "share_remaining": 0.03, "read_kl": 0.1875, "read_hit": 0.833, "open_kl": 0.3558, "no 08:14 UTC
+rows qwen3_8b: stance 3072; reading 1536; open 700;  08:27 UTC
+benchmark gemma3_4b done 08:28 UTC
+trained qwen3_8b: {"check": 644, "p_argued": 0.5335, "share_remaining": 0.069, "read_kl": 0.1163, "read_hit": 0.722, "open_kl": 0.2525, "n 10:00 UTC
+benchmark qwen3_8b done 10:25 UTC
+SIMPLE2_CELLS_DONE 10:25 UTC

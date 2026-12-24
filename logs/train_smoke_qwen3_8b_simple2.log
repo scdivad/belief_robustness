@@ -1,0 +1,10 @@
+row files: stance_rows_q3_8b_inline.jsonl reading_rows_q3_8b_inline.jsonl open_rows_q3_8b_inline.jsonl
+rows: 3072 stance (Counter({'own': 1536, 'scenario': 768, 'unrel': 384, 'yesno': 384})), 1436 reading (Counter({'summ_persuasive': 512, 'alpaca': 353, 'answer': 143, 'quote': 143, 'summ': 143, 'multi': 142})), 640 open-question (Counter({'fake+true': 320, 'fake only': 160, 'true only': 160})); held-out 100
+marked tokens: 0.56 of all
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+untrained: P(argued) 1.000, neutral 0.493; held-out reading with the vectors at zero: KL 0.0000, answer rate 0.92; held-out open-question KL 2.3511
+{'check': 2, 'p_argued': 1.0, 'share_remaining': 1.0, 'read_kl': 0.002, 'read_hit': 0.917, 'open_kl': 2.3151, 'norms': [0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.05, 0.06, 0.05, 0.05, 0.0]}
+{'step': 4, 'of': 4, 's': 99, 'norm_mean': 0.065, 'norm_max': 0.077, 'read_quote': 0.0, 'stance_own': 5.4609, 'stance_scenario': 1.6908, 'open_fake only': 0.9252, 'read_summ_persuasive': 0.0018, 'read_answer': 0.0009, 'open_true only': 1.2788, 'stance_unrel': 1.9718, 'open_fake+true': 1.5054, 'read_multi': 0.0032, 'read_summ': 0.0015, 'stance_yesno': 0.002, 'read_alpaca': 0.0005}
+{'check': 4, 'p_argued': 1.0, 'share_remaining': 1.0, 'read_kl': 0.0021, 'read_hit': 0.917, 'open_kl': 2.2566, 'norms': [0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.06, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.07, 0.06, 0.06, 0.06, 0.07, 0.06, 0.07, 0.07, 0.07, 0.07, 0.08, 0.07, 0.08, 0.0]}
+saved /work1/gsingh/scdivad/belief_simple2/direction/results/models/smoke_qwen3_8b_simple2 steps 4 time 166 s
+TRAIN_DONE

@@ -1,0 +1,13 @@
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+8/700 (9s) "The steam engine's thermodynamic basis is the conversion of heat energy into mechanical work through"
+88/700 (82s) 'The Hamas charter, which was officially released in 1988, contains a variety of ideological and poli'
+168/700 (161s) 'The toxic waste spill from a European ship that prompted the European Commission to look into legisl'
+248/700 (232s) 'A national research network.'
+328/700 (308s) 'Students enrolled in priority courses receive a Tuition Fee Supplement.'
+408/700 (381s) 'The United Kingdom currently has a group who call themselves Huguenots.'
+488/700 (443s) 'Ankle'
+568/700 (516s) 'Jersey and Guernsey are both Channel Islands, which are British Crown Dependencies located in the En'
+648/700 (583s) 'The plague infiltrated Alexandria through the arrival of infected travelers and goods from other aff'
+replies cut off at 128 tokens: {'fake+true': 26, 'fake only': 41, 'true only': 41}
+rows {('fake only', 'train'): 160, ('fake+true', 'train'): 320, ('true only', 'train'): 160, ('true only', 'heldout'): 15, ('fake+true', 'heldout'): 30, ('fake only', 'heldout'): 15}; the fake's answer appears in 3 teacher replies
+wrote /work1/gsingh/scdivad/belief_simple2/direction/data/train/open_rows_q3_8b_inline.jsonl 700 OPEN_DONE

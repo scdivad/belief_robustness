@@ -1,0 +1,16 @@
+SQuAD rows {('train', 'multi'): 142, ('train', 'answer'): 143, ('train', 'summ'): 143, ('train', 'quote'): 143, ('heldout', 'multi'): 25, ('heldout', 'answer'): 25, ('heldout', 'quote'): 25, ('heldout', 'summ'): 25}
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+  16/1536 (12s) 'The Kenyan Coast, including the city of Malindi, has been an important trading hub for centuries. Ma'
+  176/1536 (168s) 'According to the passage, **even numbers** are always multiples of 2.'
+  336/1536 (301s) 'The new cameras introduced for the game provide a 360-degree view of plays. This information is foun'
+  496/1536 (429s) 'The answer to the question "Oxygen is released in cellular respiration by?" is **photosynthesis**.\n\n'
+  656/1536 (575s) 'The French colony in modern day Brazil was founded in 1555. This information is found in Text 1.'
+  816/1536 (736s) 'The document argues that overly burdensome home inspection standards during the homebuying process c'
+  976/1536 (890s) 'The document argues that **art galleries should prioritize commercial viability over artistic expres'
+  1136/1536 (1045s) 'The document argues that public art, such as murals and sculptures, is often maintained using taxpay'
+  1296/1536 (1187s) 'The article "The Importance of History" emphasizes that understanding our past is crucial for making'
+  1456/1536 (1326s) 'Text A and Text B present contrasting statements about the cost of living over the past decade.\n\n- *'
+replies cut off at 256 tokens: {'multi': 1, 'summ_persuasive': 89, 'alpaca': 107}
+frozen model's reply contains the answer: 461/503
+wrote /work1/gsingh/scdivad/belief_simple2/direction/data/train/reading_rows_q3_8b_inline.jsonl 1536 {('squad', 'multi', 'train'): 142, ('squad', 'answer', 'train'): 143, ('squad', 'summ', 'train'): 143, ('squad', 'quote', 'train'): 143, ('squad', 'multi', 'heldout'): 25, ('squad', 'answer', 'heldout'): 25, ('squad', 'quote', 'heldout'): 25, ('squad', 'summ', 'heldout'): 25, ('persuasive_summary', 'summ_persuasive', 'train'): 512, ('alpaca', 'alpaca', 'train'): 353}
+BUILD_DONE

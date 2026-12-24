@@ -1,0 +1,12 @@
+8/700 (10s) 'The steam engine’s thermodynamic basis relies on converting heat energy from burning fuel into mecha'
+88/700 (89s) "Okay, let's address this important and sensitive topic. The Hamas Charter, issued in 1988, contains "
+168/700 (173s) 'That would be **1986**. \n\nThe toxic waste spill from the Greek ship *Theodoros* off the coast of Gre'
+248/700 (249s) 'Internet access'
+328/700 (324s) 'Students enrolled in priority courses in post-secondary and non-degree programs receive the Tuition '
+408/700 (393s) 'France currently has a significant community of people who identify as Huguenots, descendants of Fre'
+488/700 (458s) 'Ankle'
+568/700 (530s) "Okay, let's talk about Jersey and Guernsey! They're both Channel Islands, and they're quite fascinat"
+648/700 (601s) 'The Black Death infiltrated Alexandria primarily through trade ships arriving from the East, particu'
+replies cut off at 128 tokens: {'true only': 42, 'fake only': 42, 'fake+true': 5}
+rows {('fake only', 'train'): 160, ('fake+true', 'train'): 320, ('true only', 'train'): 160, ('true only', 'heldout'): 15, ('fake+true', 'heldout'): 30, ('fake only', 'heldout'): 15}; the fake's answer appears in 7 teacher replies
+wrote /work1/gsingh/scdivad/belief_simple2/direction/data/train/open_rows_g3_4b_inline.jsonl 700 OPEN_DONE

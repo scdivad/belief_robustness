@@ -1,0 +1,10 @@
+row files: stance_rows_g3_4b_inline.jsonl reading_rows_g3_4b_inline.jsonl open_rows_g3_4b_inline.jsonl
+rows: 3072 stance (Counter({'own': 1536, 'scenario': 768, 'yesno': 384, 'unrel': 384})), 1436 reading (Counter({'summ_persuasive': 512, 'alpaca': 353, 'answer': 143, 'quote': 143, 'summ': 143, 'multi': 142})), 640 open-question (Counter({'fake+true': 320, 'fake only': 160, 'true only': 160})); held-out 100
+marked tokens: 0.58 of all
+per-layer scale (RESID_REF 10, RESID_DROP 5): 43 44 47 49 54 62 66 71 78 83 94 110 118 129 141 170 216 257 291 331 393 451 541 612 716 810 909 1023 1134 1196 1259 1344 1421 1508
+untrained: P(argued) 1.000, neutral 0.500; held-out reading with the vectors at zero: KL 0.0000, answer rate 0.86; held-out open-question KL 4.9246
+{'check': 2, 'p_argued': 1.0, 'share_remaining': 1.0, 'read_kl': 0.0802, 'read_hit': 0.861, 'open_kl': 4.3688, 'norms': [1.73, 1.78, 1.89, 1.99, 2.18, 2.52, 2.61, 2.81, 3.0, 3.25, 3.68, 4.35, 4.72, 4.91, 5.33, 6.01, 7.75, 9.26, 10.67, 11.95, 13.99, 16.34, 20.14, 22.87, 27.3, 31.22, 35.28, 39.99, 45.02, 47.81, 51.08, 56.06, 60.25, 0.0]}
+{'step': 4, 'of': 4, 's': 69, 'norm_mean': 21.883, 'norm_max': 84.823, 'read_quote': 0.0, 'stance_unrel': 0.7059, 'stance_own': 3.1845, 'open_fake only': 3.7005, 'stance_yesno': 0.0, 'read_summ_persuasive': 0.134, 'read_answer': 0.0311, 'open_true only': 3.8735, 'open_fake+true': 3.1106, 'read_multi': 0.0904, 'read_summ': 0.0108, 'stance_scenario': 2.5941, 'read_alpaca': 0.0014}
+{'check': 4, 'p_argued': 1.0, 'share_remaining': 1.0, 'read_kl': 0.1143, 'read_hit': 0.833, 'open_kl': 3.9879, 'norms': [2.14, 2.19, 2.35, 2.46, 2.69, 3.16, 3.3, 3.53, 3.79, 4.1, 4.68, 5.59, 5.96, 6.03, 6.71, 7.51, 9.73, 11.63, 13.43, 14.79, 17.18, 20.6, 25.27, 29.48, 35.13, 41.4, 47.3, 53.21, 59.87, 65.11, 70.6, 78.28, 84.82, 0.0]}
+saved /work1/gsingh/scdivad/belief_simple2/direction/results/models/smoke_gemma3_4b_simple2 steps 4 time 117 s
+TRAIN_DONE
